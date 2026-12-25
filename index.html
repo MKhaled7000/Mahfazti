@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content,viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="مديرك المالي الشخصي">
 <title>محفظتي</title>
-<link rel="manifest" href="manifest.webmanifest?v=1.0.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest?v=1.1.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Almarai:wght@400;700&family=Amiri:wght@400;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&family=Mada:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Roboto:wght@400;500;700&family=Rubik:wght@400;600;700&family=Tajawal:wght@400;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{var _b=JSON.parse(localStorage.getItem("xw_boot_theme")||"null")||{};var _t=_b.theme,_m=_b.mode;if(!_t||!_m){var _c=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _p=(_c&&_c.prefs)||{};var _map={cream:"calm",light:"calm",navy:"sadeem",slate:"dark",mm:"dark",gold:"dark",indigo:"dark",metallic:"dark",black:"dark",dark:"dark"};_t=_p.identity||_map[_p.bgMode]||"dark";_m=_p.mode||((_p.bgMode&&_p.bgMode!=="cream"&&_p.bgMode!=="light")?"dark":"light");}var _fm={calm:"light",sadeem:"light",dark:"dark"};if(_t==="atlas"||_t==="shabaka")_t="sadeem";else if(_t==="daftar")_t="calm";else if(_t==="mizan")_t="dark";if(!_fm[_t])_t="calm";_m=_fm[_t];document.documentElement.setAttribute("data-theme",_t);document.documentElement.setAttribute("data-mode",_m);if(_b.mint)document.documentElement.style.setProperty("--mint",(_t==="sadeem"&&String(_b.mint).toLowerCase()==="#6d4aff")?"#24466e":_b.mint);var _bg={calm:{light:"#f3ead9"},sadeem:{light:"#e9edf1"},dark:{dark:"#14201b"}};var _mc=document.querySelector('meta[name="theme-color"]');if(_mc&&_bg[_t])_mc.setAttribute("content",_bg[_t][_m]||_bg[_t].light);try{var _cc=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _tc=_cc&&_cc.prefs&&_cc.prefs.tabColor;if(_tc&&_tc!=="auto")document.documentElement.setAttribute("data-xw-tabcolor",_tc);}catch(_){}}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=1.0.0">
+<script>try{var _b=JSON.parse(localStorage.getItem("xw_boot_theme")||"null")||{};var _t=_b.theme,_m=_b.mode;if(!_t||!_m){var _c=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _p=(_c&&_c.prefs)||{};var _map={cream:"calm",light:"calm",navy:"sadeem",slate:"dark",mm:"dark",gold:"dark",indigo:"dark",metallic:"dark",black:"dark",dark:"dark"};_t=_p.identity||_map[_p.bgMode]||"dark";_m=_p.mode||((_p.bgMode&&_p.bgMode!=="cream"&&_p.bgMode!=="light")?"dark":"light");}var _fm={calm:"light",sadeem:"light",dark:"dark",dakna:"dark"};if(_t==="atlas"||_t==="shabaka")_t="sadeem";else if(_t==="daftar")_t="calm";else if(_t==="mizan")_t="dark";if(!_fm[_t])_t="calm";_m=_fm[_t];document.documentElement.setAttribute("data-theme",_t);document.documentElement.setAttribute("data-mode",_m);if(_b.mint)document.documentElement.style.setProperty("--mint",(_t==="sadeem"&&String(_b.mint).toLowerCase()==="#6d4aff")?"#24466e":_b.mint);var _bg={calm:{light:"#f3ead9"},sadeem:{light:"#e9edf1"},dark:{dark:"#14201b"},dakna:{dark:"#060a09"}};var _mc=document.querySelector('meta[name="theme-color"]');if(_mc&&_bg[_t])_mc.setAttribute("content",_bg[_t][_m]||_bg[_t].light);try{var _cc=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _tc=_cc&&_cc.prefs&&_cc.prefs.tabColor;if(_tc&&_tc!=="auto")document.documentElement.setAttribute("data-xw-tabcolor",_tc);}catch(_){}}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.1.0">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs><linearGradient id="xwCocktailGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="25%" stop-color="#e6c15a"/><stop offset="50%" stop-color="#34d399"/><stop offset="75%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs></svg>
@@ -128,7 +128,15 @@
 <!-- =========================================================
      1. شاشة المعاملات (المعاملات اليومية | الملخص الشهري)
      ========================================================= -->
-<section id="trans" class="screen active">
+
+<!-- =========================================================
+     0. الشاشة الرئيسية (هوية بنكية خضراء) — نقطة البداية
+     ========================================================= -->
+<section id="home" class="screen active">
+  <div id="homeContent"></div>
+</section>
+
+<section id="trans" class="screen">
   <div id="xwTransTabs" class="xw-trans-tabs" role="tablist">
     <button type="button" role="tab" id="xwTabDaily" class="active" onclick="switchTransSubTab('daily')">يومي</button>
     <button type="button" role="tab" id="xwTabNet" onclick="switchTransSubTab('monthly')">الصافي</button>
@@ -368,22 +376,21 @@
 
 <!-- Bottom 5-Tab Navigation -->
 <nav class="bottom">
-  <button class="nav active" data-page="trans" onclick="go('trans',this)">
-    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="3" fill="var(--mint)" fill-opacity=".2" stroke="var(--mint)" stroke-width="1.8"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5" stroke="var(--mint)" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span>المعاملات</span>
+  <button class="nav active" data-page="home" onclick="go('home',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    <span>الرئيسية</span>
   </button>
   <button class="nav" data-page="analytics" onclick="go('analytics',this)">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" stroke="#ffbd69" stroke-width="1.8" stroke-linecap="round"/><path d="M22 12A10 10 0 0 0 12 2v10z" fill="#ffbd69" fill-opacity=".22" stroke="#ffbd69" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    <span>التحليل</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+    <span>التقارير</span>
   </button>
+  <button class="nav-add" onclick="openQuickAddModal('expense')" aria-label="إضافة معاملة">＋</button>
   <button class="nav" data-page="wallet" onclick="go('wallet',this)">
-    <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5.5" width="19" height="13" rx="3" fill="#73a7ff" fill-opacity=".22" stroke="#73a7ff" stroke-width="1.8"/><circle cx="16.5" cy="12" r="1.5" fill="#73a7ff"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><circle cx="16.5" cy="12" r="1.5" fill="currentColor"/></svg>
     <span>المحفظة</span>
   </button>
-  
-
   <button class="nav" data-page="settings" onclick="go('settings',this)">
-    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#91a2b9" fill-opacity=".3" stroke="#91a2b9" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="#91a2b9" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
     <span data-i18n="tab_settings">المزيد</span>
   </button>
 </nav>
@@ -790,6 +797,7 @@
           <button type="button" class="xw-th-card" data-xwth="sadeem" onclick="selectIdentity('sadeem')"><i class="xw-th-mock"><u></u><u></u><u></u></i><span>فاتح</span></button>
           <button type="button" class="xw-th-card" data-xwth="calm" onclick="selectIdentity('calm')"><i class="xw-th-mock"><u></u><u></u><u></u></i><span>كريمي</span></button>
           <button type="button" class="xw-th-card" data-xwth="dark" onclick="selectIdentity('dark')"><i class="xw-th-mock"><u></u><u></u><u></u></i><span>دارك</span></button>
+          <button type="button" class="xw-th-card" data-xwth="dakna" onclick="selectIdentity('dakna')"><i class="xw-th-mock"><u></u><u></u><u></u></i><span>داكنة</span></button>
         </div>
         <div class="c-list aligned-settings-list">
         <div class="c-row"><label>لون التمييز</label>
@@ -1007,11 +1015,11 @@
       <div id="autoSnapshotsBox" style="display:none"></div>
 
       <div id="mmbakPreview" style="margin-top:6px"></div></div>
-      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big" onclick="openAboutAppModal()" style="cursor:pointer"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.0.0</span></div>
+      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big" onclick="openAboutAppModal()" style="cursor:pointer"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.1.0</span></div>
       <div class="c-list aligned-settings-list">
         <div class="c-row">
           <span class="c-lbl">الإصدار الحالي</span>
-          <span class="upd-equal-box" id="appVersionTag">V1.0.0</span>
+          <span class="upd-equal-box" id="appVersionTag">V1.1.0</span>
         </div>
         <div class="c-row">
           <span class="c-lbl">فحص التحديثات</span>
@@ -1031,7 +1039,7 @@
 
 <!-- 2.4 About App Modal -->
 <div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')">
-  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity"  style="cursor:pointer"><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag" id="aboutVerBadge" style="border-color:var(--mint);color:var(--mint);padding:4px 10px;font-size:.74rem">V1.0.0</span></div><div style="background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:.74rem;line-height:1.7;color:var(--text-sub);text-align:right">
+  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity"  style="cursor:pointer"><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag" id="aboutVerBadge" style="border-color:var(--mint);color:var(--mint);padding:4px 10px;font-size:.74rem">V1.1.0</span></div><div style="background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:.74rem;line-height:1.7;color:var(--text-sub);text-align:right">
       <div>• التخزين: على جهازك وحده، مع قفل برمز PIN أو البصمة</div>
       <div>• النسخ الاحتياطي: ملف تصدير واستيراد تحتفظ به، ونسخ تلقائي محلي، ونسخة على جوجل درايف لحسابك</div>
       <div>• التطبيق يفتح ويشتغل بدون إنترنت؛ النسخ على جوجل درايف يحتاج اتصال</div>
@@ -1248,33 +1256,34 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script async defer src="https://accounts.google.com/gsi/client"></script>
-<script src="core.js?v=1.0.0"></script>
-<script src="security.js?v=1.0.0"></script>
-<script src="storage.js?v=1.0.0"></script>
-<script src="backup.js?v=1.0.0"></script>
-<script src="financial-engine.js?v=1.0.0"></script>
-<script src="components.js?v=1.0.0"></script>
-<script src="i18n-en.js?v=1.0.0"></script>
-<script src="settings.js?v=1.0.0"></script>
-<script src="dashboard.js?v=1.0.0"></script>
-<script src="transactions.js?v=1.0.0"></script>
-<script src="migration.js?v=1.0.0"></script>
-<script src="mmbak.js?v=1.0.0"></script>
-<script src="accounts.js?v=1.0.0"></script>
-<script src="installments.js?v=1.0.0"></script>
-<script src="cards.js?v=1.0.0"></script>
-<script src="reports.js?v=1.0.0"></script>
-<script src="payroll.js?v=1.0.0"></script>
-<script src="analytics.js?v=1.0.0"></script>
-<script src="quick-entry.js?v=1.0.0"></script>
-<script src="sync.js?v=1.0.0"></script>
-<script src="management.js?v=1.0.0"></script>
-<script src="cloud-backup.js?v=1.0.0"></script>
+<script src="core.js?v=1.1.0"></script>
+<script src="security.js?v=1.1.0"></script>
+<script src="storage.js?v=1.1.0"></script>
+<script src="backup.js?v=1.1.0"></script>
+<script src="financial-engine.js?v=1.1.0"></script>
+<script src="components.js?v=1.1.0"></script>
+<script src="i18n-en.js?v=1.1.0"></script>
+<script src="settings.js?v=1.1.0"></script>
+<script src="dashboard.js?v=1.1.0"></script>
+<script src="transactions.js?v=1.1.0"></script>
+<script src="migration.js?v=1.1.0"></script>
+<script src="mmbak.js?v=1.1.0"></script>
+<script src="accounts.js?v=1.1.0"></script>
+<script src="installments.js?v=1.1.0"></script>
+<script src="cards.js?v=1.1.0"></script>
+<script src="reports.js?v=1.1.0"></script>
+<script src="payroll.js?v=1.1.0"></script>
+<script src="analytics.js?v=1.1.0"></script>
+<script src="quick-entry.js?v=1.1.0"></script>
+<script src="sync.js?v=1.1.0"></script>
+<script src="management.js?v=1.1.0"></script>
+<script src="cloud-backup.js?v=1.1.0"></script>
 <script async defer src="https://apis.google.com/js/api.js"></script>
-<script src="google-drive.js?v=1.0.0"></script>
-<script src="financial-tools.js?v=1.0.0"></script>
-<script src="plan.js?v=1.0.0"></script>
-<script src="single-currency.js?v=1.0.0"></script>
-<script src="app.js?v=1.0.0"></script>
+<script src="google-drive.js?v=1.1.0"></script>
+<script src="financial-tools.js?v=1.1.0"></script>
+<script src="plan.js?v=1.1.0"></script>
+<script src="single-currency.js?v=1.1.0"></script>
+<script src="home.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
 </body>
   </html>

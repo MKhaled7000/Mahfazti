@@ -75,9 +75,10 @@ const THEMES = {
 const IDENTITIES = {
   sadeem: {accent:'darkblue', legacy:'navy',  mode:'light'},
   calm:   {accent:'green',    legacy:'cream', mode:'light'},
-  dark:   {accent:'blue',     legacy:'slate', mode:'dark'}
+  dark:   {accent:'blue',     legacy:'slate', mode:'dark'},
+  dakna:  {accent:'teal',     legacy:'black', mode:'dark'}
 };
-const IDENTITY_KEYS = ['sadeem','calm','dark'];
+const IDENTITY_KEYS = ['sadeem','calm','dark','dakna'];
 /* Users on a removed identity fall back gracefully: atlas/shabaka → sadeem (فاتح), daftar was light → calm (كريمي) */
 const REMOVED_IDENTITY_FALLBACK = {atlas:'sadeem', shabaka:'sadeem', daftar:'calm', mizan:'dark'};
 function xwNormalizeIdentity(id){ return IDENTITY_KEYS.includes(id) ? id : (REMOVED_IDENTITY_FALLBACK[id] || 'calm'); }
@@ -174,7 +175,7 @@ function selectIdentity(identity){
   applyThemeSelection(identity, IDENTITIES[identity].mode, {silent:true});
   if(_pendingAccentAuto !== false) xwSetAccent(IDENTITIES[identity].accent);
 }
-const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك'};
+const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة'};
 /* header theme button — one tap cycles فاتح → كريمي → دارك → ميزان,
    persists immediately (same prefs the picker saves) and toasts the new name. */
 function cycleTheme(){

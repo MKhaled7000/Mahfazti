@@ -9,6 +9,8 @@ function syncUnifiedHeaderForPage(pageId){
   if(hAna) hAna.style.display = (curId === 'analytics') ? 'inline-flex' : 'none';
   if(hWal) hWal.style.display = (curId === 'wallet') ? 'inline-flex' : 'none';
   if(hCom) hCom.style.display = (curId === 'commitments') ? 'inline-flex' : 'none';
+  const _hdr = document.getElementById('mainUnifiedHeader');
+  if(_hdr) _hdr.style.display = (curId === 'home') ? 'none' : '';
   try{ xwPlaceThemeButtonInIconsFrame(); }catch(_){}
 }
 
@@ -96,8 +98,8 @@ function toggleComSearchBar(){
 /* ---- Original app.js lines 836-1099 ---- */
 /* Navigation & Page Title Card */
 const TAB_TITLES = {
-  ar: { trans:'المعاملات', analytics:'التحليل', wallet:'المحفظة', commitments:'الالتزامات', settings:'المزيد' },
-  en: { trans:'Transactions', analytics:'Analytics', wallet:'Wallet', commitments:'Commitments', forecast:'Planning', settings:'More' }
+  ar: { home:'الرئيسية', trans:'المعاملات', analytics:'التقارير', wallet:'المحفظة', commitments:'الالتزامات', settings:'المزيد' },
+  en: { home:'Home', trans:'Transactions', analytics:'Reports', wallet:'Wallet', commitments:'Commitments', forecast:'Planning', settings:'More' }
 };
 
 function updateTopTabTitle(pageId){
@@ -456,8 +458,9 @@ function shiftActiveMonth(delta){
 function renderActiveScreenOnly(){
   syncCustomSelectTriggers();
   updateFabVisibility();
-  const activePage = document.querySelector('.screen.active')?.id || 'trans';
-  if(activePage === 'trans'){ if(activeTransSubTab==='inc'||activeTransSubTab==='exp') renderReportsScreen(); else if(activeTransSubTab==='commitments') renderPlanScreen(); else renderTransactionsScreen(); }
+  const activePage = document.querySelector('.screen.active')?.id || 'home';
+  if(activePage === 'home'){ if(typeof renderHomeScreen==='function') renderHomeScreen(); }
+  else if(activePage === 'trans'){ if(activeTransSubTab==='inc'||activeTransSubTab==='exp') renderReportsScreen(); else if(activeTransSubTab==='commitments') renderPlanScreen(); else renderTransactionsScreen(); }
   else if(activePage === 'forecast'){ renderForecastMonthlyView(); }
   else if(activePage === 'analytics' || activePage === 'reports'){
     renderReportsScreen();
@@ -473,8 +476,10 @@ function renderActiveScreenOnly(){
 }
 
 function renderAll(){
+  syncUnifiedHeaderForPage(document.querySelector('.screen.active')?.id || 'home');
   syncCustomSelectTriggers();
   updateFabVisibility();
+  if(typeof renderHomeScreen==='function') renderHomeScreen();
   renderTransactionsScreen();
   renderReportsScreen();
   renderForecastMonthlyView();
@@ -509,7 +514,7 @@ function onPageVisibilityChanged(){
 }
 
 (function initSwipeNavigation(){
-  const ALL_MAIN_PAGES = ['trans', 'analytics', 'wallet', 'settings'];
+  const ALL_MAIN_PAGES = ['home', 'analytics', 'wallet', 'settings'];
   const getVisibleMainPages = () => {
     const hidden = (state.prefs && state.prefs.hiddenPages) || {};
     return ALL_MAIN_PAGES.filter(p => p === 'settings' || !hidden[p]);
