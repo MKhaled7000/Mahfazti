@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="محفظتي">
+  <rect width="512" height="512" rx="96" fill="#f0dfc8"/>
+  <!-- wallet back flap -->
+  <path d="M128 252 L384 196 a24 24 0 0 1 28 19 l10 62 -286 34 z" fill="#065f46"/>
+  <!-- bank card peeking from the top -->
+  <g transform="rotate(-9 310 230)">
+    <rect x="212" y="178" width="196" height="118" rx="16" fill="#c3d3e0"/>
+    <rect x="234" y="206" width="34" height="26" rx="5" fill="#e7b93c"/>
+    <rect x="234" y="252" width="96" height="10" rx="5" fill="#9db4c6"/>
+  </g>
+  <!-- gold coin peeking from the top -->
+  <circle cx="188" cy="196" r="56" fill="#e9a91c"/>
+  <circle cx="188" cy="196" r="42" fill="#f6c445"/>
+  <path d="M158 168 a42 42 0 0 1 30 -14" fill="none" stroke="#fbe3a1" stroke-width="9" stroke-linecap="round"/>
+  <!-- wallet front -->
+  <rect x="104" y="238" width="304" height="176" rx="26" fill="#059669"/>
+  <path d="M104 264 a26 26 0 0 1 26 -26 h252 a26 26 0 0 1 26 26 v8 H104 z" fill="#047857"/>
+  <!-- card slot pocket on the front -->
+  <rect x="330" y="300" width="58" height="52" rx="14" fill="#047857"/>
+  <circle cx="359" cy="326" r="10" fill="#f6c445"/>
+</svg>
