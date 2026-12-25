@@ -166,13 +166,18 @@ const round2=x=>_dispRound(x,true);
 const ceilTo=(x,step)=>Math.ceil(x/step)*step;
 
 let _toastTimer = null;
-function toast(s){
-  let x = document.getElementById('toast');
-  if(!x) return;
-  x.textContent = s;
-  x.style.display = 'block';
-  if(_toastTimer) clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(()=>{ x.style.display = 'none'; }, 2900);
+function toast(s,options={}){
+  if(!options.immediate&&typeof _pendingWalletSave!=='undefined'&&_pendingWalletSave&&/^(تم|✓)|✓$/.test(String(s))){
+    const pending=_pendingWalletSave;pending.then(ok=>{if(ok)toast(s,{...options,immediate:true});});return;
+  }
+  let x=document.getElementById('toast');if(!x)return;
+  x.textContent=s;x.style.display='block';x.classList.add('show');x.style.pointerEvents=options.action?'auto':'none';
+  if(options.action){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=options.label||'تراجع';btn.className='mh-toast-undo';
+    btn.onclick=()=>{x.style.display='none';x.classList.remove('show');options.action();};x.append(' ',btn);
+  }
+  if(_toastTimer)clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>{x.style.display='none';x.classList.remove('show');},options.action?10000:2900);
 }
 
 function formatYMArabic(ym){
@@ -189,7 +194,8 @@ function addMonthsYM(ym, add){
 }
 
 /* verified IndexedDB primary, immutable legacy copies, retired attachment cleanup. */
-const IDB_NAME='XWalletSafeDB_v1535';
+const IDB_NAME='MahfaztiSafeDB_v1';
+const SHARED_IDB_NAME='XWalletSafeDB_v1535';
 const LEGACY_IDB_NAME='XWalletSafeDB';
 const IDB_STORE='state_store'; // Kept intact for older builds and migration recovery.
 const WALLET_STORE='wallet_v2';
@@ -227,29 +233,33 @@ async function readIDBValue(storeName,key){
 }
 /* Never upgrade the old database just to inspect it: old encrypted builds must
    remain able to open their own schema for a separately authorized recovery. */
-function openLegacyIDB(){
+function openLegacyIDB(name=LEGACY_IDB_NAME){
   return new Promise((resolve,reject)=>{
     if(!('indexedDB' in window))return reject(new Error('IndexedDB غير متاح'));
-    const req=indexedDB.open(LEGACY_IDB_NAME);let absent=false;
+    const req=indexedDB.open(name);let absent=false;
     req.onupgradeneeded=()=>{absent=true;req.transaction.abort();};
     req.onsuccess=()=>resolve(req.result);
     req.onerror=()=>absent?resolve(null):reject(req.error);
     req.onblocked=()=>reject(new Error('أغلق التبويبات الأخرى قبل قراءة البيانات القديمة'));
   });
 }
-async function readLegacyIDBValue(key){
-  const db=await openLegacyIDB();if(!db)return null;
+async function readLegacyIDBValue(key,name=LEGACY_IDB_NAME,storeName=IDB_STORE){
+  const db=await openLegacyIDB(name);if(!db)return null;
   try{
-    if(!db.objectStoreNames.contains(IDB_STORE))return null;
+    if(!db.objectStoreNames.contains(storeName))return null;
     return await new Promise((resolve,reject)=>{
-      const tx=db.transaction(IDB_STORE,'readonly');const req=tx.objectStore(IDB_STORE).get(key);let value;
+      const tx=db.transaction(storeName,'readonly');const req=tx.objectStore(storeName).get(key);let value;
       req.onsuccess=()=>{value=req.result;};tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
     });
   }finally{db.close();}
 }
 /* Detection only. Nothing is removed, decrypted or rewritten. */
 async function detectLegacyLiveEncryptionData(){
-  const keys=[KEY,SNAP_KEY,'xw_live_database_config_v1','xw_live_migration_journal_v1'];
+  if(await readIDBValue(WALLET_STORE,'primary_verified'))return false;
+  const shared=await readLegacyIDBValue(LEGACY_SHARED_KEY,SHARED_IDB_NAME,WALLET_STORE);
+  const verified=await readLegacyIDBValue('primary_verified',SHARED_IDB_NAME,WALLET_STORE);
+  if(verified&&Array.isArray(shared?.transactions))return false;
+  const keys=[LEGACY_SHARED_KEY,LEGACY_SHARED_SNAP_KEY,'xw_live_database_config_v1','xw_live_migration_journal_v1'];
   for(const key of keys){
     let local=null;try{local=parseStoredValue(localStorage.getItem(key));}catch(_){}
     if(isRetiredLiveEncryptionRecord(local))return true;
@@ -389,21 +399,48 @@ function shouldRecoverFromIndexedDB(localState,idbState){
 async function recoverFromIndexedDBIfNeeded(){
   let stored=await readIDBValue(WALLET_STORE,KEY);
   let recovered=false;
-  if(stored&&await readIDBValue(WALLET_STORE,'primary_verified')){
-    // Reading the verified primary database is ordinary startup, not recovery.
+  const initialized=await readIDBValue(WALLET_STORE,'primary_verified');
+  if(initialized){
+    if(!stored||!Array.isArray(stored.transactions))throw new Error('قاعدة محفظتي المستقلة غير مقروءة؛ لا يمكن استبدالها تلقائياً');
     state=normalizePersistedState(cleanWalletCopy(stored));
     const snaps=await readIDBValue(WALLET_STORE,SNAP_KEY);if(Array.isArray(snaps))_autoSnapshotsMemory=snaps;
   }else{
-    const localOriginal=parseStoredValue(_initialLocalStateRaw);
-    if(_initialLocalStateRaw&&(!localOriginal||!Array.isArray(localOriginal.transactions)))throw new Error('نسخة التخزين القديمة غير مقروءة؛ لن يتم استبدالها بمحفظة فارغة');
-    const oldIDB=await readLegacyIDBValue(KEY);
-    if(oldIDB&&!Array.isArray(oldIDB.transactions))throw new Error('قاعدة البيانات القديمة غير مقروءة؛ يلزم مراجعتها قبل الترحيل');
-    const oldSnaps=await readLegacyIDBValue(SNAP_KEY);
-    if(shouldRecoverFromIndexedDB(state,oldIDB)){state=normalizePersistedState(oldIDB);recovered=true;}
-    if(Array.isArray(oldSnaps)&&oldSnaps.length)_autoSnapshotsMemory=oldSnaps;
+    // A previous Mahfazti build and X-Wallet shared an origin. Copy the existing
+    // verified wallet ONCE, without writing to or clearing any shared stores.
+    const shared=await readLegacyIDBValue(LEGACY_SHARED_KEY,SHARED_IDB_NAME,WALLET_STORE);
+    const sharedVerified=await readLegacyIDBValue('primary_verified',SHARED_IDB_NAME,WALLET_STORE);
+    const sharedSnaps=await readLegacyIDBValue(LEGACY_SHARED_SNAP_KEY,SHARED_IDB_NAME,WALLET_STORE);
+    let legacyRaw='',legacySnapsRaw='';
+    try{legacyRaw=localStorage.getItem(LEGACY_SHARED_KEY)||'';legacySnapsRaw=localStorage.getItem(LEGACY_SHARED_SNAP_KEY)||'';}catch(_){}
+    const oldIDB=await readLegacyIDBValue(LEGACY_SHARED_KEY);
+    const oldSnaps=await readLegacyIDBValue(LEGACY_SHARED_SNAP_KEY);
+    if(stored&&Array.isArray(stored.transactions)){
+      // Safely resume a committed-but-not-marked independent initialization.
+      state=normalizePersistedState(cleanWalletCopy(stored));recovered=true;
+      const snaps=await readIDBValue(WALLET_STORE,SNAP_KEY);if(Array.isArray(snaps))_autoSnapshotsMemory=snaps;
+    }else if(sharedVerified){
+      if(!Array.isArray(shared?.transactions))throw new Error('النسخة المشتركة السابقة غير مقروءة؛ لن تُستبدل');
+      state=normalizePersistedState(cleanWalletCopy(shared));recovered=true;
+      if(Array.isArray(sharedSnaps))_autoSnapshotsMemory=sharedSnaps;
+    }else{
+      const localOriginal=parseStoredValue(legacyRaw);
+      if(legacyRaw&&!Array.isArray(localOriginal?.transactions))throw new Error('نسخة التخزين القديمة غير مقروءة');
+      if(oldIDB&&!Array.isArray(oldIDB.transactions))throw new Error('قاعدة البيانات القديمة غير مقروءة');
+      if(localOriginal){state=normalizePersistedState(cleanWalletCopy(localOriginal));recovered=true;}
+      if(shouldRecoverFromIndexedDB(state,oldIDB)){state=normalizePersistedState(cleanWalletCopy(oldIDB));recovered=true;}
+      if(shared&&Array.isArray(shared.transactions)&&shouldRecoverFromIndexedDB(state,shared)){
+        state=normalizePersistedState(cleanWalletCopy(shared));recovered=true;
+      }
+      if(legacySnapsRaw){try{const v=JSON.parse(legacySnapsRaw);if(Array.isArray(v))_autoSnapshotsMemory=v;}catch(_){}}
+      if(Array.isArray(oldSnaps)&&oldSnaps.length)_autoSnapshotsMemory=oldSnaps;
+      if(Array.isArray(sharedSnaps)&&sharedSnaps.length)_autoSnapshotsMemory=sharedSnaps;
+    }
+    if(state.prefs?.secPinHash?.startsWith('pbkdf2:')&&!state.prefs.secPinSalt){
+      try{const salt=localStorage.getItem('xw_device_pin_salt_v1');if(salt)state.prefs.secPinSalt=salt;}catch(_){}
+    }
     state=normalizePersistedState(cleanWalletCopy(state));
     _autoSnapshotsMemory=await cleanStoredSnapshots(_autoSnapshotsMemory);
-    const original={localStateRaw:_initialLocalStateRaw,localSnapshotsRaw:_initialLocalSnapshotsRaw,indexedDBState:oldIDB||null,indexedDBSnapshots:oldSnaps||null,copiedAt:new Date().toISOString()};
+    const original={sharedState:shared||null,sharedSnapshots:sharedSnaps||null,localStateRaw:legacyRaw,localSnapshotsRaw:legacySnapsRaw,indexedDBState:oldIDB||null,indexedDBSnapshots:oldSnaps||null,copiedAt:new Date().toISOString()};
     await writeWalletPrimary(state,original);
     stored=await verifyStoredWallet(state);
     state=normalizePersistedState(cleanWalletCopy(stored));
@@ -414,20 +451,19 @@ async function recoverFromIndexedDBIfNeeded(){
   return recovered;
 }
 async function resetLocalWalletStorage(){
-  // Explicit full reset only. Boot and migrations never call this function.
+  // Reset JUST Mahfazti. Keep an initialized empty wallet, so a later boot can
+  // never re-import X-Wallet accidentally. Do not touch older app stores/keys.
+  await flushLiveDatabaseWrites();
+  const empty=normalizePersistedState(createEmptyPersistedState());
   const db=await openSafeIDB();
   try{await new Promise((resolve,reject)=>{
     const tx=db.transaction([WALLET_STORE],'readwrite');
-    for(const name of [WALLET_STORE])tx.objectStore(name).clear();
+    const store=tx.objectStore(WALLET_STORE);store.clear();store.put(empty,KEY);store.put(true,'primary_verified');store.put([],SNAP_KEY);
     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });}finally{db.close();}
-  const legacy=await openLegacyIDB();
-  if(legacy){try{if(legacy.objectStoreNames.contains(IDB_STORE))await new Promise((resolve,reject)=>{
-    const tx=legacy.transaction(IDB_STORE,'readwrite');const store=tx.objectStore(IDB_STORE);
-    for(const key of [KEY,SNAP_KEY,'xw_live_database_config_v1','xw_live_migration_journal_v1'])store.delete(key);
-    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
-  });}finally{legacy.close();}}
-  for(const key of [KEY,CACHE_KEY,SNAP_KEY,'xw_last_auto_snap','xw_live_database_config_v1','xw_live_migration_journal_v1'])localStorage.removeItem(key);
+  await verifyStoredWallet(empty);
+  for(const key of [KEY,CACHE_KEY,SNAP_KEY,'mh_last_auto_snap','mh_boot_theme','mh_device_pin_salt_v1','mh_pin_fails_perm','mh_pin_lock_until_perm','mh_error_log_v1','mh_cards_due_mode'])try{localStorage.removeItem(key);}catch(_){}
+  _lastCommittedRevision=0;state=empty;_autoSnapshotsMemory=[];
 }
 async function flushLiveDatabaseWrites(){
   if(_idbSaveTimer){clearTimeout(_idbSaveTimer);_idbSaveTimer=null;await persistStorageOnly(false);}
@@ -454,20 +490,21 @@ async function persistStorageOnly(bumpRevision=true){
   stripRetiredAttachments(state);
   return saveToIndexedDB(state);
 }
+let _pendingWalletSave=null;
 function persist(onlyActiveScreen){
-  if(state && state.autoSnapshots) delete state.autoSnapshots;
+  if(state&&state.autoSnapshots)delete state.autoSnapshots;
   const previousRevision=Number(state?.storageRevision)||0;
   state.storageRevision=Number.isSafeInteger(previousRevision)&&previousRevision>=0?previousRevision+1:1;
-  if(_idbSaveTimer) clearTimeout(_idbSaveTimer);
-  _idbSaveTimer=setTimeout(()=>{
-    _idbSaveTimer=null;
-    persistStorageOnly(false).then(()=>{_storageWarningShown=false;}).catch(err=>{
-      console.error('Mahfazti local persistence failed:',err);
-      if(!_storageWarningShown){toast('تعذر حفظ البيانات محلياً. تحقق من مساحة التخزين قبل إغلاق التطبيق.');_storageWarningShown=true;}
-    });
-  },60);
-  updateBackupStatusUI();
-  renderActiveScreenOnly(onlyActiveScreen);
+  const pending=persistStorageOnly(false).then(()=>{
+    _storageWarningShown=false;return true;
+  }).catch(err=>{
+    console.error('Mahfazti local persistence failed:',err);
+    _storageWarningShown=true;toast('تعذر حفظ البيانات محلياً. احتفظ بالتطبيق مفتوحاً وتحقق من مساحة التخزين.',{immediate:true});return false;
+  });
+  _pendingWalletSave=pending;
+  pending.then(()=>{if(_pendingWalletSave===pending)_pendingWalletSave=null;});
+  try{updateBackupStatusUI();renderActiveScreenOnly(onlyActiveScreen);}catch(err){console.error('Mahfazti UI update failed:',err);}
+  return pending;
 }
 
 /* Custom Unified Dialog System */

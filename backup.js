@@ -116,6 +116,21 @@ function backupBase64ToBytes(value, fieldName){
   catch(_){throw new Error(`تعذر قراءة بيانات ${fieldName} في النسخة المشفرة`);}
 }
 
+async function createEncryptedBackupDocument(rawState,passphrase){
+  if(typeof passphrase!=='string'||passphrase.length<8)throw new Error('اختر كلمة مرور لا تقل عن 8 أحرف');
+  const api=getBackupCrypto();
+  const salt=api.getRandomValues(new Uint8Array(16));
+  const iv=api.getRandomValues(new Uint8Array(12));
+  const key=await deriveBackupKey(passphrase,salt,BACKUP_KDF_ITERATIONS);
+  const plain=await createBackupDocument(rawState);
+  const ciphertext=await api.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(plain));
+  const result=JSON.stringify({format:ENCRYPTED_BACKUP_FORMAT,schemaVersion:ENCRYPTED_BACKUP_SCHEMA_VERSION,appVersion:APP_VERSION,createdAt:new Date().toISOString(),kdf:'PBKDF2-SHA256',iterations:BACKUP_KDF_ITERATIONS,cipher:'AES-256-GCM',salt:backupBytesToBase64(salt),iv:backupBytesToBase64(iv),data:backupBytesToBase64(new Uint8Array(ciphertext))});
+  // Self-test the exact ciphertext before offering it.
+  const verified=await parseEncryptedBackupDocument(result,passphrase);
+  const expected=await parseBackupDocument(plain);
+  if(canonicalWalletJSON(verified.state)!==canonicalWalletJSON(expected.state))throw new Error('تعذر التحقق من النسخة المشفرة');
+  return result;
+}
 function isEncryptedBackupDocument(rawText){
   try{
     const doc = typeof rawText === 'string' ? JSON.parse(rawText) : rawText;

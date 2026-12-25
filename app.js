@@ -36,6 +36,19 @@ document.documentElement.classList.add('xwallet-boot-loading');
     showWalletBootBlock('تعذر إكمال ترحيل العملات بأمان. احتفظ ببيانات الموقع وراجع النسخة الاحتياطية قبل المتابعة.');
     return;
   }
+  // Repair only known generated-record errors. Never overwrite the older
+  // app's wallet; keep a verified restore point before changing our copy.
+  try{
+    const candidate=cloneWalletStateForRollback(state);
+    const repairs=repairKnownLegacyFinance(candidate);
+    if(repairs.total){
+      await createPreRestoreSnapshot('قبل إصلاح أخطاء الأقساط 1.11.0');
+      const before=cloneWalletStateForRollback(state),snaps=cloneWalletStateForRollback(_autoSnapshotsMemory);
+      state=candidate;syncCardInstallmentsToCommitments();
+      await commitCriticalWalletState(before,snaps,'إصلاح السجلات القديمة');
+      toast('تم تصحيح السجلات المؤكدة مع حفظ نسخة استعادة ✓');
+    }
+  }catch(err){console.error('Mahfazti legacy finance repair failed:',err);showWalletBootBlock('تعذر حفظ تصحيح السجلات القديمة بأمان. لم تُحذف النسخ السابقة. أعد المحاولة بعد التأكد من التخزين.');return;}
   // write the annual-report deletion to storage at boot and clean
   // it out of old auto-snapshots, instead of waiting for the next save.
   if(_annualReportDataRemoved||JSON.stringify(_autoSnapshotsMemory||[]).includes('annualPlanItems')){

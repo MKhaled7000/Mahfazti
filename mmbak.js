@@ -8,7 +8,7 @@
    this app has been tested with) and a ZIP-wrapped one (newer builds), see
    mmbakExtractSqlite(). */
 
-const MMBAK_SQL_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
+const MMBAK_SQL_WASM_B64 = './vendor/sql-wasm.wasm.b64';
 const MMBAK_SQLITE_HEADER = 'SQLite format 3\u0000';
 /* Money Manager's own account-group types (ASSETGROUP.TYPE). */
 const MMBAK_GROUP_TYPE = { bank:1, card:2, wallet:3, savings:4, loan:5, prepaid:6, other:7, invest:8, cash:11 };
@@ -59,11 +59,39 @@ async function mmbakSha256Hex(bytes){
   return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
+/* The sql.js wasm ships as base64 text (vendor/sql-wasm.wasm.b64) so the
+   whole app can be published through text-only uploads; decode it once,
+   cache the promise, and hand sql.js the binary directly. Shared by the
+   .mmbak importer (migration.js) and exporter below. */
+let mmbakSqlLibPromise = null;
 function mmbakSqlLib(){
-  if(typeof initSqlJs !== 'function'){
-    throw new Error('مكتبة قراءة النسخة غير متاحة. تحقق من اتصال الإنترنت ثم أعد تحميل التطبيق.');
-  }
-  return initSqlJs({ locateFile:f=>MMBAK_SQL_CDN + f });
+  if(mmbakSqlLibPromise) return mmbakSqlLibPromise;
+  mmbakSqlLibPromise = (async ()=>{
+    if(typeof initSqlJs !== 'function'){
+      throw new Error('مكتبة قراءة النسخة غير متاحة. تحقق من اتصال الإنترنت ثم أعد تحميل التطبيق.');
+    }
+    let b64;
+    try{
+      const res = await fetch(MMBAK_SQL_WASM_B64);
+      if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'no response'));
+      b64 = (await res.text()).replace(/\s+/g, '');
+    }catch(err){
+      throw new Error('تعذّر تحميل مكتبة قراءة النسخة (sql-wasm). تحقق من اتصال الإنترنت ثم أعد المحاولة.');
+    }
+    let bytes;
+    try{
+      const bin = atob(b64);
+      bytes = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    }catch(err){
+      throw new Error('ملف مكتبة قراءة النسخة (sql-wasm) تالف. أعد تحميل التطبيق ثم حاول مرة أخرى.');
+    }
+    return initSqlJs({ wasmBinary: bytes });
+  })().catch(err=>{
+    mmbakSqlLibPromise = null;
+    throw err;
+  });
+  return mmbakSqlLibPromise;
 }
 
 /* date + time of day -> the two date fields Money Manager stores
@@ -264,7 +292,7 @@ async function buildMmbakDatabase(wallet){
     const accountUid = a => 'xwa-' + String(a?.id ?? '');
     const cardUid = c => 'xwc-' + String(c?.id ?? '');
     const balanceOf = a => {
-      try{ return round2(typeof accountBalance==='function' ? accountBalance(a, w) : (Number(a.opening)||0)); }
+      try{ return round2(typeof accountBalance==='function' ? accountBalance(a, w, null) : (Number(a.opening)||0)); }
       catch(_){ return round2(Number(a.opening)||0); }
     };
     const cardAvailable = c => {
@@ -292,7 +320,7 @@ async function buildMmbakDatabase(wallet){
     }
 
     db.run('INSERT INTO x_wallet_extra (id,NAME,VALUE) VALUES (1,?,?)',
-      ['wallet-extras', JSON.stringify(mmbakExtrasDocument(w))]);
+      ['wallet-extras', JSON.stringify({...mmbakExtrasDocument(w),mahfaztiWalletDocument:await createBackupDocument(w)})]);
 
     const cats = mmbakCategoryTable(w);
     for(const c of cats.rows){

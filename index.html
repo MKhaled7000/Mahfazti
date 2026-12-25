@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content,viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="مديرك المالي الشخصي">
 <title>محفظتي</title>
-<link rel="manifest" href="manifest.webmanifest?v=1.10.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest?v=1.11.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Almarai:wght@400;700&family=Amiri:wght@400;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&family=Mada:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Roboto:wght@400;500;700&family=Rubik:wght@400;600;700&family=Tajawal:wght@400;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{var _b=JSON.parse(localStorage.getItem("xw_boot_theme")||"null")||{};var _t=_b.theme,_m=_b.mode;if(!_t||!_m){var _c=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _p=(_c&&_c.prefs)||{};var _map={cream:"calm",light:"calm",navy:"sadeem",slate:"dark",mm:"dark",gold:"dark",indigo:"dark",metallic:"dark",black:"dark",dark:"dark"};_t=_p.identity||_map[_p.bgMode]||"dark";_m=_p.mode||((_p.bgMode&&_p.bgMode!=="cream"&&_p.bgMode!=="light")?"dark":"light");}var _fm={calm:"light",sadeem:"light",dark:"dark",dakna:"dark"};if(_t==="atlas"||_t==="shabaka")_t="sadeem";else if(_t==="daftar"||_t==="waraqa"||_t==="paper")_t="calm";else if(_t==="mizan")_t="dark";if(!_fm[_t])_t="calm";_m=_fm[_t];document.documentElement.setAttribute("data-theme",_t);document.documentElement.setAttribute("data-mode",_m);if(_b.mint)document.documentElement.style.setProperty("--mint",(_t==="sadeem"&&String(_b.mint).toLowerCase()==="#6d4aff")?"#24466e":_b.mint);var _bg={calm:{light:"#f3ead9"},sadeem:{light:"#e9edf1"},dark:{dark:"#121922"},dakna:{dark:"#060a09"}};var _mc=document.querySelector('meta[name="theme-color"]');if(_mc&&_bg[_t])_mc.setAttribute("content",_bg[_t][_m]||_bg[_t].light);try{var _cc=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _tc=_cc&&_cc.prefs&&_cc.prefs.tabColor;if(_tc&&_tc!=="auto")document.documentElement.setAttribute("data-xw-tabcolor",_tc);}catch(_){}}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=1.10.0">
+<script>try{var _b=JSON.parse(localStorage.getItem("mh_boot_theme")||"null")||{};var _t=_b.theme,_m=_b.mode;if(!_t||!_m){var _c=JSON.parse(localStorage.getItem("mahfazti_wallet_v2_v2_cache")||"null");var _p=(_c&&_c.prefs)||{};var _map={cream:"calm",light:"calm",navy:"sadeem",slate:"dark",mm:"dark",gold:"dark",indigo:"dark",metallic:"dark",black:"dark",dark:"dark"};_t=_p.identity||_map[_p.bgMode]||"dark";_m=_p.mode||((_p.bgMode&&_p.bgMode!=="cream"&&_p.bgMode!=="light")?"dark":"light");}var _fm={calm:"light",sadeem:"light",dark:"dark",dakna:"dark"};if(_t==="atlas"||_t==="shabaka")_t="sadeem";else if(_t==="daftar"||_t==="waraqa"||_t==="paper")_t="calm";else if(_t==="mizan")_t="dark";if(!_fm[_t])_t="calm";_m=_fm[_t];document.documentElement.setAttribute("data-theme",_t);document.documentElement.setAttribute("data-mode",_m);if(_b.mint)document.documentElement.style.setProperty("--mint",(_t==="sadeem"&&String(_b.mint).toLowerCase()==="#6d4aff")?"#24466e":_b.mint);var _bg={calm:{light:"#f3ead9"},sadeem:{light:"#e9edf1"},dark:{dark:"#121922"},dakna:{dark:"#060a09"}};var _mc=document.querySelector('meta[name="theme-color"]');if(_mc&&_bg[_t])_mc.setAttribute("content",_bg[_t][_m]||_bg[_t].light);try{var _cc=JSON.parse(localStorage.getItem("mahfazti_wallet_v2_v2_cache")||"null");var _tc=_cc&&_cc.prefs&&_cc.prefs.tabColor;if(_tc&&_tc!=="auto")document.documentElement.setAttribute("data-xw-tabcolor",_tc);}catch(_){}}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.11.0">
 </head>
 <body>
 <div id="mhSplash" class="mh-splash" role="img" aria-label="محفظتي">
@@ -274,7 +274,7 @@
   <div class="mm-stats-card wallet-top-summary compact-stats-strip">
     <div class="mm-stats">
       <div class="mm-stat-box">
-        <small>الأصول</small>
+        <small id="walletAssetsLabel">الأصول</small>
         <b class="blue" id="walletSumAccounts">0</b>
       </div>
       <div class="mm-stat-box">
@@ -370,7 +370,7 @@
   <div class="mh-profile">
     <span class="mh-profile-logo"><img src="icon.svg" alt="محفظتي"></span>
     <span class="mh-profile-main"><b>محفظتي</b><span>مديرك المالي الذكي</span></span>
-    <span class="mh-profile-ver" id="moreVerBadge">V1.10.0</span>
+    <span class="mh-profile-ver" id="moreVerBadge">V1.11.0</span>
   </div>
 <div class="more-menu-stack">
 <section class="more-menu-group" aria-label="أدوات وتقارير"><h2>أدوات وتقارير</h2><div class="more-menu-rows">
@@ -499,6 +499,7 @@
               <button type="button" class="imm-opt" data-m="15" onclick="selectQmCardMonth(15)">15</button>
               <button type="button" class="imm-opt" data-m="18" onclick="selectQmCardMonth(18)">18</button>
               <button type="button" class="imm-opt" data-m="24" onclick="selectQmCardMonth(24)">24</button>
+              <button type="button" class="imm-opt" data-m="36" onclick="selectQmCardMonth(36)">36</button>
             </div>
             <input type="hidden" id="qmCardMonths" value="12">
           </div>
@@ -545,6 +546,7 @@
     </div><!-- end .qm-scroll-area -->
     <div class="actions qm-mid-actions" id="qmBottomActionsBar">
       <button type="button" class="secondary u-bdc-var-mint u-c-var-mint" id="qmBtnCopyExisting" style="display:none" onclick="copyCurrentQuickModalItem()">نسخ</button>
+      <div id="mhInstallmentPreview" class="mh-installment-preview" hidden aria-live="polite"></div>
       <button type="button" class="primary" id="qmBtnSavePrimary" onclick="saveQuickModal()">حفظ</button>
       <button type="button" class="smallbtn danger u-fx-1 u-br-var-r" id="qmBtnDeleteExisting" style="display:none" onclick="deleteCurrentQuickModalItem()">حذف</button>
     </div>
@@ -805,6 +807,7 @@
     <div class="set-sub-scroll">
       <div class="set-sub-pane" id="setPane_general" style="display:none"><div class="c-list aligned-settings-list">
         <div class="c-row"><label>حجم الخط</label><select class="fs-select" aria-label="حجم الخط" onchange="previewFontScale(this.value)"><option value="11">11 — صغير جدًا</option><option value="12">12 — صغير (الافتراضي)</option><option value="14">14 — متوسط</option><option value="16">16 — كبير</option><option value="18">18 — كبير جدًا</option></select></div>
+        <div class="c-row"><label for="prefMoneyScale">حجم الأرقام المالية</label><select id="prefMoneyScale" class="mh-money-scale-select" onchange="previewMoneyScale(this.value)"><option value="normal">عادي</option><option value="large">كبير</option><option value="xl">كبير جدًا</option></select></div>
         <div class="c-row"><label data-i18n="lbl_lang">اللغة</label><select id="prefLang"><option value="ar">العربية</option><option value="en">English</option></select></div>
         <div class="c-row"><label>اتجاه التطبيق</label><select id="prefAppDir"><option value="rtl">يمين — RTL</option><option value="ltr">شمال — LTR</option></select></div>
         <div class="c-row"><label data-i18n="lbl_def_acc">الحساب الافتراضي</label><select id="prefDefaultAcc"></select></div>
@@ -854,6 +857,7 @@
         </div>
         <select id="prefBgMode" class="xw-hide" data-no-custom="1"><option value="navy">فاتح</option><option value="cream">كريمي</option><option value="slate">دارك</option><option value="black">داكنة</option></select>
         <div class="c-row"><label>حجم الخط</label><select class="fs-select" aria-label="حجم الخط" onchange="previewFontScale(this.value)"><option value="11">11 — صغير جدًا</option><option value="12">12 — صغير (الافتراضي)</option><option value="14">14 — متوسط</option><option value="16">16 — كبير</option><option value="18">18 — كبير جدًا</option></select></div>
+        <div class="c-row"><label for="prefMoneyScaleAppearance">حجم الأرقام المالية</label><select id="prefMoneyScaleAppearance" class="mh-money-scale-select" onchange="previewMoneyScale(this.value)"><option value="normal">عادي</option><option value="large">كبير</option><option value="xl">كبير جدًا</option></select></div>
         <div class="c-row">
           <label>نوع الخط</label>
           <select id="prefFontFamily" onchange="previewFontFamily(this.value)">
@@ -1039,6 +1043,14 @@
         </div>
 
         <div class="c-row">
+          <label>نسخة مشفرة بكلمة مرور</label>
+          <div class="c-row-btns equal-two-btns">
+            <button type="button" class="smallbtn aligned-ctrl-btn" onclick="requestEncryptedBackup('local')">محلي</button>
+            <button type="button" class="smallbtn aligned-ctrl-btn" onclick="requestEncryptedBackup('cloud')">Google Drive</button>
+          </div>
+        </div>
+        <p class="hint mh-backup-note">رمز PIN يقفل الواجهة ولا يشفّر قاعدة البيانات المحلية. النسخة المشفرة تُستعاد من نفس زر الاستيراد.</p>
+        <div class="c-row">
           <label>سجل أخطاء التطبيق</label>
           <button type="button" class="smallbtn aligned-ctrl-btn" onclick="showErrorLogModal()">عرض</button>
         </div>
@@ -1048,11 +1060,11 @@
       <div id="autoSnapshotsBox" style="display:none"></div>
 
       <div class="u-mt-6px" id="mmbakPreview"></div></div>
-      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big u-cur-pointer" onclick="openAboutAppModal()"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.10.0</span></div>
+      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big u-cur-pointer" onclick="openAboutAppModal()"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.11.0</span></div>
       <div class="c-list aligned-settings-list">
         <div class="c-row">
           <span class="c-lbl">الإصدار الحالي</span>
-          <span class="upd-equal-box" id="appVersionTag">V1.10.0</span>
+          <span class="upd-equal-box" id="appVersionTag">V1.11.0</span>
         </div>
         <div class="c-row">
           <span class="c-lbl">فحص التحديثات</span>
@@ -1072,7 +1084,7 @@
 
 <!-- 2.4 About App Modal -->
 <div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')">
-  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V1.10.0</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
+  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V1.11.0</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
       <div>• التخزين: على جهازك وحده، مع قفل برمز PIN أو البصمة</div>
       <div>• النسخ الاحتياطي: ملف تصدير واستيراد تحتفظ به، ونسخ تلقائي محلي، ونسخة على جوجل درايف لحسابك</div>
       <div>• التطبيق يفتح ويشتغل بدون إنترنت؛ النسخ على جوجل درايف يحتاج اتصال</div>
@@ -1287,36 +1299,36 @@
     <div id="financialToolsBody" role="tabpanel"></div>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="vendor/sql-wasm.js?v=1.10.3"></script>
 <script async defer src="https://accounts.google.com/gsi/client"></script>
-<script src="core.js?v=1.10.0"></script>
-<script src="security.js?v=1.10.0"></script>
-<script src="storage.js?v=1.10.0"></script>
-<script src="backup.js?v=1.10.0"></script>
-<script src="financial-engine.js?v=1.10.0"></script>
-<script src="components.js?v=1.10.0"></script>
-<script src="i18n-en.js?v=1.10.0"></script>
-<script src="settings.js?v=1.10.0"></script>
-<script src="dashboard.js?v=1.10.0"></script>
-<script src="transactions.js?v=1.10.0"></script>
-<script src="migration.js?v=1.10.0"></script>
-<script src="mmbak.js?v=1.10.0"></script>
-<script src="accounts.js?v=1.10.0"></script>
-<script src="installments.js?v=1.10.0"></script>
-<script src="cards.js?v=1.10.0"></script>
-<script src="reports.js?v=1.10.0"></script>
-<script src="payroll.js?v=1.10.0"></script>
-<script src="analytics.js?v=1.10.0"></script>
-<script src="quick-entry.js?v=1.10.0"></script>
-<script src="sync.js?v=1.10.0"></script>
-<script src="management.js?v=1.10.0"></script>
-<script src="cloud-backup.js?v=1.10.0"></script>
+<script src="core.js?v=1.11.0"></script>
+<script src="security.js?v=1.11.0"></script>
+<script src="storage.js?v=1.11.0"></script>
+<script src="backup.js?v=1.11.0"></script>
+<script src="financial-engine.js?v=1.11.0"></script>
+<script src="components.js?v=1.11.0"></script>
+<script src="i18n-en.js?v=1.11.0"></script>
+<script src="settings.js?v=1.11.0"></script>
+<script src="dashboard.js?v=1.11.0"></script>
+<script src="transactions.js?v=1.11.0"></script>
+<script src="migration.js?v=1.11.0"></script>
+<script src="mmbak.js?v=1.11.0"></script>
+<script src="accounts.js?v=1.11.0"></script>
+<script src="installments.js?v=1.11.0"></script>
+<script src="cards.js?v=1.11.0"></script>
+<script src="reports.js?v=1.11.0"></script>
+<script src="payroll.js?v=1.11.0"></script>
+<script src="analytics.js?v=1.11.0"></script>
+<script src="quick-entry.js?v=1.11.0"></script>
+<script src="sync.js?v=1.11.0"></script>
+<script src="management.js?v=1.11.0"></script>
+<script src="cloud-backup.js?v=1.11.0"></script>
 <script async defer src="https://apis.google.com/js/api.js"></script>
-<script src="google-drive.js?v=1.10.0"></script>
-<script src="financial-tools.js?v=1.10.0"></script>
-<script src="plan.js?v=1.10.0"></script>
-<script src="single-currency.js?v=1.10.0"></script>
-<script src="home.js?v=1.10.0"></script>
-<script src="app.js?v=1.10.0"></script>
+<script src="google-drive.js?v=1.11.0"></script>
+<script src="financial-tools.js?v=1.11.0"></script>
+<script src="plan.js?v=1.11.0"></script>
+<script src="single-currency.js?v=1.11.0"></script>
+<script src="home.js?v=1.11.0"></script>
+<script src="app.js?v=1.11.0"></script>
 </body>
   </html>

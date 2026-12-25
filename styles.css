@@ -4185,3 +4185,46 @@ html[data-theme="dakna"] .mm-stats-card{border-color:rgba(110,231,183,.3)}
 /* 1.10.0 review fix: add-form card grows with a long description
    (the scroll area scrolls) instead of clipping its last lines */
 .qm-form-scroll{flex:0 0 auto}
+
+/* 1.11.0 — contrast-safe amount summaries, optional independent money typography,
+   transparent selection outline, compact projections and installment calculation. */
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,
+html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero,
+html[data-theme="sadeem"] #statementFullModal .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#07563f,#06402f);
+}
+.mm-stats,.mh-hero-stats{background:rgba(255,255,255,.035)!important}
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stat-box.stat-selected{
+  background:rgba(0,0,0,.13)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.78)!important
+}
+.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,
+html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#9CE2FF!important}
+.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,
+html[data-mode] #statementFullModal .mm-stat-box b.red{color:#FFC4C4!important}
+.mh-hero-stats b{font-variant-numeric:tabular-nums}
+html[data-money-scale="large"]{--mh-money-extra:2px}
+html[data-money-scale="xl"]{--mh-money-extra:4px}
+html[data-money-scale="large"] .mm-stat-box b,html[data-money-scale="xl"] .mm-stat-box b,
+html[data-money-scale="large"] .mh-hero-stats b,html[data-money-scale="xl"] .mh-hero-stats b,
+html[data-money-scale="large"] .mh-wallet-col b,html[data-money-scale="xl"] .mh-wallet-col b,
+html[data-money-scale="large"] .mh-acc-bal,html[data-money-scale="xl"] .mh-acc-bal,
+html[data-money-scale="large"] .tx-amt-col,html[data-money-scale="xl"] .tx-amt-col{
+  font-size:calc(var(--fs-amount,13px) + var(--mh-money-extra))!important;
+  font-variant-numeric:tabular-nums
+}
+html[data-money-scale="large"] .mh-hero-bal b{font-size:calc(var(--fs-display,30px) + 2px)!important}
+html[data-money-scale="xl"] .mh-hero-bal b{font-size:calc(var(--fs-display,30px) + 4px)!important}
+.mh-projection{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;font-size:var(--fs-caption);color:inherit}
+.mh-projection b{white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}
+.mh-installment-preview[hidden]{display:none!important}
+.mh-installment-preview{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:var(--fs-caption);color:var(--text);margin:4px 0}
+.mh-installment-preview>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin-top:5px}
+.mh-installment-preview span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.mh-installment-preview span b{font-variant-numeric:tabular-nums}
+.mh-toast-undo{border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:4px 9px;font:inherit;cursor:pointer;margin-inline-start:6px}
+.mh-backup-note{padding:8px 12px;line-height:1.5}
+
+#qmBottomActionsBar{flex-wrap:wrap}
+#mhInstallmentPreview:not([hidden]){order:-1;flex:0 0 100%;width:100%;box-sizing:border-box;margin:0;padding:6px 10px}
+#qmBottomActionsBar #qmBtnSavePrimary{height:46px;min-height:46px}

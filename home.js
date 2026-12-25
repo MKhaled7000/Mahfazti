@@ -25,6 +25,13 @@ function mhHomeTotals(){
   }
   return { assets, debt, net: round2(assets - debt) };
 }
+function mhHomeProjectionHtml(current){
+  const accounts=(state.accounts||[]).filter(a=>!a.hidden&&a.includeInTotals!==false);
+  const delta=round2(accounts.reduce((sum,a)=>sum+accountProjectedBalance(a)-accountBalance(a),0));
+  if(!delta)return '';
+  const projected=round2(current+delta);
+  return '<div class="mh-projection"><small>'+mhT('الصافي المتوقع بعد الحركات المستقبلية المسجلة','Projected net after recorded future movements')+'</small><b dir="ltr">'+esc(mhMoney(projected))+' '+mhT('ج.م','EGP')+'</b></div>';
+}
 function mhDonutData(){
   const m = selected();
   const byCat = {};
@@ -168,11 +175,12 @@ function renderHomeScreen(){
         <button type="button" class="step-arrow" onclick="shiftActiveMonth(1)" aria-label="${mhT('الشهر التالي','Next month')}"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
       </div></span>
     </div>
-    <div class="mh-hero-lbl">${mhT('إجمالي الرصيد','Total balance')}</div>
+    <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
     <div class="mh-hero-row">
       <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
     </div>
+    ${mhHomeProjectionHtml(net)}
     <div class="mh-hero-stats">
       <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
       <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
@@ -335,11 +343,12 @@ function renderHomeDakna(wrap){
   </section>
   <nav class="mh-month-pills" aria-label="${mhT('اختيار الشهر','Choose month')}">${pills}</nav>
   <section class="mh-dk-balance">
-    <div class="mh-dk-bal-head"><span>${mhT('الرصيد المتاح','Available balance')}</span><span class="mh-dk-year" dir="ltr">${activeYear}</span></div>
+    <div class="mh-dk-bal-head"><span>${mhT('صافي الرصيد الحالي','Current net balance')}</span><span class="mh-dk-year" dir="ltr">${activeYear}</span></div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
     <div class="mh-hero-row">
       <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
     </div>
+    ${mhHomeProjectionHtml(net)}
   </section>
   <section class="mh-dk-duo">
     <div class="mh-dk-stat inc">

@@ -1,6 +1,16 @@
 /* English translations for UI text. Arabic runs found in strings, labels, toasts and dialogs map to English here.
    Used by xwTr() in settings.js when the app language is English. */
 const XW_EN_RUNS = {
+"حجم الأرقام المالية":"Financial amount size",
+"صافي الرصيد الحالي":"Current net balance",
+"الرصيد المتوقع":"Projected balance",
+"رصيد نهاية الشهر":"Month-end balance",
+"أصول متوقعة":"Projected assets",
+"نسخة مشفرة بكلمة مرور":"Password-encrypted backup",
+"استعادة كاملة لمحفظتي (الأقساط والروابط والإعدادات)":"Full Mahfazti restore (installments, links, settings)",
+"استعادة محفظتي بالكامل":"Full Mahfazti restore",
+"تأكيد كلمة المرور":"Confirm password",
+"تراجع":"Undo",
 "اختر الحساب أولاً": "Select an account first",
 "اختر القسم أولاً": "Select a category first",
 "اختر القسم الرئيسي": "Select a main category",

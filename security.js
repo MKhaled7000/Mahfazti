@@ -22,9 +22,9 @@ async function hashPinString(pinStr){
   return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-const DEVICE_SALT_KEY = 'xw_device_pin_salt_v1';
-const PIN_FAIL_KEY = 'xw_pin_fails_perm';
-const PIN_LOCK_KEY = 'xw_pin_lock_until_perm';
+const DEVICE_SALT_KEY = 'mh_device_pin_salt_v1';
+const PIN_FAIL_KEY = 'mh_pin_fails_perm';
+const PIN_LOCK_KEY = 'mh_pin_lock_until_perm';
 
 function getOrCreateDeviceSalt(){
   let salt = '';

@@ -100,6 +100,13 @@ function applyFontScale(v){
   if(typeof syncCustomSelectTriggers === 'function') syncCustomSelectTriggers();
   return scale;
 }
+function applyMoneyScale(v){
+  const scale=['normal','large','xl'].includes(v)?v:'normal';
+  document.documentElement.setAttribute('data-money-scale',scale);
+  document.querySelectorAll('.mh-money-scale-select').forEach(select=>{select.value=scale;});
+  return scale;
+}
+function previewMoneyScale(v){state.prefs=state.prefs||{};state.prefs.moneyScale=applyMoneyScale(v);persist();}
 function previewFontScale(v){
   _pendingFontScale = applyFontScale(v);
   try{ state.prefs = state.prefs || {}; state.prefs.fontScale = _pendingFontScale; persist(); }catch(_){}
@@ -166,7 +173,7 @@ function applyThemeSelection(identity, mode, opts){
   try{const _mc=document.querySelector('meta[name="theme-color"]');if(_mc)_mc.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim()||'#101010');}catch(_){}
   try{
     const mint = getComputedStyle(root).getPropertyValue('--mint').trim();
-    localStorage.setItem('xw_boot_theme', JSON.stringify({theme:identity, mode:mode, mint:mint}));
+    localStorage.setItem('mh_boot_theme', JSON.stringify({theme:identity, mode:mode, mint:mint}));
   }catch(_){}
   xwSyncAppearance();
   /* لون شريط تنقل أندرويد يتبع خلفية الصفحة في أي تغيير ثيم أو وضع */
@@ -361,6 +368,7 @@ function applyPreferences(){
     setv(axis==='horizontal'?'prefHorizontalSeparators':'prefVerticalSeparators',value);
   }
   applyFontScale(p.fontScale); /* 12 default / 11 / 14 / 16 / 18, app-wide */
+  applyMoneyScale(p.moneyScale);
   const fKey = FONT_STACKS[p.fontFamily] ? p.fontFamily : 'system'; /* saved Cairo (removed) falls back to device font */
   document.documentElement.style.setProperty('--app-font', FONT_STACKS[fKey] || FONT_STACKS.system);
   setv('prefFontFamily', fKey);
@@ -414,7 +422,7 @@ function applyPreferences(){
     document.documentElement.style.setProperty('--hero3', th.h3);
   }
   xwSyncAppearance();
-  try{localStorage.setItem('xw_boot_theme',JSON.stringify({bg:bg,mint:th.mint}));}catch(_){}
+  try{localStorage.setItem('mh_boot_theme',JSON.stringify({bg:bg,mint:th.mint}));}catch(_){}
 
   const lang = p.lang || 'ar';
   setv('prefLang', lang);

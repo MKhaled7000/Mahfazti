@@ -72,11 +72,11 @@ function reorderWalletItems(entityType,orderedIds){
   persist();toast(entityType==='account'?'تم حفظ ترتيب الحسابات ✓':'تم حفظ ترتيب البطاقات ✓');
 }
 function walletDueMode(){
-  try{return localStorage.getItem('xw_cards_due_mode')==='next'?'next':'total';}catch(e){return 'total';}
+  try{return localStorage.getItem('mh_cards_due_mode')==='next'?'next':'total';}catch(e){return 'total';}
 }
 function toggleWalletDueMode(ev){
   if(ev){ev.stopPropagation();}
-  try{localStorage.setItem('xw_cards_due_mode',walletDueMode()==='next'?'total':'next');}catch(e){}
+  try{localStorage.setItem('mh_cards_due_mode',walletDueMode()==='next'?'total':'next');}catch(e){}
   renderAccountsAndCards();
 }
 function cardNextMonthDue(card,wallet=state){
@@ -121,8 +121,8 @@ function xwAccountMonthIncome(a, ym){
   return round2(n);
 }
 function xwAccountBalanceAt(a, ym){
-  const end=ym+'-31';
-  return accountBalance(a,{transactions:(state.transactions||[]).filter(t=>!t.date||String(t.date)<=end),ledger:(state.ledger||[]).filter(l=>!l.date||String(l.date)<=end)});
+  const end=dateForMonthDay(ym,31);
+  return accountBalance(a,state,ym===today().slice(0,7)?today():end);
 }
 function xwIsCardTx(t,c){
   if(isCardPurchaseTx(t)) return !t.accountId && String(t.accountLabel||'')===String(c.name);
@@ -173,6 +173,7 @@ function renderAccountsAndCards(){
   // الصافي (Net) = الأصول - المديونيات
   let accountsNet = 0, assetsSum = 0;
   const xwYMTotals = xwWalletYM();
+  const assetsLabel=document.getElementById('walletAssetsLabel');if(assetsLabel)assetsLabel.textContent=xwYMTotals>today().slice(0,7)?(state.prefs?.lang==='en'?'Projected assets':'أصول متوقعة'):(state.prefs?.lang==='en'?'Assets':'الأصول');
   for(const a of allAccounts){
     if(a.hidden || a.includeInTotals === false) continue;
     accountsNet = round2(accountsNet + accountBalance(a));
@@ -221,19 +222,21 @@ function renderAccountsAndCards(){
   const sumCards = visibleCards.filter(c=>c.includeInTotals!==false);
   const accSpentSum = round2(sumAccounts.reduce((s,a)=>s+xwAccountMonthSpent(a,xwYM),0));
   const accLeftSum  = round2(sumAccounts.reduce((s,a)=>s+xwAccountBalanceAt(a,xwYM),0));
-  const cardSpentSum = round2(sumCards.reduce((s,c)=>s+xwCardMonthSpent(c,xwYM),0));
-  const cardLeftSum  = round2(sumCards.reduce((s,c)=>s+((c.limitUnknown||!(Number(c.limit)>0))?0:Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))),0));
+  const cardSpentSum=round2(sumCards.reduce((s,c)=>s+cardTotalOutstanding(c),0));
+  const cardLeftSum=round2(sumCards.reduce((s,c)=>s+cardCurrentAvailable(c),0));
   const xwTrHead = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
+  const curYM=today().slice(0,7);
+  const balanceLabel=xwYM>curYM?(state.prefs?.lang==='en'?'Projected balance':'الرصيد المتوقع'):xwYM<curYM?(state.prefs?.lang==='en'?'Month-end balance':'رصيد نهاية الشهر'):(state.prefs?.lang==='en'?'Current balance':'الرصيد الحالي');
   /* 1.9.0 note 5: header columns in the SAME order and widths as
      the item columns below (السحب then الرصيد/المتاح), short labels,
      x-aligned with the rows (see .wth-col-box in styles.css). */
   const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('السحب')}</small><b class="wth-right-total ${amtCls(vS,'red')}" dir="ltr" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box wth-col-box--end"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${signCls(vL)}" dir="ltr" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
-  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,'الرصيد');
+  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,balanceLabel);
   const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   const renderAccountRow = a => {
     const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
-    const balCls = signCls(b);
+    const balCls = signCls(xwB);
     /* 1.8.0 note 4: one line — name | month expense | current
        balance. No month-income box, no «حساب · ج.م» (a non-EGP
        currency still shows, it changes what the numbers mean). */
@@ -243,7 +246,7 @@ function renderAccountsAndCards(){
         <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
         <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b>${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(a.currency)}</small>`}</div>
         <span class="mh-wallet-col"><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
-        <span class="mh-wallet-col mh-wallet-col--end"><small>${xwTrHead('الرصيد الحالي')}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b></span>
+        <span class="mh-wallet-col mh-wallet-col--end"><small>${balanceLabel}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(xwB))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
       </div>
@@ -333,6 +336,7 @@ function recalculateInstallmentOpWithTerms(op, card, monthlyRateDecimal, adminRa
   (op.schedules||[]).forEach(sc=>{ oldPaidByMonth[sc.month] = Number(sc.paid)||0; });
   const built = buildInstallmentSchedulesForCard(card, purchaseYM, months, base, fee, nums.principalAndInterest);
   op.purchaseMonth = purchaseYM;
+  op.monthlyRate=nums.monthlyRate;op.adminRate=nums.adminRate;
   op.interest = interest;
   op.adminFee = fee;
   op.installment = base;
@@ -350,7 +354,7 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
   if(!card) return;
   const curAvail = cardCurrentAvailable(card);
   const terms = card.terms || {};
-  const termMonths = [3,6,9,12,15,18,24];
+  const termMonths = [3,6,9,12,15,18,24,36];
   const termsRowsHtml = termMonths.map(m=>{
     const t = terms[m] || {monthlyRate:0, adminRate:0};
     const irPct = round2((Number(t.monthlyRate)||0) * 100);
@@ -397,8 +401,8 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
     let termsChanged = false;
     termMonths.forEach(m=>{
       const oldT = (card.terms||{})[m] || {monthlyRate:0, adminRate:0};
-      const newIr = round2(num('edIr'+m)/100);
-      const newFee = round2(num('edFee'+m)/100);
+      const newIr = percentToRate(num('edIr'+m));
+      const newFee = percentToRate(num('edFee'+m));
       if(Math.abs(newIr - (oldT.monthlyRate||0)) > 0.00001 || Math.abs(newFee - (oldT.adminRate||0)) > 0.00001){
         termsChanged = true;
       }
@@ -447,6 +451,7 @@ function applyCardTermsScope(cardId, scope){
       const m = Number(op.months)||12;
       const trm = (card.terms||{})[m] || {monthlyRate:0, adminRate:0};
       recalculateInstallmentOpWithTerms(op, card, trm.monthlyRate||0, trm.adminRate||0);
+      syncInstallmentTransactionRows(op,card);
       recalculated++;
     });
   }
@@ -500,8 +505,8 @@ function openEditCardOpModal(opId){
   const isInst = op.type === 'installment';
   const curMonths = Number(op.months)||12;
   const curTerm = (card?.terms||{})[curMonths] || {monthlyRate:0, adminRate:0};
-  const curIrPct = op.amount && curMonths ? round2(((Number(op.interest)||0) / (Number(op.amount) * curMonths)) * 100) : round2((curTerm.monthlyRate||0)*100);
-  const curFeePct = op.amount ? round2(((Number(op.adminFee)||0) / Number(op.amount)) * 100) : round2((curTerm.adminRate||0)*100);
+  const curIrPct = Number.isFinite(op.monthlyRate)?op.monthlyRate*100:op.amount && curMonths ? round2(((Number(op.interest)||0) / (Number(op.amount) * curMonths)) * 100) : round2((curTerm.monthlyRate||0)*100);
+  const curFeePct = Number.isFinite(op.adminRate)?op.adminRate*100:op.amount ? round2(((Number(op.adminFee)||0) / Number(op.amount)) * 100) : round2((curTerm.adminRate||0)*100);
 
   const formHtml = `
     <div class="c-list">
@@ -525,12 +530,13 @@ function openEditCardOpModal(opId){
     const amount = num('edOpAmount');
     const pYM = val('edOpPurchaseYM') || op.purchaseMonth || selected();
     if(!title || amount <= 0){ toast('أدخل الوصف والمبلغ بشكل صحيح'); return false; }
-    const nextDate = pYM + '-' + (String(op.date||'01').slice(8,10) || '01');
+    const nextDate = dateForMonthDay(pYM,String(op.date||'01').slice(8,10)||'01');
     const nextTerms = {amount,date:nextDate};
+    if(isInst&&(['edOpIrPct','edOpFeePct'].some(key=>num(key)<0||num(key)>100))){toast('أدخل نسبة صحيحة بين 0 و100');return false;}
     if(isInst){
       nextTerms.months=num('edOpMonths')||12;
-      nextTerms.monthlyRate=round2(num('edOpIrPct')/100);
-      nextTerms.adminRate=round2(num('edOpFeePct')/100);
+      nextTerms.monthlyRate=percentToRate(num('edOpIrPct'));
+      nextTerms.adminRate=percentToRate(num('edOpFeePct'));
       nextTerms.currentMonthlyRate=curIrPct/100;
       nextTerms.currentAdminRate=curFeePct/100;
     }
@@ -544,6 +550,7 @@ function openEditCardOpModal(opId){
       operationCurrencySnapshot=transactionCurrencySnapshot(amount,currency,nextDate);
     }catch(error){toast(error?.message||'تعذر تثبيت سعر صرف عملية البطاقة');return false;}
 
+    const changed=cardOperationFinancialTermsChanged(op,amount,nextDate)||(isInst&&(Number(op.months)!==Number(nextTerms.months)||Math.abs(nextTerms.monthlyRate-nextTerms.currentMonthlyRate)>1e-9||Math.abs(nextTerms.adminRate-nextTerms.currentAdminRate)>1e-9));
     op.title = title;
     op.amount = amount;
     op.purchaseMonth = pYM;
@@ -551,16 +558,17 @@ function openEditCardOpModal(opId){
     Object.assign(op,operationCurrencySnapshot);
     op.dueDate = card ? dueDateFor(card, op.date) : op.dueDate;
 
-    if(isInst){
+    if(isInst&&changed){
       const months = num('edOpMonths') || 12;
-      const irDec = round2(num('edOpIrPct') / 100);
-      const feeDec = round2(num('edOpFeePct') / 100);
+      const irDec = percentToRate(num('edOpIrPct'));
+      const feeDec = percentToRate(num('edOpFeePct'));
       op.months = months;
       recalculateInstallmentOpWithTerms(op, card, irDec, feeDec);
     }
 
     const linkedTx = state.transactions.find(tx=>tx.source==='card-purchase:'+op.id);
-    if(linkedTx){
+    if(isInst&&cardPurchaseRows(op.id).some(isSplitInstallmentRow)){syncInstallmentTransactionRows(op,card);}
+    else if(linkedTx){
       linkedTx.title = 'شراء بالبطاقة - ' + title;
       linkedTx.amount = amount;
       linkedTx.date = op.date;
@@ -576,24 +584,14 @@ function openEditCardOpModal(opId){
 
 function deleteCardOp(opId){
   showAppConfirm('حذف عملية البطاقة','سيتم حفظ نسخة استعادة قبل حذف العملية وأقساطها. هل تريد المتابعة؟',async()=>{
-    const success=await runCriticalWalletAction('قبل حذف عملية بطاقة',()=>{
-      const op=(state.cardOps||[]).find(o=>String(o.id)===String(opId));
-      if(!op)throw new Error('عملية البطاقة غير موجودة');
-      if(cardOperationHasPayments(op))throw new Error('ألغِ سجلات السداد المرتبطة أولاً');
-      const tx=(state.transactions||[]).find(t=>t.source==='card-purchase:'+opId);
-      if(tx&&typeof archiveCardPurchaseDeletion==='function')archiveCardPurchaseDeletion(tx,op);
-      state.cardOps=state.cardOps.filter(o=>String(o.id)!==String(opId));
-      state.transactions=state.transactions.filter(t=>t.source!=='card-purchase:'+opId);
-      syncCardInstallmentsToCommitments();
-    });
-    if(success){refreshSecondaryFeeds();toast('تم حذف العملية مع نسخة استعادة ✓');}
+    const success=await withUndoableDeletion('قبل حذف عملية البطاقة',()=>deleteCardPurchaseGroup(opId),'تم حذف العملية وجميع أقساطها ✓');
+    if(success)refreshSecondaryFeeds();
   },true);
 }
-
 function dueDateFor(card,date){
   let d=new Date(date+'T12:00:00'), y=d.getFullYear(), m=d.getMonth()+1, day=card.payDay||3;
-  let due=new Date(y,m,day);
-  return due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0')+'-'+String(due.getDate()).padStart(2,'0');
+  let due=new Date(y,m,1);
+  return dateForMonthDay(due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0'),day);
 }
 
 /* =========================================================

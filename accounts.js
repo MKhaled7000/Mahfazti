@@ -743,7 +743,7 @@ function renderFullAccountCardForm(preserveName){
   const curPayDay = existingCard ? (existingCard.payDay||3) : 3;
   const curCloseDay = existingCard ? (existingCard.statementDay||1) : 1;
   const terms = existingCard?.terms || {};
-  const termMonths = [3,6,9,12,18,24];
+  const termMonths = [3,6,9,12,15,18,24,36];
 
   const cardTermsHtml = termMonths.map(m => {
     const t = terms[m] || {monthlyRate:0, adminRate:0};
@@ -873,9 +873,9 @@ function saveFullAccountCardForm(){
   const statementDay = num('fpCardCloseDay') || 1;
   if(limit <= 0) return toast('أدخل الحد الائتماني');
   const newTerms = {};
-  [3,6,9,12,18,24].forEach(m => {
-    newTerms[m] = { monthlyRate: round2(num('fpIr'+m)/100), adminRate: round2(num('fpFee'+m)/100) };
-  });
+  try{[3,6,9,12,15,18,24,36].forEach(m => {
+    newTerms[m] = { monthlyRate: percentToRate(num('fpIr'+m)), adminRate: percentToRate(num('fpFee'+m)) };
+  });}catch(err){return toast(err.message);}
 
   if(isEdit && _fpAccState.origKind === 'card'){
     const card = state.cards.find(c=>String(c.id)===String(_fpAccState.id));

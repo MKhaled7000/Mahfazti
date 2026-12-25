@@ -70,12 +70,14 @@ async function exportBackupToGoogleDrive(silentAuto,options={}){
   _googleDriveBusy=true;
   try{
     if(!googleDriveToken())throw new Error('انتهت جلسة Google؛ اضغط المزامنة مجدداً لتسجيل الدخول');
-    const bytes=options.bytes instanceof Uint8Array?options.bytes:await buildMmbakDatabase(state);
-    if(!mmbakIsSqlite(bytes))throw new Error('ملف النسخة غير صالح؛ لم يُرفع شيء');
+    const encrypted=typeof options.encryptedDocument==='string';
+    if(encrypted&&!isEncryptedBackupDocument(options.encryptedDocument))throw new Error('النسخة المشفرة غير صالحة؛ لم يُرفع شيء');
+    const bytes=encrypted?new TextEncoder().encode(options.encryptedDocument):(options.bytes instanceof Uint8Array?options.bytes:await buildMmbakDatabase(state));
+    if(!encrypted&&!mmbakIsSqlite(bytes))throw new Error('ملف النسخة غير صالح؛ لم يُرفع شيء');
     if(!silentAuto)toast('جاري رفع النسخة إلى Google Drive…');
     const folder=await ensureGoogleBackupFolder();
-    const name=googleBackupFileName();
-    const metadata={name,mimeType:'application/octet-stream',parents:[folder.id],appProperties:{xWalletBackup:'mmbak-v1'}};
+    const name=encrypted?googleBackupFileName().replace('.mmbak','-Encrypted.json'):googleBackupFileName();
+    const metadata={name,mimeType:encrypted?'application/json':'application/octet-stream',parents:[folder.id],appProperties:{xWalletBackup:encrypted?'encrypted-v1':'mmbak-v1',mahfaztiApp:'Mahfazti'}};
     // Resumable protocol also supports backups above the multipart 5 MB range.
     // The session URL stays in memory; a failed upload is never reported as success.
     const init=await googleDriveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size',{
@@ -96,8 +98,8 @@ async function exportBackupToGoogleDrive(silentAuto,options={}){
     const savedMetadata=await locationCheck.json();
     if(savedMetadata.name!==name||!savedMetadata.parents?.includes(folder.id))throw new Error('لم يؤكد Google اسم النسخة ومجلدها. لم نسجل نجاح الحفظ');
     state.prefs.lastDriveBackup=today();state.prefs.lastBackupDate=today();state.prefs.lastDriveBackupAt=new Date().toISOString();
-    persist();refreshCloudBackupUI();
-    if(!silentAuto)toast('تم رفع النسخة والتحقق من محتواها على Google Drive ✓');
+    await persist();refreshCloudBackupUI();
+    if(!silentAuto)toast((encrypted?'تم رفع النسخة المشفرة والتحقق من محتواها':'تم رفع النسخة والتحقق من محتواها')+' على Google Drive ✓',{immediate:true});
     return {success:true,verified:true,provider:'google-drive-api',fileId:uploaded.id};
   }catch(err){if(!silentAuto)toast(err.message||'تعذر الرفع؛ لم نؤكد حفظ نسخة جديدة');return {success:false,reason:'upload-failed',error:err};}
   finally{_googleDriveBusy=false;}

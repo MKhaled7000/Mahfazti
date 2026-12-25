@@ -920,8 +920,10 @@ function duplicateItemToday(id, kind){
     const origOp = state.cardOps.find(o=>o.id===oldOpId);
     const newOpId = uid('op');
     const dToday = today();
+    if(isSplitInstallmentRow(orig)&&!origOp)return toast('العملية الأصلية غير موجودة؛ لم يتم النسخ');
+    const split=origOp?.type==='installment'&&cardPurchaseRows(origOp.id).some(isSplitInstallmentRow);
     const copiedCurrency=String(orig.currency||state.cards.find(c=>c.id===origOp?.cardId)?.currency||'EGP').toUpperCase();
-    const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(orig.amount)||0,copiedCurrency,dToday):{};
+    const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(split?origOp.amount:orig.amount)||0,copiedCurrency,dToday):{};
     if(origOp){
       const card = state.cards.find(c=>c.id===origOp.cardId);
       const newOp = JSON.parse(JSON.stringify(origOp));
@@ -955,6 +957,7 @@ function duplicateItemToday(id, kind){
         dueDate: dueDateFor(fallbackCard, dToday)
       });
     }
+    if(split){const newOp=state.cardOps.find(o=>o.id===newOpId);const card=state.cards.find(c=>c.id===newOp.cardId);syncInstallmentTransactionRows(newOp,card,{...orig,...copiedFx,createdAt:nowTs});persist();refreshSecondaryFeeds();toast('تم نسخ عملية التقسيط بتاريخ اليوم ✓');return;}
     state.transactions.push({
       ...orig,
       ...copiedFx,
@@ -1066,65 +1069,62 @@ function archiveCardPurchaseDeletion(txObj, opObj){
   return true;
 }
 
-function deleteAnyItem(id, kind){
-  if(kind === 'ledger'){
-    const ledger=state.ledger.find(x=>String(x.id)===String(id));
-    if(!ledger)return;
-    showAppConfirm('حذف التحويل', 'سيتم حذف التحويل ورسومه المرتبطة مع الاحتفاظ بإمكانية استعادتهما. هل تريد المتابعة؟', ()=>{
-      const feeTx=(state.transactions||[]).find(t=>String(t.id)===String(ledger.feeTransactionId||'')||String(t.linkedTransferLedgerId||'')===String(ledger.id));
-      if(feeTx&&!feeTx.deletedAt){
-        state.cancelledTransactions=Array.isArray(state.cancelledTransactions)?state.cancelledTransactions:[];
-        state.cancelledTransactions.unshift({transaction:JSON.parse(JSON.stringify(feeTx)),related:{transferLedgerId:String(ledger.id)},cancelledAt:new Date().toISOString(),archiveType:'transfer_fee'});
-        state.cancelledTransactions=state.cancelledTransactions.slice(0,500);
-        state.transactions=state.transactions.filter(t=>String(t.id)!==String(feeTx.id));
-        if(typeof auditRecord==='function')auditRecord('حذف','معاملة',feeTx.id,feeTx,null);
-      }
-      revertCardMovement(ledger);
-      state.ledger=state.ledger.filter(x=>String(x.id)!==String(id));
-      if(typeof auditRecord==='function')auditRecord('حذف','حركة حساب',ledger.id,ledger,null);
-      persist(); refreshSecondaryFeeds(); toast('تم حذف التحويل ورسومه مع حفظ إمكانية الاستعادة ✓');
-    }, true);
+function deleteCardPurchaseGroup(opId){
+  const op=(state.cardOps||[]).find(o=>String(o.id)===String(opId));
+  const rows=cardPurchaseRows(opId);
+  if(!op&&!rows.length)throw new Error('عملية البطاقة غير موجودة');
+  if(op&&cardOperationHasPayments(op))throw new Error('ألغِ سجلات السداد المرتبطة أولاً');
+  if((state.transactions||[]).some(x=>!x.deletedAt&&String(x.linkedCardOpId||'')===String(opId)&&Number(x.settledAmount??x.amount)>0))throw new Error('ألغِ سجلات السداد المرتبطة أولاً');
+  for(const row of rows)archiveCardPurchaseDeletion(row,op);
+  state.transactions=state.transactions.filter(t=>String(t.source||'')!=='card-purchase:'+String(opId));
+  state.cardOps=state.cardOps.filter(o=>String(o.id)!==String(opId));
+  syncCardInstallmentsToCommitments();
+}
+function deleteAnyItem(id,kind){
+  if(kind==='ledger'){
+    if(!state.ledger.some(x=>String(x.id)===String(id)))return;
+    showAppConfirm('حذف التحويل','سيتم حذف التحويل ورسومه المرتبطة مع الاحتفاظ بنقطة استعادة. هل تريد المتابعة؟',async()=>{
+      const ok=await withUndoableDeletion('قبل حذف التحويل',()=>{
+        const ledger=state.ledger.find(x=>String(x.id)===String(id));
+        if(!ledger)throw new Error('التحويل غير موجود');
+        const fees=(state.transactions||[]).filter(t=>String(t.id)===String(ledger.feeTransactionId||'')||String(t.linkedTransferLedgerId||'')===String(ledger.id));
+        for(const feeTx of fees){
+          state.cancelledTransactions=Array.isArray(state.cancelledTransactions)?state.cancelledTransactions:[];
+          state.cancelledTransactions.unshift({transaction:JSON.parse(JSON.stringify(feeTx)),related:{transferLedgerId:String(ledger.id)},cancelledAt:new Date().toISOString(),archiveType:'transfer_fee'});
+          if(typeof auditRecord==='function')auditRecord('حذف','معاملة',feeTx.id,feeTx,null);
+        }
+        state.cancelledTransactions=(state.cancelledTransactions||[]).slice(0,500);
+        state.transactions=state.transactions.filter(t=>!fees.includes(t));
+        revertCardMovement(ledger);state.ledger=state.ledger.filter(x=>String(x.id)!==String(id));
+        if(typeof auditRecord==='function')auditRecord('حذف','حركة حساب',ledger.id,ledger,null);
+      },'تم حذف التحويل ورسومه ✓');
+      if(ok)refreshSecondaryFeeds();
+    },true);
     return;
   }
-  const t = state.transactions.find(x=>String(x.id)===String(id));
-  if(t && isCardPurchaseTx(t)){
-    const opId = String(t.source||'').replace('card-purchase:','');
-    showAppConfirm('حذف عملية البطاقة', 'سيتم حذف العملية وأقساطها المرتبطة مع الاحتفاظ بنسخة قابلة للاستعادة. هل تريد المتابعة؟', ()=>{
-      const op=(state.cardOps||[]).find(o=>String(o.id)===opId);
-      const linkedPayments=(state.transactions||[]).filter(x=>!x.deletedAt&&String(x.linkedCardOpId||'')===opId&&Number(x.settledAmount??x.amount)>0);
-      if(linkedPayments.length){toast('لا يمكن حذف عملية البطاقة قبل إلغاء سجلات السداد المرتبطة بها. ألغِ السداد أولاً حتى لا تبقى دفعات بلا عملية أصلية.');return;}
-      archiveCardPurchaseDeletion(t,op);
-      state.transactions = state.transactions.filter(x=>String(x.id)!==String(id));
-      if(opId) state.cardOps = state.cardOps.filter(o=>String(o.id)!==opId);
-      syncCardInstallmentsToCommitments();
-      persist(); refreshSecondaryFeeds(); toast('تم الحذف والاحتفاظ بنسخة للاستعادة ✓');
-    }, true);
-    return;
+  const t=state.transactions.find(x=>String(x.id)===String(id));
+  if(t&&isCardPurchaseTx(t)&&String(t.source||'').startsWith('card-purchase:')){
+    const opId=String(t.source).slice('card-purchase:'.length);
+    showAppConfirm('حذف عملية البطاقة','سيتم حذف العملية وجميع أقساطها ورسومها المرتبطة مع نسخة استعادة. هل تريد المتابعة؟',async()=>{
+      const ok=await withUndoableDeletion('قبل حذف عملية البطاقة',()=>deleteCardPurchaseGroup(opId),'تم حذف العملية وجميع أقساطها ✓');if(ok)refreshSecondaryFeeds();
+    },true);return;
   }
   deleteTransaction(id);
 }
-
 function deleteTransaction(id){
-  showAppConfirm('إلغاء الحركة', 'سيتم إلغاء تأثير الحركة على الأرصدة مع الاحتفاظ بها في سجل المحذوفات لإمكانية استعادتها. هل تريد المتابعة؟', async()=>{
-    const txObj = state.transactions.find(x=>String(x.id)===String(id));
-    if(!txObj)return;
-    revertCardMovement(txObj);
+  showAppConfirm('إلغاء الحركة','سيتم إلغاء تأثير الحركة على الأرصدة مع الاحتفاظ بسجل الاستعادة. هل تريد المتابعة؟',async()=>{
+    const txObj=state.transactions.find(x=>String(x.id)===String(id));if(!txObj)return;
     if(txObj.source==='card-payment'||txObj.source==='commitment-payment'||txObj.linkedCardPaymentRecordId||txObj.linkedCommitmentPaymentId){await cancelAndDeleteLinkedPaymentTx(txObj.id);refreshSecondaryFeeds();return;}
-    state.cancelledTransactions=Array.isArray(state.cancelledTransactions)?state.cancelledTransactions:[];
-    const clone=value=>value?JSON.parse(JSON.stringify(value)):null;
-    const related={
-      commitmentPayment:clone(findLinkedCommitmentPaymentForTransaction(txObj)),
-      cardPayment:clone((state.cardPayments||[]).find(x=>String(x.id)===String(txObj.linkedCardPaymentRecordId))),
-      cardOp:(()=>{const op=(state.cardOps||[]).find(x=>String(x.id)===String(txObj.linkedCardOpId));return op?{id:op.id}:null;})()
-    };
-    revertLinkedPaymentOnTxDelete(txObj);
-    state.transactions=state.transactions.filter(x=>String(x.id)!==String(id));
-    state.cancelledTransactions.unshift({transaction:clone(txObj),related,cancelledAt:new Date().toISOString()});
-    state.cancelledTransactions=state.cancelledTransactions.slice(0,500);
-    persist();
-    refreshSecondaryFeeds();
-    toast('تم إلغاء الحركة والاحتفاظ بها في سجل المحذوفات ✓');
-  }, true);
+    const ok=await withUndoableDeletion('قبل حذف معاملة',()=>{
+      const tx=state.transactions.find(x=>String(x.id)===String(id));if(!tx)throw new Error('المعاملة غير موجودة');
+      const clone=value=>value?JSON.parse(JSON.stringify(value)):null;
+      const related={commitmentPayment:clone(findLinkedCommitmentPaymentForTransaction(tx)),cardPayment:clone((state.cardPayments||[]).find(x=>String(x.id)===String(tx.linkedCardPaymentRecordId))),cardOp:tx.linkedCardOpId?{id:tx.linkedCardOpId}:null};
+      const archived=clone(tx);revertCardMovement(tx);revertLinkedPaymentOnTxDelete(tx);
+      state.transactions=state.transactions.filter(x=>String(x.id)!==String(id));
+      state.cancelledTransactions=[{transaction:archived,related,cancelledAt:new Date().toISOString()},...(state.cancelledTransactions||[])].slice(0,500);
+      if(typeof auditRecord==='function')auditRecord('حذف','معاملة',tx.id,archived,null);
+    },'تم إلغاء المعاملة ✓');if(ok)refreshSecondaryFeeds();
+  },true);
 }
 
 function refreshSecondaryFeeds(){

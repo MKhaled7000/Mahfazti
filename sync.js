@@ -35,6 +35,25 @@ async function runCriticalWalletAction(label,mutate){
     toast(err?.message||'تعذر تنفيذ التغيير؛ تم الاحتفاظ بالبيانات السابقة');return false;
   }finally{document.body.inert=wasInert;_criticalWalletBusy=false;}
 }
+async function withUndoableDeletion(label,mutate,successMessage){
+  let before=null;
+  const success=await runCriticalWalletAction(label,()=>{before=cloneWalletStateForRollback(state);mutate();});
+  if(!success)return false;
+  const revision=Number(state.storageRevision)||0;
+  const fingerprint=canonicalWalletJSON(state);
+  const deadline=Date.now()+12000;
+  toast(successMessage||'تم الحذف ✓',{immediate:true,label:state.prefs?.lang==='en'?'Undo':'تراجع',action:async()=>{
+    if(Date.now()>deadline||Number(state.storageRevision)!==revision||canonicalWalletJSON(state)!==fingerprint){
+      toast('تم تغيير المحفظة بعد الحذف؛ استخدم نقطة الاستعادة بدلاً من التراجع');return;
+    }
+    const undone=await runCriticalWalletAction('قبل التراجع عن الحذف',()=>{
+      if(Number(state.storageRevision)!==revision||canonicalWalletJSON(state)!==fingerprint)throw new Error('تم تغيير المحفظة؛ لم يتم التراجع');
+      state=cloneWalletStateForRollback(before);state.storageRevision=revision;
+    });
+    if(undone){refreshSecondaryFeeds();toast('تم التراجع والتحقق من الحفظ ✓',{immediate:true});}
+  }});
+  return true;
+}
 async function commitCriticalWalletState(previousState,rollbackSnapshots,actionLabel='التغيير'){
   if(_idbSaveTimer){clearTimeout(_idbSaveTimer);_idbSaveTimer=null;}
   await _writeQueue.catch(()=>{});
@@ -119,7 +138,7 @@ async function createAutomaticLocalSnapshot(){
   else _autoSnapshotsMemory.unshift(entry);
   _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, 5);
   state.prefs.lastDriveBackup = dStr;
-  try{ localStorage.setItem('xw_last_auto_snap', dStr); }catch(_){}
+  try{ localStorage.setItem('mh_last_auto_snap', dStr); }catch(_){}
   try{await persistAutoSnapshotStore();}
   catch(err){_autoSnapshotsMemory=previousSnapshots;if(previousBackupDate===undefined)delete state.prefs.lastDriveBackup;else state.prefs.lastDriveBackup=previousBackupDate;throw err;}
 }
@@ -254,6 +273,7 @@ function restoreFromAutoSnapshot(idx){
       previousState=cloneWalletStateForRollback(state);
       const parsedDoc=await parseBackupDocument(snapshot.payload);
       const restored=validateRestoredState(parsedDoc);
+      repairKnownLegacyFinance(restored);
       await createPreRestoreSnapshot('قبل استعادة نسخة محلية');
       const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
       const oldPrefs=JSON.parse(JSON.stringify(state.prefs||{}));
@@ -339,7 +359,7 @@ async function checkScheduledDriveBackupOnBoot(){
   renderAutoSnapshotsList();
   const freq = state.prefs?.autoDriveFreq || 'off';
   if(freq === 'off') return;
-  const last = localStorage.getItem('xw_last_auto_snap') || state.prefs?.lastDriveBackup || '';
+  const last = localStorage.getItem('mh_last_auto_snap') || state.prefs?.lastDriveBackup || '';
   const todayStr = today();
   if(last === todayStr) return;
   const nowDate = new Date();
@@ -355,7 +375,7 @@ async function checkScheduledDriveBackupOnBoot(){
   }
   if(due && (state.transactions?.length || state.accounts?.length)){
     await createAutomaticLocalSnapshot();
-    try{ localStorage.setItem('xw_last_auto_snap', todayStr); }catch(_){}
+    try{ localStorage.setItem('mh_last_auto_snap', todayStr); }catch(_){}
     await persistCurrentStateStore();
     renderAutoSnapshotsList();
   }
@@ -365,6 +385,27 @@ function openFilePicker(id){ const e=document.getElementById(id); if(e){ e.value
 /* The app's own backup file is an .mmbak: a plain Money Manager database written
    by mmbak.js, so Money Manager can open it too. The password-encrypted JSON
    document (backup.js) still backs the cloud backup, which carries everything. */
+function requestEncryptedBackup(destination='local'){
+  const en=state.prefs?.lang==='en';
+  const t=(ar,eng)=>en?eng:ar;
+  showAppCustomForm(t('نسخة احتياطية مشفرة','Encrypted backup'),'<p class="hint">'+t('احفظ كلمة المرور في مكان آمن؛ لا يمكن استرداد النسخة بدونها. هذه النسخة لا تعمل مباشرة داخل Money Manager.','Keep the password safe; it cannot be recovered. This format is not directly compatible with Money Manager.')+'</p><div class="c-list"><div class="c-row"><label for="mhBackupPass">'+t('كلمة المرور','Password')+'</label><input id="mhBackupPass" type="password" autocomplete="new-password"></div><div class="c-row"><label for="mhBackupConfirm">'+t('تأكيد كلمة المرور','Confirm password')+'</label><input id="mhBackupConfirm" type="password" autocomplete="new-password"></div></div>',()=>{
+    const p=document.getElementById('mhBackupPass'),c=document.getElementById('mhBackupConfirm');
+    const pass=p?.value||'';
+    if(pass.length<8||pass!==c?.value){toast(t('كلمة المرور لا تقل عن 8 أحرف ويجب تطابقها','Use at least 8 characters and matching passwords'));return false;}
+    p.value='';c.value='';if(destination==='cloud')exportEncryptedCloudBackup(pass);else exportEncryptedLocalBackup(pass);return true;
+  });
+}
+async function exportEncryptedLocalBackup(passphrase){
+  try{
+    await flushLiveDatabaseWrites();
+    const documentText=await createEncryptedBackupDocument(state,passphrase);
+    const blob=new Blob([documentText],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mahfazti-Encrypted-'+today()+'.json';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast('تم تجهيز النسخة المشفرة والتحقق منها ✓',{immediate:true});
+  }catch(err){toast(err.message||'تعذر إنشاء النسخة المشفرة',{immediate:true});}
+  finally{passphrase='';}
+}
 async function backup(){
   try{
     await exportMmbakBackup();
@@ -377,6 +418,7 @@ async function applyImportedBackupState(parsedDoc,source,encrypted){
   if(typeof flushLiveDatabaseWrites==='function') await flushLiveDatabaseWrites();
   const previousState=cloneWalletStateForRollback(state);
   const restored=validateRestoredState(parsedDoc);
+  repairKnownLegacyFinance(restored);
   await createPreRestoreSnapshot('قبل الاستيراد من '+source);
   const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
   try{
@@ -445,7 +487,7 @@ function dismissUpdateModal(){
   const m = document.getElementById('updateAvailableModal');
   if(m) m.classList.remove('show');
   if(_latestRemoteVer){
-    try{ sessionStorage.setItem('xw_upd_dismissed', _latestRemoteVer); }catch(_){}
+    try{ sessionStorage.setItem('mh_upd_dismissed', _latestRemoteVer); }catch(_){}
   }
 }
 function updateNotesList(notes){
@@ -473,7 +515,7 @@ function checkForUpdate(silent){
     const notes = (v.notes === undefined || v.notes === null) ? 'تحسينات عامة في الأداء والاستقرار' : v.notes;
     const notesHtml = renderUpdateNotesHtml(notes);
     if(!rem || rem === APP_VERSION){
-      try{ sessionStorage.removeItem('xw_upd_dismissed'); }catch(_){}
+      try{ sessionStorage.removeItem('mh_upd_dismissed'); }catch(_){}
       if(!silent){
         if(box) box.innerHTML = `
           <div class="u-jc-space-between u-ai-center u-mb-6px" style="display:flex">
@@ -494,7 +536,7 @@ function checkForUpdate(silent){
         <button type="button" class="primary u-p-9px" onclick="forceAppUpdate()">تحديث</button>
       `;
       let dismissed = '';
-      try{ dismissed = sessionStorage.getItem('xw_upd_dismissed') || ''; }catch(_){}
+      try{ dismissed = sessionStorage.getItem('mh_upd_dismissed') || ''; }catch(_){}
       if(!silent || dismissed !== rem){
         showUpdateCardModal(rem, notes);
       }

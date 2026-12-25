@@ -36,18 +36,18 @@ function amountInAccountCurrency(amount,sourceCurrency,targetCurrency,date,locke
   if(typeof convertCurrencyAmount==='function')return convertCurrencyAmount(Number(amount)||0,sourceCurrency,targetCurrency,date,lockedSourceRate);
   return Number(amount)||0;
 }
-function accountBalance(a,wallet=state){
+function accountBalance(a,wallet=state,asOf=today()){
   if(!a)return 0;
   const currency=String(a.currency||'EGP').toUpperCase();
   let n=Number(a.opening)||0;
   for(const t of wallet.transactions||[]){
-    if(t.deletedAt||String(t.accountId)!==String(a.id))continue;
+    if(t.deletedAt||String(t.accountId)!==String(a.id)||(asOf&&t.date&&String(t.date).slice(0,10)>asOf))continue;
     const amount=amountInAccountCurrency(t.amount,t.currency||currency,currency,t.date||(typeof today==='function'?today():new Date().toISOString().slice(0,10)),t.exchangeRateAtCreation??t.currencyRate);
     if(t.type==='income'||t.type==='fund')n+=amount;
     else if(t.type==='expense'||t.type==='credit_payment')n-=amount;
   }
   for(const l of wallet.ledger||[]){
-    if(l.deletedAt)continue;
+    if(l.deletedAt||(asOf&&l.date&&String(l.date).slice(0,10)>asOf))continue;
     if(l.type==='adjust'){
       if(String(l.from)===String(a.id))n+=amountInAccountCurrency(l.delta??l.amount,l.currency||currency,currency,l.date||(typeof today==='function'?today():new Date().toISOString().slice(0,10)),l.exchangeRateAtCreation);
       continue;
@@ -67,6 +67,81 @@ function accountBalance(a,wallet=state){
   return round2(n);
 }
 
+/* Projected balances include recorded future-dated movements; current balances do not. */
+function accountProjectedBalance(a,wallet=state){return accountBalance(a,wallet,null);}
+function dateForMonthDay(ym,day){
+  const [y,m]=String(ym||'').split('-').map(Number);
+  if(!Number.isInteger(y)||!Number.isInteger(m)||m<1||m>12)throw new Error('شهر غير صالح');
+  const max=new Date(y,m,0).getDate();
+  const d=Math.min(max,Math.max(1,Math.trunc(Number(day)||1)));
+  return String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function percentToRate(value){
+  const pct=Number(value);
+  if(!Number.isFinite(pct)||pct<0||pct>100)throw new Error('أدخل نسبة صحيحة بين 0 و100');
+  return pct/100; // 1.5% is 0.015; never round a rate as a currency amount.
+}
+function cardPurchaseRows(opId,wallet=state){return (wallet.transactions||[]).filter(t=>String(t.source||'')==='card-purchase:'+String(opId));}
+function isSplitInstallmentRow(t){return !!(t&&(Number(t.installmentIndex)>0||t.installmentFee===true));}
+/* Regenerate a split installment group as one atomic set. Preserve IDs and classification by
+   installment number wherever possible; older single-purchase entries are left intact. */
+function syncInstallmentTransactionRows(op,card,template,wallet=state){
+  if(!op||op.type!=='installment'||!Array.isArray(op.schedules))return [];
+  const prior=cardPurchaseRows(op.id,wallet);
+  const base=template||prior.find(t=>!t.installmentFee)||prior[0];
+  if(!base||(!template&&!prior.some(isSplitInstallmentRow)))return prior;
+  const key='card-purchase-'+op.id, source='card-purchase:'+op.id;
+  const day=String(op.date||'').slice(8,10)||'01';
+  const cur=String(op.currency||card?.currency||'EGP').toUpperCase();
+  const ts=Number(base.createdAt)||Date.now();
+  const rowFor=(amount,date,index,fee)=>{
+    const existing=prior.find(t=>fee?t.installmentFee===true:Number(t.installmentIndex)===index);
+    const row={...base,...existing,id:existing?.id||(fee?key+'-fee':index===1?key:key+'-m'+index),source,
+      type:'card_purchase',title:fee?'رسوم تقسيط - '+(op.title||''):'شراء بالبطاقة - '+(op.title||''),
+      date,amount:round2(amount),currency:cur,accountId:null,accountLabel:card?.name||base.accountLabel||'',
+      installmentTotal:op.schedules.length,createdAt:existing?.createdAt??(ts+index)};
+    const rate=Number(row.exchangeRateAtCreation)||1;
+    row.baseAmount=round2(row.amount*(cur==='EGP'?1:rate));
+    if(fee){row.installmentFee=true;delete row.installmentIndex;}else{row.installmentIndex=index;delete row.installmentFee;}
+    delete row.deletedAt;delete row.deletedReason;return row;
+  };
+  const rows=op.schedules.map((sc,i)=>rowFor(Number(sc.amount)||0,dateForMonthDay(sc.month,day),i+1,false));
+  if(Number(op.feeDue)>0)rows.push(rowFor(op.feeDue,dateForMonthDay(op.feeMonth||op.schedules[0]?.month,day),0,true));
+  wallet.transactions=(wallet.transactions||[]).filter(t=>String(t.source||'')!==source).concat(rows);
+  return rows;
+}
+function repairKnownLegacyFinance(wallet){
+  let amounts=0,dates=0,orphans=0;
+  const activeOps=new Set((wallet.cardOps||[]).filter(o=>!o.deletedAt).map(o=>String(o.id)));
+  const archivedByOp=new Map();
+  wallet.cancelledTransactions=Array.isArray(wallet.cancelledTransactions)?wallet.cancelledTransactions:[];
+  for(const archived of wallet.cancelledTransactions){
+    const op=archived.related?.cardPurchaseOp;
+    if(archived.archiveType==='card_purchase'&&op?.id)archivedByOp.set(String(op.id),archived);
+  }
+  const retained=[];
+  for(const tx of wallet.transactions||[]){
+    const split=isSplitInstallmentRow(tx);
+    const opId=String(tx.source||'').startsWith('card-purchase:')?String(tx.source).slice('card-purchase:'.length):'';
+    if(split&&opId&&!activeOps.has(opId)&&archivedByOp.has(opId)){
+      // The historical delete archive proves this group was already deleted.
+      // Preserve every remaining slice in the cancellation archive, not the live report.
+      if(!wallet.cancelledTransactions.some(a=>String(a.transaction?.id)===String(tx.id))){
+        wallet.cancelledTransactions.push({transaction:JSON.parse(JSON.stringify(tx)),related:{cardPurchaseOp:JSON.parse(JSON.stringify(archivedByOp.get(opId).related.cardPurchaseOp))},archiveType:'card_purchase',cancelledAt:new Date().toISOString(),reason:'1.11.0-orphan-repair'});
+      }
+      orphans++;continue;
+    }
+    if(split&&opId&&activeOps.has(opId)&&String(tx.currency||'EGP').toUpperCase()==='EGP'&&Number.isFinite(Number(tx.amount))&&Number(tx.baseAmount)!==Number(tx.amount)){
+      tx.baseAmount=round2(tx.amount);tx.exchangeRateAtCreation=1;amounts++;
+    }
+    if((split||Number(tx.repeatIndex)>1)&&/^\d{4}-\d{2}-\d{2}$/.test(String(tx.date||''))){
+      try{const fixed=dateForMonthDay(tx.date.slice(0,7),tx.date.slice(8));if(fixed!==tx.date){tx.date=fixed;dates++;}}catch(_){}
+    }
+    retained.push(tx);
+  }
+  wallet.transactions=retained;
+  return {amounts,dates,orphans,total:amounts+dates+orphans};
+}
 function opOutstanding(op){
   return op.type==='installment'
     ? (op.schedules||[]).reduce((s,x)=>s+Math.max(0,(Number(x.amount)||0)-(Number(x.paid)||0)),0)+Math.max(0,(Number(op.feeDue)||0)-(Number(op.feePaid)||0))
@@ -170,7 +245,7 @@ function reapplyCardCredit(parts, wallet=state){
     if(!(amt>0)) return;
     if(pt.kind==='balance'){
       const c=(wallet.cards||[]).find(x=>String(x.id)===String(pt.cardId));
-      if(c) c.balance=round2((Number(c.balance)||0)+amt);
+      if(c) c.balance=round2((Number(c.balance)||0)-amt);
       return;
     }
     const op=(wallet.cardOps||[]).find(o=>String(o.id)===String(pt.opId));
@@ -217,12 +292,12 @@ function computeCardInstallmentNumbers(card, amount, months, customIrDec, custom
     const effAdminRate = aRate > 0 ? aRate : (mRate * months);
     const fee = round2(amount * effAdminRate);
     const base = round2(amount / months);
-    return { isSuez: true, interest: 0, fee, base, principalAndInterest:round2(amount), total: round2(amount + fee) };
+    return { isSuez: true, monthlyRate:mRate, adminRate:aRate, interest: 0, fee, base, principalAndInterest:round2(amount), total: round2(amount + fee) };
   }
   const interest = round2(amount * mRate * months);
   const fee = round2(amount * aRate);
   const base = round2((amount + interest) / months);
-  return { isSuez: false, interest, fee, base, principalAndInterest:round2(amount + interest), total: round2(amount + interest + fee) };
+  return { isSuez: false, monthlyRate:mRate, adminRate:aRate, interest, fee, base, principalAndInterest:round2(amount + interest), total: round2(amount + interest + fee) };
 }
 
 function buildInstallmentSchedulesForCard(card, purchaseYM, months, baseInstallment, fee, principalAndInterestTotal){
@@ -236,7 +311,9 @@ function buildInstallmentSchedulesForCard(card, purchaseYM, months, baseInstallm
   const schedules = Array.from({length: count}, (_, i) => {
     const dt = new Date(py, (pm - 1) + firstInstOffset + i, 1);
     const mk = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
-    const installmentAmount=i===count-1?round2(target-base*(count-1)):base;
+    const cents=Math.max(0,Math.round(target*100));
+    const q=Math.floor(cents/count), remainder=cents-q*count;
+    const installmentAmount=(q+(i>=count-remainder?1:0))/100;
     return { month: mk, amount: installmentAmount, principalAndInterest: installmentAmount, fee: 0, paid: 0 };
   });
   return { feeYM, firstInstYM: schedules[0]?.month || feeYM, schedules };

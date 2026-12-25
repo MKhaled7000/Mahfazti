@@ -168,7 +168,7 @@ async function importMmbakFile(file){
       const buffer=await file.arrayBuffer();
       const sqliteBytes=await mmbakExtractSqlite(buffer);
       const sourceFingerprint=await mmbakSourceFingerprint(sqliteBytes);
-      let SQL = await initSqlJs({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f});
+      let SQL = await mmbakSqlLib();
       db = new SQL.Database(sqliteBytes);
 
       let currencyMap = Object.create(null); /* keyed by currency uid/code from file */
@@ -463,7 +463,7 @@ async function importMmbakFile(file){
         currencyWarningNote + fxNote + skippedNote + noRateNote +
         `<label class="u-ai-center u-gap-8px u-fs-var-fs-caption u-c-var-mint u-m-8px-0 u-cur-pointer u-dir-rtl u-ta-right" style="display:flex"><input type="checkbox" id="mmReplaceCatsChk" checked><span>مطابقة واستبدال الأقسام بأقسام Money Manager وتحديث المعاملات</span></label>` +
         `<details class="fold u-m-8px-0"><summary><span class="ic-txt"><i>☑</i><span>${xwPick('تحديد الحسابات','Select accounts')} (${assets.length})</span></span><span class="fold-arrow">▼</span></summary><div class="fold-body u-p-4px-10px">${accListHtml}</div></details>` +
-        `<button type="button" class="mm-import-outline-btn" onclick="commitMmbakRestore()">استرجاع</button>`;
+        `<button type="button" class="mm-import-outline-btn" onclick="commitMmbakRestore()">استرجاع</button>`+(extra?.mahfaztiWalletDocument?'<button type="button" class="primary" onclick="restoreEmbeddedMahfaztiWallet()">استعادة كاملة لمحفظتي (الأقساط والروابط والإعدادات)</button><p class="hint">الاستعادة الكاملة تستخدم لقطة محفظتي المضمنة وتتجاوز اختيارات الحسابات والفترة أعلاه.</p>':'');
   }catch(err){ if(out) out.textContent = xwPick('تعذر قراءة الملف: ','Could not read the file: ') + (err?.message||err); mmPending=null; }
   finally{try{db?.close();}catch(_){}}
 }
@@ -554,6 +554,14 @@ function mmbakApplyExtras(extra, ctx){
 /* Restoring a file replaces the wallet's financial data, so the user confirms it
    first. A file with Mahfazti's own table brings the plan and the commitments
    back too; a plain Money Manager file leaves them as they are. */
+async function restoreEmbeddedMahfaztiWallet(){
+  const raw=mmPending?.extra?.mahfaztiWalletDocument;
+  if(typeof raw!=='string')return toast('لا توجد لقطة محفظتي كاملة في الملف');
+  showAppConfirm('استعادة محفظتي بالكامل','ستُستبدل البيانات بالكامل بلقطة محفظتي المضمنة، دون استخدام تصفية الحسابات والفترة. ستُحفظ نقطة استعادة قبل ذلك. هل تريد المتابعة؟',async()=>{
+    try{const parsed=await parseBackupDocument(raw);await applyImportedBackupState(parsed,'لقطة محفظتي داخل mmbak',false);mmPending=null;}
+    catch(err){toast(err.message||'تعذر التحقق من اللقطة المضمنة؛ لم تتم الاستعادة');}
+  },true);
+}
 function commitMmbakRestore(){
   if(!mmPending) return;
   const withExtras = !!mmPending.extra;
@@ -778,10 +786,11 @@ async function commitMmbakDirect(options){
     /* The plan, commitments and instalment plans travel in the file's own
        x_wallet_extra table; a Money Manager file has none of it. */
     const extrasApplied = mmbakApplyExtras(currentPending.extra, { cardMap, map });
+    repairKnownLegacyFinance(state);
     // Exact mathematical calibration so accountBalance(a) matches Money Manager to the exact piaster!
     for(const a of newAccounts){
       const targetBal = targetBalancesByAccId.get(String(a.id)) || 0;
-      const computedFromHistory = typeof accountBalance === 'function' ? accountBalance(a) : 0;
+      const computedFromHistory = typeof accountBalance === 'function' ? accountBalance(a,state,null) : 0;
       a.opening = round2(targetBal - computedFromHistory);
     }
     /* accounts excluded for a currency with no exchange rate in the file are

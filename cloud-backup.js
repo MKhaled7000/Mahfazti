@@ -1,5 +1,5 @@
 // Retire only the old backup-password biometric record, never the app lock.
-try { localStorage.removeItem('xw_backup_biometric_prf_v1'); } catch (_) {}
+try { localStorage.removeItem('mh_backup_biometric_prf_v1'); } catch (_) {}
 /* Mahfazti cloud backups: the same .mmbak file the local export writes, uploaded
    to Google Drive as it is. Old password-encrypted backups still restore. */
 async function syncCloudNow(){
@@ -9,6 +9,15 @@ async function syncCloudNow(){
   }catch(error){toast(error.message||'تعذر تجهيز النسخ الاحتياطي');}
 }
 
+async function exportEncryptedCloudBackup(passphrase){
+  try{
+    await authorizeGoogleDrive();
+    await flushLiveDatabaseWrites();
+    const encryptedDocument=await createEncryptedBackupDocument(state,passphrase);
+    await exportBackupToGoogleDrive(false,{encryptedDocument});
+  }catch(err){toast(err.message||'تعذر حفظ النسخة المشفرة على Google Drive');}
+  finally{passphrase='';}
+}
 async function applyCloudBackupState(parsedDoc, source, encrypted){
   await applyImportedBackupState(parsedDoc, source, encrypted);
 }

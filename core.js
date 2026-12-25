@@ -6,10 +6,12 @@
    - Separate IndexedDB Store for Auto-Snapshots (Fixes 8.2MB vs 3MB backup size)
    - Selective Screen Rendering on Persist (Instant Save Speed)
    ========================================================= */
-const APP_VERSION = '1.10.0';
-const APP_BUILD = '2026-12-25';
-const KEY = 'raseed_mobile_v2';
-const SNAP_KEY = 'raseed_auto_snapshots_v1';
+const APP_VERSION = '1.11.0';
+const APP_BUILD = '2026-12-26';
+const KEY = 'mahfazti_wallet_v2';
+const LEGACY_SHARED_KEY = 'raseed_mobile_v2';
+const SNAP_KEY = 'mahfazti_auto_snapshots_v1';
+const LEGACY_SHARED_SNAP_KEY = 'raseed_auto_snapshots_v1';
 
 const monthNamesAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const monthNamesEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -53,7 +55,7 @@ function escJs(s){
 }
 /* V15.3.214: keep the last 20 JS errors locally; they ride along in exported backups
    so a failure on the user's device can be diagnosed. No amounts or names are added. */
-const XW_ERROR_LOG_KEY = 'xw_error_log_v1';
+const XW_ERROR_LOG_KEY = 'mh_error_log_v1';
 let _xwErrorLogMemory = null;
 function xwReadErrorLog(){
   if(Array.isArray(_xwErrorLogMemory)) return _xwErrorLogMemory;
