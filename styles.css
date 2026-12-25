@@ -3509,3 +3509,241 @@ html[data-theme="dakna"] .mh-tl-row{padding-inline-start:2px}
 html[data-theme="dakna"] .mh-tx-row{padding-inline-start:2px}
 html[data-theme="dakna"] .tx-row{margin-inline-start:0}
 html[data-theme="dakna"] .day-head{margin-inline-start:0}
+
+/* ============================================================
+   محفظتي 1.7.0 — Mohamed's 10 notes on 1.6.0.
+   Type tabs coloured when selected (income blue, transfer
+   green, expense red); recurring swap arrows inside the date
+   frame; wider add/edit choice cells, tighter day/date/time;
+   bigger delete/duplicate icons; uniform reports spacing;
+   report amount pill shadow only, no frame ring; summary
+   strip amounts clear saturated red/blue (strip deepened so
+   they read, no white bg); thinner المزيد dots; wallet
+   simplified with every number labelled and a tinted section
+   header band distinct from item cards; settings options one
+   aligned column (same width, same edge).
+   ============================================================ */
+
+/* ---- 1: add/edit type selection colours ---- */
+#quickModal .mm-tab.active.inc{
+  background:color-mix(in srgb,var(--xw-blue) 17%,var(--panel));
+  color:var(--xw-blue);font-weight:800;
+}
+#quickModal .mm-tab.active.exp{
+  background:color-mix(in srgb,var(--xw-red) 15%,var(--panel));
+  color:var(--xw-red);font-weight:800;
+}
+#quickModal .mm-tab.active.trn{
+  background:color-mix(in srgb,var(--trn) 17%,var(--panel));
+  color:var(--trn);font-weight:800;
+}
+
+/* ---- 2+3: swap arrows inside the date frame; wider choice
+   cells (label column narrower), day/date/time closer ---- */
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  grid-template-columns:minmax(62px,23%) minmax(0,1fr);gap:8px;
+}
+#qmDateRow{grid-template-columns:minmax(56px,20%) minmax(0,1fr)}
+#qmDateTrigger{
+  flex-wrap:nowrap;gap:3px;overflow:visible;position:relative;
+  padding-inline:10px 4px;
+}
+#qmDateTrigger,#qmDateTrigger b{font-size:var(--fs-caption)}
+.qm-dt-sep{margin:0 1px}
+#qmDateTrigger .inline-months-wrap{margin-inline-start:auto;flex:0 0 auto}
+#qmDateTrigger .qm-recur-btn{
+  width:30px;height:30px;min-height:30px;border-radius:50%;
+  background:transparent;box-shadow:none;color:var(--trn);
+  display:grid;place-items:center;
+}
+#qmDateTrigger .qm-recur-btn svg{width:17px;height:17px}
+#qmDateTrigger .qm-recur-btn.active{
+  background:color-mix(in srgb,var(--trn) 18%,transparent);color:var(--trn);
+}
+#qmDateTrigger .inline-months-menu{z-index:60}
+
+/* ---- 4: delete/duplicate icons bigger and clearer ---- */
+.qm-mid-actions{gap:8px}
+.qm-mid-actions #qmBtnCopyExisting,
+.qm-mid-actions #qmBtnDeleteExisting{
+  flex:0 0 58px;width:58px;min-height:46px;height:46px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:14px;
+}
+.qm-mid-actions #qmBtnCopyExisting{
+  background:var(--surface);color:var(--text-sub);border:0;
+}
+.qm-mid-actions #qmBtnDeleteExisting{
+  background:color-mix(in srgb,var(--xw-red) 13%,var(--panel));
+  color:var(--xw-red);border:0;
+}
+.qm-mid-actions .primary{min-height:46px}
+
+/* ---- 5+6: reports — one uniform gap everywhere; amount pill
+   keeps its shadow, loses the frame ring, same pill shape as
+   the log day-amount pill ---- */
+#repMainContentWrap{gap:10px;margin-top:10px}
+.mh-cat-list{gap:10px}
+.mh-cat-amt{
+  border:0;
+  box-shadow:0 3px 10px rgba(6,40,30,.18);
+}
+#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{
+  box-shadow:0 3px 10px rgba(6,40,30,.18);
+}
+html[data-theme="dark"] .mh-cat-amt,
+html[data-theme="dakna"] .mh-cat-amt{
+  box-shadow:0 3px 10px rgba(0,0,0,.5);
+}
+
+/* ---- 7: summary strip amounts — CLEAR saturated red/blue,
+   no white background. Pale tints are gone; the strip is
+   deepened so saturated colours read: blue #45a5ff and red
+   #ff7070 measure 4.84/4.67 against the lightest strip end
+   (#083b2a), rising to 6.36/6.14 at the dark end (#03241a);
+   white net 12.6+. Selected box darkens instead of whitening
+   so its amount keeps the same contrast. ---- */
+html[data-theme="sadeem"] .mm-stats-card,
+html[data-theme="calm"] .mm-stats-card{
+  background:linear-gradient(150deg,#083b2a,#052e21 60%,#03241a);
+}
+html[data-theme="dark"] .mm-stats-card{
+  background:linear-gradient(150deg,#183657,#122a45 60%,#0f2438);
+}
+.mm-stat-box b{background:transparent;color:#ffffff}
+.mm-stat-box b.blue{color:#45a5ff}
+.mm-stat-box b.red{color:#ff7070}
+html[data-theme="dark"] .mm-stat-box b{background:transparent;color:#ffffff}
+html[data-theme="dark"] .mm-stat-box b.blue{color:#45a5ff}
+html[data-theme="dark"] .mm-stat-box b.red{color:#ff7070}
+html[data-theme="dakna"] .mm-stat-box b{background:transparent;color:#f2f7f4}
+html[data-theme="dakna"] .mm-stat-box b.blue{color:#45a5ff}
+html[data-theme="dakna"] .mm-stat-box b.red{color:#ff7070}
+.mm-stat-box.stat-selected{
+  background:rgba(0,0,0,.28);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);
+}
+#statementFullModal .mm-stat-box b{background:transparent;color:var(--text)}
+#statementFullModal .mm-stat-box b.blue{color:#1d4ed8}
+#statementFullModal .mm-stat-box b.red{color:#dc2626}
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.blue{color:#45a5ff}
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.red{color:#ff7070}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#45a5ff}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#ff7070}
+#commitments .mm-stat-box b{background:transparent;color:#fde68a}
+/* home hero stats: same saturated pair on a darkened inset */
+.mh-hero-stats{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.24)}
+.mh-hero-stats b{background:transparent;color:#ffffff}
+.mh-hero-stats b.blue{color:#45a5ff}
+.mh-hero-stats b.red{color:#ff7070}
+html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070}
+html[data-theme="dakna"] .mh-hero-stats b.blue{color:#45a5ff}
+html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff7070}
+
+/* ---- 8: المزيد dots thinner (r 1.9 -> 1.3), still close ---- */
+.q-more svg{width:22px;height:22px}
+
+/* ---- 9: wallet simplified — tinted header band clearly
+   distinct from white item cards; each number labelled
+   directly over its value, nothing unexplained ---- */
+.wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--mint) 22%,var(--panel)),
+    color-mix(in srgb,var(--mint) 12%,var(--panel)));
+  border:1px solid color-mix(in srgb,var(--mint) 38%,var(--line));
+  border-radius:var(--card-r);box-shadow:var(--shadow);
+  min-height:56px;padding:9px 14px;margin-bottom:10px;
+}
+html[data-theme="dark"] .wallet-table-head{
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--mint) 26%,var(--panel)),
+    color-mix(in srgb,var(--mint) 14%,var(--panel)));
+}
+.wallet-table-head .wth-ico{
+  background:var(--mint);color:#fff;
+}
+html[data-theme="dakna"] .wallet-table-head .wth-ico{color:#04241a}
+.wallet-table-head .wth-title{color:var(--mint2)}
+html[data-theme="dakna"] .wallet-table-head .wth-title{color:#6ee7b7}
+html[data-theme="dark"] .wallet-table-head .wth-title{color:var(--mint2)}
+.wallet-table-head .wth-col-box small{
+  color:var(--text-sub);font-weight:700;
+}
+#accountsList .listitem,#cardsList .listitem{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--card-r);box-shadow:var(--shadow);
+  padding:12px 14px;margin-bottom:10px;
+}
+html[data-theme="dakna"] #accountsList .listitem,
+html[data-theme="dakna"] #cardsList .listitem{
+  background:var(--panel);border:1px solid var(--line);
+}
+.mh-wallet-main small{font-size:var(--fs-micro)}
+.mh-wallet-balbox{align-items:flex-end;text-align:end}
+.mh-wallet-balbox small{font-weight:700;color:var(--muted)}
+.mh-wallet-foot{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+}
+.mh-wallet-foot>div{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  background:var(--surface);border-radius:12px;padding:7px 11px;
+  min-width:0;
+}
+html[data-theme="dakna"] .mh-wallet-foot>div{background:rgba(255,255,255,.05)}
+.mh-wallet-foot small{
+  display:block;font-size:var(--fs-micro);font-weight:700;
+  color:var(--muted);white-space:nowrap;
+}
+.mh-wallet-foot b{
+  font-size:var(--fs-amount);font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.mh-card-usage{margin-top:10px}
+
+/* ---- 10: settings options — one aligned control column:
+   dropdowns, buttons and toggles same width, same edge ---- */
+#settingsSubModal .c-row{
+  grid-template-columns:minmax(0,1fr) 178px;gap:10px;
+}
+#settingsSubModal .c-row .custom-sel-trigger,
+#settingsSubModal .c-row select,
+#settingsSubModal .c-row .aligned-ctrl-btn,
+#settingsSubModal .c-row input[type="text"],
+#settingsSubModal .c-row input[type="number"]{
+  width:178px;max-width:178px;justify-self:end;
+}
+#settingsSubModal .c-row .xw-switch{justify-self:end}
+#settingsSubModal .c-row-btns{
+  width:178px;justify-self:end;justify-content:flex-end;
+}
+#settingsSubModal .c-row-btns>*{flex:1 1 0;min-width:0}
+@media (max-width:360px){
+  #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 158px}
+  #settingsSubModal .c-row .custom-sel-trigger,
+  #settingsSubModal .c-row select,
+  #settingsSubModal .c-row .aligned-ctrl-btn,
+  #settingsSubModal .c-row input[type="text"],
+  #settingsSubModal .c-row input[type="number"],
+  #settingsSubModal .c-row-btns{width:158px;max-width:158px}
+}
+/* 1.7.0 review fix: wallet header band green-tinted in the
+   green themes (matches the summary strip), whatever accent */
+html[data-theme="sadeem"] .wallet-table-head,
+html[data-theme="calm"] .wallet-table-head{
+  background:linear-gradient(150deg,#e2f2e9,#d2eadd);
+  border-color:#a8d0ba;
+}
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,
+html[data-theme="calm"] .wallet-table-head .wth-ico{background:#0b7a52;color:#fff}
+html[data-theme="sadeem"] .wallet-table-head .wth-title,
+html[data-theme="calm"] .wallet-table-head .wth-title{color:#0b5c47}
+/* 1.7.0 review fix: selected strip box darkens (specificity) */
+.mm-stats .mm-stat-box.stat-selected{
+  background:rgba(0,0,0,.30);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
+}

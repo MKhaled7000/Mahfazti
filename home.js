@@ -189,7 +189,7 @@ function renderHomeScreen(){
     <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
-    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/></svg></span>${mhT('المزيد','More')}</button>
+    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>
 
   <section class="mh-block">
@@ -280,7 +280,7 @@ function mhQuickRow(){
     <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
-    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/></svg></span>${mhT('المزيد','More')}</button>
+    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>`;
 }
 function mhAccCardsHtml(){
