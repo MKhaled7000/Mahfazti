@@ -218,14 +218,11 @@ function syncQmSaveVisibility(){
   const btn = document.getElementById('qmBtnSavePrimary');
   if(!btn) return;
   const amt = Number(val('qmAmount') || 0);
-  btn.style.display = amt > 0 ? '' : 'none';
-  /* V15.3.136: لو مفيش أي زرار ظاهر، شريط الأزرار نفسه يتشال عشان مسافة الوصف تفضل زي باقي الصفوف */
+  /* 1.4.0: زر الحفظ ظاهر دايمًا (باهت لحد ما يتكتب مبلغ) عشان الشاشة ما تبقاش فيها فراغ */
+  btn.style.display = '';
+  btn.classList.toggle('qm-save-idle', !(amt > 0));
   const bar = document.getElementById('qmBottomActionsBar');
-  if(bar){
-    bar.style.display = '';
-    const anyVisible = [...bar.querySelectorAll('button')].some(b=>getComputedStyle(b).display !== 'none');
-    if(!anyVisible) bar.style.display = 'none';
-  }
+  if(bar) bar.style.display = '';
 }
 
 function updateQmCalcDisplay(commitResult){
@@ -577,22 +574,7 @@ function closeQuickModal(){
 
 /* V15.3.132: تثبيت ارتفاع صفوف شاشة الإدخال — أي صف ميتقلصش لما الكيبورد يفتح مهما كانت الشاشة صغيرة */
 function pinQmRowHeights(){
-  const qm = document.getElementById('quickModal');
-  if(qm && qm.classList.contains('qm-kb-open')) return; /* لو الكيبورد مفتوح من الأول منثبتش ارتفاع مصغّر */
-  const rows = [...document.querySelectorAll('#quickModal .qm-form-scroll .c-row, #quickModal .qm-scroll-area > .c-row')]
-    .filter(r=>!r.classList.contains('qm-desc-expand-row')); /* صف الوصف بيكبر مع الكتابة */
-  /* V15.3.136: كل الصفوف بتاخد أكبر ارتفاع فيهم — مفيش صف أقصر من التاني */
-  let maxH = 0;
-  rows.forEach(r=>{ const h = Math.round(r.getBoundingClientRect().height); if(h > maxH) maxH = h; });
-  if(maxH <= 0) return;
-  rows.forEach(r=>{
-    const px = maxH + 'px';
-    r.style.setProperty('height', px, 'important');
-    r.style.setProperty('min-height', px, 'important');
-    r.style.setProperty('max-height', px, 'important');
-    r.style.setProperty('flex', '0 0 ' + px, 'important');
-    r.dataset.qmPinned = '1';
-  });
+  /* 1.4.0: ارتفاعات صفوف الإضافة ثابتة في CSS (46px) — مفيش قياس JS يزوّد صف «إلى حساب» */
 }
 
 /* V15.3.128: شاشة التعديل — Save أحمر على اليمين وأيقونتين رماديين صغيرين (نسخ وحذف) على الشمال */
@@ -626,7 +608,7 @@ function setQuickTxType(t){
 
   const isTrn = (t === 'transfer');
   document.getElementById('qmAccRow')?.classList.toggle('is-transfer-from', isTrn);
-  document.getElementById('qmToAccRow').style.display = isTrn ? 'flex' : 'none';
+  document.getElementById('qmToAccRow').style.display = isTrn ? 'grid' : 'none';
   document.getElementById('qmSwapAccRow').style.display = isTrn ? 'flex' : 'none';
   document.getElementById('qmCatRow').style.display = isTrn ? 'none' : 'grid';
   const _mzForm = document.documentElement.dataset.theme === 'mizan';
@@ -763,9 +745,9 @@ ${o.ind}onpointercancel="cancelQuickAccLongPress()"
 ${o.ind}oncontextmenu="event.preventDefault()"
 ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${o.span ? `<span>${esc(a.name)}</span>` : esc(a.name)}</button>`;
 }
-const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      '};
+const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      ', span:true};
 const QM_ACC_LIST = {field:'accountId', cls:'mm-cat-item', on:'active', fn:'selectQuickAcc', cardArg:true, ind:'        ', span:true};
-const QM_ACC_TO = {field:'toAccountId', cls:'qg-item', on:'selected', fn:'selectQuickToAcc', ind:'      ', lead:'\n    '};
+const QM_ACC_TO = {field:'toAccountId', cls:'qg-item', on:'selected', fn:'selectQuickToAcc', ind:'      ', lead:'\n    ', span:true};
 
 /* V15.3.244: باني واحد لكل قوائم الاختيار — شبكة الحسابات، قائمة الحسابات، «إلى»، والأقسام */
 function qmPickerBuild(o){

@@ -630,11 +630,13 @@ function renderFullStatementModalContent(){
   stmtExp = round2(stmtExp);
   const stmtNet = round2(stmtInc - stmtExp);
 
-  document.getElementById('stmtIncomeHero').textContent = maskable(fmtSum(stmtInc));
-  document.getElementById('stmtExpenseHero').textContent = maskable(fmtSum(stmtExp));
+  const stmtIncEl = document.getElementById('stmtIncomeHero');
+  stmtIncEl.textContent = maskable(fmtSum(stmtInc)); stmtIncEl.className = amtCls(stmtInc,'blue');
+  const stmtExpEl = document.getElementById('stmtExpenseHero');
+  stmtExpEl.textContent = maskable(fmtSum(stmtExp)); stmtExpEl.className = amtCls(stmtExp,'red');
   const netEl = document.getElementById('stmtNetHero');
   netEl.textContent = maskable(fmtSum(stmtNet));
-  netEl.className = stmtNet >= 0 ? 'blue' : 'red';
+  netEl.className = signCls(stmtNet);
 
   const stmtTitleEl = document.getElementById('stmtHeaderTitle');
   if(stmtTitleEl) stmtTitleEl.textContent = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');

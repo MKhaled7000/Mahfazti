@@ -141,8 +141,17 @@ let homePeriodMode = 'monthly';
 let activeCatDrillState = null; // { catName, txType, subFilter }
 let activeStatementState = null; // { kind: 'account'|'card', id, year, month, allMonths }
 
-const fmt=n=>(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtInt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+/* A small negative that rounds to zero must never print as "-0"/"-0.00"
+   (Math.round(-0.3) is -0 and (-0).toLocaleString() is "-0"), and its
+   colour must be neutral: colour follows the DISPLAYED value, not the
+   raw one. dispVal = the value exactly as fmtNum will show it. */
+const _dispRound=(n,dec)=>{const v=dec?Math.round((Number(n)||0)*100)/100:Math.round(Number(n)||0);return v===0?0:v;};
+const fmt=n=>_dispRound(n,true).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtInt=n=>_dispRound(n,false).toLocaleString('en-US');
+const dispVal=(n,dec)=>_dispRound(n,dec===undefined?!!state.prefs?.homeDecimals:dec);
+const signClsAs=(n,pos,neg)=>{const v=dispVal(n);return v<0?neg:v>0?pos:'';};
+const signCls=n=>signClsAs(n,'blue','red');
+const amtCls=(n,cls,dec)=>dispVal(n,dec)===0?'':cls;
 const fmtNum=n=>(state.prefs?.homeDecimals ? fmt(n) : fmtInt(n));
 const egp=n=>fmt(n)+' EGP';
 const egpSmart=n=>fmtNum(n)+' EGP';
@@ -153,7 +162,7 @@ const selected=()=>String(activeYear)+'-'+String(activeMonth).padStart(2,'0');
 const num=id=>Number(document.getElementById(id)?.value)||0;
 const val=id=>document.getElementById(id)?.value||'';
 const setv=(id,v)=>{let e=document.getElementById(id);if(e)e.value=v??''};
-const round2=x=>Math.round((Number(x)||0)*100)/100;
+const round2=x=>_dispRound(x,true);
 const ceilTo=(x,step)=>Math.ceil(x/step)*step;
 
 let _toastTimer = null;

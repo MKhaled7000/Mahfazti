@@ -101,10 +101,10 @@ function closePlanModal(){
 }
 
 /* Mizan: totals without decimals so 8 columns fit the screen */
-function planFmtTot(v){return document.documentElement.dataset.theme==='mizan'?(Number(v)||0).toLocaleString('en-US',{maximumFractionDigits:2}):fmtNum(v);}
+function planFmtTot(v){return document.documentElement.dataset.theme==='mizan'?_dispRound(v,true).toLocaleString('en-US',{maximumFractionDigits:2}):fmtNum(v);}
 
 /* Mizan: same thousands separator in typed cells and computed columns */
-function planFmtIn(v){v=Number(v)||0;if(!v)return '';return document.documentElement.dataset.theme==='mizan'?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(v);}
+function planFmtIn(v){v=Number(v)||0;if(!v)return '';if(document.documentElement.dataset.theme==='mizan'){const r=_dispRound(v,true);return r===0?'':r.toLocaleString('en-US',{maximumFractionDigits:2});}return String(v);}
 
 function renderPlanModal(){
   const wrap=document.getElementById('planTableWrap');if(!wrap)return;
@@ -141,7 +141,7 @@ function renderPlanModal(){
       +`<td class="plan-t inc" data-ti="${r.id}">${maskable(planFmtTot(t.inc))}</td>`
       +exp.map(c=>cell(r,c)).join('')
       +`<td class="plan-t exp" data-te="${r.id}">${maskable(planFmtTot(t.exp))}</td>`
-      +`<td class="plan-t diff ${t.diff>=0?'pos':'neg'}" data-td="${r.id}">${maskable(planFmtTot(t.diff))}</td></tr>`;
+      +`<td class="plan-t diff ${signClsAs(t.diff,'pos','neg')}" data-td="${r.id}">${maskable(planFmtTot(t.diff))}</td></tr>`;
   }
   html+='</tbody></table></div><button type="button" class="plan-addrow" onclick="planAddRow()">+ صف</button>';
   wrap.innerHTML=html;
@@ -166,7 +166,7 @@ function planRefreshTotals(row){
   const ti=q('ti'),te=q('te'),td=q('td');
   if(ti)ti.textContent=maskable(planFmtTot(t.inc));
   if(te)te.textContent=maskable(planFmtTot(t.exp));
-  if(td){td.textContent=maskable(planFmtTot(t.diff));td.classList.toggle('pos',t.diff>=0);td.classList.toggle('neg',t.diff<0);}
+  if(td){td.textContent=maskable(planFmtTot(t.diff));const dc=signClsAs(t.diff,'pos','neg');td.classList.toggle('pos',dc==='pos');td.classList.toggle('neg',dc==='neg');}
 }
 let _planSaveT=null;
 function planSaveSoon(){clearTimeout(_planSaveT);_planSaveT=setTimeout(()=>{persist();},600);}

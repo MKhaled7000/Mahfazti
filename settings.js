@@ -76,27 +76,28 @@ const IDENTITIES = {
   sadeem: {accent:'darkblue', legacy:'navy',  mode:'light'},
   calm:   {accent:'green',    legacy:'cream', mode:'light'},
   dark:   {accent:'blue',     legacy:'slate', mode:'dark'},
-  dakna:  {accent:'teal',     legacy:'black', mode:'dark'},
-  waraqa: {accent:'gold',     legacy:'paper', mode:'light'}
+  dakna:  {accent:'teal',     legacy:'black', mode:'dark'}
 };
-const IDENTITY_KEYS = ['sadeem','calm','dark','dakna','waraqa'];
-/* داكنة/ورقية have their own fixed palette from their mockups: the accent
+const IDENTITY_KEYS = ['sadeem','calm','dark','dakna'];
+/* داكنة has its own fixed palette from its mockup: the accent
    picker must not repaint them, so inline accent vars are cleared there. */
-const FIXED_PALETTE_IDENTITIES = ['dakna','waraqa'];
+const FIXED_PALETTE_IDENTITIES = ['dakna'];
 function xwClearAccentVars(){
   const r=document.documentElement.style;
   for(const v of ['--mint','--mint2','--hero1','--hero2','--hero3']) r.removeProperty(v);
 }
-/* font scale: 14 (default, smaller than 1.3.0) / 16 / 18 — one root
-   variable drives the whole type-token system in styles.css. */
-const FONT_SCALES = ['14','16','18'];
+/* font scale: 11 / 12 (default, smaller than 1.3.0) / 14 / 16 / 18 — one
+   root variable drives the whole type-token system in styles.css.
+   Chosen from a dropdown list (general + appearance), never inline. */
+const FONT_SCALES = ['11','12','14','16','18'];
 let _pendingFontScale = null;
-function xwNormalizeFontScale(v){ return FONT_SCALES.includes(String(v)) ? String(v) : '14'; }
+function xwNormalizeFontScale(v){ return FONT_SCALES.includes(String(v)) ? String(v) : '12'; }
 function applyFontScale(v){
   const scale = xwNormalizeFontScale(v);
   document.documentElement.style.setProperty('--fs-base', scale + 'px');
   document.documentElement.setAttribute('data-font-scale', scale);
-  document.querySelectorAll('.fs-opt').forEach(b=>b.classList.toggle('active', b.dataset.fs===scale));
+  document.querySelectorAll('.fs-select').forEach(sel=>{ sel.value = scale; });
+  if(typeof syncCustomSelectTriggers === 'function') syncCustomSelectTriggers();
   return scale;
 }
 function previewFontScale(v){
@@ -118,7 +119,7 @@ const ACCENTS = {
   violet:{mint:'#6d4aff',mint2:'#5e3de2',h1:'#5e3de2',h2:'#4a2fc4',h3:'#3b239e'},
   darkblue:{mint:'#24466e',mint2:'#1a3454',h1:'#24466e',h2:'#1a3454',h3:'#12263e'}
 };
-const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dakna',dark:'dark',paper:'waraqa',waraqa:'waraqa'};
+const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dakna',dark:'dark',paper:'calm',waraqa:'calm'} /* ورقية removed in 1.4.0: saved paper/waraqa falls back to كريمي */;
 let _pendingIdentity = null, _pendingMode = null, _pendingAccentAuto = true;
 function xwIdentityOf(){
   const t = document.documentElement.getAttribute('data-theme');
@@ -201,7 +202,7 @@ function selectIdentity(identity){
   if(FIXED_PALETTE_IDENTITIES.includes(identity)) xwClearAccentVars();
   else if(_pendingAccentAuto !== false) xwSetAccent(IDENTITIES[identity].accent);
 }
-const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة', waraqa:'ورقية'};
+const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة'};
 /* header theme button — one tap cycles فاتح → كريمي → دارك → ميزان,
    persists immediately (same prefs the picker saves) and toasts the new name. */
 function cycleTheme(){
@@ -294,7 +295,7 @@ function applyPreferences(){
     document.documentElement.setAttribute('data-separators-'+axis,value);
     setv(axis==='horizontal'?'prefHorizontalSeparators':'prefVerticalSeparators',value);
   }
-  applyFontScale(p.fontScale); /* 14 default / 16 / 18, app-wide */
+  applyFontScale(p.fontScale); /* 12 default / 11 / 14 / 16 / 18, app-wide */
   const fKey = FONT_STACKS[p.fontFamily] ? p.fontFamily : 'system'; /* saved Cairo (removed) falls back to device font */
   document.documentElement.style.setProperty('--app-font', FONT_STACKS[fKey] || FONT_STACKS.system);
   setv('prefFontFamily', fKey);
@@ -936,7 +937,7 @@ const XW_AR_TO_EN = {
 'أسود':'Black',
 'شكل العناصر والخلفية':'Items & Background Style',
 'فتح ›':'Open ›',
-'حجم الخط':'Font Size','ورقية':'Paper','داكنة':'Dark Glass',
+'حجم الخط':'Font Size','داكنة':'Dark Glass',
 'الأرقام العشرية':'Decimal Places',
 'إخفاء الأرقام بالبصمة':'Biometric Privacy Mask',
 'لا توجد حسابات مسجلة.':'No accounts added.',

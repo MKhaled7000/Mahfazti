@@ -191,22 +191,23 @@ function renderAccountsAndCards(){
   const wsAcc = document.getElementById('walletSumAccounts');
   const wsCard = document.getElementById('walletSumCards');
   const wsNet = document.getElementById('walletSumNet');
-  if(wsAcc) wsAcc.textContent = maskable(fmtNum(assetsSum));
-  if(wsCard) wsCard.textContent = maskable(fmtNum(liabilitiesTotal));
-  if(wsNet){ wsNet.textContent = maskable(fmtNum(netTotal)); wsNet.className = netTotal >= 0 ? 'blue' : 'red'; }
+  if(wsAcc){ wsAcc.textContent = maskable(fmtNum(assetsSum)); wsAcc.className = amtCls(assetsSum,'blue'); }
+  if(wsCard){ wsCard.textContent = maskable(fmtNum(liabilitiesTotal)); wsCard.className = amtCls(liabilitiesTotal,'red'); }
+  if(wsNet){ wsNet.textContent = maskable(fmtNum(netTotal)); wsNet.className = signCls(netTotal); }
 
   const accountsTotalEl = document.getElementById('accountsTotal');
   if(accountsTotalEl){
     accountsTotalEl.textContent = maskable(fmtSum(accountsNet));
-    accountsTotalEl.className = 'wth-right-total ' + (accountsNet >= 0 ? 'blue' : 'red');
+    accountsTotalEl.className = 'wth-right-total ' + signCls(accountsNet);
   }
   const cardAvailEl = document.getElementById('cardAvailTotal');
   if(cardAvailEl) cardAvailEl.textContent = maskable(fmtNum(cardsAvailSum));
   const dueMode0 = walletDueMode();
   const cardTotalEl = document.getElementById('cardDebtTotal');
   if(cardTotalEl){
-    cardTotalEl.textContent = maskable(fmtNum(dueMode0==='next'?cardsNextSum:cardsDebtSum));
-    cardTotalEl.className = dueMode0==='next' ? 'red' : 'wth-total-gray';
+    const cardDueVal = dueMode0==='next'?cardsNextSum:cardsDebtSum;
+    cardTotalEl.textContent = maskable(fmtNum(cardDueVal));
+    cardTotalEl.className = dueMode0==='next' ? (amtCls(cardDueVal,'red')||'wth-total-gray') : 'wth-total-gray';
   }
   const dueLbl = document.getElementById('cardDueModeLabel');
   if(dueLbl) dueLbl.textContent = dueMode0==='next' ? 'القادم' : 'الإجمالي';
@@ -223,25 +224,25 @@ function renderAccountsAndCards(){
   const cardSpentSum = round2(sumCards.reduce((s,c)=>s+xwCardMonthSpent(c,xwYM),0));
   const cardLeftSum  = round2(sumCards.reduce((s,c)=>s+((c.limitUnknown||!(Number(c.limit)>0))?0:Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))),0));
   const xwTrHead = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
-  const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('مصروفات الشهر')}</small><b class="wth-right-total red" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${vL<0?'red':'blue'}" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
+  const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('مصروفات الشهر')}</small><b class="wth-right-total ${amtCls(vS,'red')}" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${signCls(vL)}" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
   const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,'رصيد نهاية الشهر');
   const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   const renderAccountRow = a => {
     const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
-    const balCls = b < 0 ? 'red' : (b > 0 ? 'blue' : '');
+    const balCls = signCls(b);
     return `<div class="listitem wallet-order-row mh-wallet-card ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
       <div class="mh-wallet-top">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)}</small></div>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${xwTrHead('حساب')} · ${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)}</small></div>
         <span class="mh-wallet-balbox"><small>${xwTrHead('الرصيد الحالي')}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
       </div>
       <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('دخل الشهر')}</small><b class="blue" dir="ltr">${maskable(fmtNum(xwAccountMonthIncome(a,xwYM)))}</b></div>
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="red" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
+        <div><small>${xwTrHead('دخل الشهر')}</small><b class="${amtCls(xwAccountMonthIncome(a,xwYM),'blue')}" dir="ltr">${maskable(fmtNum(xwAccountMonthIncome(a,xwYM)))}</b></div>
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
       </div>
     </div>`;
   };
@@ -265,14 +266,15 @@ function renderAccountsAndCards(){
       <div class="mh-wallet-top">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">💳</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${esc(c.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(c.currency)}</small></div>
-        <span class="mh-wallet-balbox"><small>${xwTrHead('المستحق')}</small><b class="mh-wallet-bal ${d>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${xwTrHead('بطاقة ائتمان')} · ${esc(c.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(c.currency)}</small></div>
+        <span class="mh-wallet-balbox"><small>${xwTrHead('المستحق')}</small><b class="mh-wallet-bal ${dispVal(d)>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
       </div>
+      ${(d+av)>0?`<div class="mh-card-usage" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${Math.min(100,Math.round(d/(d+av)*100))}%"></i></div>`:''}
       <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="red" dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
-        <div><small>${xwTrHead('المتاح')}</small><b class="blue" dir="ltr">${maskable(fmtNum(av))}</b></div>
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwCardMonthSpent(c,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
+        <div><small>${xwTrHead('المتاح')}</small><b class="${amtCls(av,'blue')}" dir="ltr">${maskable(fmtNum(av))}</b></div>
       </div>
     </div>`;
   };
@@ -957,13 +959,13 @@ function renderPlanScreen(){
   } else {
     listEl.innerHTML = '<div class="commitment-list">'+filteredItems.map(it=>{
       const left=it.remaining;
-      const remainingClass=left>0?(['card_swipe','card_fee','card_inst'].includes(it.kind)?'red':'orange'):'mint';
+      const remainingClass=dispVal(left)>0?(['card_swipe','card_fee','card_inst'].includes(it.kind)?'red':'orange'):(dispVal(left)<0?'mint':'');
       const actCall=`openMonthlyDueActionsModal('${escJs(it.kind)}','${escJs(it.uid)}','${escJs(it.opId||'')}','${m}',${left},'${escJs(it.title)}')`;
       const amount=value=>`${maskable(fmtNum(value))} ${esc(it.currency||'EGP')}`;
       return `<details class="commitment-entry">
-        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${left>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
+        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${dispVal(left)>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
         <div class="commitment-expanded"><span class="commitment-description">${esc(it.categoryType)}</span>
-        <span class="commitment-amounts" dir="ltr"><span><small>المبلغ</small><b>${amount(it.amount)}</b></span><span class="mint"><small>المسدد</small><b>${amount(it.paid)}</b></span><span class="${remainingClass}"><small>المتبقي</small><b>${amount(left)}</b></span></span>
+        <span class="commitment-amounts" dir="ltr"><span><small>المبلغ</small><b>${amount(it.amount)}</b></span><span class="${amtCls(it.paid,'mint')}"><small>المسدد</small><b>${amount(it.paid)}</b></span><span class="${remainingClass}"><small>المتبقي</small><b>${amount(left)}</b></span></span>
         <button type="button" class="smallbtn commitment-open-actions" onclick="${actCall}">السداد والإجراءات</button></div>
       </details>`;
     }).join('')+'</div>';

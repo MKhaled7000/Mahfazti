@@ -188,11 +188,11 @@ function renderReportsScreen(){
   const sInc = document.getElementById('repStatsInc');
   const sExp = document.getElementById('repStatsExp');
   const sNet = document.getElementById('repStatsNet');
-  if(sInc) sInc.textContent = maskable(fmtSum(totIncPeriod));
-  if(sExp) sExp.textContent = maskable(fmtSum(totExpPeriod));
+  if(sInc){ sInc.textContent = maskable(fmtSum(totIncPeriod)); sInc.className = amtCls(totIncPeriod,'blue'); }
+  if(sExp){ sExp.textContent = maskable(fmtSum(totExpPeriod)); sExp.className = amtCls(totExpPeriod,'red'); }
   if(sNet){
     sNet.textContent = maskable(fmtSum(totNetPeriod));
-    sNet.className = totNetPeriod >= 0 ? 'blue' : 'red';
+    sNet.className = signCls(totNetPeriod);
   }
 
   const { periodLabel, list } = isInc ? incData : expData;
@@ -281,7 +281,7 @@ function renderReportsScreen(){
           <small>${count} ${xwPick('معاملة','transactions')}</small>
         </div>
         <span class="mh-pct-pill" dir="ltr">${pct}%</span>
-        <strong class="mh-cat-amt" dir="ltr">${maskable(egp(amt))}</strong>
+        <strong class="mh-cat-amt" dir="ltr">${maskable(fmt(amt))}</strong>
       </div>
     `;
   }).join('');
@@ -400,7 +400,7 @@ function renderCategoryDrillDownContent(){
       <tr class="${isSel?'selected-sub':''}" onclick="selectSubcategoryInDrillDown('${escJs(sub)}')">
         <td><b>${esc(sub)}</b></td>
         <td>${pct}%</td>
-        <td class="num ${isInc?'blue':'red'}"><b>${maskable(fmtNum(amt))}</b></td>
+        <td class="num ${amtCls(amt,isInc?'blue':'red')}"><b>${maskable(fmtNum(amt))}</b></td>
       </tr>
     `;
   }).join('');

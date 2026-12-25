@@ -402,11 +402,11 @@ function renderForecastMonthlyView(){
   const incEl = document.getElementById('fcMonthIncHero');
   const expEl = document.getElementById('fcMonthExpHero');
   const netEl = document.getElementById('fcMonthNetHero');
-  if(incEl) incEl.textContent = maskable(fmtNum(yrInc));
-  if(expEl) expEl.textContent = maskable(fmtNum(yrExp));
+  if(incEl){ incEl.textContent = maskable(fmtNum(yrInc)); incEl.className = amtCls(yrInc,'blue'); }
+  if(expEl){ expEl.textContent = maskable(fmtNum(yrExp)); expEl.className = amtCls(yrExp,'red'); }
   if(netEl){
     netEl.textContent = maskable(fmtNum(yrNet));
-    netEl.className = yrNet >= 0 ? 'blue' : 'red';
+    netEl.className = signCls(yrNet);
   }
   const headHtml = `
     <div class="mm-monthly-head">
@@ -421,9 +421,9 @@ function renderForecastMonthlyView(){
     feed.innerHTML = `<div class="day-group">` + headHtml + monthRows.map(r => `
       <div class="mm-month-row ${r.mn === activeMonth ? 'cur-month' : ''}" onclick="selectMonthFromForecastTab(${activeYear}, ${r.mn})">
         <div><b>${esc(r.mLabel)}</b></div>
-        <div class="num blue">${maskable(fmtNum(r.inc))}</div>
-        <div class="num red">${maskable(fmtNum(r.exp))}</div>
-        <div class="num ${r.net >= 0 ? 'blue' : 'red'}">${maskable(fmtNum(r.net))}</div>
+        <div class="num ${amtCls(r.inc,'blue')}">${maskable(fmtNum(r.inc))}</div>
+        <div class="num ${amtCls(r.exp,'red')}">${maskable(fmtNum(r.exp))}</div>
+        <div class="num ${signCls(r.net)}">${maskable(fmtNum(r.net))}</div>
       </div>
     `).join('') + `</div>`;
   }
@@ -572,7 +572,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       const accName = resolveAccountDisplayLabel(it, isEn);
       const _isMz = document.documentElement.dataset.theme === 'mizan';
       const isCardPayRow = String(it.source||'') === 'card-payment' || String(it.type||'') === 'credit_payment';
-      let amtClass = it.type==='income' ? 'blue' : ((it.type==='transfer' || isCardPayRow) ? 'mint' : 'red'); /* card payment is a transfer, not an expense. card purchases use the unified expense red everywhere. */
+      let amtClass = amtCls(Math.abs(Number(it.amount)||0), it.type==='income' ? 'blue' : ((it.type==='transfer' || isCardPayRow) ? 'mint' : 'red'), true); /* card payment is a transfer, not an expense. card purchases use the unified expense red everywhere. */
       if(_isMz && (it.type==='transfer' || isCardPayRow)) amtClass += ' xw-amt-plain';
       let amtPrefix = it.type==='income' ? '+' : ((it.type==='transfer' || isCardPayRow) ? '⇄ ' : '−'); /* /209: minus on expenses in every theme; card payment shows as transfer */
 
@@ -620,7 +620,8 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
 
       // 2.2 Direct tap on row opens openEditAnyItem directly!
       let catLabel = it.category || (isEn ? 'Other' : 'أخرى');
-      let accHtml = `${memoLine ? esc(memoLine) + ' · ' : ''}${esc(accName)}`;
+      const _accIsCard = isCardPurchaseTx(it) || (state.cards||[]).some(c=>String(c.name||'')===String(accName||''));
+      let accHtml = `<span class="tx-acc-chip" title="${isEn?'Account':'الحساب'}">${_accIsCard?'💳':'🏦'} ${esc(accName)}</span>`;
       if(isCardPayRow){
         catLabel = isEn ? 'Transfer' : 'تحويل';
         const _op = (state.cardOps||[]).find(o=>String(o.id)===String(it.linkedCardOpId));
@@ -628,7 +629,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         const _tm = String(it.title||'').match(/سداد(?:\s+قسط)?\s+بطاقة\s*\(([^)]+)\)/);
         const _lbl = String(it.accountLabel||'').trim();
         const _toName = (_card && _card.name) || (_tm && _tm[1].trim()) || ((_lbl && _lbl.toLowerCase()!==String(accName).toLowerCase()) ? _lbl : '') || String(it.title||'').trim() || (isEn?'Card':'بطاقة');
-        accHtml = `<span class="tx-acc-line" dir="ltr">${esc(accName)} → ${esc(_toName)}</span>`;
+        accHtml = `<span class="tx-acc-chip" dir="ltr">${esc(accName)} → ${esc(_toName)}</span>`;
       }
       catLabel = xwAppCatLabel(catLabel);
       const txIco = it.type==='income' ? '↓' : ((it.type==='transfer' || isCardPayRow) ? '⇄' : '↑');
@@ -639,7 +640,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
             <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
             <div class="tx-main" data-xw-raw>
               <b>${esc(catLabel)}${instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}</b>
-              <small>${it.subCategory ? esc(it.subCategory) + ' · ' : ''}${accHtml}</small>
+              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}${accHtml}</small>
             </div>
             <div class="tx-amt-col mh-amt-pill ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>
           </div>
@@ -652,8 +653,8 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         <div class="day-head">
           <span class="mh-date-chip" dir="ltr">${formattedDayHeader}</span>
           <div class="day-totals">
-            <span class="mh-day-pill inc blue day-inc ${dayInc>0?'':'is-zero'}">${maskable(fmt(dayInc))}</span>
-            <span class="mh-day-pill exp red">${maskable(fmt(dayExp))}</span>
+            <span class="mh-day-pill inc ${amtCls(dayInc,'blue',true)} day-inc ${dispVal(dayInc,true)===0?'is-zero':''}">${maskable(fmt(dayInc))}</span>
+            <span class="mh-day-pill exp ${amtCls(dayExp,'red',true)} ${dispVal(dayExp,true)===0?'is-zero':''}">${maskable(fmt(dayExp))}</span>
           </div>
         </div>
         ${rowsHtml}
@@ -706,11 +707,13 @@ function renderTransactionsScreen(){
       monthRows.push({ mn, ym, mLabel, inc: mt.inc, exp: mt.exp, net: mt.net });
     }
     const yrNet = round2(yrInc - yrExp);
-    document.getElementById('incomeHero').textContent = maskable(fmtSum(yrInc));
-    document.getElementById('expenseHero').textContent = maskable(fmtSum(yrExp));
+    const yrIncEl = document.getElementById('incomeHero');
+    yrIncEl.textContent = maskable(fmtSum(yrInc)); yrIncEl.className = amtCls(yrInc,'blue');
+    const yrExpEl = document.getElementById('expenseHero');
+    yrExpEl.textContent = maskable(fmtSum(yrExp)); yrExpEl.className = amtCls(yrExp,'red');
     const remEl = document.getElementById('remaining');
     remEl.textContent = maskable(fmtSum(yrNet));
-    remEl.className = yrNet >= 0 ? 'blue' : 'red';
+    remEl.className = signCls(yrNet);
 
     const headHtml = `
       <div class="mm-monthly-head">
@@ -724,9 +727,9 @@ function renderTransactionsScreen(){
     feed.innerHTML = `<div class="day-group">` + headHtml + monthRows.map(r => `
       <div class="mm-month-row ${r.mn === activeMonth ? 'cur-month' : ''}" onclick="selectMonthFromMonthlyTab(${activeYear}, ${r.mn})">
         <div><b>${esc(r.mLabel)}</b></div>
-        <div class="num blue">${maskable(fmtNum(r.inc))}</div>
-        <div class="num red">${maskable(fmtNum(r.exp))}</div>
-        <div class="num ${r.net >= 0 ? 'blue' : 'red'}">${maskable(fmtNum(r.net))}</div>
+        <div class="num ${amtCls(r.inc,'blue')}">${maskable(fmtNum(r.inc))}</div>
+        <div class="num ${amtCls(r.exp,'red')}">${maskable(fmtNum(r.exp))}</div>
+        <div class="num ${signCls(r.net)}">${maskable(fmtNum(r.net))}</div>
       </div>
     `).join('') + `</div>`;
     return;
@@ -822,17 +825,21 @@ function renderTransactionsScreen(){
     const fInc = round2(combined.filter(x=>x.type==='income').reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fExp = round2(combined.filter(x=>isActualExpenseTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fNet = round2(fInc - fExp);
-    document.getElementById('incomeHero').textContent = maskable(fmtSum(fInc));
-    document.getElementById('expenseHero').textContent = maskable(fmtSum(fExp));
+    const fIncEl = document.getElementById('incomeHero');
+    fIncEl.textContent = maskable(fmtSum(fInc)); fIncEl.className = amtCls(fInc,'blue');
+    const fExpEl = document.getElementById('expenseHero');
+    fExpEl.textContent = maskable(fmtSum(fExp)); fExpEl.className = amtCls(fExp,'red');
     const remEl = document.getElementById('remaining');
     remEl.textContent = maskable(fmtSum(fNet));
-    remEl.className = fNet >= 0 ? 'blue' : 'red';
+    remEl.className = signCls(fNet);
   } else {
-    document.getElementById('incomeHero').textContent = maskable(fmtSum(t.inc));
-    document.getElementById('expenseHero').textContent = maskable(fmtSum(t.exp));
+    const tIncEl = document.getElementById('incomeHero');
+    tIncEl.textContent = maskable(fmtSum(t.inc)); tIncEl.className = amtCls(t.inc,'blue');
+    const tExpEl = document.getElementById('expenseHero');
+    tExpEl.textContent = maskable(fmtSum(t.exp)); tExpEl.className = amtCls(t.exp,'red');
     const remEl = document.getElementById('remaining');
     remEl.textContent = maskable(fmtSum(t.net));
-    remEl.className = t.net >= 0 ? 'blue' : 'red';
+    remEl.className = signCls(t.net);
   }
 
   const emptyMsg = isEn ? 'No transactions in this period.<br>Tap <b>＋</b> to add one.' : `لا توجد معاملات مطابقة في ${formatYMArabic(m)}.`;

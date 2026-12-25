@@ -2059,8 +2059,8 @@ html[data-group-frames="off"] :is(.mh-cat-card,.mh-wallet-card,.more-menu-rows,.
 /* ============================================================
    محفظتي 1.3.0 — smaller type + font scale, one alignment grid,
    strong summary strip, arrow colours, compact cards, fixed
-   statement, داكنة = glass/timeline mockup, ورقية = paper
-   calendar theme. Each theme is a different design, not a recolour.
+   statement, داكنة = glass/timeline mockup.
+   Each theme is a different design, not a recolour.
    ============================================================ */
 
 /* ---- 1+7: font scale. One root variable drives every token.
@@ -2246,8 +2246,6 @@ html[lang="en"] .xw-switch input:checked + .xw-slider::after{transform:translate
 /* ---- theme picker: 5 themes clearly ---- */
 .xw-th-cards{flex-wrap:wrap}
 .xw-th-card{flex:1 1 30%;min-width:92px;padding:10px 6px;gap:6px}
-.xw-th-card[data-xwth="waraqa"] .xw-th-mock{background:#f7f1e3;border:1px dashed #c9b48a}
-.xw-th-card[data-xwth="waraqa"] .xw-th-mock u{background:#d8c49a}
 
 /* ================= per-theme design differences ================= */
 /* فاتح (sadeem): banking — full-bleed emerald hero, floating pill nav (base) */
@@ -2464,144 +2462,9 @@ html[data-theme="dakna"] .mh-stmt-hero,html[data-theme="dakna"] .mh-profile{
   border:1px solid rgba(110,231,183,.32);
 }
 
-/* ================= ورقية: paper notebook ================= */
-html[data-theme="waraqa"]{
-  --bg:#f7f1e3; --panel:#fffaf0; --panel2:#f6eeda;
-  --surface:#f0e5cd; --surface2:#e4d5b2;
-  --line:#ddd0b4; --line2:#c3ab7d;
-  --text:#3d2f23; --text-sub:#5c4a36; --muted:#7d6c55;
-  --mint:#6b7c3f; --mint2:#55662f;
-  --hero1:#c1502e; --hero2:#a03e20; --hero3:#84331a;
-  --gold:#b98a2f; --trn:#55662f;
-  --xw-blue:#5c7038; --xw-red:#b23a1e; --xw-net:#3d2f23;
-  --blue:#4a6b8a; --red:#b23a1e; --orange:#c1502e; --purple:#7a5a8a;
-  --nav-bg:#fffaf0; --nav-idle:#7d6c55; --nav-active:#b23a1e;
-  --card-r:12px; --r:10px;
-  --shadow:0 1px 0 rgba(93,70,40,.08);
-}
-html[data-theme="waraqa"] body{
-  background:
-    repeating-linear-gradient(0deg,transparent 0 27px,rgba(160,130,80,.10) 27px 28px),
-    radial-gradient(ellipse at 50% -10%,rgba(193,80,46,.07),transparent 55%),
-    var(--bg);
-  background-attachment:fixed;
-}
-html[data-theme="waraqa"] :is(h2,h3,.mh-page-title,.utb-tab-btn,.mh-hero-bal b,.mh-block-head h2,.sheet h2,.sheet h3){
-  font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;
-}
-html[data-theme="waraqa"] #home{margin:0}
-.mh-paper-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 2px;
-}
-.mh-paper-date{color:var(--muted);font-size:var(--fs-caption);font-weight:700}
-.mh-paper-balance{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
-  margin:8px 16px 0;padding:14px 16px;
-  background:var(--panel);border:1.5px dashed var(--line2);border-radius:12px;
-}
-.mh-paper-bal-main small{color:var(--muted);font-weight:700}
-.mh-paper-balance .mh-hero-bal b{color:var(--text)}
-.mh-paper-balance .mh-hero-bal span{color:#b23a1e}
-.mh-paper-bal-side{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-caption);font-weight:700}
-.mh-paper-bal-side span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
-.dot.inc{background:#6b7c3f}.dot.exp{background:#c1502e}
-.mh-paper-cal-nav{display:inline-flex;gap:6px}
-.mh-paper-cal-nav button{
-  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid var(--line2);color:var(--text-sub);font-size:var(--fs-section);
-}
-.mh-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.mh-cal-wd span{
-  text-align:center;font-size:var(--fs-micro);color:var(--muted);font-weight:700;
-  padding:4px 0;border-bottom:1px solid var(--line);
-}
-.mh-cal-wd span:nth-child(5){color:#b23a1e}
-.mh-cal-cell{
-  min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  border-radius:50%;color:var(--text);font-size:var(--fs-body);
-}
-.mh-cal-cell b{font-weight:600;font-variant-numeric:tabular-nums}
-.mh-cal-cell.today{background:#c1502e;color:#fff;box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px #c1502e}
-.mh-cal-cell.today .dot{background:#fff}
-.mh-cal-dots{display:flex;gap:3px;min-height:6px}
-.mh-cal-dots .dot{width:6px;height:6px;flex-basis:6px}
-.mh-cal-legend{
-  display:flex;gap:16px;justify-content:flex-end;margin-top:8px;padding-top:8px;
-  border-top:1px dashed var(--line);font-size:var(--fs-micro);color:var(--muted);font-weight:700;
-}
-.mh-cal-legend span{display:inline-flex;align-items:center;gap:5px}
-.mh-paper-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 2px;border-bottom:1px dotted var(--line2);font-size:var(--fs-body);
-}
-.mh-paper-row span{display:inline-flex;align-items:center;gap:7px}
-.mh-paper-row.total{font-weight:800;border-bottom:1px solid var(--line2)}
-.mh-paper-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:10px}
-.mh-paper-bar i{display:block;height:100%;background:#6b7c3f;border-radius:999px}
-.mh-paper-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mh-paper-cat{
-  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
-  padding:12px 6px;border:1.5px dashed var(--line2);border-radius:10px;background:var(--panel2);
-  min-width:0;
-}
-.mh-paper-cat b{font-size:var(--fs-caption);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.mh-paper-cat small{color:var(--muted);font-size:var(--fs-micro);white-space:nowrap}
-.mh-paper-cat-ico{color:#a03e20;display:grid;place-items:center;height:24px}
-html[data-theme="waraqa"] .mh-block,html[data-theme="waraqa"] .panel,
-html[data-theme="waraqa"] .c-list,html[data-theme="waraqa"] .day-group,
-html[data-theme="waraqa"] .mh-cat-card,html[data-theme="waraqa"] .mh-wallet-card,
-html[data-theme="waraqa"] details.fold,html[data-theme="waraqa"] .more-menu-rows,
-html[data-theme="waraqa"] .qm-form-scroll,html[data-theme="waraqa"] .qm-bottom-dock{
-  border:1.5px dashed var(--line2);box-shadow:none;border-radius:12px;
-}
-html[data-theme="waraqa"] .mh-quick{
-  margin:14px 16px 0;background:transparent;border:0;box-shadow:none;padding:2px;
-}
-html[data-theme="waraqa"] .mh-q-ico{
-  border:1.5px dashed var(--line2);background:var(--panel);border-radius:12px;
-}
-html[data-theme="waraqa"] .q-inc{color:#55662f;background:rgba(107,124,63,.14)}
-html[data-theme="waraqa"] .q-exp{color:#b23a1e;background:rgba(193,80,46,.12)}
-html[data-theme="waraqa"] .q-trn{color:#55662f;background:rgba(107,124,63,.14)}
-html[data-theme="waraqa"] .mh-acc-card{
-  background:var(--panel);color:var(--text);
-  border:1.5px dashed var(--line2);border-radius:12px;box-shadow:none;
-}
-html[data-theme="waraqa"] .mh-acc-card:nth-child(even){background:var(--panel2)}
-html[data-theme="waraqa"] .mh-acc-sub{color:var(--muted);opacity:1}
-html[data-theme="waraqa"] nav.bottom{
-  left:0;right:0;bottom:0;border-radius:0;border-inline:0;border-bottom:0;
-  border-top:1.5px dashed var(--line2);box-shadow:none;
-  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
-}
-html[data-theme="waraqa"] .nav-add{
-  background:#c1502e;color:#fff;border:4px solid var(--bg);margin-top:-22px;
-  box-shadow:0 6px 16px rgba(160,62,32,.35);
-}
-html[data-theme="waraqa"] .mm-stats-card{
-  background:var(--panel);border:1.5px dashed var(--line2);box-shadow:none;color:var(--text);
-}
-html[data-theme="waraqa"] .mm-stat-box small{color:var(--muted)}
-html[data-theme="waraqa"] .mm-stat-box b{color:var(--text)}
-html[data-theme="waraqa"] .mm-stat-box b.blue{color:#55662f}
-html[data-theme="waraqa"] .mm-stat-box b.red{color:#b23a1e}
-html[data-theme="waraqa"] .mm-stat-box + .mm-stat-box{border-inline-start:1px dashed var(--line2)}
-html[data-theme="waraqa"] .mh-stmt-hero,html[data-theme="waraqa"] .mh-profile{
-  background:var(--panel);color:var(--text);
-  border:1.5px dashed var(--line2);box-shadow:none;
-}
-html[data-theme="waraqa"] .mh-stmt-hero-main small,
-html[data-theme="waraqa"] .mh-profile-main span{color:var(--muted)}
-html[data-theme="waraqa"] .mh-stmt-bal small{color:#b23a1e}
-html[data-theme="waraqa"] .mh-profile-ver{background:var(--surface);border-color:var(--line2);color:var(--text)}
-html[data-theme="waraqa"] .mh-tx-ico,html[data-theme="waraqa"] .tx-ico{border:1.5px dashed var(--line2)}
-html[data-theme="waraqa"] .primary{background:linear-gradient(150deg,#c1502e,#a03e20)}
 @media (max-width:360px){
   .mh-cat-amt{flex-basis:88px}
   .mh-hero .ym-stepper .step-label{min-width:92px}
-  .mh-paper-cats{grid-template-columns:repeat(3,1fr);gap:6px}
 }
 
 /* ---- 1.3.0 visual-review fixes (round 1) ---- */
@@ -2631,9 +2494,6 @@ html[lang="en"] .mh-acc-bal,html[lang="en"] .mh-acc-sub{text-align:left}
 .mh-dk-stat{align-items:flex-start}
 .mh-dk-stat>b,.mh-dk-stat small,.mh-dk-pct{align-self:flex-start;text-align:start}
 .mh-dk-stat .mh-spark{align-self:stretch}
-/* waraqa calendar: round today, no fixed red weekday */
-.mh-cal-cell{aspect-ratio:1;min-height:0;width:100%;max-width:46px;margin:0 auto}
-.mh-cal-wd span:nth-child(5){color:var(--muted)}
 /* add transaction: date+time on one line, uniform rows */
 #qmDateTrigger{flex-wrap:nowrap;font-size:var(--fs-caption);gap:5px}
 #qmDateTrigger b{font-size:var(--fs-caption);white-space:nowrap}
@@ -2664,9 +2524,6 @@ html[data-theme="dakna"] .mh-timeline .mh-tl-row::after{
 }
 html[data-theme="dakna"] .mh-timeline .mh-tl-inc::after{background:var(--mint);box-shadow:0 0 12px rgba(52,211,153,.9)}
 html[data-theme="dakna"] .mh-timeline .mh-tl-trn::after{background:#2dd4bf;box-shadow:0 0 12px rgba(45,212,191,.9)}
-/* waraqa calendar grid never wider than its card */
-.mh-cal-grid,.mh-cal-wd{grid-template-columns:repeat(7,minmax(0,1fr))}
-.mh-cal-wd span{font-size:var(--fs-micro);white-space:nowrap;overflow:hidden}
 /* backup cloud label one line; settings save full width */
 .cloud-row-settings{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .set-sub-pane>.primary{width:100%}
@@ -2729,3 +2586,391 @@ header.top{gap:5px}
   .ym-stepper .step-arrow{width:17px}
   .utb-stepper .step-label{font-size:min(var(--fs-caption),12px)}
 }
+
+/* ============================================================
+   محفظتي 1.4.0 — Mohamed's 18 notes on 1.3.0.
+   ورقية deleted (saved paper/waraqa -> كريمي); font 11/12/14/16/18
+   from a dropdown, default 12; smaller option cells; clear blue/red
+   summary amounts with soft rounded selection; category amount on
+   the left without EGP; comfortable month stepper on every page;
+   dead space compacted in all 4 themes; tiny المزيد dots; light
+   green transfer icon; add screen: no underline lines, FIXED row
+   heights, FIXED lower picker with internal scroll; new compact
+   account/card design; account chip separated in tx subtitle;
+   More = icon grid; splash with logo + «محفظتي».
+   ============================================================ */
+
+/* ---- 18: splash (logo + name, fades out on load) ---- */
+html.xwallet-boot-loading body{opacity:1}
+html.xwallet-boot-loading .app,html.xwallet-boot-loading nav.bottom{opacity:0}
+.mh-splash{
+  position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;
+  background:linear-gradient(160deg,#0e8a64,#0a5c46 55%,#06402f);color:#fff;
+  animation:mhSplashOut .45s ease 1.05s forwards;
+}
+.mh-splash-logo{width:104px;height:104px;border-radius:28px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.mh-splash-name{font-size:34px;font-weight:800;line-height:1.2}
+.mh-splash-sub{font-size:14px;color:#cdeee0;font-weight:600}
+@keyframes mhSplashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.mh-splash{animation-duration:.01s;animation-delay:.2s}}
+
+/* ---- 2: smaller type scale (default 12, options down to 11) ---- */
+:root{
+  --fs-base:12px;
+  --fs-display:calc(var(--fs-base) * 2.55);
+  --fs-title:calc(var(--fs-base) * 1.24);
+  --fs-section:calc(var(--fs-base) * 1.06);
+  --fs-amount:calc(var(--fs-base) * 1.06);
+  --fs-body:calc(var(--fs-base) * .95);
+  --fs-caption:calc(var(--fs-base) * .87);
+  --fs-micro:calc(var(--fs-base) * .79);
+}
+
+/* ---- 4: option cells smaller app-wide, one alignment ---- */
+.c-row{min-height:40px;padding:3px var(--card-pad);gap:8px}
+.c-row input,.c-row select,.c-row textarea,.picker-trigger,.custom-sel-trigger{
+  height:32px;min-height:32px;padding:0 9px;
+}
+.c-row textarea{height:auto;min-height:32px;padding:6px 9px}
+.cs-opt-btn{min-height:38px;padding:4px var(--card-pad)}
+.ym-cell{min-height:36px;padding:4px}
+.qg-item{min-height:36px}
+.mm-cat-item{min-height:34px;padding:4px 9px}
+.fab-cfg-chk{min-height:34px}
+.cloud-restore-item{min-height:38px;padding:5px var(--pad)}
+.plan-menu-i{min-height:38px}
+.wt-menu-item{min-height:34px}
+.smallbtn,.secondary{min-height:32px}
+.primary{min-height:40px}
+.sub-tab-btn,.mm-tab{min-height:34px}
+#quickModal .mm-type-tabs .mm-tab{min-height:36px}
+.mm-f-card{min-height:40px;padding:4px}
+.xw-th-card{flex:1 1 21%;min-width:0;padding:8px 4px;gap:5px}
+.xw-th-cards{flex-wrap:nowrap}
+.aligned-ctrl-btn{min-height:32px}
+.imm-opt{height:32px}
+.cat-mgr-main{min-height:40px}
+.commitment-entry>summary{min-height:52px;padding:7px var(--card-pad)}
+
+/* ---- 8: comfortable month stepper on ALL pages, no header overlap ---- */
+header.top{gap:4px}
+.utb-tab-btn{padding:0 9px;font-size:min(var(--fs-title),14.5px)}
+.utb-ico-btn{width:30px;height:30px;min-width:30px}
+.utb-ico-btn svg{width:15px;height:15px}
+.xw-ico-frame{gap:2px;padding:0 3px}
+.xw-ico-frame:empty{display:none}
+.utb-right{gap:4px}
+.ym-stepper{height:40px}
+.ym-stepper .step-arrow{width:24px;min-height:40px}
+.utb-stepper .step-label{
+  min-width:92px;padding:0 8px;
+  font-size:min(var(--fs-caption),12.5px);font-weight:700;
+}
+.mh-hero .ym-stepper{height:42px}
+.mh-hero .ym-stepper .step-arrow{width:28px;min-height:42px}
+.mh-hero .ym-stepper .step-label{min-width:104px;padding:0 10px;font-size:min(var(--fs-body),13px)}
+@media (max-width:400px){
+  .utb-tab-btn{padding:0 8px;font-size:min(var(--fs-title),14px)}
+  .utb-ico-btn{width:29px;height:29px;min-width:29px}
+  .ym-stepper .step-arrow{width:22px}
+  .utb-stepper .step-label{min-width:86px;padding:0 6px}
+}
+
+/* ---- 5+6: summary amounts clear blue/red everywhere + soft rounded
+   selected cell (home hero, log, reports, wallet, statement) ---- */
+.mm-stats-card{height:56px}
+.mm-stat-box{padding:4px;gap:2px;border-radius:16px}
+.mm-stat-box b{
+  padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.94);
+  color:#1e2b36;font-weight:800;
+}
+.mm-stat-box b.blue{color:#1d4ed8}
+.mm-stat-box b.red{color:#dc2626}
+.mm-stat-box.stat-selected,.mm-stats .mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.20);border-radius:16px;margin:4px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+#statementFullModal .mm-stats-card{height:56px}
+#statementFullModal .mm-stat-box b{background:transparent;padding:1px 4px}
+#statementFullModal .mm-stat-box b.blue{color:var(--xw-blue)}
+#statementFullModal .mm-stat-box b.red{color:var(--xw-red)}
+#statementFullModal .mm-stat-box.stat-selected{
+  background:color-mix(in srgb,var(--mint) 12%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 35%,transparent);
+}
+html[data-theme="dark"] .mm-stat-box b{background:rgba(255,255,255,.92)}
+html[data-theme="dark"] .mm-stat-box b.blue{color:#1d4ed8}
+html[data-theme="dark"] .mm-stat-box b.red{color:#dc2626}
+html[data-theme="dakna"] .mm-stat-box b{background:rgba(110,231,183,.12);color:#f2f7f4}
+html[data-theme="dakna"] .mm-stat-box b.blue{color:#6ee7b7}
+html[data-theme="dakna"] .mm-stat-box b.red{color:#f5b04c}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b{background:transparent}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#6ee7b7}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#f5b04c}
+.mh-hero-stats{padding:8px 6px;margin-top:10px}
+.mh-hero-stats b{padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:#1e2b36}
+.mh-hero-stats b.blue{color:#1d4ed8}
+.mh-hero-stats b.red{color:#dc2626}
+html[data-theme="dark"] .mh-hero-stats b{background:var(--panel2);color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#6aa6ff}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6b5e}
+.mh-dk-stat>b.blue{color:#6ee7b7}
+.mh-dk-stat>b.red{color:#f5b04c}
+
+/* ---- 7: category cards — no EGP, amount on the left, aligned ---- */
+.mh-cat-card{min-height:50px;padding:7px var(--card-pad);gap:9px}
+.mh-cat-ico{width:34px;height:34px}
+.mh-cat-amt{flex:0 0 84px;text-align:left;direction:ltr}
+.mh-pct-pill{flex:0 0 46px}
+
+/* ---- 9: dead space compacted in ALL themes ---- */
+.mh-hero{padding:calc(10px + env(safe-area-inset-top,0px)) 18px 22px}
+.mh-hero-lbl{margin-top:10px}
+.mh-hero-row{margin-top:6px}
+.mh-quick{padding:10px 8px;margin-top:-14px}
+.mh-q-ico{width:40px;height:40px}
+.mh-block{margin:12px 16px 0;padding:12px var(--card-pad)}
+.mh-block-head{margin-bottom:9px}
+.mh-donut-svg{width:128px;height:128px}
+.mh-donut-wrap{gap:12px}
+.mh-legend-row{padding:4px 0}
+.mh-tx-row{padding:7px 2px}
+.tx-row{min-height:52px;padding:7px var(--card-pad)}
+.day-head{padding:7px var(--card-pad)}
+.mh-profile{margin:6px 0 12px;padding:12px var(--card-pad)}
+.mh-profile-logo{width:44px;height:44px;flex-basis:44px;border-radius:14px}
+.mh-stmt-hero{padding:12px var(--card-pad)}
+.wallet-section-card{margin-top:10px}
+html[data-theme="calm"] .mh-hero{margin:10px 16px 0;padding-top:12px}
+html[data-theme="calm"] .mh-quick{margin:-14px 24px 0}
+html[data-theme="dark"] .mh-hero{margin:8px 16px 0;padding-bottom:12px}
+html[data-theme="dark"] .mh-quick{margin:8px 16px 0}
+html[data-theme="dark"] .tx-row{min-height:50px;padding:7px var(--card-pad)}
+.mh-dk-top{padding:calc(10px + env(safe-area-inset-top,0px)) 18px 2px}
+.mh-dk-eye{width:36px;height:36px}
+.mh-month-pills{margin:9px 16px 0;padding:4px}
+.mh-month-pill{min-height:34px}
+.mh-dk-balance{margin:10px 16px 0;padding:14px}
+.mh-dk-duo{gap:10px;margin:10px 16px 0}
+.mh-dk-stat{padding:11px}
+.mh-spark{height:22px;margin-top:2px}
+.mh-dk-budget{gap:12px}
+.mh-dk-ring,.mh-dk-ring svg{width:72px;height:72px;flex-basis:72px}
+html[data-theme="dakna"] .mh-quick{margin:10px 16px 0;padding:2px}
+
+/* ---- 10+11: المزيد dots much smaller; transfer icon light green ---- */
+.q-more{font-size:9px;letter-spacing:1.5px;font-weight:800}
+.q-trn{background:color-mix(in srgb,var(--trn) 16%,transparent);color:var(--trn)}
+html[data-theme="dakna"] .q-more{font-size:9px}
+
+/* ---- 15: new compact account/card design (home + wallet) ---- */
+.mh-acc-scroll{grid-auto-columns:minmax(164px,54%);gap:10px}
+.mh-acc-card{
+  min-height:0;padding:10px 12px;gap:6px;text-align:start;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.mh-acc-top{display:flex;align-items:center;gap:7px;min-width:0}
+.mh-acc-ico{font-size:var(--fs-section);line-height:1}
+.mh-acc-name{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-acc-kind{
+  flex:0 0 auto;font-size:var(--fs-micro);font-weight:700;padding:1px 8px;
+  border-radius:999px;background:rgba(255,255,255,.22);color:inherit;opacity:.92;
+}
+.mh-acc-card:nth-child(even) .mh-acc-kind{background:var(--surface)}
+.mh-acc-balrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mh-acc-balrow small{font-size:var(--fs-micro);opacity:.85;font-weight:600;white-space:nowrap}
+.mh-acc-bal{font-size:var(--fs-title);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-acc-sub{font-size:var(--fs-caption);opacity:.88}
+#accountsList .listitem,#cardsList .listitem{
+  display:block;padding:9px 12px;margin-bottom:7px;cursor:pointer;
+}
+.mh-wallet-top{display:flex;align-items:center;gap:8px;min-width:0}
+.mh-wallet-ico{width:32px;height:32px;flex:0 0 32px;font-size:var(--fs-section)}
+.mh-wallet-main{flex:1;min-width:0}
+.mh-wallet-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wallet-main small{color:var(--muted);font-size:var(--fs-micro)}
+.mh-wallet-balbox{display:flex;flex-direction:column;align-items:flex-end;gap:0;flex:0 0 auto}
+.mh-wallet-balbox small{font-size:var(--fs-micro);color:var(--muted);font-weight:600}
+.mh-wallet-bal{font-size:var(--fs-section);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-wallet-foot{
+  display:flex;gap:7px;margin-top:7px;padding-top:0;border-top:0;
+}
+.mh-wallet-foot>div{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:var(--surface);border-radius:10px;padding:4px 9px;
+}
+.mh-wallet-foot small{font-size:var(--fs-micro);color:var(--muted);font-weight:600;white-space:nowrap}
+.mh-wallet-foot b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-card-usage{height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:7px}
+.mh-card-usage i{display:block;height:100%;border-radius:999px;background:var(--xw-red)}
+.wallet-table-head{height:42px;min-height:42px}
+
+/* ---- 16: tx subtitle — account chip separated from subcategory ---- */
+.tx-sub{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.tx-sub-cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-sub-memo{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-acc-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:var(--fs-micro);font-weight:700;color:var(--text-sub);
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:1px 8px;white-space:nowrap;
+}
+.tx-main{min-width:0}
+.tx-main small{overflow:hidden}
+
+/* ---- 17: More menu back to icon grid ---- */
+.more-menu-stack{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding-bottom:12px;
+}
+.more-menu-group,.more-menu-rows{display:contents}
+.more-menu-group>h2{
+  display:block;grid-column:1/-1;margin:8px 2px 0;
+  font-size:var(--fs-caption);font-weight:800;color:var(--muted);
+}
+.more-menu-group:first-child>h2{margin-top:0}
+.more-menu-row{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  width:auto;min-height:86px;padding:12px 6px;text-align:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--shadow);
+}
+.more-menu-row + .more-menu-row{border-top:1px solid var(--line)}
+.more-menu-row .mh-chev{display:none}
+.more-menu-icon{
+  width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--tile-a,var(--surface));color:var(--tile-s,var(--mint));
+}
+.more-menu-icon svg{width:20px;height:20px}
+.more-menu-name{font-size:var(--fs-caption);font-weight:700;line-height:1.3}
+.more-menu-danger .more-menu-row{color:var(--xw-red);border-color:color-mix(in srgb,var(--xw-red) 40%,transparent)}
+.more-menu-danger .more-menu-icon{--tile-a:color-mix(in srgb,var(--xw-red) 12%,transparent);--tile-s:var(--xw-red);width:42px;height:42px;flex-basis:42px}
+.ft-home-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ft-home-list .more-menu-row{min-height:96px}
+.ft-home-list .more-menu-row small{font-size:var(--fs-micro);color:var(--muted);line-height:1.4}
+
+/* ---- 12+13+14: add transaction ----
+   no faint underline lines, FIXED row heights (identical for
+   income/expense/transfer, إلى حساب never grows), FIXED lower
+   picker height with internal scroll. */
+.qm-scroll-area{flex:1 1 auto;min-height:0;overflow-y:auto}
+.qm-form-scroll{gap:0;padding:6px}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;
+  padding:5px 10px;border-top:0 !important;overflow:hidden;
+  grid-template-columns:minmax(64px,26%) minmax(0,1fr);
+}
+.qm-form-scroll .c-row + .c-row{border-top:0}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:36px;min-height:36px;max-height:36px;
+  border:0 !important;border-bottom:0 !important;box-shadow:none !important;
+  background:var(--surface);border-radius:12px;padding:0 10px;
+  flex-wrap:nowrap;overflow:hidden;white-space:nowrap;
+}
+.qm-form-scroll .picker-trigger b{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;
+}
+.qm-form-scroll textarea{padding:8px 10px;line-height:1.35;resize:none}
+.qm-form-scroll .c-row.focused-row,.qm-form-scroll .c-row.focused-field{box-shadow:none}
+.qm-form-scroll .c-row.focused-row .picker-trigger,
+.qm-form-scroll .c-row.focused-field input{
+  background:color-mix(in srgb,var(--mint) 14%,var(--surface));
+}
+.qm-desc-textarea{background:var(--surface) !important}
+#qmDateTrigger{gap:5px}
+.swap-acc-row{height:0;padding:0;position:relative;z-index:3;overflow:visible}
+.swap-acc-btn{
+  position:absolute;top:-14px;inset-inline-end:18px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line);color:var(--trn);
+  box-shadow:var(--shadow);font-size:13px;
+}
+.qm-divider-line{height:8px;flex:0 0 8px}
+.qm-bottom-dock{
+  flex:0 0 auto;height:min(348px,44dvh);min-height:min(348px,44dvh);
+  max-height:min(348px,44dvh);overflow:hidden;
+}
+#quickModal.hide-bottom-dock .qm-bottom-dock{display:none}
+.quick-grid-head,.shaded-dock-head{min-height:38px;padding:3px var(--pad)}
+.qm-acc-grid-grouped{flex:1;min-height:0;overflow-y:auto;padding:8px var(--pad)}
+.qm-acc-group-lbl{margin:7px 0 5px}
+.quick-grid,.qm-sub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qg-item{
+  height:38px;min-height:38px;max-height:38px;padding:4px 6px;
+  border-radius:12px;overflow:hidden;
+}
+.qg-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-cat-split{flex:1;min-height:0;overflow:hidden;padding:8px var(--pad)}
+.mm-cat-col{overflow-y:auto;min-height:0}
+.qm-calc-pad{flex:1;min-height:0}
+.calc-key{min-height:0}
+.qm-mid-actions{margin-top:8px}
+.qm-mid-actions .primary,.qm-mid-actions .secondary{min-height:40px}
+
+/* 1.4.0 review fixes */
+.mm-stat-box + .mm-stat-box{border-inline-start:0}
+html[data-theme="dakna"] .mm-stat-box.stat-selected{background:rgba(110,231,183,.16);box-shadow:inset 0 0 0 1px rgba(110,231,183,.4)}
+.more-menu-row .mh-chev{display:none!important}
+.more-menu-row{min-height:80px}
+.mh-acc-scroll{grid-auto-columns:minmax(150px,47%)}
+.mh-acc-card .mh-acc-bal{color:#fff}
+.mh-acc-card:nth-child(even) .mh-acc-bal.blue{color:var(--xw-blue)}
+.mh-acc-card:nth-child(even) .mh-acc-bal.red{color:var(--xw-red)}
+html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.blue{color:#6ee7b7}
+html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
+.mh-legend{gap:3px;justify-content:center}
+.mh-legend-row{padding:2px 0;font-size:var(--fs-caption)}
+.mh-donut-box{width:140px;height:140px}
+.mh-donut-ring{width:132px;height:132px}
+.mh-donut-center{width:78px;height:78px}
+.mh-donut-card{padding:10px}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input:not([type="checkbox"]),
+.qm-form-scroll textarea,
+.qm-form-scroll select{background:var(--surface)!important}
+.qm-form-scroll .picker-trigger.qm-focus{background:color-mix(in srgb,var(--accent) 22%,var(--surface))!important}
+.mm-cat-item{background:var(--surface);margin-bottom:4px}
+.mm-cat-item.active{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.qm-cat-split .qm-cat-col{display:flex;flex-direction:column}
+.qm-cat-empty{margin:auto;text-align:center;padding:12px}
+.qm-bottom-dock{height:min(372px,46dvh);min-height:min(372px,46dvh);max-height:min(372px,46dvh)}
+.qm-mid-actions{margin-top:8px}
+.qm-save-idle{opacity:.55}
+.accent-dot{width:24px;height:24px}
+.mh-acc-scroll{grid-auto-columns:minmax(148px,48.5%);gap:8px}
+.mh-acc-kind{padding:2px 6px;font-size:var(--fs-micro)}
+.mh-acc-name{font-size:var(--fs-caption)}
+
+/* ============================================================
+   1.4.0 fix pass (pre-push review):
+   - displayed zero is neutral everywhere (day-total pills too)
+   - More grid fills the width: 2-tile groups stretch, the
+     single-tile group becomes a full-width row, no dead column
+   - home account cards: intentional peek — the scroller bleeds
+     to the section card edge, two full cards + a 24px peek of
+     the next with its rounded corner visible, snap aligned
+   ============================================================ */
+.mh-day-pill.is-zero{background:var(--surface);color:var(--muted);opacity:1}
+
+.more-menu-stack{grid-template-columns:repeat(6,1fr)}
+.more-menu-stack .more-menu-row{grid-column:span 2}
+.more-menu-stack .more-menu-group:has(>.more-menu-rows>.more-menu-row:nth-child(2):last-child) .more-menu-row{grid-column:span 3}
+.more-menu-stack .more-menu-group:not(.more-menu-danger):has(>.more-menu-rows>.more-menu-row:only-child) .more-menu-row{
+  grid-column:1/-1;flex-direction:row;min-height:64px;gap:10px;
+}
+.more-menu-stack .more-menu-group:not(.more-menu-danger):has(>.more-menu-rows>.more-menu-row:only-child) .more-menu-name{font-size:var(--fs-body)}
+.more-menu-stack .more-menu-danger .more-menu-row{grid-column:1/-1}
+
+.mh-acc-scroll{
+  margin-inline:calc(-1 * var(--card-pad));
+  padding-inline:var(--card-pad);
+  scroll-padding-inline:var(--card-pad);
+  grid-auto-columns:calc((100% - 24px) / 2);
+  gap:8px;
+}
+.mh-acc-card{padding-inline:10px}
+.mh-acc-top{gap:5px}
+.mh-acc-kind{padding:2px 5px}
+.mh-acc-ico{font-size:var(--fs-caption)}

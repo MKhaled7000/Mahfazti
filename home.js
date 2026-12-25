@@ -1,4 +1,4 @@
-/* محفظتي 1.3.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
+/* محفظتي 1.4.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
    كل القيم حقيقية من state: الرصيد الكلي، مقارنة الشهر،
    الحسابات والبطاقات، دونات مصروفات الشهر، آخر المعاملات. */
 function mhIsEn(){ return (state.prefs && state.prefs.lang) === 'en'; }
@@ -79,7 +79,6 @@ function renderHomeScreen(){
   if(!wrap) return;
   const _identity = document.documentElement.getAttribute('data-theme');
   if(_identity === 'dakna') return renderHomeDakna(wrap);
-  if(_identity === 'waraqa') return renderHomeWaraqa(wrap);
   const en = mhIsEn();
   const { assets, debt, net } = mhHomeTotals();
   const cur = totals(selected());
@@ -96,18 +95,17 @@ function renderHomeScreen(){
   const accCards = accs.map(a=>{
     const b = accountBalance(a);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(a.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span></span>
-      <span class="mh-acc-bal ${b<0?'red':''}" dir="ltr">${esc(mhMoney(b))}</span>
-      <span class="mh-acc-sub">${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)} · ${mhT('الرصيد الحالي','Current balance')}</span>
+      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
+      <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
   const cardCards = cards.map(c=>{
     const d = cardTotalOutstanding(c);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(c.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span></span>
-      <span class="mh-acc-bal ${d>0?'red':''}" dir="ltr">${esc(mhMoney(d))}</span>
-      <span class="mh-acc-sub">${mhT('المستحق','Outstanding')} · ${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
+      <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
+      <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
     </button>`;
   }).join('');
 
@@ -128,7 +126,7 @@ function renderHomeScreen(){
           <span class="mh-tx-ico ${inc?'inc':'exp'}">${inc?'↓':'↑'}</span>
           <span class="mh-tx-main"><b data-xw-raw>${esc(mhTxTitle(t))}</b>
           <small>${esc(String(t.date||''))}${t.category&&t.category!==mhTxTitle(t)?' · '+esc(t.category):''}</small></span>
-          <b class="mh-tx-amt mh-amt-pill ${inc?'blue':'red'}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
+          <b class="mh-tx-amt mh-amt-pill ${amtCls(amt,inc?'blue':'red')}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
         </button>`;
       }).join('')
     : `<p class="mh-empty">${mhT('لا معاملات بعد. اضغط + لإضافة أول معاملة.','No transactions yet. Tap + to add your first.')}</p>`;
@@ -149,9 +147,9 @@ function renderHomeScreen(){
       <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
     </div>
     <div class="mh-hero-stats">
-      <div><small>${mhT('الدخل','Income')}</small><b dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
-      <div><small>${mhT('المصروفات','Expenses')}</small><b dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
-      <div><small>${mhT('الصافي','Net')}</small><b dir="ltr">${esc(mhMoney(cur.net))}</b></div>
+      <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
+      <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
+      <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(cur.net)}" dir="ltr">${esc(mhMoney(cur.net))}</b></div>
     </div>
   </section>
 
@@ -184,11 +182,10 @@ function renderHomeScreen(){
   </section>`;
 }
 
-/* ================= 1.3.0 theme-specific home layouts =================
-   داكنة and ورقية are different designs, not recolours: dakna = month
-   pills + glass balance card + income/expense cards + budget ring +
-   glowing timeline; waraqa = paper calendar + month summary + dashed
-   category cards. Data is the same real state. */
+/* ================= داكنة home layout =================
+   داكنة is a different design, not a recolour: month pills + glass
+   balance card + income/expense cards + budget ring + glowing
+   timeline. Data is the same real state. */
 function mhIdentity(){ return document.documentElement.getAttribute('data-theme') || ''; }
 function mhSetMonthOffset(delta){
   let m = activeMonth + delta, y = activeYear;
@@ -197,13 +194,6 @@ function mhSetMonthOffset(delta){
   activeMonth = m; activeYear = y;
   if(typeof homePeriodMode !== 'undefined') homePeriodMode = 'monthly';
   renderAll();
-}
-function mhOpenDay(iso){
-  try{
-    transAdvFilter.dateFrom = iso; transAdvFilter.dateTo = iso;
-  }catch(_){}
-  go('trans', document.querySelector('.nav[data-page="trans"]'));
-  try{ updateTransFilterGridUI(); }catch(_){}
 }
 function mhDailySeries(){
   const m = selected();
@@ -239,18 +229,17 @@ function mhAccCardsHtml(){
   const a = accs.map(x=>{
     const b = accountBalance(x);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span></span>
-      <span class="mh-acc-bal ${b<0?'red':''}" dir="ltr">${esc(mhMoney(b))}</span>
-      <span class="mh-acc-sub">${mhT('الرصيد الحالي','Current balance')} · ${esc(x.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(x.currency)}</span>
+      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
+      <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
   const c = cards.map(x=>{
     const d = cardTotalOutstanding(x);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(x) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span></span>
-      <span class="mh-acc-bal ${d>0?'red':''}" dir="ltr">${esc(mhMoney(d))}</span>
-      <span class="mh-acc-sub">${mhT('المستحق','Outstanding')} · ${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
+      <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
+      <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
     </button>`;
   }).join('');
   return a + c;
@@ -266,7 +255,7 @@ function mhRecentTimelineHtml(){
       <span class="mh-tx-ico ${inc?'inc':'exp'}">${ico}</span>
       <span class="mh-tx-main"><b data-xw-raw>${esc(mhTxTitle(t))}</b>
       <small>${esc(String(t.date||''))}${t.category&&t.category!==mhTxTitle(t)?' · '+esc(t.category):''}</small></span>
-      <b class="mh-tx-amt mh-amt-pill ${inc?'blue':'red'}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
+      <b class="mh-tx-amt mh-amt-pill ${amtCls(amt,inc?'blue':'red')}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
     </button>`;
   }).join('');
 }
@@ -307,14 +296,14 @@ function renderHomeDakna(wrap){
     <div class="mh-dk-stat inc">
       <span class="mh-dk-stat-ico">↓</span>
       <small>${mhT('الدخل','Income')}</small>
-      <b dir="ltr">${esc(mhMoney(cur.inc))}</b>
+      <b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b>
       ${mhSparkline(daily.inc,'#6ee7b7')}
       ${incPct===null?'':`<span class="mh-dk-pct" dir="ltr">${incPct>=0?'+':''}${incPct}%</span>`}
     </div>
     <div class="mh-dk-stat exp">
       <span class="mh-dk-stat-ico">↑</span>
       <small>${mhT('المصروف','Expenses')}</small>
-      <b dir="ltr">${esc(mhMoney(cur.exp))}</b>
+      <b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b>
       ${mhSparkline(daily.exp,'#f5b04c')}
       ${expPct===null?'':`<span class="mh-dk-pct" dir="ltr">${expPct>=0?'+':''}${expPct}%</span>`}
     </div>
@@ -346,82 +335,5 @@ function renderHomeDakna(wrap){
     <div class="mh-block-head"><h2>${mhT('المعاملات','Transactions')}</h2>
       <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
     <div class="mh-tx-list mh-timeline">${mhRecentTimelineHtml()}</div>
-  </section>`;
-}
-function renderHomeWaraqa(wrap){
-  const en = mhIsEn();
-  const { net } = mhHomeTotals();
-  const cur = totals(selected());
-  const names = en ? monthNamesEn : monthNamesAr;
-  const daily = mhDailySeries();
-  const firstDow = new Date(activeYear, activeMonth-1, 1).getDay(); /* 0=Sunday */
-  const todayIso = (typeof today==='function') ? today() : '';
-  const wd = en ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  let cells = '';
-  for(let i=0;i<firstDow;i++) cells += '<span class="mh-cal-cell empty"></span>';
-  for(let d=1; d<=daily.days; d++){
-    const iso = `${activeYear}-${String(activeMonth).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dots = `${daily.inc[d-1]>0?'<i class="dot inc"></i>':''}${daily.exp[d-1]>0?'<i class="dot exp"></i>':''}`;
-    cells += `<button type="button" class="mh-cal-cell ${iso===todayIso?'today':''}" onclick="mhOpenDay('${iso}')" aria-label="${iso}"><b>${d}</b><span class="mh-cal-dots">${dots}</span></button>`;
-  }
-  const donut = mhDonutData();
-  const catCards = donut.rows.slice(0,6).map(r=>`
-    <button type="button" class="mh-paper-cat" onclick="go('analytics',document.querySelector('.nav[data-page=&quot;analytics&quot;]'))">
-      <span class="mh-paper-cat-ico">${(typeof mhCatIcon==='function' && mhCatIcon(r.cat)) || esc(String(r.cat).charAt(0)||'•')}</span>
-      <b data-xw-raw>${esc(r.cat)}</b>
-      <small><b dir="ltr">${esc(mhMoney(r.amt))}</b> · <span dir="ltr">${r.pct}%</span></small>
-    </button>`).join('');
-  const savePct = cur.inc > 0 ? Math.max(0, Math.min(100, Math.round((cur.inc-cur.exp)/cur.inc*100))) : 0;
-  wrap.innerHTML = `
-  <section class="mh-paper-head">
-    <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <span class="mh-paper-date">${esc(names[activeMonth-1])} <b dir="ltr">${activeYear}</b></span>
-  </section>
-  <section class="mh-paper-balance">
-    <div class="mh-paper-bal-main">
-      <small>${mhT('إجمالي الرصيد','Total balance')}</small>
-      <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
-    </div>
-    <div class="mh-paper-bal-side">
-      <span><i class="dot inc"></i>${mhT('الدخل','Income')} <b class="blue" dir="ltr">+${esc(mhMoney(cur.inc))}</b></span>
-      <span><i class="dot exp"></i>${mhT('المصروفات','Expenses')} <b class="red" dir="ltr">−${esc(mhMoney(cur.exp))}</b></span>
-    </div>
-  </section>
-  <section class="mh-block mh-paper-cal">
-    <div class="mh-block-head">
-      <h2>${esc(names[activeMonth-1])} <b dir="ltr">${activeYear}</b></h2>
-      <span class="mh-paper-cal-nav">
-        <button type="button" onclick="mhSetMonthOffset(-1)" aria-label="${mhT('الشهر السابق','Previous month')}">›</button>
-        <button type="button" onclick="mhSetMonthOffset(1)" aria-label="${mhT('الشهر التالي','Next month')}">‹</button>
-      </span>
-    </div>
-    <div class="mh-cal-grid mh-cal-wd">${wd.map(w=>`<span>${w}</span>`).join('')}</div>
-    <div class="mh-cal-grid">${cells}</div>
-    <div class="mh-cal-legend"><span><i class="dot inc"></i>${mhT('دخل','Income')}</span><span><i class="dot exp"></i>${mhT('مصروف','Expense')}</span></div>
-  </section>
-  <section class="mh-block mh-paper-summary">
-    <div class="mh-block-head"><h2>${mhT('ملخص الشهر','Month summary')}</h2></div>
-    <div class="mh-paper-row"><span><i class="dot inc"></i>${mhT('الدخل','Income')}</span><b class="blue" dir="ltr">+${esc(mhMoney(cur.inc))}</b></div>
-    <div class="mh-paper-row"><span><i class="dot exp"></i>${mhT('المصروفات','Expenses')}</span><b class="red" dir="ltr">−${esc(mhMoney(cur.exp))}</b></div>
-    <div class="mh-paper-row total"><span>${mhT('المتبقي','Left')}</span><b dir="ltr">${esc(mhMoney(cur.net))}</b></div>
-    <div class="mh-paper-row"><span>${mhT('نسبة الادخار','Savings rate')}</span><b dir="ltr">${savePct}%</b></div>
-    <div class="mh-paper-bar"><i style="width:${savePct}%"></i></div>
-  </section>
-  ${catCards ? `<section class="mh-block">
-    <div class="mh-block-head"><h2>${mhT('تصنيفات المصروف','Expense categories')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('analytics',document.querySelector('.nav[data-page=&quot;analytics&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
-    <div class="mh-paper-cats">${catCards}</div>
-  </section>` : ''}
-  ${mhQuickRow()}
-  <section class="mh-block">
-    <div class="mh-block-head"><h2>${mhT('حساباتي','My accounts')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
-    ${mhAccCardsHtml() ? `<div class="mh-acc-scroll">${mhAccCardsHtml()}</div>`
-      : `<p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}</p>`}
-  </section>
-  <section class="mh-block">
-    <div class="mh-block-head"><h2>${mhT('آخر العمليات','Recent transactions')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
-    <div class="mh-tx-list">${mhRecentTimelineHtml()}</div>
   </section>`;
 }
