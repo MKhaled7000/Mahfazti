@@ -272,7 +272,7 @@ function renderReportsScreen(){
     const color = xwChartColor(idx);
     const _pr = Math.round((amt / grandTotal) * 100);
     const pct = _pr < 1 ? '<1' : _pr;
-    const initial = esc(String(xwAppCatLabel(cat)).trim().charAt(0) || '•');
+    const initial = (typeof mhCatIcon==='function' && mhCatIcon(cat)) || esc(String(xwAppCatLabel(cat)).trim().charAt(0) || '•');
     return `
       <div class="listitem mh-cat-card" onclick="openCategoryDrillDown('${escJs(cat)}', '${escJs(repTypeStr)}')" title="اضغط لتحليل تفاصيل البند">
         <span class="mh-cat-ico" style="background:${color}" aria-hidden="true">${initial}</span>

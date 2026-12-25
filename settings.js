@@ -76,12 +76,36 @@ const IDENTITIES = {
   sadeem: {accent:'darkblue', legacy:'navy',  mode:'light'},
   calm:   {accent:'green',    legacy:'cream', mode:'light'},
   dark:   {accent:'blue',     legacy:'slate', mode:'dark'},
-  dakna:  {accent:'teal',     legacy:'black', mode:'dark'}
+  dakna:  {accent:'teal',     legacy:'black', mode:'dark'},
+  waraqa: {accent:'gold',     legacy:'paper', mode:'light'}
 };
-const IDENTITY_KEYS = ['sadeem','calm','dark','dakna'];
+const IDENTITY_KEYS = ['sadeem','calm','dark','dakna','waraqa'];
+/* داكنة/ورقية have their own fixed palette from their mockups: the accent
+   picker must not repaint them, so inline accent vars are cleared there. */
+const FIXED_PALETTE_IDENTITIES = ['dakna','waraqa'];
+function xwClearAccentVars(){
+  const r=document.documentElement.style;
+  for(const v of ['--mint','--mint2','--hero1','--hero2','--hero3']) r.removeProperty(v);
+}
+/* font scale: 14 (default, smaller than 1.3.0) / 16 / 18 — one root
+   variable drives the whole type-token system in styles.css. */
+const FONT_SCALES = ['14','16','18'];
+let _pendingFontScale = null;
+function xwNormalizeFontScale(v){ return FONT_SCALES.includes(String(v)) ? String(v) : '14'; }
+function applyFontScale(v){
+  const scale = xwNormalizeFontScale(v);
+  document.documentElement.style.setProperty('--fs-base', scale + 'px');
+  document.documentElement.setAttribute('data-font-scale', scale);
+  document.querySelectorAll('.fs-opt').forEach(b=>b.classList.toggle('active', b.dataset.fs===scale));
+  return scale;
+}
+function previewFontScale(v){
+  _pendingFontScale = applyFontScale(v);
+  try{ state.prefs = state.prefs || {}; state.prefs.fontScale = _pendingFontScale; persist(); }catch(_){}
+}
 /* Users on a removed identity fall back gracefully: atlas/shabaka → sadeem (فاتح), daftar was light → calm (كريمي) */
 const REMOVED_IDENTITY_FALLBACK = {atlas:'sadeem', shabaka:'sadeem', daftar:'calm', mizan:'dark'};
-function xwNormalizeIdentity(id){ return IDENTITY_KEYS.includes(id) ? id : (REMOVED_IDENTITY_FALLBACK[id] || 'calm'); }
+function xwNormalizeIdentity(id){ return IDENTITY_KEYS.includes(id) ? id : ((typeof LEGACY_IDENTITY!=='undefined' && LEGACY_IDENTITY[id]) || REMOVED_IDENTITY_FALLBACK[id] || 'calm'); }
 const ACCENTS = {
   green: {mint:'#0f7a5f',mint2:'#0b5c47',h1:'#0f7a5f',h2:'#0b5c47',h3:'#0a4a3a'},
   blue:  {mint:'#569aff',mint2:'#2d68c4',h1:'#2563eb',h2:'#1e40af',h3:'#1e3a8a'},
@@ -94,7 +118,7 @@ const ACCENTS = {
   violet:{mint:'#6d4aff',mint2:'#5e3de2',h1:'#5e3de2',h2:'#4a2fc4',h3:'#3b239e'},
   darkblue:{mint:'#24466e',mint2:'#1a3454',h1:'#24466e',h2:'#1a3454',h3:'#12263e'}
 };
-const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dark',dark:'dark'};
+const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dakna',dark:'dark',paper:'waraqa',waraqa:'waraqa'};
 let _pendingIdentity = null, _pendingMode = null, _pendingAccentAuto = true;
 function xwIdentityOf(){
   const t = document.documentElement.getAttribute('data-theme');
@@ -164,6 +188,7 @@ if(typeof MutationObserver!=='undefined'){
 function xwSetAccent(key){
   const th = ACCENTS[key] || ACCENTS.green;
   _pendingTheme = key;
+  if(FIXED_PALETTE_IDENTITIES.includes(xwIdentityOf())){ xwClearAccentVars(); xwSyncAppearance(); return; }
   const r = document.documentElement.style;
   r.setProperty('--mint', th.mint); r.setProperty('--mint2', th.mint2);
   r.setProperty('--hero1', th.h1); r.setProperty('--hero2', th.h2); r.setProperty('--hero3', th.h3);
@@ -173,9 +198,10 @@ function selectIdentity(identity){
   identity = xwNormalizeIdentity(identity);
   _pendingIdentity = identity;
   applyThemeSelection(identity, IDENTITIES[identity].mode, {silent:true});
-  if(_pendingAccentAuto !== false) xwSetAccent(IDENTITIES[identity].accent);
+  if(FIXED_PALETTE_IDENTITIES.includes(identity)) xwClearAccentVars();
+  else if(_pendingAccentAuto !== false) xwSetAccent(IDENTITIES[identity].accent);
 }
-const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة'};
+const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة', waraqa:'ورقية'};
 /* header theme button — one tap cycles فاتح → كريمي → دارك → ميزان,
    persists immediately (same prefs the picker saves) and toasts the new name. */
 function cycleTheme(){
@@ -268,7 +294,7 @@ function applyPreferences(){
     document.documentElement.setAttribute('data-separators-'+axis,value);
     setv(axis==='horizontal'?'prefHorizontalSeparators':'prefVerticalSeparators',value);
   }
-  document.documentElement.style.setProperty('--scale', '1'); /* font size locked: no user option */
+  applyFontScale(p.fontScale); /* 14 default / 16 / 18, app-wide */
   const fKey = FONT_STACKS[p.fontFamily] ? p.fontFamily : 'system'; /* saved Cairo (removed) falls back to device font */
   document.documentElement.style.setProperty('--app-font', FONT_STACKS[fKey] || FONT_STACKS.system);
   setv('prefFontFamily', fKey);
@@ -313,11 +339,14 @@ function applyPreferences(){
      saved violet on the sadeem identity migrates to the dark-blue accent of فاتح. */
   const accentKey = (identity==='sadeem' && p.theme==='violet') ? 'darkblue' : (p.theme || IDENTITIES[identity].accent);
   const th = ACCENTS[accentKey] || THEMES[accentKey] || ACCENTS[IDENTITIES[identity].accent]; /* accent keys saved by the Appearance picker live in ACCENTS; THEMES has same-named keys with different hex (coral was #ff7a59 = light orange) */
-  document.documentElement.style.setProperty('--mint', th.mint);
-  document.documentElement.style.setProperty('--mint2', th.mint2);
-  document.documentElement.style.setProperty('--hero1', th.h1);
-  document.documentElement.style.setProperty('--hero2', th.h2);
-  document.documentElement.style.setProperty('--hero3', th.h3);
+  if(FIXED_PALETTE_IDENTITIES.includes(identity)) xwClearAccentVars();
+  else {
+    document.documentElement.style.setProperty('--mint', th.mint);
+    document.documentElement.style.setProperty('--mint2', th.mint2);
+    document.documentElement.style.setProperty('--hero1', th.h1);
+    document.documentElement.style.setProperty('--hero2', th.h2);
+    document.documentElement.style.setProperty('--hero3', th.h3);
+  }
   xwSyncAppearance();
   try{localStorage.setItem('xw_boot_theme',JSON.stringify({bg:bg,mint:th.mint}));}catch(_){}
 
@@ -396,6 +425,7 @@ function saveGeneralSettings(){
   state.prefs.lang = document.getElementById('prefLang')?.value || 'ar';
   state.prefs.fontFamily = _pendingFontFamily || document.getElementById('prefFontFamily')?.value || 'system';
   state.prefs.fontSize = '1';
+  state.prefs.fontScale = xwNormalizeFontScale(_pendingFontScale || state.prefs.fontScale); _pendingFontScale = null;
   state.prefs.defaultAccount = document.getElementById('prefDefaultAcc')?.value || '';
   state.prefs.defaultCurrency = requestedDefaultCurrency;
   state.prefs.monthStartDay = Number(document.getElementById('prefMonthStartDay')?.value || 1);
@@ -906,7 +936,7 @@ const XW_AR_TO_EN = {
 'أسود':'Black',
 'شكل العناصر والخلفية':'Items & Background Style',
 'فتح ›':'Open ›',
-'حجم الخط':'Font Size',
+'حجم الخط':'Font Size','ورقية':'Paper','داكنة':'Dark Glass',
 'الأرقام العشرية':'Decimal Places',
 'إخفاء الأرقام بالبصمة':'Biometric Privacy Mask',
 'لا توجد حسابات مسجلة.':'No accounts added.',

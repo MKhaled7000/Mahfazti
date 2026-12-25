@@ -634,7 +634,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       const txIco = it.type==='income' ? '↓' : ((it.type==='transfer' || isCardPayRow) ? '⇄' : '↑');
       const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
       return `
-        <div class="tx-wrap" onclick="openEditAnyItem('${escJs(it.id)}','${escJs(itemKind)}')">
+        <div class="tx-wrap tx-wrap-${txIcoCls}" onclick="openEditAnyItem('${escJs(it.id)}','${escJs(itemKind)}')">
           <div class="tx-row${isCardPayRow?' tx-row-xfer':''}">
             <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
             <div class="tx-main" data-xw-raw>

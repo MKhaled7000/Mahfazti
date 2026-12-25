@@ -1,6 +1,6 @@
 /* ============================================================
-   محفظتي (Mahfazti) 1.2.0 — one consistent design system.
-   Rules of the house (1.2.0 consistency pass):
+   محفظتي (Mahfazti) 1.3.0 — one consistent design system.
+   Rules of the house (1.3.0 consistency pass):
    - ONE typography scale: --fs-display (home hero balance ONLY),
      --fs-title, --fs-section, --fs-amount, --fs-body,
      --fs-caption, --fs-micro. No other font-size anywhere.
@@ -1218,7 +1218,7 @@ html[data-separators-vertical="hide"] .tx-cat-col,html[data-separators-vertical=
 html[lang="en"] body{direction:ltr}
 
 /* ============================================================
-   محفظتي 1.2.0 — هوية بنكية خضراء مختلفة بنيويًا:
+   محفظتي 1.3.0 — هوية بنكية خضراء مختلفة بنيويًا:
    شاشة رئيسية بهيرو زمردي، تنقل عائم بزر + في النص،
    بطاقات كبيرة الحواف، أرقام ضخمة. + ثيم رابع «داكنة».
    ============================================================ */
@@ -1420,7 +1420,7 @@ html[data-theme="dakna"] .mh-tx-row::after{
 input,select,textarea{border-radius:14px}
 
 /* ============================================================
-   محفظتي 1.2.0 — تناسق كامل: سلم خطوط واحد، كارت واحد،
+   محفظتي 1.3.0 — تناسق كامل: سلم خطوط واحد، كارت واحد،
    عنوان/تاريخ بنفس المكان والمقاس، والصفحات الداخلية بنفس
    هوية الداشبورد البنكية (مش إعادة تلوين).
    ============================================================ */
@@ -1909,7 +1909,7 @@ html[data-group-frames="off"] :is(.mh-cat-card,.mh-wallet-card,.more-menu-rows,.
   .mh-wallet-bal{font-size:var(--fs-section)}
 }
 
-/* utilities extracted from static inline styles (1.2.0):
+/* utilities extracted from static inline styles (1.3.0):
    presentation lives in CSS; inline style= keeps only
    display toggling and dynamic values. */
 .u-ai-center{align-items:center}
@@ -2055,3 +2055,677 @@ html[data-group-frames="off"] :is(.mh-cat-card,.mh-wallet-card,.more-menu-rows,.
 .xw-acc-row button{border:0}
 .xw-acc-row button.active{border:0;box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--mint)}
 .inline-months-menu{border:0}
+
+/* ============================================================
+   محفظتي 1.3.0 — smaller type + font scale, one alignment grid,
+   strong summary strip, arrow colours, compact cards, fixed
+   statement, داكنة = glass/timeline mockup, ورقية = paper
+   calendar theme. Each theme is a different design, not a recolour.
+   ============================================================ */
+
+/* ---- 1+7: font scale. One root variable drives every token.
+   Default 14 = smaller than 1.3.0 (title 18->16, body 13->12.5). ---- */
+:root{
+  --fs-base:14px;
+  --fs-display:calc(var(--fs-base) * 2.43);
+  --fs-title:calc(var(--fs-base) * 1.14);
+  --fs-section:var(--fs-base);
+  --fs-amount:var(--fs-base);
+  --fs-body:calc(var(--fs-base) * .89);
+  --fs-caption:calc(var(--fs-base) * .82);
+  --fs-micro:calc(var(--fs-base) * .75);
+  --trn:#0b7a52;
+}
+html[data-mode="dark"]{--trn:#34d399}
+.font-scale-seg{gap:6px}
+.font-scale-seg .fs-opt{
+  flex:1;min-height:36px;border-radius:999px;background:var(--surface);
+  font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);
+}
+.font-scale-seg .fs-opt.active{background:var(--mint);color:#fff}
+
+/* ---- 2+3: one alignment grid app-wide ---- */
+.c-row{
+  display:grid;grid-template-columns:minmax(92px,38%) minmax(0,1fr);
+  align-items:center;gap:10px;min-height:46px;padding:5px var(--card-pad);
+}
+.c-row>label,.c-row>.c-lbl{flex:none;min-width:0;font-size:var(--fs-caption)}
+.c-row input,.c-row select,.c-row textarea,.picker-trigger,.custom-sel-trigger{
+  width:100%;height:36px;min-height:36px;padding:0 10px;font-size:var(--fs-body);
+}
+.c-row textarea{height:auto;min-height:36px;padding:8px 10px;resize:none}
+textarea{resize:none !important} /* 13: no drag handle anywhere */
+.c-row .xw-switch{justify-self:end}
+.c-row-btns{display:flex;gap:8px;width:100%}
+.c-row-btns>*{flex:1 1 0;min-width:0}
+.actions{display:flex;gap:8px}
+.actions>*{flex:1 1 0;min-width:0}
+.aligned-ctrl-btn{width:100%;min-height:36px}
+.primary{min-height:44px}
+.secondary,.smallbtn{min-height:36px}
+/* backup: «النسخ السحابي» is the label column, never a 38px box */
+.cloud-row-settings{
+  width:auto;height:auto;min-width:0;justify-self:start;text-align:start;
+  background:transparent;border-radius:0;padding:4px 0;
+  font-size:var(--fs-caption);font-weight:600;color:var(--text-sub);
+  white-space:nowrap;
+}
+/* toggle normal size 44x24 */
+.xw-switch{width:44px;height:24px;flex:0 0 44px}
+.xw-switch .xw-slider::after{width:18px;height:18px;top:2px;inset-inline-start:2px}
+.xw-switch input:checked + .xw-slider::after{transform:translateX(-20px)}
+html[lang="en"] .xw-switch input:checked + .xw-slider::after{transform:translateX(20px)}
+/* option cells compact, aligned with the same padding/radius */
+.cs-opt-btn{min-height:44px;padding:6px var(--card-pad);font-size:var(--fs-body)}
+.ym-cell{min-height:42px;padding:6px 4px}
+.qg-item{min-height:40px}
+.mm-cat-item{min-height:38px;padding:5px 10px;font-size:var(--fs-body)}
+.fab-cfg-chk{min-height:40px;font-size:var(--fs-caption)}
+.more-menu-row{min-height:52px}
+.cloud-restore-item{min-height:44px}
+.plan-menu-i{min-height:44px}
+.wt-menu-item{min-height:40px}
+/* amount columns: fixed, tabular, end-aligned (5) */
+.mh-cat-card{gap:10px;min-height:58px;padding:10px var(--card-pad)}
+.mh-cat-ico{width:38px;height:38px}
+.mh-cat-ico svg{width:19px;height:19px}
+.mh-pct-pill{flex:0 0 52px;text-align:center}
+.mh-cat-amt{flex:0 0 104px;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx-amt-col{flex:0 0 auto;min-width:92px;text-align:end;font-variant-numeric:tabular-nums}
+.wth-col-box{min-width:88px}
+.wth-col-box b{font-variant-numeric:tabular-nums}
+.mh-legend-ico{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
+.mh-legend-ico svg{width:17px;height:17px}
+
+/* ---- 4+14: summary strip strong contrast, 3 equal columns ---- */
+.mm-stats-card{height:60px}
+.mm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mm-stat-box{padding:5px 4px;gap:1px}
+.mm-stat-box small{color:#eafff5;font-weight:700;font-size:var(--fs-micro)}
+.mm-stat-box b{color:#ffffff;font-weight:800;font-size:var(--fs-amount)}
+.mm-stat-box b.blue{color:#bfdbfe}
+.mm-stat-box b.red{color:#fecaca}
+.mm-stat-box + .mm-stat-box{border-inline-start:1px solid rgba(255,255,255,.28)}
+#statementFullModal .mm-stat-box small{color:var(--muted)}
+#statementFullModal .mm-stat-box b{color:var(--text)}
+#statementFullModal .mm-stat-box b.blue{color:var(--xw-blue)}
+#statementFullModal .mm-stat-box b.red{color:var(--xw-red)}
+
+/* ---- 6+10+11: arrow/amount colours + tinted circles ---- */
+.mh-tx-ico.inc,.tx-ico.inc{
+  background:color-mix(in srgb,var(--xw-blue) 14%,transparent);color:var(--xw-blue);
+}
+.mh-tx-ico.exp,.tx-ico.exp{
+  background:color-mix(in srgb,var(--xw-red) 13%,transparent);color:var(--xw-red);
+}
+.tx-ico.trn{background:color-mix(in srgb,var(--trn) 15%,transparent);color:var(--trn)}
+.mh-amt-pill.blue{color:var(--xw-blue);background:color-mix(in srgb,var(--xw-blue) 12%,transparent)}
+.mh-amt-pill.red{color:var(--xw-red);background:color-mix(in srgb,var(--xw-red) 12%,transparent)}
+.mh-amt-pill.mint{color:var(--trn);background:color-mix(in srgb,var(--trn) 14%,transparent)}
+.tx-row-xfer .tx-amt-col{color:var(--trn)}
+.q-inc{background:color-mix(in srgb,var(--xw-blue) 15%,transparent);color:var(--xw-blue)}
+.q-exp{background:color-mix(in srgb,var(--xw-red) 13%,transparent);color:var(--xw-red)}
+.q-trn{background:var(--trn);color:#fff}
+.q-more{font-size:var(--fs-caption);letter-spacing:2px;color:var(--muted)}
+.mh-q-ico{width:44px;height:44px;font-size:var(--fs-section)}
+.mh-quick{padding:12px 8px;margin-top:-14px}
+
+/* ---- 8+9+14: compact hero, comfortable month, equal stats ---- */
+.mh-hero{padding:calc(14px + env(safe-area-inset-top,0px)) 20px 30px}
+.mh-hero-lbl{margin-top:14px}
+.mh-hero-row{margin-top:8px}
+.mh-hero-stats{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;
+  padding:10px 6px;text-align:center;
+}
+.mh-hero-stats>div{padding:0 6px;min-width:0}
+.mh-hero-stats>div + div{border-inline-start:1px solid rgba(255,255,255,.22)}
+.mh-hero-stats small{color:#eafff5;font-weight:700}
+.mh-hero-stats b{color:#fff;font-weight:800;white-space:nowrap}
+.mh-hero .ym-stepper{height:44px}
+.mh-hero .ym-stepper .step-arrow{width:32px;min-height:44px}
+.mh-hero .ym-stepper .step-label{min-width:108px;padding:0 10px;font-size:var(--fs-body)}
+
+/* ---- 12+13: add transaction — all text visible, uniform rows ---- */
+.qm-form-scroll .c-row{
+  grid-template-columns:minmax(76px,30%) minmax(0,1fr);
+  min-height:46px;padding:5px var(--card-pad);
+}
+.qm-form-scroll .picker-trigger{
+  height:auto;min-height:36px;justify-content:flex-start;flex-wrap:wrap;
+  row-gap:2px;padding:6px 10px;
+}
+.qm-form-scroll .picker-trigger b{
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;
+}
+#qmDateTrigger{overflow:visible;white-space:normal}
+.qm-date-inline-wrap,.qm-acc-inline-wrap,.qm-amt-inline-wrap{width:100%}
+.qm-recur-btn,.inline-inst-toggle{height:36px;min-height:36px}
+.qm-lower-desc-section{
+  display:grid;grid-template-columns:minmax(76px,30%) minmax(0,1fr);
+  align-items:center;gap:10px;min-height:46px;padding:5px var(--card-pad);
+}
+.qm-desc-label{flex:none;padding-top:0}
+.qm-desc-textarea{padding:6px 0;resize:none}
+#quickModal .mm-type-tabs .mm-tab{min-height:38px}
+
+/* ---- 16+17: compact, clearly labelled account/card cards ---- */
+#accountsList .listitem,#cardsList .listitem{padding:11px 14px;margin-bottom:8px}
+.mh-wallet-top{gap:10px}
+.mh-wallet-ico{width:38px;height:38px}
+.mh-wallet-balbox{display:flex;flex-direction:column;align-items:flex-end;gap:0;flex:0 0 auto}
+.mh-wallet-balbox small{font-size:var(--fs-micro);color:var(--muted);font-weight:600}
+.mh-wallet-bal{font-size:var(--fs-section);font-weight:800}
+.mh-wallet-foot{margin-top:8px;padding-top:8px;gap:10px}
+.mh-wallet-foot>div{flex:1;min-width:0}
+.mh-wallet-foot b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums}
+.mh-acc-scroll{grid-auto-columns:minmax(186px,62%)}
+.mh-acc-card{min-height:96px;padding:13px 14px;gap:4px}
+.wallet-section-card{margin-top:14px}
+.wallet-table-head{padding:0 2px 8px}
+
+/* ---- 18: statement — hero never clipped, day cards never overlap ---- */
+#statementFullModal .sheet.fullpage-sheet{
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-bottom:0;
+}
+#statementFullModal header.top{flex:0 0 auto}
+#statementFullModal .mh-stmt-hero{flex:0 0 auto;margin-top:8px;padding:14px var(--card-pad)}
+#statementFullModal .mm-stats-card{
+  position:static;flex:0 0 auto;margin-top:10px;height:60px;
+}
+#statementFullModal .mm-stats-card::before{display:none}
+#stmtTransactionsFeed{
+  flex:1 1 auto;min-height:0;overflow-y:auto;
+  padding-top:12px;
+  padding-bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom,0px));
+}
+#stmtTransactionsFeed .day-group{flex:0 0 auto;margin-bottom:0}
+.mh-stmt-bal b{font-size:var(--fs-title)}
+
+/* ---- theme picker: 5 themes clearly ---- */
+.xw-th-cards{flex-wrap:wrap}
+.xw-th-card{flex:1 1 30%;min-width:92px;padding:10px 6px;gap:6px}
+.xw-th-card[data-xwth="waraqa"] .xw-th-mock{background:#f7f1e3;border:1px dashed #c9b48a}
+.xw-th-card[data-xwth="waraqa"] .xw-th-mock u{background:#d8c49a}
+
+/* ================= per-theme design differences ================= */
+/* فاتح (sadeem): banking — full-bleed emerald hero, floating pill nav (base) */
+/* كريمي (calm): warm inset hero card, square-ish quick tiles, attached nav */
+html[data-theme="calm"] #home{margin:0}
+html[data-theme="calm"] .mh-hero{
+  margin:12px 16px 0;border-radius:26px;
+  padding-top:16px;
+}
+html[data-theme="calm"] .mh-quick{margin:-14px 28px 0}
+html[data-theme="calm"] .mh-q-ico{border-radius:14px}
+html[data-theme="calm"] nav.bottom{
+  left:0;right:0;bottom:0;border-radius:20px 20px 0 0;
+  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+}
+html[data-theme="calm"] .mh-block,html[data-theme="calm"] .panel,
+html[data-theme="calm"] .day-group{border-radius:18px}
+/* دارك (dark): compact technical — small radii, flat hero panel, attached
+   square nav, plain amounts (no pills), dense rows */
+html[data-theme="dark"]{--card-r:10px;--r:8px}
+html[data-theme="dark"] #home{margin:0}
+html[data-theme="dark"] .mh-hero{
+  margin:10px 16px 0;border-radius:10px;
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-inline-start:4px solid var(--mint);
+  box-shadow:none;padding-bottom:16px;
+}
+html[data-theme="dark"] .mh-hero-lbl,html[data-theme="dark"] .mh-hero-sub{color:var(--muted)}
+html[data-theme="dark"] .mh-hero .ym-stepper{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .mh-hero .ym-stepper .step-label{color:var(--text);border-inline-color:var(--line)}
+html[data-theme="dark"] .mh-hero .ym-stepper .step-arrow{color:var(--muted)}
+html[data-theme="dark"] .mh-chip{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line);border-radius:10px}
+html[data-theme="dark"] .mh-hero-stats small{color:var(--muted)}
+html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats>div + div{border-inline-start-color:var(--line)}
+html[data-theme="dark"] .mh-quick{margin:10px 16px 0;border-radius:10px;box-shadow:none}
+html[data-theme="dark"] .mh-q-ico{border-radius:8px}
+html[data-theme="dark"] nav.bottom{
+  left:0;right:0;bottom:0;border-radius:0;border-inline:0;border-bottom:0;
+  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+}
+html[data-theme="dark"] .nav-add{border-radius:12px;margin-top:-18px}
+html[data-theme="dark"] .mh-amt-pill{background:transparent;padding:0}
+html[data-theme="dark"] .tx-row{min-height:54px;padding:8px var(--card-pad)}
+html[data-theme="dark"] .mh-tx-ico,html[data-theme="dark"] .tx-ico,
+html[data-theme="dark"] .mh-cat-ico,html[data-theme="dark"] .mh-wallet-ico{border-radius:8px}
+
+/* ================= داكنة: the mockup, really ================= */
+html[data-theme="dakna"]{
+  --bg:#050807; --panel:rgba(17,26,22,.72); --panel2:rgba(22,34,28,.82);
+  --surface:rgba(24,38,31,.75); --surface2:rgba(34,54,44,.88);
+  --line:rgba(110,231,183,.18); --line2:rgba(110,231,183,.34);
+  --text:#f2f7f4; --text-sub:#c9ded2; --muted:#9db8ab;
+  --mint:#34d399; --mint2:#6ee7b7;
+  --hero1:#0b3d2e; --hero2:#06231b; --hero3:#04150f;
+  --gold:#f5b04c; --trn:#6ee7b7;
+  --xw-blue:#6ee7b7; --xw-red:#f5b04c; --xw-net:#f5b04c;
+  --nav-bg:rgba(10,18,15,.86); --nav-idle:#8aa99a; --nav-active:#6ee7b7;
+  --shadow:0 10px 30px rgba(0,0,0,.55);
+}
+html[data-theme="dakna"] body{
+  background:
+    radial-gradient(ellipse at 85% -8%,rgba(52,211,153,.22),transparent 52%),
+    radial-gradient(ellipse at 8% 108%,rgba(245,176,76,.12),transparent 48%),
+    var(--bg);
+  background-attachment:fixed;
+}
+html[data-theme="dakna"] #home{margin:0}
+.mh-dk-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 4px;
+}
+.mh-dk-eye{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--mint2);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.mh-month-pills{
+  display:flex;gap:6px;margin:12px 16px 0;padding:5px;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+}
+.mh-month-pill{
+  flex:1;min-height:38px;border-radius:999px;color:var(--muted);
+  font-size:var(--fs-body);font-weight:700;
+}
+.mh-month-pill.active{
+  background:linear-gradient(150deg,#6ee7b7,#34d399);color:#04241a;
+  box-shadow:0 0 18px rgba(52,211,153,.55);
+}
+.mh-dk-balance{
+  margin:14px 16px 0;padding:18px;border-radius:24px;color:#fff;
+  background:
+    radial-gradient(circle at 88% 0%,rgba(110,231,183,.28),transparent 46%),
+    radial-gradient(circle at 6% 108%,rgba(245,176,76,.20),transparent 42%),
+    linear-gradient(155deg,rgba(20,38,30,.92),rgba(7,18,14,.94));
+  border:1px solid rgba(110,231,183,.32);
+  box-shadow:0 0 0 1px rgba(110,231,183,.06),0 18px 44px rgba(0,0,0,.6),0 0 34px rgba(52,211,153,.14);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+}
+.mh-dk-bal-head{display:flex;justify-content:space-between;color:#c9ded2;font-size:var(--fs-caption);font-weight:600}
+.mh-dk-year{color:#f5b04c;font-weight:800}
+.mh-dk-balance .mh-hero-bal{margin-top:4px}
+.mh-dk-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px 0}
+.mh-dk-stat{
+  position:relative;padding:14px;border-radius:22px;color:#fff;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  display:flex;flex-direction:column;gap:2px;min-width:0;
+}
+.mh-dk-stat small{color:var(--muted);font-weight:700}
+.mh-dk-stat>b{font-size:var(--fs-title);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-dk-stat-ico{
+  position:absolute;top:12px;inset-inline-end:12px;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+}
+.mh-dk-stat.inc .mh-dk-stat-ico{background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(110,231,183,.4)}
+.mh-dk-stat.exp .mh-dk-stat-ico{background:rgba(245,176,76,.16);color:#f5b04c;border:1px solid rgba(245,176,76,.42)}
+.mh-spark{width:100%;height:28px;margin-top:4px}
+.mh-dk-pct{font-size:var(--fs-caption);font-weight:800}
+.mh-dk-stat.inc .mh-dk-pct{color:#6ee7b7}
+.mh-dk-stat.exp .mh-dk-pct{color:#f5b04c}
+.mh-dk-budget{display:flex;align-items:center;gap:16px}
+.mh-dk-ring{position:relative;width:84px;height:84px;flex:0 0 84px}
+.mh-dk-ring svg{width:84px;height:84px;filter:drop-shadow(0 0 8px rgba(52,211,153,.55))}
+.mh-dk-ring span{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0;
+}
+.mh-dk-ring b{font-size:var(--fs-section);font-weight:800}
+.mh-dk-ring small{font-size:var(--fs-micro);color:var(--muted)}
+.mh-dk-budget-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.mh-dk-budget-main small{color:var(--muted)}
+.mh-dk-bar{height:8px;border-radius:999px;background:rgba(110,231,183,.16);overflow:hidden}
+.mh-dk-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#6ee7b7);box-shadow:0 0 12px rgba(52,211,153,.7)}
+html[data-theme="dakna"] .mh-quick{
+  margin:14px 16px 0;background:transparent;border:0;box-shadow:none;padding:4px 2px;
+}
+html[data-theme="dakna"] .mh-q-ico{
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+html[data-theme="dakna"] .q-inc{color:#6ee7b7;background:rgba(52,211,153,.16)}
+html[data-theme="dakna"] .q-exp{color:#f5b04c;background:rgba(245,176,76,.15)}
+html[data-theme="dakna"] .q-trn{color:#6ee7b7;background:rgba(52,211,153,.16)}
+html[data-theme="dakna"] .mh-acc-card{
+  background:var(--panel);color:var(--text);border:1px solid var(--line);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+}
+html[data-theme="dakna"] .mh-acc-card:nth-child(even){background:var(--panel2)}
+html[data-theme="dakna"] .mh-acc-sub{color:var(--muted);opacity:1}
+html[data-theme="dakna"] nav.bottom{
+  border:1px solid rgba(110,231,183,.28);
+  box-shadow:0 0 26px rgba(52,211,153,.16),0 16px 40px rgba(0,0,0,.6);
+}
+html[data-theme="dakna"] .nav-add{
+  background:linear-gradient(150deg,#6ee7b7,#34d399);color:#04241a;
+  box-shadow:0 0 26px rgba(52,211,153,.8),0 10px 24px rgba(0,0,0,.5);
+}
+/* glowing timeline: home recent + log + statement */
+html[data-theme="dakna"] .mh-timeline{position:relative}
+html[data-theme="dakna"] .mh-timeline::before{
+  content:"";position:absolute;top:8px;bottom:8px;width:2px;
+  inset-inline-start:20px;
+  background:linear-gradient(180deg,rgba(110,231,183,.75),rgba(245,176,76,.75));
+}
+html[data-theme="dakna"] .mh-tl-row{position:relative;padding-inline-start:38px;border-bottom:0}
+html[data-theme="dakna"] .mh-tl-row::after{
+  content:"";position:absolute;top:50%;margin-top:-5px;
+  inset-inline-start:16px;width:10px;height:10px;border-radius:50%;
+  background:#6ee7b7;box-shadow:0 0 12px rgba(110,231,183,.95);
+}
+html[data-theme="dakna"] .mh-tl-row.exp::after{background:#f5b04c;box-shadow:0 0 12px rgba(245,176,76,.95)}
+html[data-theme="dakna"] .day-group{
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+html[data-theme="dakna"] .day-head{border-bottom:0;padding:6px 2px}
+html[data-theme="dakna"] .tx-wrap{position:relative;margin-bottom:8px}
+html[data-theme="dakna"] .tx-wrap::before{
+  content:"";position:absolute;top:-8px;bottom:-8px;width:2px;
+  inset-inline-start:20px;
+  background:linear-gradient(180deg,rgba(110,231,183,.6),rgba(245,176,76,.6));
+}
+html[data-theme="dakna"] .tx-wrap::after{
+  content:"";position:absolute;top:50%;margin-top:-5px;z-index:1;
+  inset-inline-start:16px;width:10px;height:10px;border-radius:50%;
+  background:#6ee7b7;box-shadow:0 0 12px rgba(110,231,183,.95);
+}
+html[data-theme="dakna"] .tx-wrap-exp::after{background:#f5b04c;box-shadow:0 0 12px rgba(245,176,76,.95)}
+html[data-theme="dakna"] .tx-row{
+  margin-inline-start:38px;border-radius:16px;min-height:56px;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+html[data-theme="dakna"] .tx-wrap + .tx-wrap .tx-row{border-top:1px solid var(--line)}
+html[data-theme="dakna"] .mh-tx-ico.inc,html[data-theme="dakna"] .tx-ico.inc{
+  color:#6ee7b7;background:rgba(52,211,153,.16);border:1px solid rgba(110,231,183,.35);
+}
+html[data-theme="dakna"] .mh-tx-ico.exp,html[data-theme="dakna"] .tx-ico.exp{
+  color:#f5b04c;background:rgba(245,176,76,.15);border:1px solid rgba(245,176,76,.38);
+}
+html[data-theme="dakna"] .tx-ico.trn{color:#6ee7b7;background:rgba(52,211,153,.16);border:1px solid rgba(110,231,183,.35)}
+html[data-theme="dakna"] .mm-stats-card{
+  background:linear-gradient(155deg,rgba(20,38,30,.94),rgba(7,18,14,.96));
+  border:1px solid rgba(110,231,183,.3);
+}
+html[data-theme="dakna"] .mm-stat-box small{color:#c9ded2}
+html[data-theme="dakna"] .mm-stat-box b.blue{color:#6ee7b7}
+html[data-theme="dakna"] .mm-stat-box b.red{color:#f5b04c}
+html[data-theme="dakna"] #statementFullModal .mm-stats-card{background:var(--panel)}
+html[data-theme="dakna"] .mh-stmt-hero,html[data-theme="dakna"] .mh-profile{
+  background:linear-gradient(155deg,rgba(20,38,30,.94),rgba(7,18,14,.96));
+  border:1px solid rgba(110,231,183,.32);
+}
+
+/* ================= ورقية: paper notebook ================= */
+html[data-theme="waraqa"]{
+  --bg:#f7f1e3; --panel:#fffaf0; --panel2:#f6eeda;
+  --surface:#f0e5cd; --surface2:#e4d5b2;
+  --line:#ddd0b4; --line2:#c3ab7d;
+  --text:#3d2f23; --text-sub:#5c4a36; --muted:#7d6c55;
+  --mint:#6b7c3f; --mint2:#55662f;
+  --hero1:#c1502e; --hero2:#a03e20; --hero3:#84331a;
+  --gold:#b98a2f; --trn:#55662f;
+  --xw-blue:#5c7038; --xw-red:#b23a1e; --xw-net:#3d2f23;
+  --blue:#4a6b8a; --red:#b23a1e; --orange:#c1502e; --purple:#7a5a8a;
+  --nav-bg:#fffaf0; --nav-idle:#7d6c55; --nav-active:#b23a1e;
+  --card-r:12px; --r:10px;
+  --shadow:0 1px 0 rgba(93,70,40,.08);
+}
+html[data-theme="waraqa"] body{
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(160,130,80,.10) 27px 28px),
+    radial-gradient(ellipse at 50% -10%,rgba(193,80,46,.07),transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+html[data-theme="waraqa"] :is(h2,h3,.mh-page-title,.utb-tab-btn,.mh-hero-bal b,.mh-block-head h2,.sheet h2,.sheet h3){
+  font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;
+}
+html[data-theme="waraqa"] #home{margin:0}
+.mh-paper-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 18px 2px;
+}
+.mh-paper-date{color:var(--muted);font-size:var(--fs-caption);font-weight:700}
+.mh-paper-balance{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  margin:8px 16px 0;padding:14px 16px;
+  background:var(--panel);border:1.5px dashed var(--line2);border-radius:12px;
+}
+.mh-paper-bal-main small{color:var(--muted);font-weight:700}
+.mh-paper-balance .mh-hero-bal b{color:var(--text)}
+.mh-paper-balance .mh-hero-bal span{color:#b23a1e}
+.mh-paper-bal-side{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-caption);font-weight:700}
+.mh-paper-bal-side span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.dot.inc{background:#6b7c3f}.dot.exp{background:#c1502e}
+.mh-paper-cal-nav{display:inline-flex;gap:6px}
+.mh-paper-cal-nav button{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line2);color:var(--text-sub);font-size:var(--fs-section);
+}
+.mh-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mh-cal-wd span{
+  text-align:center;font-size:var(--fs-micro);color:var(--muted);font-weight:700;
+  padding:4px 0;border-bottom:1px solid var(--line);
+}
+.mh-cal-wd span:nth-child(5){color:#b23a1e}
+.mh-cal-cell{
+  min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border-radius:50%;color:var(--text);font-size:var(--fs-body);
+}
+.mh-cal-cell b{font-weight:600;font-variant-numeric:tabular-nums}
+.mh-cal-cell.today{background:#c1502e;color:#fff;box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px #c1502e}
+.mh-cal-cell.today .dot{background:#fff}
+.mh-cal-dots{display:flex;gap:3px;min-height:6px}
+.mh-cal-dots .dot{width:6px;height:6px;flex-basis:6px}
+.mh-cal-legend{
+  display:flex;gap:16px;justify-content:flex-end;margin-top:8px;padding-top:8px;
+  border-top:1px dashed var(--line);font-size:var(--fs-micro);color:var(--muted);font-weight:700;
+}
+.mh-cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.mh-paper-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 2px;border-bottom:1px dotted var(--line2);font-size:var(--fs-body);
+}
+.mh-paper-row span{display:inline-flex;align-items:center;gap:7px}
+.mh-paper-row.total{font-weight:800;border-bottom:1px solid var(--line2)}
+.mh-paper-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:10px}
+.mh-paper-bar i{display:block;height:100%;background:#6b7c3f;border-radius:999px}
+.mh-paper-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mh-paper-cat{
+  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+  padding:12px 6px;border:1.5px dashed var(--line2);border-radius:10px;background:var(--panel2);
+  min-width:0;
+}
+.mh-paper-cat b{font-size:var(--fs-caption);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mh-paper-cat small{color:var(--muted);font-size:var(--fs-micro);white-space:nowrap}
+.mh-paper-cat-ico{color:#a03e20;display:grid;place-items:center;height:24px}
+html[data-theme="waraqa"] .mh-block,html[data-theme="waraqa"] .panel,
+html[data-theme="waraqa"] .c-list,html[data-theme="waraqa"] .day-group,
+html[data-theme="waraqa"] .mh-cat-card,html[data-theme="waraqa"] .mh-wallet-card,
+html[data-theme="waraqa"] details.fold,html[data-theme="waraqa"] .more-menu-rows,
+html[data-theme="waraqa"] .qm-form-scroll,html[data-theme="waraqa"] .qm-bottom-dock{
+  border:1.5px dashed var(--line2);box-shadow:none;border-radius:12px;
+}
+html[data-theme="waraqa"] .mh-quick{
+  margin:14px 16px 0;background:transparent;border:0;box-shadow:none;padding:2px;
+}
+html[data-theme="waraqa"] .mh-q-ico{
+  border:1.5px dashed var(--line2);background:var(--panel);border-radius:12px;
+}
+html[data-theme="waraqa"] .q-inc{color:#55662f;background:rgba(107,124,63,.14)}
+html[data-theme="waraqa"] .q-exp{color:#b23a1e;background:rgba(193,80,46,.12)}
+html[data-theme="waraqa"] .q-trn{color:#55662f;background:rgba(107,124,63,.14)}
+html[data-theme="waraqa"] .mh-acc-card{
+  background:var(--panel);color:var(--text);
+  border:1.5px dashed var(--line2);border-radius:12px;box-shadow:none;
+}
+html[data-theme="waraqa"] .mh-acc-card:nth-child(even){background:var(--panel2)}
+html[data-theme="waraqa"] .mh-acc-sub{color:var(--muted);opacity:1}
+html[data-theme="waraqa"] nav.bottom{
+  left:0;right:0;bottom:0;border-radius:0;border-inline:0;border-bottom:0;
+  border-top:1.5px dashed var(--line2);box-shadow:none;
+  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+}
+html[data-theme="waraqa"] .nav-add{
+  background:#c1502e;color:#fff;border:4px solid var(--bg);margin-top:-22px;
+  box-shadow:0 6px 16px rgba(160,62,32,.35);
+}
+html[data-theme="waraqa"] .mm-stats-card{
+  background:var(--panel);border:1.5px dashed var(--line2);box-shadow:none;color:var(--text);
+}
+html[data-theme="waraqa"] .mm-stat-box small{color:var(--muted)}
+html[data-theme="waraqa"] .mm-stat-box b{color:var(--text)}
+html[data-theme="waraqa"] .mm-stat-box b.blue{color:#55662f}
+html[data-theme="waraqa"] .mm-stat-box b.red{color:#b23a1e}
+html[data-theme="waraqa"] .mm-stat-box + .mm-stat-box{border-inline-start:1px dashed var(--line2)}
+html[data-theme="waraqa"] .mh-stmt-hero,html[data-theme="waraqa"] .mh-profile{
+  background:var(--panel);color:var(--text);
+  border:1.5px dashed var(--line2);box-shadow:none;
+}
+html[data-theme="waraqa"] .mh-stmt-hero-main small,
+html[data-theme="waraqa"] .mh-profile-main span{color:var(--muted)}
+html[data-theme="waraqa"] .mh-stmt-bal small{color:#b23a1e}
+html[data-theme="waraqa"] .mh-profile-ver{background:var(--surface);border-color:var(--line2);color:var(--text)}
+html[data-theme="waraqa"] .mh-tx-ico,html[data-theme="waraqa"] .tx-ico{border:1.5px dashed var(--line2)}
+html[data-theme="waraqa"] .primary{background:linear-gradient(150deg,#c1502e,#a03e20)}
+@media (max-width:360px){
+  .mh-cat-amt{flex-basis:88px}
+  .mh-hero .ym-stepper .step-label{min-width:92px}
+  .mh-paper-cats{grid-template-columns:repeat(3,1fr);gap:6px}
+}
+
+/* ---- 1.3.0 visual-review fixes (round 1) ---- */
+/* summary strip: the sticky backing must cover only the gap above the
+   strip, never the strip itself (it was washing the gradient out) */
+.mm-stats-card::before{
+  top:calc(-1 * (var(--stats-top) + env(safe-area-inset-top,0px)));
+  height:calc(var(--stats-top) + env(safe-area-inset-top,0px));
+}
+#statementFullModal .mm-stats-card::before{display:none}
+body:has(#statementFullModal.show) nav.bottom{z-index:110}
+/* hero month stepper frame visible over the gradient */
+html[data-header-style] .mh-hero .ym-stepper{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.38);box-shadow:none;
+}
+.ym-stepper .step-arrow{width:26px}
+.utb-stepper .step-label{min-width:92px}
+/* quick labels on one line, equal heights */
+.mh-quick button{font-size:calc(var(--fs-caption) * .95);white-space:nowrap;gap:6px}
+.mh-hero-stats small{white-space:nowrap}
+/* home account card numbers aligned with the name */
+.mh-acc-bal,.mh-acc-sub{display:block;width:100%}
+html[lang="ar"] .mh-acc-bal,html[lang="ar"] .mh-acc-sub{text-align:right}
+html[lang="en"] .mh-acc-bal,html[lang="en"] .mh-acc-sub{text-align:left}
+/* dakna stat cards: amount clear of the icon circle */
+.mh-dk-stat{align-items:flex-start}
+.mh-dk-stat>b,.mh-dk-stat small,.mh-dk-pct{align-self:flex-start;text-align:start}
+.mh-dk-stat .mh-spark{align-self:stretch}
+/* waraqa calendar: round today, no fixed red weekday */
+.mh-cal-cell{aspect-ratio:1;min-height:0;width:100%;max-width:46px;margin:0 auto}
+.mh-cal-wd span:nth-child(5){color:var(--muted)}
+/* add transaction: date+time on one line, uniform rows */
+#qmDateTrigger{flex-wrap:nowrap;font-size:var(--fs-caption);gap:5px}
+#qmDateTrigger b{font-size:var(--fs-caption);white-space:nowrap}
+.qm-form-scroll .c-row{min-height:48px}
+.qm-mid-actions{flex:0 0 auto}
+.qm-mid-actions .primary,.qm-mid-actions .secondary{min-height:42px}
+/* wallet section head columns side by side */
+.wth-cards-cols{display:flex;gap:16px;align-items:flex-start}
+.wth-col-box{align-items:flex-end;text-align:end}
+/* amount pill + icon circle a touch smaller */
+.tx-amt-col{min-width:88px;text-align:center}
+.mh-tx-ico,.tx-ico{width:38px;height:38px}
+.fab-speed-toggle{width:48px;height:48px}
+
+/* ---- 1.3.0 visual-review fixes (round 2) ---- */
+/* negative amounts: minus on the correct side */
+.mm-stat-box b,.wth-col-box b,.mh-wallet-foot b,.day-sum{direction:ltr;unicode-bidi:embed}
+.mm-stat-box.stat-selected{border-radius:0}
+/* search/filter box above the sticky strip backing */
+#mmSearchBox,#transSearchRow{position:relative;z-index:36}
+/* dakna home timeline: single line + single dot */
+html[data-theme="dakna"] .mh-timeline .mh-tx-row::before{content:none}
+html[data-theme="dakna"] .mh-timeline .mh-tx-row::after{content:none}
+html[data-theme="dakna"] .mh-timeline .mh-tl-row::after{
+  content:"";position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px rgba(245,176,76,.9);
+}
+html[data-theme="dakna"] .mh-timeline .mh-tl-inc::after{background:var(--mint);box-shadow:0 0 12px rgba(52,211,153,.9)}
+html[data-theme="dakna"] .mh-timeline .mh-tl-trn::after{background:#2dd4bf;box-shadow:0 0 12px rgba(45,212,191,.9)}
+/* waraqa calendar grid never wider than its card */
+.mh-cal-grid,.mh-cal-wd{grid-template-columns:repeat(7,minmax(0,1fr))}
+.mh-cal-wd span{font-size:var(--fs-micro);white-space:nowrap;overflow:hidden}
+/* backup cloud label one line; settings save full width */
+.cloud-row-settings{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.set-sub-pane>.primary{width:100%}
+/* add transaction date row: weekday+date+time fully visible */
+#qmDateRow{grid-template-columns:minmax(62px,22%) 1fr}
+.qm-date-inline-wrap{display:flex;align-items:center;gap:6px;min-width:0}
+#qmDateTrigger{flex:1;min-width:0;justify-content:flex-start}
+#qmDateTrigger,#qmDateTrigger b{font-size:var(--fs-micro)}
+.qm-recur-btn{width:34px;height:34px;flex:0 0 auto}
+#qmAmount::placeholder{color:var(--muted)}
+/* commitments total bar: label and amount on one row */
+#commitments .mm-stat-box{flex-direction:row;justify-content:space-between;align-items:center;padding:0 16px;width:100%}
+#commitments .mm-stat-box small{white-space:nowrap}
+/* large font scale: quick labels wrap instead of touching */
+html[data-font-scale="18"] .mh-quick button{font-size:var(--fs-micro);white-space:normal;line-height:1.3}
+
+.mm-stats .mm-stat-box.stat-selected{border-radius:0}
+/* summary strip keeps the green banking identity in the green themes */
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card{
+  background:linear-gradient(150deg,#0e8a64,#0a6b4f 60%,#06402f)}
+html[data-theme="dark"] .mm-stats-card{
+  background:linear-gradient(150deg,#14532d,#0d3b26 60%,#082a1a)}
+#statementFullModal .mm-stats-card{background:var(--panel)}
+
+/* ---- 1.3.0 visual-review fixes (round 2): header row fits ----
+   Title pill + theme circle + 2 icon circles + month stepper were
+   wider than a 390px phone: title overlapped the theme icon and the
+   month pill clipped at the edge. Compact header controls, capped
+   header type (font scale still drives the rest of the app), and
+   shrink guards so nothing can overlap or clip at 14/16/18, RTL/LTR. */
+header.top{gap:5px}
+.utb-left{flex:0 1 auto;min-width:0}
+.utb-brand-stack{min-width:0}
+.utb-tab-btn{
+  padding:0 11px;min-width:0;max-width:100%;
+  font-size:min(var(--fs-title),16px);
+  overflow:hidden;text-overflow:ellipsis;
+}
+.utb-ico-btn{
+  width:33px;height:33px;min-width:33px;flex:0 0 auto;
+}
+.utb-ico-btn svg{width:16px;height:16px}
+.xw-ico-frame{gap:5px;flex:0 0 auto}
+.utb-right{gap:5px;flex:0 1 auto}
+.utb-wallet-tools{gap:5px}
+.ym-stepper{flex:0 1 auto;min-width:0}
+.ym-stepper .step-arrow{width:19px;flex:0 0 auto}
+.utb-stepper .step-label{
+  min-width:0;padding:0 3px;
+  font-size:min(var(--fs-caption),12.5px);
+  overflow:hidden;text-overflow:ellipsis;
+}
+.mh-hero .ym-stepper .step-label{font-size:min(var(--fs-caption),13px)}
+@media (max-width:400px){
+  header.top{gap:4px}
+  .utb-tab-btn{padding:0 9px;font-size:min(var(--fs-title),15px)}
+  .utb-ico-btn{width:31px;height:31px;min-width:31px}
+  .xw-ico-frame{gap:4px}
+  .utb-right{gap:4px}
+  .ym-stepper .step-arrow{width:17px}
+  .utb-stepper .step-label{font-size:min(var(--fs-caption),12px)}
+}

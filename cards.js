@@ -112,6 +112,14 @@ function xwAccountMonthSpent(a, ym){
   }
   return round2(n);
 }
+function xwAccountMonthIncome(a, ym){
+  const cur=String(a.currency||'EGP').toUpperCase(); let n=0;
+  for(const t of state.transactions||[]){
+    if(t.deletedAt||String(t.accountId)!==String(a.id)||xwYMKey(t.date)!==ym||t.type!=='income') continue;
+    n+=amountInAccountCurrency(t.amount,t.currency||cur,cur,t.date,t.exchangeRateAtCreation??t.currencyRate);
+  }
+  return round2(n);
+}
 function xwAccountBalanceAt(a, ym){
   const end=ym+'-31';
   return accountBalance(a,{transactions:(state.transactions||[]).filter(t=>!t.date||String(t.date)<=end),ledger:(state.ledger||[]).filter(l=>!l.date||String(l.date)<=end)});
@@ -215,9 +223,9 @@ function renderAccountsAndCards(){
   const cardSpentSum = round2(sumCards.reduce((s,c)=>s+xwCardMonthSpent(c,xwYM),0));
   const cardLeftSum  = round2(sumCards.reduce((s,c)=>s+((c.limitUnknown||!(Number(c.limit)>0))?0:Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))),0));
   const xwTrHead = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
-  const xwHeadCols = (idS,idL,vS,vL)=>`<div class="wth-col-box"><small>${xwTrHead('المصروفات')}</small><b class="wth-right-total" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box"><small>${xwTrHead('الباقي')}</small><b class="wth-right-total ${vL<0?'red':'blue'}" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
-  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum);
-  const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum);
+  const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('مصروفات الشهر')}</small><b class="wth-right-total red" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${vL<0?'red':'blue'}" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
+  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,'رصيد نهاية الشهر');
+  const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   const renderAccountRow = a => {
     const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
@@ -226,14 +234,14 @@ function renderAccountsAndCards(){
       <div class="mh-wallet-top">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)} · ${xwTrHead('الرصيد الحالي')}</small></div>
-        <b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)}</small></div>
+        <span class="mh-wallet-balbox"><small>${xwTrHead('الرصيد الحالي')}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
       </div>
       <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
-        <div><small>${xwTrHead('الباقي')}</small><b class="${xwB<0?'red':'blue'}" dir="ltr">${maskable(fmtNum(xwB))}</b></div>
+        <div><small>${xwTrHead('دخل الشهر')}</small><b class="blue" dir="ltr">${maskable(fmtNum(xwAccountMonthIncome(a,xwYM)))}</b></div>
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="red" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
       </div>
     </div>`;
   };
@@ -257,14 +265,14 @@ function renderAccountsAndCards(){
       <div class="mh-wallet-top">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">💳</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${xwTrHead('المستحق')} · ${xwTrHead('المتاح')} <b dir="ltr">${maskable(fmtNum(av))}</b></small></div>
-        <b class="mh-wallet-bal ${d>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${esc(c.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(c.currency)}</small></div>
+        <span class="mh-wallet-balbox"><small>${xwTrHead('المستحق')}</small><b class="mh-wallet-bal ${d>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
       </div>
       <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
-        <div><small>${xwTrHead('الباقي')}</small><b class="${c.limitUnknown?'':'blue'}" dir="ltr">${(c.limitUnknown||!(Number(c.limit)>0))?'—':maskable(fmtNum(Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))))}</b></div>
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="red" dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
+        <div><small>${xwTrHead('المتاح')}</small><b class="blue" dir="ltr">${maskable(fmtNum(av))}</b></div>
       </div>
     </div>`;
   };

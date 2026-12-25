@@ -648,3 +648,34 @@ function renderAppDatePicker(){
    this handler then closed the search row and cleared its text on
    all three searches (actSearch, anaSearchInp, comSearch). Search
    now stays open until the user closes it himself. */
+
+/* ---- category icon by content (1.3.0): keyword -> inline SVG, letter only
+   when unknown. Matches Arabic + English category names. ---- */
+const MH_CAT_ICONS = [
+  [/طعام|أكل|اكل|مطعم|قهوة|كافيه|مقهى|بقالة|سوبر|food|restaurant|cafe|coffee|grocer|dining/i,'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v9"/>'],
+  [/مواصلات|نقل|سيارة|بنزين|تاكسي|مترو|transport|car|fuel|taxi|bus/i,'<path d="M5 16 6.5 9h11L19 16M5 16h14M5 16v3M19 16v3M7.5 13h.01M16.5 13h.01M3 16h2M19 16h2"/>'],
+  [/صحة|طبي|دواء|صيدلية|مستشفى|دكتور|health|medical|pharmacy|doctor/i,'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path d="M12 8v6M9 11h6"/>'],
+  [/فواتير|فاتورة|كهرباء|مياه|غاز|إنترنت|انترنت|هاتف|موبايل|شحن|bills|utilities|electric|internet|phone/i,'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'],
+  [/أسرة|اسرة|عائلة|أهل|اولاد|أولاد|أطفال|family|kids|children/i,'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.2 4 1.9 4.5 4.8"/>'],
+  [/أقساط|اقساط|قسط|installment/i,'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h4"/>'],
+  [/رسوم|عمولة|ضريبة|fees|tax|commission/i,'<path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>'],
+  [/مناسبات|هدايا|هدية|عيد|فرح|occasion|gift|celebrat/i,'<rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>'],
+  [/تسوق|ملابس|شراء|shopping|clothes/i,'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
+  [/سكن|إيجار|ايجار|منزل|بيت|housing|rent|home/i,'<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>'],
+  [/راتب|مرتب|دخل|أعمال حرة|salary|income|freelance/i,'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
+  [/تعليم|دراسة|كورس|education|study|course/i,'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>'],
+  [/ترفيه|سينما|ألعاب|entertainment|movie|game/i,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/>'],
+  [/سفر|رحلة|طيران|travel|trip|flight/i,'<path d="M3 11 21 4l-5 16-4-6z"/><path d="M12 14 21 4"/>'],
+  [/ادخار|توفير|savings/i,'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.3-1.2-4.3.8 0 2.6 5 1.4 5 4 0 2-3.8 1.9-4.7.7"/>'],
+  [/تحويل|transfer/i,'<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>'],
+  [/بطاقة|كارت|card/i,'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
+  [/مصاريف|مصروفات|expenses/i,'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'],
+  [/أخرى|اخرى|other/i,'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>']
+];
+function mhCatIcon(name){
+  const n = String(name || '');
+  for(const [re, paths] of MH_CAT_ICONS){
+    if(re.test(n)) return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  }
+  return '';
+}
