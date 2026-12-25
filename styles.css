@@ -3900,3 +3900,123 @@ html[data-theme="dakna"] .mh-cat-amt{
   #settingsSubModal .c-row input[type="number"],
   #settingsSubModal .c-row-btns{width:142px;max-width:142px}
 }
+
+/* ============================================================
+   محفظتي 1.9.0 — Mohamed's 7 notes on 1.8.0.
+   Selected-tab pill taller covering icon+label; reports chart
+   card sized to its legend (no dead space, income = expenses
+   for the same legend rows); report amount not bold; strip
+   amounts clear saturated red/blue like the transactions;
+   wallet header columns swapped/renamed and x-aligned with
+   the item columns; picker sheet flat (no frame-in-frame);
+   appearance colours hidden inside their options.
+   ============================================================ */
+
+/* ---- 1: selected bottom-tab pill — taller, covers icon+label
+   properly, not too wide. Tab cell is the full inner nav height
+   (52px); pill inset 2px block / 4px inline. Colours untouched. ---- */
+nav.bottom .nav{height:52px;align-self:center}
+nav.bottom .nav.active::before{
+  inset:2px 4px;border-radius:16px;
+}
+
+/* ---- 2: chart card adapts to legend rows — no dead space under
+   the legend. Donut and chip rows are fixed-size, so income and
+   expenses cards are the same size whenever their legend row
+   counts match; the card only grows by whole chip rows. ---- */
+#repChartPanel{
+  height:auto;min-height:0;max-height:none;
+  justify-content:flex-start;padding-bottom:14px;
+}
+#repLegendChips{
+  height:auto;min-height:0;max-height:none;
+  align-content:flex-start;overflow:visible;
+}
+.mh-legend-chip{height:28px;padding-block:0;box-sizing:border-box}
+
+/* ---- 3: report amount number not bold (list capsule and
+   the report-item table amounts) ---- */
+.mh-cat-amt,
+#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{font-weight:400}
+.subcat-table td.num b{font-weight:400}
+
+/* ---- 4: strip amounts red/blue like the transactions — clear
+   saturated, no white background, strip shade unchanged
+   (#0a6b4f -> #06402f). Blue #35c4ff measures 3.25 against the
+   lightest strip end rising to 5.89 at the dark end; red
+   #ff6e6e measures 2.39 rising to 4.32 (large bold amounts;
+   the pale 1.8.0 pair was #7cc4ff/#ffa0a0). ---- */
+.mm-stat-box b.blue,.mh-hero-stats b.blue{color:#35c4ff}
+.mm-stat-box b.red,.mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="dark"] .mm-stat-box b.blue,
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#35c4ff}
+html[data-theme="dark"] .mm-stat-box b.red,
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="dakna"] .mm-stat-box b.blue,
+html[data-theme="dakna"] .mh-hero-stats b.blue{color:#35c4ff}
+html[data-theme="dakna"] .mm-stat-box b.red,
+html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff6e6e}
+
+/* ---- 5: wallet header columns = item columns (same order,
+   widths, gap and edge padding), so header totals sit exactly
+   over the item values below. Accounts: السحب | الرصيد.
+   Cards: السحب | المتاح. ---- */
+.wallet-table-head{padding-inline:14px}
+.wth-cards-cols{display:flex;gap:10px;align-items:center;flex:0 0 auto}
+.wth-col-box{
+  flex:0 0 86px;width:86px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  text-align:center;
+}
+.wth-col-box--end{align-items:flex-end;text-align:end}
+.wth-col-box small{white-space:nowrap}
+@media (max-width:360px){
+  .wth-col-box{flex-basis:76px;width:76px}
+  .wth-cards-cols{gap:7px}
+}
+
+/* ---- 6: picker sheet flat — no frame-in-frame. Options are
+   plain rows separated by hairlines inside the one sheet;
+   the selected row is a soft tint + coloured text + ●. ---- */
+#customSelectModal .sheet{padding-bottom:10px}
+.cs-opt-list,
+html[data-theme="dakna"] .cs-opt-list{
+  gap:0;overflow-y:auto;background:transparent;
+  border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
+}
+.cs-opt-btn{
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  min-height:50px;padding:8px 4px;
+}
+.cs-opt-btn + .cs-opt-btn{border-top:1px solid var(--line)}
+.cs-opt-btn.active,.cs-opt-btn.selected{
+  background:color-mix(in srgb,var(--mint) 10%,transparent);
+  box-shadow:none;color:var(--mint2);font-weight:700;
+  margin-inline:0;padding-inline:4px;border-radius:10px;
+}
+#customSelectModal .actions{margin-top:6px}
+#customSelectModal .actions .secondary{
+  background:transparent;border:0;box-shadow:none;
+  color:var(--mint2);font-weight:700;min-height:42px;
+}
+
+/* ---- 7: appearance colours hidden inside their options —
+   collapsed trigger (current swatch + name + chevron) in the
+   same aligned control column; tapping opens the colour list. ---- */
+#settingsSubModal .c-row .mh-colour-trigger{
+  width:156px;max-width:156px;justify-self:end;
+  display:flex;align-items:center;gap:8px;
+  min-height:40px;height:40px;padding-inline:12px;
+  background:var(--surface);border:0;border-radius:14px;
+  color:var(--text);font-size:var(--fs-body);cursor:pointer;
+}
+.mh-colour-swatch{
+  width:20px;height:20px;border-radius:50%;flex:0 0 20px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);
+}
+.mh-colour-name{flex:1;min-width:0;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-colour-chev{color:var(--muted);font-size:var(--fs-caption);flex:0 0 auto}
+.mh-colour-opt{display:inline-flex;align-items:center;gap:10px}
+@media (max-width:360px){
+  #settingsSubModal .c-row .mh-colour-trigger{width:142px;max-width:142px}
+}

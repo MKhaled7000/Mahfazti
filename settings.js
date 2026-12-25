@@ -132,7 +132,7 @@ function xwSyncAppearance(){
   const identity = xwIdentityOf();
   document.querySelectorAll('.xw-th-card').forEach(b=>b.classList.toggle('active', b.dataset.xwth===identity));
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--mint').trim().toLowerCase();
-  document.querySelectorAll('#xwAccRow button').forEach(b=>b.classList.toggle('active', (b.dataset.accent||'').toLowerCase()===accent));
+  if(typeof mhSyncColourTriggers==='function') mhSyncColourTriggers();
   try{ applyTabColor(); }catch(_){}
 }
 /* لون أيقونة التاب المختارة في الشريط السفلي — اختيار من صفحة المظهر.
@@ -146,7 +146,7 @@ function applyTabColor(){
   const root = document.documentElement;
   if(!key || key === 'auto') root.removeAttribute('data-xw-tabcolor');
   else root.setAttribute('data-xw-tabcolor', key);
-  document.querySelectorAll('#xwTabColorRow [data-tabcolor]').forEach(b=>b.classList.toggle('active', b.dataset.tabcolor===key));
+  if(typeof mhSyncColourTriggers==='function') mhSyncColourTriggers();
 }
 function selectTabColor(key){
   key = TABCOLOR_NAMES[key] ? key : 'auto';
@@ -225,6 +225,54 @@ function cycleTheme(){
 function selectAccentKey(key){
   _pendingAccentAuto = false;
   xwSetAccent(key);
+}
+/* 1.9.0 note 7: appearance colours hidden inside their options.
+   Each row shows only the current colour (swatch + name); tapping
+   opens the flat colour list sheet to pick from. Same prefs and
+   same colour values as the old swatch rows. */
+const ACCENT_NAMES = {green:'أخضر',blue:'أزرق',purple:'بنفسجي',rose:'وردي',teal:'تركوازي',gold:'ذهبي',orange:'برتقالي',coral:'مرجاني',violet:'بنفسجي غامق',darkblue:'أزرق غامق'};
+const TABCOLOR_SWATCH = {auto:null,blue:'#2563eb',red:'#dc2626',green:'#0b7a52',orange:'#b4530a',purple:'#7c3aed',gold:'#82650c',teal:'#0d7a70',rose:'#be123c',cocktail:'conic-gradient(from 0deg,#be123c,#b4530a,#82650c,#0b7a52,#2563eb,#7c3aed,#be123c)'};
+function mhAccentKeyOf(){
+  const mint = getComputedStyle(document.documentElement).getPropertyValue('--mint').trim().toLowerCase();
+  const hit = Object.keys(ACCENTS).find(k=>ACCENTS[k].mint.toLowerCase()===mint);
+  if(hit) return hit;
+  try{ if(state && state.prefs && ACCENTS[state.prefs.theme]) return state.prefs.theme; }catch(_){}
+  return IDENTITIES[xwIdentityOf()].accent;
+}
+function mhSyncColourTriggers(){
+  const aSw=document.getElementById('mhAccentSwatch'), aNm=document.getElementById('mhAccentName');
+  if(aSw && aNm){
+    const key=mhAccentKeyOf();
+    aSw.style.background=ACCENTS[key].mint;
+    aNm.textContent=ACCENT_NAMES[key]||key;
+  }
+  const tSw=document.getElementById('mhTabColourSwatch'), tNm=document.getElementById('mhTabColourName');
+  if(tSw && tNm){
+    const key=xwTabColorOf();
+    tSw.style.background=TABCOLOR_SWATCH[key]||getComputedStyle(document.documentElement).getPropertyValue('--nav-active').trim()||'#2563eb';
+    tNm.textContent=TABCOLOR_NAMES[key]||key;
+  }
+}
+function openColourPicker(kind){
+  const isAccent = kind==='accent';
+  const cur = isAccent ? mhAccentKeyOf() : xwTabColorOf();
+  const keys = isAccent ? Object.keys(ACCENTS) : Object.keys(TABCOLOR_NAMES);
+  document.getElementById('csModalTitle').textContent = isAccent ? 'لون التمييز' : 'لون التاب المختارة';
+  document.getElementById('csModalOptions').innerHTML = keys.map(k=>{
+    const sw = isAccent ? ACCENTS[k].mint
+      : (TABCOLOR_SWATCH[k]||getComputedStyle(document.documentElement).getPropertyValue('--nav-active').trim()||'#2563eb');
+    const nm = isAccent ? (ACCENT_NAMES[k]||k) : (TABCOLOR_NAMES[k]||k);
+    return `<button type="button" class="cs-opt-btn ${k===cur?'selected':''}" onclick="pickColourOption('${kind}','${k}')">
+      <span class="mh-colour-opt"><span class="mh-colour-swatch" style="background:${sw}"></span><span>${esc(nm)}</span></span>
+      <span>${k===cur?'●':'○'}</span>
+    </button>`;
+  }).join('');
+  document.getElementById('customSelectModal').classList.add('show');
+}
+function pickColourOption(kind,key){
+  if(kind==='accent') selectAccentKey(key); else selectTabColor(key);
+  mhSyncColourTriggers();
+  if(typeof closeCustomSelectModal==='function') closeCustomSelectModal();
 }
 let _pendingTheme = null;
 

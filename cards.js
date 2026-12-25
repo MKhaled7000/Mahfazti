@@ -224,8 +224,11 @@ function renderAccountsAndCards(){
   const cardSpentSum = round2(sumCards.reduce((s,c)=>s+xwCardMonthSpent(c,xwYM),0));
   const cardLeftSum  = round2(sumCards.reduce((s,c)=>s+((c.limitUnknown||!(Number(c.limit)>0))?0:Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))),0));
   const xwTrHead = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
-  const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('مصروفات الشهر')}</small><b class="wth-right-total ${amtCls(vS,'red')}" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${signCls(vL)}" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
-  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,'رصيد نهاية الشهر');
+  /* 1.9.0 note 5: header columns in the SAME order and widths as
+     the item columns below (السحب then الرصيد/المتاح), short labels,
+     x-aligned with the rows (see .wth-col-box in styles.css). */
+  const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('السحب')}</small><b class="wth-right-total ${amtCls(vS,'red')}" dir="ltr" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box wth-col-box--end"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${signCls(vL)}" dir="ltr" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
+  const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,'الرصيد');
   const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   const renderAccountRow = a => {
     const b = accountBalance(a);

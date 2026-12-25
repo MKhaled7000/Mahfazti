@@ -581,6 +581,7 @@ const XW_EN_RUNS = {
 "غير محدد": "Not specified",
 "من المحفظة وسجلاته المحددة بالمعرّفات": "from the wallet and its records identified by IDs",
 "الرصيد الحالي": "Current balance",
+"الرصيد": "Balance",
 "السحب": "Withdrawn",
 "مصروفات الشهر": "Month expenses",
 "المتاح": "Available",
