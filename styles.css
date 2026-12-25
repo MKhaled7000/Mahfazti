@@ -3747,3 +3747,156 @@ html[data-theme="calm"] .wallet-table-head .wth-title{color:#0b5c47}
   background:rgba(0,0,0,.30);
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
 }
+
+/* ============================================================
+   محفظتي 1.8.0 — Mohamed's 7 notes on 1.7.0.
+   Summary strip back to the pre-1.7.0 lighter green with clear
+   saturated amount colours; report amount capsule exactly like
+   the log (no shadow, no border); income/expenses chart cards
+   one fixed size; wallet accounts/cards one line each; settings
+   dropdowns narrower; picker sheet narrower with edge margins.
+   ============================================================ */
+
+/* ---- 1: strip back to the nicer pre-1.7.0 shade.
+   sadeem/calm gradient is the exact 1.6.0 one (#0a6b4f ->
+   #06402f); dark is its 1.6.0 blue-gray (#24507e -> #12283e).
+   Amounts stay clear and saturated, not the old pale tints:
+   blue #7cc4ff / red #ffa0a0 measure 3.47/3.54 against the
+   lightest strip end rising to 6.28/6.41 at the dark end
+   (bold amounts; the pale pair was #bfdbfe/#fecaca). Selected
+   box lightens again instead of the 1.7.0 dark overlay. ---- */
+html[data-theme="sadeem"] .mm-stats-card,
+html[data-theme="calm"] .mm-stats-card{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+}
+html[data-theme="dark"] .mm-stats-card{
+  background:linear-gradient(150deg,#24507e,#1a3a5c 60%,#12283e);
+}
+.mm-stat-box b{background:transparent;color:#ffffff}
+.mm-stat-box b.blue{color:#7cc4ff}
+.mm-stat-box b.red{color:#ffa0a0}
+html[data-theme="dark"] .mm-stat-box b.blue{color:#8fd0ff}
+html[data-theme="dark"] .mm-stat-box b.red{color:#ffa8a8}
+html[data-theme="dakna"] .mm-stat-box b.blue{color:#7cc4ff}
+html[data-theme="dakna"] .mm-stat-box b.red{color:#ffa0a0}
+.mm-stats .mm-stat-box.stat-selected,
+.mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.14);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);
+}
+/* home hero inset lightens back too, same amount pair */
+.mh-hero-stats{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24)}
+.mh-hero-stats b{background:transparent;color:#ffffff}
+.mh-hero-stats b.blue{color:#7cc4ff}
+.mh-hero-stats b.red{color:#ffa0a0}
+html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#8fd0ff}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ffa8a8}
+html[data-theme="dakna"] .mh-hero-stats{background:rgba(255,255,255,.05)}
+html[data-theme="dakna"] .mh-hero-stats b.blue{color:#7cc4ff}
+html[data-theme="dakna"] .mh-hero-stats b.red{color:#ffa0a0}
+
+/* ---- 2: report amount capsule = log capsule exactly:
+   tinted pill, no shadow, no border/edges ---- */
+.mh-cat-amt,
+#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt,
+html[data-theme="dark"] .mh-cat-amt,
+html[data-theme="dakna"] .mh-cat-amt{
+  border:0;box-shadow:none;
+  padding:5px 10px;border-radius:999px;
+  font-size:var(--fs-amount);font-weight:800;
+}
+
+/* ---- 3: chart card one fixed size for income and expenses,
+   whatever the legend count (donut 176 + legend 2 rows) ---- */
+#repChartPanel{
+  height:286px;min-height:286px;max-height:286px;
+  box-sizing:border-box;justify-content:flex-start;
+}
+#repLegendChips{
+  height:64px;min-height:64px;max-height:64px;
+  align-content:flex-start;overflow:hidden;
+}
+
+/* ---- 4+5: wallet one line per account/card:
+   name | month expense (cards: withdrawn) | balance/available.
+   Fixed value columns so every row aligns; name truncates. ---- */
+#accountsList .listitem,#cardsList .listitem{padding:10px 14px}
+.mh-wallet-line{
+  display:flex;align-items:center;gap:10px;min-width:0;
+}
+.mh-wallet-line .mh-wallet-ico{width:34px;height:34px;flex:0 0 34px}
+.mh-wallet-line .mh-wallet-main{flex:1 1 auto;min-width:0}
+.mh-wallet-col{
+  flex:0 0 86px;width:86px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  text-align:center;
+}
+.mh-wallet-col--end{align-items:flex-end;text-align:end}
+.mh-wallet-col small{
+  font-size:var(--fs-micro);font-weight:700;color:var(--muted);
+  white-space:nowrap;
+}
+.mh-wallet-col b{
+  font-size:var(--fs-amount);font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.mh-wallet-col .mh-wallet-bal{font-size:var(--fs-amount)}
+.mh-card-usage{margin-top:8px}
+@media (max-width:360px){
+  .mh-wallet-col{flex-basis:76px;width:76px}
+  .mh-wallet-line{gap:7px}
+}
+
+/* ---- 6: settings dropdowns narrower, still one aligned
+   column (same width, same edge) ---- */
+#settingsSubModal .c-row{
+  grid-template-columns:minmax(0,1fr) 150px;gap:10px;
+}
+#settingsSubModal .c-row .custom-sel-trigger,
+#settingsSubModal .c-row select,
+#settingsSubModal .c-row .aligned-ctrl-btn,
+#settingsSubModal .c-row input[type="text"],
+#settingsSubModal .c-row input[type="number"]{
+  width:150px;max-width:150px;justify-self:end;
+}
+#settingsSubModal .c-row-btns{width:150px;justify-self:end}
+@media (max-width:360px){
+  #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 136px}
+  #settingsSubModal .c-row .custom-sel-trigger,
+  #settingsSubModal .c-row select,
+  #settingsSubModal .c-row .aligned-ctrl-btn,
+  #settingsSubModal .c-row input[type="text"],
+  #settingsSubModal .c-row input[type="number"],
+  #settingsSubModal .c-row-btns{width:136px;max-width:136px}
+}
+
+/* ---- 7: picker sheet narrower, clear of the screen edges ---- */
+#customSelectModal{padding:24px}
+#customSelectModal .sheet{
+  width:min(320px,calc(100vw - 48px));
+  max-width:320px;margin:auto;
+}
+
+/* 1.8.0 review fixes: legend area fits 3 chip rows without
+   clipping; settings trigger text (font-size label) not cut. */
+#repChartPanel{height:318px;min-height:318px;max-height:318px}
+#repLegendChips{height:98px;min-height:98px;max-height:98px}
+#settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 156px}
+#settingsSubModal .c-row .custom-sel-trigger,
+#settingsSubModal .c-row select,
+#settingsSubModal .c-row .aligned-ctrl-btn,
+#settingsSubModal .c-row input[type="text"],
+#settingsSubModal .c-row input[type="number"],
+#settingsSubModal .c-row-btns{width:156px;max-width:156px}
+#settingsSubModal .custom-sel-trigger{padding-inline:12px;gap:8px}
+@media (max-width:360px){
+  #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 142px}
+  #settingsSubModal .c-row .custom-sel-trigger,
+  #settingsSubModal .c-row select,
+  #settingsSubModal .c-row .aligned-ctrl-btn,
+  #settingsSubModal .c-row input[type="text"],
+  #settingsSubModal .c-row input[type="number"],
+  #settingsSubModal .c-row-btns{width:142px;max-width:142px}
+}

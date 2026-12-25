@@ -231,18 +231,18 @@ function renderAccountsAndCards(){
     const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
     const balCls = signCls(b);
+    /* 1.8.0 note 4: one line — name | month expense | current
+       balance. No month-income box, no «حساب · ج.م» (a non-EGP
+       currency still shows, it changes what the numbers mean). */
     return `<div class="listitem wallet-order-row mh-wallet-card ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
-      <div class="mh-wallet-top">
+      <div class="mh-wallet-line">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${xwTrHead('حساب')} · ${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)}</small></div>
-        <span class="mh-wallet-balbox"><small>${xwTrHead('الرصيد الحالي')}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b></span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b>${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(a.currency)}</small>`}</div>
+        <span class="mh-wallet-col"><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
+        <span class="mh-wallet-col mh-wallet-col--end"><small>${xwTrHead('الرصيد الحالي')}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
-      </div>
-      <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('دخل الشهر')}</small><b class="${amtCls(xwAccountMonthIncome(a,xwYM),'blue')}" dir="ltr">${maskable(fmtNum(xwAccountMonthIncome(a,xwYM)))}</b></div>
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
       </div>
     </div>`;
   };
@@ -262,20 +262,20 @@ function renderAccountsAndCards(){
   const renderCardRow = c => {
     const d = cardTotalOutstanding(c), av = cardCurrentAvailable(c), nx = cardNextMonthDue(c);
     const dueMode = walletDueMode();
+    /* 1.8.0 note 5: one line — name | withdrawn | available.
+       «السحب» is the used/outstanding amount against the limit,
+       so withdrawn + available = the limit. Usage bar stays. */
     return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
-      <div class="mh-wallet-top">
+      <div class="mh-wallet-line">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">💳</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${xwTrHead('بطاقة ائتمان')} · ${esc(c.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(c.currency)}</small></div>
-        <span class="mh-wallet-balbox"><small>${xwTrHead('المستحق')}</small><b class="mh-wallet-bal ${dispVal(d)>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b>${esc(c.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(c.currency)}</small>`}</div>
+        <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${dispVal(d)>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
+        <span class="mh-wallet-col mh-wallet-col--end"><small>${xwTrHead('المتاح')}</small><b class="${amtCls(av,'blue')}" dir="ltr">${maskable(fmtNum(av))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
       </div>
       ${(d+av)>0?`<div class="mh-card-usage" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${Math.min(100,Math.round(d/(d+av)*100))}%"></i></div>`:''}
-      <div class="mh-wallet-foot">
-        <div><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwCardMonthSpent(c,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
-        <div><small>${xwTrHead('المتاح')}</small><b class="${amtCls(av,'blue')}" dir="ltr">${maskable(fmtNum(av))}</b></div>
-      </div>
     </div>`;
   };
 
