@@ -226,7 +226,7 @@ function renderAccountsAndCards(){
   const cardLeftSum=round2(sumCards.reduce((s,c)=>s+cardCurrentAvailable(c),0));
   const xwTrHead = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
   const curYM=today().slice(0,7);
-  const balanceLabel=xwYM>curYM?(state.prefs?.lang==='en'?'Projected balance':'الرصيد المتوقع'):xwYM<curYM?(state.prefs?.lang==='en'?'Month-end balance':'رصيد نهاية الشهر'):(state.prefs?.lang==='en'?'Current balance':'الرصيد الحالي');
+  const balanceLabel=xwYM>curYM?(state.prefs?.lang==='en'?'Projected balance':'الرصيد المتوقع'):xwYM<curYM?(state.prefs?.lang==='en'?'Month-end balance':'رصيد نهاية الشهر'):(state.prefs?.lang==='en'?'Available':'المتاح');
   /* 1.9.0 note 5: header columns in the SAME order and widths as
      the item columns below (السحب then الرصيد/المتاح), short labels,
      x-aligned with the rows (see .wth-col-box in styles.css). */
@@ -245,7 +245,7 @@ function renderAccountsAndCards(){
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
         <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
         <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b>${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(a.currency)}</small>`}</div>
-        <span class="mh-wallet-col"><small>${xwTrHead('مصروفات الشهر')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
+        <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
         <span class="mh-wallet-col mh-wallet-col--end"><small>${balanceLabel}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(xwB))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>

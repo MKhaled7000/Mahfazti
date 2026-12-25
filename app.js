@@ -42,7 +42,7 @@ document.documentElement.classList.add('xwallet-boot-loading');
     const candidate=cloneWalletStateForRollback(state);
     const repairs=repairKnownLegacyFinance(candidate);
     if(repairs.total){
-      await createPreRestoreSnapshot('قبل إصلاح أخطاء الأقساط 1.11.0');
+      await createPreRestoreSnapshot('قبل إصلاح أخطاء الأقساط 1.12.0');
       const before=cloneWalletStateForRollback(state),snaps=cloneWalletStateForRollback(_autoSnapshotsMemory);
       state=candidate;syncCardInstallmentsToCommitments();
       await commitCriticalWalletState(before,snaps,'إصلاح السجلات القديمة');

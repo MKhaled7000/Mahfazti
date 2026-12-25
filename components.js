@@ -696,11 +696,20 @@ function mhCatNorm(name){
     .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
     .trim().toLowerCase();
 }
+const MH_CAT_COLORS = ['#0f7a5f','#c2410c','#2563eb','#9333ea','#db2777','#0891b2','#65a30d','#d97706','#dc2626','#4f46e5','#0d9488','#b45309'];
+function mhCatColor(name){
+  const n = mhCatNorm(name);
+  for(let i=0;i<MH_CAT_ICONS.length;i++){
+    if(MH_CAT_ICONS[i][0].test(n)) return MH_CAT_COLORS[i % MH_CAT_COLORS.length];
+  }
+  let h = 0; for(const ch of n) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+  return MH_CAT_COLORS[h % MH_CAT_COLORS.length];
+}
 function mhCatIcon(name){
   const n = mhCatNorm(name);
   let paths = MH_CAT_ICON_GENERIC;
   for(const [re, p] of MH_CAT_ICONS){
     if(re.test(n)){ paths = p; break; }
   }
-  return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="${mhCatColor(name)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }

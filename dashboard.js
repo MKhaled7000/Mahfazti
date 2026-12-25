@@ -549,7 +549,7 @@ function onPageVisibilityChanged(){
     const openCatTs = document.getElementById('catsManagerModal')?.classList.contains('show');
     if(document.querySelector('.modal.show') && !openSalTs && !openCatTs) { ignoreTouch = true; return; }
     const tgt = e.target;
-    if(tgt && tgt.closest('input, textarea, select, .cat-drag-handle, .excel-table-wrap, .com-table-wrap, .com-all-table, .yr-table-wrap, [contenteditable="true"]')) {
+    if(tgt && tgt.closest('input, textarea, select, .cat-drag-handle, .excel-table-wrap, .com-table-wrap, .com-all-table, .yr-table-wrap, .mh-acc-scroll, .mh-month-pills, [contenteditable="true"]')) {
       ignoreTouch = true;
       return;
     }

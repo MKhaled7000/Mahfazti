@@ -4228,3 +4228,219 @@ html[data-money-scale="xl"] .mh-hero-bal b{font-size:calc(var(--fs-display,30px)
 #qmBottomActionsBar{flex-wrap:wrap}
 #mhInstallmentPreview:not([hidden]){order:-1;flex:0 0 100%;width:100%;box-sizing:border-box;margin:0;padding:6px 10px}
 #qmBottomActionsBar #qmBtnSavePrimary{height:46px;min-height:46px}
+
+/* ============================================================
+   محفظتي 1.12.0 — Mohamed's 15 notes on 1.11.0.
+   Hero back to the pre-1.11.0 gradient + decorative circles;
+   assets/debts separated; quick frame aligned with the cards
+   above/below; card scroll no longer swipes to the log
+   (dashboard.js); LTR home chart stays on the right; hide
+   account-frame option also clears the log account chip;
+   strip = home inner strip exactly, no extra frame; add
+   date font +1; account picker cells taller; category
+   boxes a bit smaller; wallet labels السحب/المتاح (cards.js)
+   and wallet section header = home inner translucent strip;
+   More menu calmer list, no month stepper (index.html);
+   appearance spacing + duplicates removed (index.html);
+   category icons coloured (components.js).
+   ============================================================ */
+
+/* ---- 1+7: hero and strip back to the approved pre-1.11.0
+   look. The 1.11.0 tail flattened the hero to a plain dark
+   gradient and faded the translucent panel to .035. ---- */
+html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(233,196,106,.5) 0 34px,transparent 35px),
+    radial-gradient(circle at 80% 30%,rgba(233,196,106,.35) 0 22px,transparent 23px),
+    linear-gradient(155deg,#0e8a64 0%,#0a6b4f 45%,#06402f 100%);
+}
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,
+html[data-theme="sadeem"] #statementFullModal .mm-stats-card,
+html[data-theme="calm"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+}
+.mm-stats,.mh-hero-stats{background:rgba(255,255,255,.12)!important}
+html[data-theme="dark"] .mh-hero-stats{background:var(--surface)!important}
+html[data-theme="dakna"] .mm-stats{background:rgba(255,255,255,.05)!important}
+/* strip panel fills its card — no extra green frame around
+   the translucent frame; same radius/border as home strip */
+.mm-stats-card{padding:0}
+.mm-stats{
+  border-radius:var(--card-r);
+  border:1px solid rgba(255,255,255,.24);
+  padding:4px 6px;
+}
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.24)!important;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)!important;
+}
+.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,
+html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#35c4ff!important}
+.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,
+html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff6e6e!important}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff!important}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070!important}
+html[data-theme="dakna"] .mh-hero-stats b.blue{color:#45a5ff!important}
+html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff7070!important}
+
+/* ---- 2: assets / debts separated, never overlapping ---- */
+.mh-hero-sub{display:inline-flex;align-items:center;gap:0;flex-wrap:wrap}
+.mh-hero-sub-item{display:inline-flex;align-items:center;gap:6px;padding-inline-end:12px}
+.mh-hero-sub-item + .mh-hero-sub-item{
+  border-inline-start:1px solid rgba(255,255,255,.35);
+  padding-inline-start:12px;padding-inline-end:0;
+}
+html[data-theme="dark"] .mh-hero-sub-item + .mh-hero-sub-item{border-inline-start-color:var(--line2)}
+
+/* ---- 3: quick-actions frame aligned with the card above
+   (hero / hero stats) and below (accounts block): one
+   inline margin everywhere ---- */
+.mh-quick{margin-inline:16px}
+html[data-theme="calm"] .mh-quick{margin-inline:16px}
+html[data-theme="dark"] .mh-quick{margin-inline:16px}
+html[data-theme="dakna"] .mh-quick{margin-inline:16px}
+.mh-block{margin-inline:16px}
+
+/* ---- 5: LTR — home chart stays on the right ---- */
+html[dir="ltr"] .mh-donut-wrap{flex-direction:row-reverse}
+
+/* ---- 6: hide account-type frame — also the log/statement/
+   report-item account chip (the blue-grey pill), not only
+   the home kind chip ---- */
+html[data-hide-acc-kind-frame="on"] .tx-acc-chip{
+  background:transparent!important;padding-inline:0;box-shadow:none;
+}
+
+/* ---- 8: add-screen day/date font one degree bigger ---- */
+#qmDateTrigger,#qmDateTrigger b,#qmDateTrigger span{
+  font-size:calc(var(--fs-body) + 1px);
+}
+
+/* ---- 9: account picker cells a bit taller ---- */
+#quickModal .qg-item{min-height:48px;padding-block:10px}
+
+/* ---- 10: category boxes a bit smaller (was 48px) ---- */
+#quickModal .mm-cat-item{
+  min-height:42px;padding:6px 11px;margin-bottom:6px;
+  font-size:calc(var(--fs-body) + .5px);
+}
+#quickModal .mh-cat-item-ico svg{width:19px;height:19px}
+
+/* ---- 12: wallet section header = home inner translucent
+   strip: green card, translucent panel with dividers around
+   the two totals, columns still x-aligned with the items.
+   Panel padding is compensated by pulling the panel out by
+   the same amount, so column centres do not move. ---- */
+.wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+  border:1px solid rgba(255,255,255,.14);
+  color:#fff;
+}
+html[data-theme="dark"] .wallet-table-head{
+  background:linear-gradient(150deg,#24507e,#1a3a5c 60%,#12283e);
+}
+html[data-theme="dakna"] .wallet-table-head{
+  background:linear-gradient(155deg,rgba(20,38,30,.94),rgba(7,18,14,.96));
+  border-color:rgba(110,231,183,.3);
+}
+.wallet-table-head .wth-title{color:#fff}
+.wallet-table-head .wth-ico{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dakna"] .wallet-table-head .wth-ico{color:#6ee7b7}
+.wallet-table-head .wth-cards-cols{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:16px;
+  padding:6px 0;
+  margin-inline:-1px;
+}
+.wallet-table-head .wth-col-box small{color:#eafff5}
+.wallet-table-head .wth-col-box + .wth-col-box{
+  border-inline-start:1px solid rgba(255,255,255,.22);
+}
+.wallet-table-head .wth-col-box b.blue{color:#35c4ff}
+.wallet-table-head .wth-col-box b.red{color:#ff6e6e}
+.wallet-table-head .wth-col-box b{color:#fff}
+.wallet-table-head .wth-col-box b.blue{color:#35c4ff}
+.wallet-table-head .wth-col-box b.red{color:#ff6e6e}
+
+/* ---- 13: More menu calmer — one grouped list card per
+   group, plain rows with hairlines, small soft icons,
+   no tile grid, no group headings shouting ---- */
+.more-menu-stack{display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.more-menu-group{
+  display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--card-r);box-shadow:var(--shadow);overflow:hidden;
+}
+.more-menu-group>h2{
+  display:block;margin:0;padding:12px var(--card-pad) 4px;
+  font-size:var(--fs-caption);font-weight:800;color:var(--muted);
+}
+.more-menu-rows{display:flex;flex-direction:column}
+.more-menu-stack .more-menu-row{
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:12px;width:100%;min-height:52px;padding:7px var(--card-pad);
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  text-align:start;grid-column:auto;
+}
+.more-menu-stack .more-menu-row + .more-menu-row{border-top:1px solid var(--line)}
+.more-menu-icon{
+  width:36px;height:36px;flex:0 0 36px;border-radius:12px;
+  background:var(--surface);color:var(--mint2);
+}
+.more-menu-icon svg{width:18px;height:18px}
+.more-menu-name{flex:1;min-width:0;font-size:var(--fs-body);font-weight:700}
+.more-menu-stack .more-menu-danger .more-menu-row{color:var(--xw-red)}
+.more-menu-stack .more-menu-danger .more-menu-icon{
+  background:color-mix(in srgb,var(--xw-red) 12%,transparent);color:var(--xw-red);
+  width:36px;height:36px;flex-basis:36px;
+}
+html[data-theme="dakna"] .more-menu-group{background:var(--panel);border-color:var(--line)}
+
+/* ---- 14: appearance — clear space between theme cards
+   and the options below ---- */
+#setPane_appearance .xw-th-cards{margin-bottom:14px}
+#setPane_appearance{gap:0}
+
+/* ---- 15: category icons coloured — soft tinted circle
+   behind the coloured glyph in management + picker ---- */
+.cat-mgr-main-title .mh-cat-item-ico,
+#quickModal .mh-cat-item-ico{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  background:var(--surface);
+}
+
+/* 1.12.0 review fixes (from screenshots) */
+/* quick + blocks align with hero edge in sadeem full-bleed */
+html[data-theme="sadeem"] .mh-quick,
+html[data-theme="sadeem"] .mh-block{margin-inline:0}
+/* strip: inner translucent panel like home, outer card has
+   no border/shadow of its own (no extra frame) */
+.mm-stats-card{padding:6px;border:0;box-shadow:none}
+.mm-stats{border-radius:calc(var(--card-r) - 6px)}
+/* wallet header green strip in every theme (beat the older
+   theme-specific light-band rules) */
+html[data-theme="sadeem"] .wallet-table-head,
+html[data-theme="calm"] .wallet-table-head{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+  border:1px solid rgba(255,255,255,.14);color:#fff;
+}
+html[data-theme="sadeem"] .wallet-table-head .wth-title,
+html[data-theme="calm"] .wallet-table-head .wth-title,
+html[data-theme="dark"] .wallet-table-head .wth-title,
+html[data-theme="dakna"] .wallet-table-head .wth-title{color:#fff}
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,
+html[data-theme="calm"] .wallet-table-head .wth-ico{
+  background:rgba(255,255,255,.16);color:#fff;
+}
+/* More: rows sit directly in the group card, no inner frame */
+.more-menu-rows{border:0;border-radius:0;background:transparent;box-shadow:none}
+.more-menu-group>h2{padding-bottom:2px}
+.wallet-table-head .wth-cards-cols{padding:6px 8px;margin-inline:-9px}
+.more-menu-stack .more-menu-row .mh-chev{display:block!important;margin-inline-start:auto;color:var(--muted)}
+html[data-hide-acc-kind-frame="on"] .tx-acc-chip{border:0!important}
+html[data-theme="calm"] .mh-quick,html[data-theme="calm"] .mh-block{margin-inline:0}
+#qmDateRow{grid-template-columns:minmax(52px,19%) minmax(0,1fr)}
+#qmDateTrigger{gap:4px;padding-inline:8px}

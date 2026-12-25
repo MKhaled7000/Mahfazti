@@ -127,7 +127,7 @@ function repairKnownLegacyFinance(wallet){
       // The historical delete archive proves this group was already deleted.
       // Preserve every remaining slice in the cancellation archive, not the live report.
       if(!wallet.cancelledTransactions.some(a=>String(a.transaction?.id)===String(tx.id))){
-        wallet.cancelledTransactions.push({transaction:JSON.parse(JSON.stringify(tx)),related:{cardPurchaseOp:JSON.parse(JSON.stringify(archivedByOp.get(opId).related.cardPurchaseOp))},archiveType:'card_purchase',cancelledAt:new Date().toISOString(),reason:'1.11.0-orphan-repair'});
+        wallet.cancelledTransactions.push({transaction:JSON.parse(JSON.stringify(tx)),related:{cardPurchaseOp:JSON.parse(JSON.stringify(archivedByOp.get(opId).related.cardPurchaseOp))},archiveType:'card_purchase',cancelledAt:new Date().toISOString(),reason:'1.12.0-orphan-repair'});
       }
       orphans++;continue;
     }

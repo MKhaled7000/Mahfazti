@@ -178,7 +178,7 @@ function renderHomeScreen(){
     <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
     <div class="mh-hero-row">
-      <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
+      <span class="mh-hero-sub"><span class="mh-hero-sub-item">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b></span><span class="mh-hero-sub-item">${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span></span>
     </div>
     ${mhHomeProjectionHtml(net)}
     <div class="mh-hero-stats">
@@ -346,7 +346,7 @@ function renderHomeDakna(wrap){
     <div class="mh-dk-bal-head"><span>${mhT('صافي الرصيد الحالي','Current net balance')}</span><span class="mh-dk-year" dir="ltr">${activeYear}</span></div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
     <div class="mh-hero-row">
-      <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
+      <span class="mh-hero-sub"><span class="mh-hero-sub-item">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b></span><span class="mh-hero-sub-item">${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span></span>
     </div>
     ${mhHomeProjectionHtml(net)}
   </section>
