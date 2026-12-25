@@ -5,10 +5,16 @@ function syncUnifiedHeaderForPage(pageId){
   const hAna = document.getElementById('hdrAnaControls');
   const hWal = document.getElementById('hdrWalletControls');
   const hCom = document.getElementById('hdrComControls');
+  const hSet = document.getElementById('hdrSettingsControls');
   if(hTrans) hTrans.style.display = (curId === 'trans') ? 'inline-flex' : 'none';
   if(hAna) hAna.style.display = (curId === 'analytics') ? 'inline-flex' : 'none';
   if(hWal) hWal.style.display = (curId === 'wallet') ? 'inline-flex' : 'none';
   if(hCom) hCom.style.display = (curId === 'commitments') ? 'inline-flex' : 'none';
+  if(hSet) hSet.style.display = (curId === 'settings') ? 'inline-flex' : 'none';
+  const setLbl = document.getElementById('settingsPeriodLabel');
+  if(setLbl && typeof formatYMArabic === 'function' && typeof selected === 'function'){
+    try{ setLbl.textContent = formatYMArabic(selected()); }catch(_){}
+  }
   const _hdr = document.getElementById('mainUnifiedHeader');
   if(_hdr) _hdr.style.display = (curId === 'home') ? 'none' : '';
   try{ xwPlaceThemeButtonInIconsFrame(); }catch(_){}
@@ -20,7 +26,7 @@ function syncUnifiedHeaderForPage(pageId){
 function xwPlaceThemeButtonInIconsFrame(){
   const btn = document.getElementById('btnCycleTheme');
   if(!btn) return;
-  const ids = ['hdrTransControls','hdrAnaControls','hdrWalletControls','hdrComControls'];
+  const ids = ['hdrTransControls','hdrAnaControls','hdrWalletControls','hdrComControls','hdrSettingsControls'];
   let frame = null;
   for(const id of ids){
     const box = document.getElementById(id);
@@ -139,7 +145,7 @@ function updateTopTabTitle(pageId){
 }
 
 let _transSearchActive = false;
-const FAB_FILTER_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
+const FAB_FILTER_SVG = '<svg class="u-va-middle" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
 const FAB_SHORTCUT_DEFS = [
   { id:'chart', label:'◔ الرسم البياني' },
   { id:'search', label:'🔍 بحث' },

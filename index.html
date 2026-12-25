@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content,viewport-fit=cover"><meta name="theme-color" content="#101010"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="مديرك المالي الشخصي">
 <title>محفظتي</title>
-<link rel="manifest" href="manifest.webmanifest?v=1.1.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest?v=1.2.0"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Almarai:wght@400;700&family=Amiri:wght@400;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&family=Mada:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Roboto:wght@400;500;700&family=Rubik:wght@400;600;700&family=Tajawal:wght@400;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{var _b=JSON.parse(localStorage.getItem("xw_boot_theme")||"null")||{};var _t=_b.theme,_m=_b.mode;if(!_t||!_m){var _c=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _p=(_c&&_c.prefs)||{};var _map={cream:"calm",light:"calm",navy:"sadeem",slate:"dark",mm:"dark",gold:"dark",indigo:"dark",metallic:"dark",black:"dark",dark:"dark"};_t=_p.identity||_map[_p.bgMode]||"dark";_m=_p.mode||((_p.bgMode&&_p.bgMode!=="cream"&&_p.bgMode!=="light")?"dark":"light");}var _fm={calm:"light",sadeem:"light",dark:"dark",dakna:"dark"};if(_t==="atlas"||_t==="shabaka")_t="sadeem";else if(_t==="daftar")_t="calm";else if(_t==="mizan")_t="dark";if(!_fm[_t])_t="calm";_m=_fm[_t];document.documentElement.setAttribute("data-theme",_t);document.documentElement.setAttribute("data-mode",_m);if(_b.mint)document.documentElement.style.setProperty("--mint",(_t==="sadeem"&&String(_b.mint).toLowerCase()==="#6d4aff")?"#24466e":_b.mint);var _bg={calm:{light:"#f3ead9"},sadeem:{light:"#e9edf1"},dark:{dark:"#14201b"},dakna:{dark:"#060a09"}};var _mc=document.querySelector('meta[name="theme-color"]');if(_mc&&_bg[_t])_mc.setAttribute("content",_bg[_t][_m]||_bg[_t].light);try{var _cc=JSON.parse(localStorage.getItem("raseed_mobile_v2")||"null");var _tc=_cc&&_cc.prefs&&_cc.prefs.tabColor;if(_tc&&_tc!=="auto")document.documentElement.setAttribute("data-xw-tabcolor",_tc);}catch(_){}}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=1.1.0">
+<link rel="stylesheet" href="styles.css?v=1.2.0">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs><linearGradient id="xwCocktailGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="25%" stop-color="#e6c15a"/><stop offset="50%" stop-color="#34d399"/><stop offset="75%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs></svg>
+<svg class="u-pos-absolute u-w-0 u-h-0" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="xwCocktailGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="25%" stop-color="#e6c15a"/><stop offset="50%" stop-color="#34d399"/><stop offset="75%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs></svg>
 
 <div id="globalUpdateBar" class="global-update-bar">
   <div class="gub-top"><span id="globalUpdateLabel">جاري التحديث…</span></div>
@@ -21,12 +21,12 @@
 <div class="app-lock-overlay" id="appLockScreen">
   <div class="lock-card">
     <div class="lock-logo"><img src="icon.svg" alt="محفظتي"></div>
-    <b style="font-size:1.15rem;font-weight:700">محفظتي مقفل</b>
-    <span style="font-size:.76rem;color:var(--muted)">استخدم البصمة أو رمز المرور لفتح التطبيق</span>
-    <button type="button" class="primary" style="margin-top:6px;font-size:.86rem;padding:12px" onclick="unlockAppWithBiometrics()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg> <span>فتح التطبيق بالبصمة</span></button>
-    <div id="lockPinWrap" style="display:none;width:100%;margin-top:6px;gap:6px">
-      <input id="lockPinInput" type="text" class="masked-pin-input" inputmode="numeric" autocomplete="off" placeholder="رمز المرور (PIN)..." style="flex:1;height:38px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:0 10px;color:var(--text);text-align:center" onkeydown="if(event.key==='Enter')unlockAppWithPin()">
-      <button type="button" class="smallbtn" style="border-color:var(--mint);color:var(--mint);padding:0 14px" onclick="unlockAppWithPin()">فتح</button>
+    <b class="lock-title">محفظتي مقفل</b>
+    <span class="lock-sub">استخدم البصمة أو رمز المرور لفتح التطبيق</span>
+    <button type="button" class="primary lock-btn" onclick="unlockAppWithBiometrics()"><svg class="u-va-middle" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg> <span>فتح التطبيق بالبصمة</span></button>
+    <div class="u-w-100 u-mt-6px u-gap-6px" id="lockPinWrap" style="display:none">
+      <input id="lockPinInput" type="text" class="masked-pin-input u-fx-1 u-h-38px u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-0-10px u-c-var-text u-ta-center" inputmode="numeric" autocomplete="off" placeholder="رمز المرور (PIN)..." onkeydown="if(event.key==='Enter')unlockAppWithPin()">
+      <button type="button" class="smallbtn u-bdc-var-mint u-c-var-mint u-p-0-14px" onclick="unlockAppWithPin()">فتح</button>
     </div>
   </div>
 </div>
@@ -71,11 +71,6 @@
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>
     </button>
     </div>
-    <div class="ym-stepper utb-stepper" id="repStepperBox" dir="ltr">
-      <button type="button" class="step-arrow" onclick="shiftReportPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-      <button type="button" class="step-label" onclick="openReportPeriodPicker()" id="repPeriodLabel">نوفمبر 2026</button>
-      <button type="button" class="step-arrow" onclick="shiftReportPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
-    </div>
     <div class="rep-inline-dates utb-inline-dates" id="repInlineDatesBox" style="display:none">
       <div class="rep-date-mini" onclick="openNativeInputPicker('repCustomFrom')" title="من تاريخ">
         <b id="repFromDisp" dir="ltr">01-01-2026</b>
@@ -86,15 +81,15 @@
         <input id="repCustomTo" type="hidden" onchange="onRepInlineDateChange()">
       </div>
     </div>
+    <div class="ym-stepper utb-stepper" id="repStepperBox" dir="ltr">
+      <button type="button" class="step-arrow" onclick="shiftReportPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+      <button type="button" class="step-label" onclick="openReportPeriodPicker()" id="repPeriodLabel">نوفمبر 2026</button>
+      <button type="button" class="step-arrow" onclick="shiftReportPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    </div>
   </div>
 
   <!-- Controls for Wallet (#wallet): Right-to-Left order: ＋, ✎, ⇅, 🗑, 👁 -->
   <div class="utb-right utb-wallet-tools" id="hdrWalletControls" style="display:none">
-    <div class="ym-stepper utb-stepper" id="walletStepper" dir="ltr">
-      <button type="button" class="step-arrow" onclick="walletShiftMonth(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-      <button type="button" class="step-label" id="walletPeriodLabel">--</button>
-      <button type="button" class="step-arrow" onclick="walletShiftMonth(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
-    </div>
     <div class="xw-ico-frame">
     <button type="button" class="utb-ico-btn" id="wtBtnCommitments" onclick="openPlanModal()" title="الخطة" aria-label="الخطة"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><rect x="3.5" y="4.5" width="17" height="16" rx="3" fill="#b69aff" fill-opacity=".2" stroke="#b69aff" stroke-width="1.8"/><path d="M8 2.5v4M16 2.5v4M3.5 9.5h17" stroke="#b69aff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div class="wt-overflow-wrap" id="wtOverflowWrap">
@@ -108,7 +103,12 @@
       </div>
     </div>
     </div>
-  </div>
+      <div class="ym-stepper utb-stepper" id="walletStepper" dir="ltr">
+      <button type="button" class="step-arrow" onclick="walletShiftMonth(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+      <button type="button" class="step-label" id="walletPeriodLabel">--</button>
+      <button type="button" class="step-arrow" onclick="walletShiftMonth(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    </div>
+</div>
 
   <!-- Controls for Commitments (#commitments) -->
   <div class="utb-right" id="hdrComControls" style="display:none">
@@ -120,6 +120,15 @@
     <div class="ym-stepper utb-stepper" id="comNavStepper" dir="ltr">
       <button type="button" class="step-arrow" onclick="shiftActiveMonth(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
       <button type="button" class="step-label" onclick="openHomePeriodPicker()" id="comMonthLabel">نوفمبر 2026</button>
+      <button type="button" class="step-arrow" onclick="shiftActiveMonth(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    </div>
+  </div>
+  <!-- Controls for More (#settings): same title + month stepper geometry -->
+  <div class="utb-right" id="hdrSettingsControls" style="display:none">
+    <div class="xw-ico-frame"></div>
+    <div class="ym-stepper utb-stepper" id="settingsStepper" dir="ltr">
+      <button type="button" class="step-arrow" onclick="shiftActiveMonth(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+      <button type="button" class="step-label" onclick="openHomePeriodPicker()" id="settingsPeriodLabel">نوفمبر 2026</button>
       <button type="button" class="step-arrow" onclick="shiftActiveMonth(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
     </div>
   </div>
@@ -147,7 +156,7 @@
   <!-- Independent Search Bar (toggled by 🔍 in header or FAB) -->
   <div id="transSearchRow" class="trans-search-drawer" style="display:none">
     <div class="tsd-row">
-      <div class="mm-inline-search-bar" style="flex:1">
+      <div class="mm-inline-search-bar u-fx-1">
         <input id="actSearch" type="search" name="x_tx_search" autocomplete="off" data-lpignore="true" placeholder="ابحث" oninput="onTransactionsSearchInput()" onblur="onSearchInputBlurAutoClose('trans')">
         <button type="button" id="btnClearSearch" onclick="clearTransactionsSearch()" title="مسح البحث والفلاتر" style="display:none" aria-label="مسح البحث والفلاتر">✕</button>
         <button type="button" class="search-inner-filter-btn" id="btnToggleFilterHdr" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="openFilterFromSearch()" title="فلترة" aria-label="فلترة">
@@ -211,7 +220,7 @@
   <div id="transAnalyticsWrap">
     <div id="anaSearchRow" class="trans-search-drawer" style="display:none">
       <div class="tsd-row">
-        <div class="mm-inline-search-bar" style="flex:1">
+        <div class="mm-inline-search-bar u-fx-1">
           <input id="anaSearchInp" type="search" autocomplete="off" placeholder="ابحث في البنود..." oninput="renderReportsScreen()" onblur="onSearchInputBlurAutoClose('ana')">
           <button type="button" id="btnClearAnaSearch" onclick="clearAnaSearch()" title="مسح البحث" style="display:none" aria-label="مسح البحث">✕</button>
         </div>
@@ -236,15 +245,15 @@
       </div>
 
       <div id="repMainContentWrap">
-        <div class="panel" id="repChartPanel" style="display:flex;flex-direction:column;align-items:center;padding:14px 12px">
-          <div id="repDonutWrap" style="position:relative;width:166px;height:166px;display:grid;place-items:center;margin-bottom:10px"></div>
-          <div id="repLegendChips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%"></div>
+        <div class="panel mh-donut-card" id="repChartPanel">
+          <div id="repDonutWrap" class="mh-donut-box"></div>
+          <div id="repLegendChips" class="mh-legend-chips"></div>
         </div>
-        <div class="panel" id="repCatBreakdownList" style="padding:6px 10px"></div>
+        <div class="mh-cat-list" id="repCatBreakdownList"></div>
       </div>
 
       <div id="catDetailInlineWrap" style="display:none">
-        <div id="catDetailBody" style="padding-bottom:16px"></div>
+        <div class="u-pb-16px" id="catDetailBody"></div>
       </div>
     </div>
   </div>
@@ -282,7 +291,7 @@
           <span class="wth-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg></span>
           <span class="wth-title">الحسابات</span>
         </div>
-        <div class="wth-col-box" id="accountsHeadBox" style="text-align:right" dir="ltr">
+        <div class="wth-col-box u-ta-right" id="accountsHeadBox" dir="ltr">
           <small>الرصيد</small>
           <b class="wth-right-total blue" id="accountsTotal">0.00</b>
         </div>
@@ -328,21 +337,21 @@
   <div style="display:none"><span id="comHeroMonthLabel">نوفمبر 2026</span><span id="comHeroTotal">0 EGP</span></div>
   <div id="comSearchBarWrap" class="trans-search-drawer" style="display:none">
     <div class="tsd-row">
-      <div class="mm-inline-search-bar" style="flex:1">
+      <div class="mm-inline-search-bar u-fx-1">
         <input id="comSearch" type="search" name="x_com_search" autocomplete="off" data-lpignore="true" placeholder="ابحث في الالتزامات" oninput="renderPlanScreen()">
         <button type="button" id="btnClearComSearch" onclick="document.getElementById('comSearch').value='';renderPlanScreen()" title="مسح البحث" style="display:none" aria-label="مسح البحث">✕</button>
       </div>
     </div>
   </div>
   <div class="mm-stats-card compact-stats-strip">
-    <div class="mm-stats" style="grid-template-columns:1fr">
+    <div class="mm-stats u-gtc-1fr">
       <div class="mm-stat-box">
         <small>إجمالي التزامات الشهر</small>
         <b class="orange" id="comSummaryTotal">0</b>
       </div>
     </div>
   </div>
-  <div class="panel" style="padding:0;overflow:hidden">
+  <div class="panel u-p-0 u-ov-hidden">
     <div class="com-table-wrap" id="commitmentsList"></div>
   </div>
 </section>
@@ -351,9 +360,32 @@
      5. شاشة المزيد (#8)
      ========================================================= -->
 <section id="settings" class="screen">
-  <div class="xw-more-app-strip"><span class="xw-app-mark" aria-hidden="true"></span><span class="xw-app-name">محفظتي</span></div>
-
-<div class="more-menu-stack"><section class="more-menu-group" aria-label="أدوات وتقارير"><div class="more-menu-rows"><button type="button" class="more-menu-row" onclick="openSettingsSubPage('general', 'إعدادات عامة')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span><span class="more-menu-name">إعدادات عامة</span></span></button><button type="button" class="more-menu-row" onclick="openFinancialTools()"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><span class="more-menu-name">أدوات مالية</span></span></button></div></section><section class="more-menu-group" aria-label="تخصيص التطبيق"><div class="more-menu-rows"><button type="button" class="more-menu-row" onclick="openSettingsSubPage('appearance', 'المظهر')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9.5" cy="15" r="1.1"/></svg></span><span><span class="more-menu-name">المظهر</span></span></button><button type="button" class="more-menu-row" onclick="openCategoriesManagerModal()"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.1"/></svg></span><span><span class="more-menu-name">الأقسام</span></span></button><button type="button" class="more-menu-row" onclick="openSettingsSubPage('fab', 'الاختصارات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><span><span class="more-menu-name">الاختصارات</span></span></button></div></section><section class="more-menu-group" aria-label="البيانات والحماية"><div class="more-menu-rows"><button type="button" class="more-menu-row" onclick="openSettingsSubPage('backup', 'النسخ الاحتياطي')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v6h8V3"/><path d="M7 21v-6h10v6"/></svg></span><span><span class="more-menu-name">النسخ الاحتياطي</span></span></button><button type="button" class="more-menu-row" onclick="openSettingsSubPage('security', 'الخصوصية والأمان')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><span class="more-menu-name">الخصوصية والأمان</span></span></button></div></section><section class="more-menu-group" aria-label="عن التطبيق"><div class="more-menu-rows"><button type="button" class="more-menu-row" onclick="openSettingsSubPage('updates', 'التحديثات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span><span class="more-menu-name">التحديثات</span></span></button></div></section><section class="more-menu-group more-menu-danger" aria-label="إجراء حساس"><div class="more-menu-rows"><button type="button" class="more-menu-row" onclick="openSettingsSubPage('wipe', 'مسح البيانات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></span><span><span class="more-menu-name">مسح البيانات</span></span></button></div></section></div>
+  <div class="mh-profile">
+    <span class="mh-profile-logo"><img src="icon.svg" alt="محفظتي"></span>
+    <span class="mh-profile-main"><b>محفظتي</b><span>مديرك المالي الذكي</span></span>
+    <span class="mh-profile-ver" id="moreVerBadge">V1.2.0</span>
+  </div>
+<div class="more-menu-stack">
+<section class="more-menu-group" aria-label="أدوات وتقارير"><h2>أدوات وتقارير</h2><div class="more-menu-rows">
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('general', 'إعدادات عامة')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="more-menu-name">إعدادات عامة</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+<button type="button" class="more-menu-row" onclick="openFinancialTools()"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="more-menu-name">أدوات مالية</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+</div></section>
+<section class="more-menu-group" aria-label="تخصيص التطبيق"><h2>تخصيص التطبيق</h2><div class="more-menu-rows">
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('appearance', 'المظهر')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9.5" cy="15" r="1.1"/></svg></span><span class="more-menu-name">المظهر</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+<button type="button" class="more-menu-row" onclick="openCategoriesManagerModal()"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.1"/></svg></span><span class="more-menu-name">الأقسام</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('fab', 'الاختصارات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><span class="more-menu-name">الاختصارات</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+</div></section>
+<section class="more-menu-group" aria-label="البيانات والحماية"><h2>البيانات والحماية</h2><div class="more-menu-rows">
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('backup', 'النسخ الاحتياطي')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M7 3v6h8V3"/><path d="M7 21v-6h10v6"/></svg></span><span class="more-menu-name">النسخ الاحتياطي</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('security', 'الخصوصية والأمان')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="more-menu-name">الخصوصية والأمان</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+</div></section>
+<section class="more-menu-group" aria-label="عن التطبيق"><h2>عن التطبيق</h2><div class="more-menu-rows">
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('updates', 'التحديثات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="more-menu-name">التحديثات</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+</div></section>
+<section class="more-menu-group more-menu-danger" aria-label="إجراء حساس"><h2>إجراء حساس</h2><div class="more-menu-rows">
+<button type="button" class="more-menu-row" onclick="openSettingsSubPage('wipe', 'مسح البيانات')"><span class="more-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></span><span class="more-menu-name">مسح البيانات</span><span class="mh-chev" aria-hidden="true">‹</span></button>
+</div></section>
+</div>
 </section>
 
 </div>
@@ -384,7 +416,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
     <span>التقارير</span>
   </button>
-  <button class="nav-add" onclick="openQuickAddModal('expense')" aria-label="إضافة معاملة">＋</button>
+  <button class="nav-add" onclick="openQuickAddModal('expense')" aria-label="إضافة معاملة"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="nav" data-page="wallet" onclick="go('wallet',this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><circle cx="16.5" cy="12" r="1.5" fill="currentColor"/></svg>
     <span>المحفظة</span>
@@ -401,11 +433,11 @@
 <div class="modal fullpage-modal" id="quickModal" onclick="if(event.target===this)closeQuickModal()">
   <div class="sheet fullpage-sheet">
     <!-- 1.1 الهيدر متطابق تماماً في الأبعاد والأماكن والخلفية مع صفحة المعاملات اليومية -->
-    <header class="top" style="flex-shrink:0">
+    <header class="top u-fxs-0">
       <div class="utb-left"><button type="button" class="utb-tab-btn" id="qmHeaderTitle" onclick="closeQuickModal()" title="الرجوع للسجل">إضافة معاملة</button></div>
     </header>
 
-    <div class="mm-type-tabs qm-sym-tabs" dir="ltr" style="grid-template-columns:repeat(3,1fr);flex-shrink:0">
+    <div class="mm-type-tabs qm-sym-tabs u-gtc-repeat-3-1fr u-fxs-0" dir="ltr">
       <button type="button" class="mm-tab inc" id="qmTabInc" onclick="setQuickTxType('income')">دخل</button>
       <button type="button" class="mm-tab active exp" id="qmTabExp" onclick="setQuickTxType('expense')">مصروف</button>
       <button type="button" class="mm-tab trn" id="qmTabTrn" onclick="setQuickTxType('transfer')">تحويل</button>
@@ -417,7 +449,7 @@
       <div class="c-row" id="qmDateRow" onclick="openQmNativeDatePicker()">
         <label>التاريخ</label>
         <div class="qm-date-inline-wrap">
-          <div class="picker-trigger" id="qmDateTrigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative" id="qmDateTrigger">
             <b id="qmDateWd" class="qm-mz-only"></b>
             <span class="qm-dt-sep qm-mz-only">|</span>
             <b id="qmDateDisplay" dir="ltr">20-11-2026</b>
@@ -426,7 +458,7 @@
             <input id="qmDate" type="hidden" onchange="syncQmDateDisplay()">
           </div>
           <div class="inline-months-wrap" id="qmRecurWrap" onclick="event.stopPropagation()">
-            <button type="button" class="qm-recur-btn" id="qmRecurringBtn" aria-pressed="false" aria-label="تفعيل التكرار الشهري" onclick="toggleQmRecurringMonthly(event)" title="تكرار شهري تلقائي في الالتزامات"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span id="qmRecurBadge" style="display:none;font-size:.66rem;margin-left:3px"></span></button>
+            <button type="button" class="qm-recur-btn" id="qmRecurringBtn" aria-pressed="false" aria-label="تفعيل التكرار الشهري" onclick="toggleQmRecurringMonthly(event)" title="تكرار شهري تلقائي في الالتزامات"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span class="u-fs-var-fs-micro u-ml-3px" id="qmRecurBadge" style="display:none"></span></button>
             <div class="inline-months-menu" id="qmRecurMonthsMenu"><button type="button" class="imm-opt active" data-rm="0" onclick="selectQmRecurMonths(0)">مفتوح</button><button type="button" class="imm-opt" data-rm="1" onclick="selectQmRecurMonths(1)">1</button><button type="button" class="imm-opt" data-rm="2" onclick="selectQmRecurMonths(2)">2</button><button type="button" class="imm-opt" data-rm="3" onclick="selectQmRecurMonths(3)">3</button><button type="button" class="imm-opt" data-rm="4" onclick="selectQmRecurMonths(4)">4</button><button type="button" class="imm-opt" data-rm="5" onclick="selectQmRecurMonths(5)">5</button><button type="button" class="imm-opt" data-rm="6" onclick="selectQmRecurMonths(6)">6</button><button type="button" class="imm-opt" data-rm="7" onclick="selectQmRecurMonths(7)">7</button><button type="button" class="imm-opt" data-rm="8" onclick="selectQmRecurMonths(8)">8</button><button type="button" class="imm-opt" data-rm="9" onclick="selectQmRecurMonths(9)">9</button><button type="button" class="imm-opt" data-rm="10" onclick="selectQmRecurMonths(10)">10</button><button type="button" class="imm-opt" data-rm="11" onclick="selectQmRecurMonths(11)">11</button><button type="button" class="imm-opt" data-rm="12" onclick="selectQmRecurMonths(12)">12</button><button type="button" class="imm-opt" data-rm="13" onclick="selectQmRecurMonths(13)">13</button><button type="button" class="imm-opt" data-rm="14" onclick="selectQmRecurMonths(14)">14</button><button type="button" class="imm-opt" data-rm="15" onclick="selectQmRecurMonths(15)">15</button><button type="button" class="imm-opt" data-rm="16" onclick="selectQmRecurMonths(16)">16</button><button type="button" class="imm-opt" data-rm="17" onclick="selectQmRecurMonths(17)">17</button><button type="button" class="imm-opt" data-rm="18" onclick="selectQmRecurMonths(18)">18</button><button type="button" class="imm-opt" data-rm="19" onclick="selectQmRecurMonths(19)">19</button><button type="button" class="imm-opt" data-rm="20" onclick="selectQmRecurMonths(20)">20</button><button type="button" class="imm-opt" data-rm="21" onclick="selectQmRecurMonths(21)">21</button><button type="button" class="imm-opt" data-rm="22" onclick="selectQmRecurMonths(22)">22</button><button type="button" class="imm-opt" data-rm="23" onclick="selectQmRecurMonths(23)">23</button><button type="button" class="imm-opt" data-rm="24" onclick="selectQmRecurMonths(24)">24</button></div>
             <input type="hidden" id="qmRecurMonths" value="0">
           </div>
@@ -436,9 +468,9 @@
       <div class="c-row" id="qmTimeRow">
         <label>الوقت</label>
         <div class="qm-date-inline-wrap">
-          <div class="picker-trigger" id="qmTimeTrigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative" id="qmTimeTrigger">
             <b id="qmTimeDisplay" dir="ltr">--:--</b>
-            <input id="qmTime" type="time" step="60" aria-label="الوقت" onchange="syncQmTimeDisplay()" oninput="syncQmTimeDisplay()" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px">
+            <input class="u-pos-absolute u-inset-0 u-w-100 u-h-100 u-op-0 u-bd-0 u-p-0 u-m-0 u-fs-var-fs-section" id="qmTime" type="time" step="60" aria-label="الوقت" onchange="syncQmTimeDisplay()" oninput="syncQmTimeDisplay()">
           </div>
         </div>
       </div>
@@ -472,7 +504,7 @@
           <div class="picker-trigger" id="qmToAccTrigger"><b id="qmToAccSelectedText">اختر الحساب</b></div>
         </div>
       </div>
-      <small id="qmTransferFxPreview" style="display:none;padding:0 12px 6px;color:var(--muted)"></small>
+      <small class="u-p-0-12px-6px u-c-var-muted" id="qmTransferFxPreview" style="display:none"></small>
       <div class="c-row" id="qmCatRow" onclick="setQmDockMode('cat')">
         <label>القسم</label>
         <div class="picker-trigger" id="qmCatTrigger"><b id="qmCatSelectedText">اختر القسم</b></div>
@@ -482,7 +514,7 @@
         <label>المبلغ</label>
         <div class="qm-amt-inline-wrap">
           <small id="qmCurrencyLabel" style="display:none">EGP</small>
-          <input id="qmAmount" type="text" inputmode="none" readonly placeholder="" onclick="event.stopPropagation();setQmDockMode('calc','qmAmount')" style="flex:1;min-width:0;cursor:pointer">
+          <input class="u-fx-1 u-minw-0 u-cur-pointer" id="qmAmount" type="text" inputmode="none" readonly placeholder="" onclick="event.stopPropagation();setQmDockMode('calc','qmAmount')">
           <input id="qmFee" class="inline-fee-box" type="text" inputmode="none" readonly placeholder="رسوم" style="display:none" onclick="event.stopPropagation();setQmDockMode('calc','qmFee')">
         </div>
       </div>
@@ -503,9 +535,9 @@
 
     <!-- شريط الأدوات أسفل الكارت العلوي مباشرة -->
     <div class="actions qm-mid-actions" id="qmBottomActionsBar">
-      <button type="button" class="secondary" id="qmBtnCopyExisting" style="display:none;border-color:var(--mint);color:var(--mint)" onclick="copyCurrentQuickModalItem()">نسخ</button>
+      <button type="button" class="secondary u-bdc-var-mint u-c-var-mint" id="qmBtnCopyExisting" style="display:none" onclick="copyCurrentQuickModalItem()">نسخ</button>
       <button type="button" class="primary" id="qmBtnSavePrimary" onclick="saveQuickModal()">حفظ</button>
-      <button type="button" class="smallbtn danger" id="qmBtnDeleteExisting" style="display:none;flex:1;border-radius:8px" onclick="deleteCurrentQuickModalItem()">حذف</button>
+      <button type="button" class="smallbtn danger u-fx-1 u-br-var-r" id="qmBtnDeleteExisting" style="display:none" onclick="deleteCurrentQuickModalItem()">حذف</button>
     </div>
 
     </div><!-- end .qm-scroll-area -->
@@ -515,7 +547,7 @@
 
     <!-- الجزء السفلي -->
     <div id="qmBottomDock" class="qm-bottom-dock">
-      <div id="qmDockAcc" style="display:flex;flex-direction:column;height:100%;min-height:0">
+      <div class="u-fxd-column u-h-100 u-minh-0" id="qmDockAcc" style="display:flex">
         <div class="quick-grid-head shaded-dock-head">
           <span>الحساب / البطاقة</span>
           <button type="button" class="qm-view-toggle-btn icon-only" id="qmAccViewToggleBtn" onclick="toggleQmAccViewMode()" title="تبديل العرض بين شبكة وقائمة" aria-label="تبديل العرض بين شبكة وقائمة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
@@ -527,12 +559,12 @@
         </div>
       </div>
 
-      <div id="qmDockToAcc" style="display:none;flex-direction:column;height:100%;min-height:0">
+      <div class="u-fxd-column u-h-100 u-minh-0" id="qmDockToAcc" style="display:none">
         <div class="quick-grid-head shaded-dock-head"><span>الحساب المستقبِل</span></div>
         <div class="qm-acc-grid-grouped" id="qmToAccGrid"></div>
       </div>
 
-      <div id="qmDockCat" style="display:none;flex-direction:column;height:100%;min-height:0">
+      <div class="u-fxd-column u-h-100 u-minh-0" id="qmDockCat" style="display:none">
         <div class="quick-grid-head shaded-dock-head">
           <span>القسم</span>
           <button type="button" class="qm-cat-pencil-btn" id="qmCatPencilBtn" onclick="openCategoriesFromQuickEntry()" title="تخصيص الأقسام" aria-label="تخصيص الأقسام">✎</button>
@@ -548,10 +580,10 @@
       </div>
 
       <!-- 3. كيبورد الأرقام 4×4 مثل Money Manager مع زر ＋ كبير مكان الـ - والآلة الحاسبة -->
-      <div id="qmDockCalc" style="display:none;flex-direction:column;height:100%;min-height:0">
+      <div class="u-fxd-column u-h-100 u-minh-0" id="qmDockCalc" style="display:none">
         <div class="quick-grid-head shaded-dock-head">
           <span id="qmCalcTargetTitle">المبلغ</span>
-          <b id="qmCalcExprPreview" dir="ltr" style="font-size:.82rem;color:var(--text);font-weight:700">0</b>
+          <b class="u-fs-var-fs-caption u-c-var-text u-fw-700" id="qmCalcExprPreview" dir="ltr">0</b>
         </div>
         <div class="qm-calc-pad mm-four-by-four">
           <button type="button" class="calc-key" onclick="qmCalcPress('1')">1</button>
@@ -583,14 +615,14 @@
      #3.3 & 3.4 صفحة تفاصيل البند في تحليل المعاملات (الإبقاء على هيدر تحليل البيانات بصفوفه الـ 3 + استبدال شهري/سنوي باسم البند + أيقونة الرسم البياني بالمنتصف + بدون العناوين الثلاثة)
      ========================================================= -->
 <div class="modal fullpage-modal" id="catDetailModal" onclick="if(event.target===this)closeCatDetailModal()">
-  <div class="sheet fullpage-sheet" style="overflow-y:auto">
+  <div class="sheet fullpage-sheet u-ovy-auto">
     <!-- الصف الأول: هيدر التطبيق -->
-    <header class="top" style="margin:2px 0 8px;flex-shrink:0">
+    <header class="top u-m-2px-0-8px u-fxs-0">
       <div class="utb-left"><span class="utb-tab-btn">تحليل المعاملات</span></div>
     </header>
 
     <!-- الصف الثاني: مربعي الدخل والمصروفات المدمجين مع الإجمالي (الضغط عليهما يعود لتحليل جميع البنود) -->
-    <div class="sub-tabs rep-merged-tabs" style="margin-bottom:8px;flex-shrink:0">
+    <div class="sub-tabs rep-merged-tabs u-mb-8px u-fxs-0">
       <button type="button" class="sub-tab-btn rep-merged-btn" id="catDrillTabInc" onclick="closeCatDetailModal();switchReportTab('inc')">
         <span class="rep-m-lbl">الدخل</span>
         <b class="blue" id="catDrillBoxTotalInc">0 EGP</b>
@@ -602,16 +634,16 @@
     </div>
 
     <!-- الصف الثالث: استبدال مربع شهري/سنوي باسم البند المختار + أيقونة الرسم البياني بالمنتصف + اختيار الشهر على اليمين -->
-    <div class="mm-header-card" style="margin-bottom:8px;flex-shrink:0">
-      <div class="mm-nav-row trans-search-nav-row" style="margin-bottom:0;gap:8px">
+    <div class="mm-header-card u-mb-8px u-fxs-0">
+      <div class="mm-nav-row trans-search-nav-row u-mb-0 u-gap-8px">
         <button type="button" class="cat-selected-pill-btn" onclick="closeCatDetailModal()" title="اضغط للرجوع لكل البنود">
-          <span style="color:var(--mint);font-size:.9rem">←</span>
-          <b id="catDetailTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">البند</b>
+          <span class="u-c-var-mint u-fs-var-fs-body">←</span>
+          <b class="u-ov-hidden u-to-ellipsis u-ws-nowrap" id="catDetailTitle">البند</b>
         </button>
         <button type="button" class="mm-tool-btn chart-toggle-btn" id="btnToggleDrillChart" onclick="toggleCatDrillChart()" title="إظهار / إخفاء الرسم البياني الشهري" aria-label="إظهار / إخفاء الرسم البياني الشهري">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </button>
-        <div class="ym-stepper" id="catDetailStepperBox" dir="ltr" style="margin-left:auto">
+        <div class="ym-stepper u-ml-auto" id="catDetailStepperBox" dir="ltr">
           <button type="button" class="step-arrow" onclick="shiftCatDrillPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
           <button type="button" class="step-label" onclick="openCatDrillPeriodPicker()" id="catDetailStepLabel">نوفمبر 2026</button>
           <button type="button" class="step-arrow" onclick="shiftCatDrillPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
@@ -619,7 +651,7 @@
       </div>
     </div>
 
-    <div id="catDetailModalBody" style="padding-bottom:24px;overflow-y:auto;flex:1"></div>
+    <div class="u-pb-24px u-ovy-auto u-fx-1" id="catDetailModalBody"></div>
   </div>
 </div>
 
@@ -627,10 +659,10 @@
      #6.2 شاشة كشف الحساب المطابقة تماماً لهيدر المعاملات اليومية (4 صفوف + إبقاء الشريط السفلي للصفحات ظاهراً)
      ========================================================= -->
 <div class="modal fullpage-modal with-bottom-nav" id="statementFullModal" onclick="if(event.target===this)closeFullStatementModal()">
-  <div class="sheet fullpage-sheet" style="overflow-y:auto;padding-bottom:65px!important">
+  <div class="sheet fullpage-sheet u-ovy-auto u-pb-65px-important">
     <!-- XW-STMT-HEADER-START -->
-    <header class="top unified-top-bar" style="flex-shrink:0">
-      <div class="utb-left"></div>
+    <header class="top unified-top-bar u-fxs-0">
+      <div class="utb-left"><button type="button" class="utb-tab-btn" id="stmtHeaderTitle" onclick="closeFullStatementModal()" title="رجوع">كشف الحساب</button></div>
       <div class="utb-right">
         <div class="xw-ico-frame">
         <button type="button" class="utb-ico-btn xw-theme-cycle-btn" id="stmtBtnCycleTheme" onclick="cycleTheme()" title="تبديل الثيم" aria-label="تبديل الثيم"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
@@ -650,7 +682,7 @@
     </header>
     <div id="stmtSearchRow" class="trans-search-drawer" style="display:none">
       <div class="tsd-row">
-        <div class="mm-inline-search-bar" style="flex:1">
+        <div class="mm-inline-search-bar u-fx-1">
           <input id="stmtSearchInp" type="search" autocomplete="off" placeholder="ابحث" oninput="onStmtSearchInput()">
           <button type="button" id="btnClearStmtSearch" onclick="clearStmtSearch()" title="مسح البحث" style="display:none" aria-label="مسح البحث">✕</button>
           <button type="button" class="search-inner-filter-btn" id="stmtSearchFilterBtn" onclick="toggleStmtFilterGrid()" title="فلترة" aria-label="فلترة">
@@ -681,8 +713,12 @@
     </div>
     <!-- XW-STMT-HEADER-END -->
     <div style="display:none"><span id="stmtTopTabTitle">الحسابات</span><span id="stmtModalTitle">الحساب</span></div>
+    <div class="mh-stmt-hero" id="stmtHero">
+      <span class="mh-stmt-hero-main"><small id="stmtHeroLbl">رصيد الحساب</small><b class="mh-stmt-name" id="stmtHeroName" data-xw-raw>الحساب</b></span>
+      <span class="mh-stmt-bal"><b dir="ltr" id="stmtHeroBal">0</b><small id="stmtHeroCur">ج.م</small></span>
+    </div>
 
-    <div class="mm-stats-card compact-stats-strip" style="flex-shrink:0">
+    <div class="mm-stats-card compact-stats-strip u-fxs-0">
       <div class="mm-stats">
         <div class="mm-stat-box">
           <small>الدخل</small>
@@ -699,7 +735,7 @@
       </div>
     </div>
 
-    <div id="stmtTransactionsFeed" style="padding-bottom:24px;overflow-y:auto;flex:1"></div>
+    <div class="u-pb-24px u-ovy-auto u-fx-1" id="stmtTransactionsFeed"></div>
   </div>
 </div>
 
@@ -707,8 +743,8 @@
      #5.2 شاشة تخصيص الأقسام الكبيرة بنفس الهيدر والشريط السفلي
      ========================================================= -->
 <div class="modal more-subpage fullpage-modal with-bottom-nav" id="catsManagerModal" onclick="if(event.target===this)closeCategoriesManagerModal()">
-  <div class="sheet fullpage-sheet" style="overflow-y:auto;padding-bottom:84px!important">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+  <div class="sheet fullpage-sheet u-ovy-auto u-pb-84px-important">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" onclick="closeCategoriesManagerModal()">الأقسام</button>
@@ -719,24 +755,24 @@
     </header>
 
     <div class="cats-top-frame">
-    <div class="sub-tabs" style="grid-template-columns:1fr 1fr;flex-shrink:0">
+    <div class="sub-tabs u-gtc-1fr-1fr u-fxs-0">
       <button type="button" class="sub-tab-btn active" id="setCatTabInc" onclick="setSettingsCatTab('income')">الدخل</button>
       <button type="button" class="sub-tab-btn" id="setCatTabExp" onclick="setSettingsCatTab('expense')">المصروفات</button>
     </div>
-    <div class="wallet-toolbar cats-toolbar" id="catsToolbar" style="grid-template-columns:repeat(3,1fr);flex-shrink:0">
+    <div class="wallet-toolbar cats-toolbar u-gtc-repeat-3-1fr u-fxs-0" id="catsToolbar">
       <button type="button" class="wt-btn" onclick="addMainCategoryInSettings()" title="إضافة قسم رئيسي" aria-label="إضافة قسم رئيسي">＋</button>
       <button type="button" class="wt-btn" id="ctBtnReorder" onclick="toggleCatsToolbarMode('reorder')" title="ترتيب الأقسام" aria-label="ترتيب الأقسام">⇅</button>
       <button type="button" class="wt-btn danger-ico" id="ctBtnDelete" onclick="toggleCatsToolbarMode('delete')" title="حذف قسم" aria-label="حذف قسم">🗑</button>
     </div>
     </div>
 
-    <div id="settingsCatsTreeContainer" style="flex:1;overflow-y:auto"></div>
+    <div class="u-fx-1 u-ovy-auto" id="settingsCatsTreeContainer"></div>
   </div>
 </div>
 
 <!-- Full-Page Account & Card Add/Edit Modal -->
 <div class="modal fullpage-modal" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
-  <div class="sheet fullpage-sheet" style="overflow-y:auto">
+  <div class="sheet fullpage-sheet u-ovy-auto">
     <div class="acc-fp-topbar">
       <button type="button" class="acc-fp-back" onclick="closeAccountModal()" title="رجوع" aria-label="رجوع">←</button>
       <b id="accModalTitle">تعديل</b>
@@ -749,7 +785,7 @@
 <!-- Independent Full-Page Settings Sub-Pages Modal -->
 <div class="modal more-subpage fullpage-modal" id="settingsSubModal" onclick="if(event.target===this)closeSettingsSubPage()">
   <div class="sheet fullpage-sheet">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" id="settingsSubModalTitle" onclick="closeSettingsSubPage()">الإعدادات</button>
@@ -781,17 +817,17 @@
           </select>
         </div>
       </div>
-      <div class="hint" style="margin:10px 2px 5px;font-size:.74rem;color:var(--mint);font-weight:700">عرض / إخفاء الصفحات</div>
+      <div class="hint u-m-10px-2px-5px u-fs-var-fs-caption u-c-var-mint u-fw-700">عرض / إخفاء الصفحات</div>
       <div class="c-list aligned-settings-list">
         <div class="c-row"><label>صفحة المعاملات</label><label class="xw-switch"><input type="checkbox" id="prefShowPage_trans" checked onchange="onPageVisibilityChanged()"><span class="xw-slider"></span></label></div>
         <div class="c-row"><label>صفحة التحليل</label><label class="xw-switch"><input type="checkbox" id="prefShowPage_analytics" checked onchange="onPageVisibilityChanged()"><span class="xw-slider"></span></label></div>
         <div class="c-row"><label>صفحة المحفظة</label><label class="xw-switch"><input type="checkbox" id="prefShowPage_wallet" checked onchange="onPageVisibilityChanged()"><span class="xw-slider"></span></label></div>
       </div>
-      <div class="c-list aligned-settings-list" style="margin-top:8px">
+      <div class="c-list aligned-settings-list u-mt-8px">
         <div class="c-row"><label>تذكير الفواتير والأقساط</label><button type="button" class="smallbtn aligned-ctrl-btn" onclick="enableDueNotifications()">تفعيل</button></div>
         <div class="c-row"><label>المعاملات المتكررة</label><button type="button" class="smallbtn aligned-ctrl-btn" onclick="openRecurringRulesModal()">إدارة</button></div>
       </div>
-      <button type="button" class="primary" style="margin-top:8px" onclick="saveGeneralSettings()">حفظ الإعدادات</button></div>
+      <button type="button" class="primary u-mt-8px" onclick="saveGeneralSettings()">حفظ الإعدادات</button></div>
       <div class="set-sub-pane" id="setPane_appearance" style="display:none">
         <div class="xw-th-cards" id="xwThemeCards">
           <button type="button" class="xw-th-card" data-xwth="sadeem" onclick="selectIdentity('sadeem')"><i class="xw-th-mock"><u></u><u></u><u></u></i><span>فاتح</span></button>
@@ -866,7 +902,7 @@
           <label class="xw-switch"><input type="checkbox" id="prefDecimalsSwitch" onchange="toggleDecimalsMode()"><span class="xw-slider"></span></label>
         </div>
       </div>
-      <button type="button" class="primary" style="margin-top:8px" onclick="saveGeneralSettings()">حفظ المظهر</button></div>
+      <button type="button" class="primary u-mt-8px" onclick="saveGeneralSettings()">حفظ المظهر</button></div>
       <div class="set-sub-pane" id="setPane_appearanceShape" style="display:none"><div class="c-list aligned-settings-list">
         <div class="c-row">
           <label>تدرج الخلفية</label>
@@ -936,7 +972,7 @@
         <div class="c-row"><label>الفواصل العرضية</label><select id="prefHorizontalSeparators" data-no-custom="1" onchange="previewTableSeparators('horizontal',this.value)"><option value="auto">حسب التصميم الحالي</option><option value="show">إظهار</option><option value="hide">إخفاء</option></select></div>
         <div class="c-row"><label>الفواصل الطولية</label><select id="prefVerticalSeparators" data-no-custom="1" onchange="previewTableSeparators('vertical',this.value)"><option value="auto">حسب التصميم الحالي</option><option value="show">إظهار</option><option value="hide">إخفاء</option></select></div>
       </div>
-      <button type="button" class="primary" style="margin-top:8px" onclick="saveGeneralSettings()">حفظ المظهر</button></div>
+      <button type="button" class="primary u-mt-8px" onclick="saveGeneralSettings()">حفظ المظهر</button></div>
       <div class="set-sub-pane" id="setPane_security" style="display:none"><div class="c-list aligned-settings-list">
         <div class="c-row">
           <label>رمز المرور</label>
@@ -961,7 +997,7 @@
           <label class="xw-switch"><input type="checkbox" id="secBioOnPrivacyChk"><span class="xw-slider"></span></label>
         </div>
       </div>
-      <button type="button" class="primary" style="margin-top:8px" onclick="saveSecuritySettings()">حفظ الأمان</button></div>
+      <button type="button" class="primary u-mt-8px" onclick="saveSecuritySettings()">حفظ الأمان</button></div>
       <div class="set-sub-pane" id="setPane_fab" style="display:none"><div class="c-list aligned-settings-list">
         <div class="c-row">
           <label>تجميع الأزرار العائمة</label>
@@ -976,7 +1012,7 @@
           <label class="xw-switch"><input type="checkbox" id="prefFabMergeAddChk" onchange="onFabSettingsChanged()"><span class="xw-slider"></span></label>
         </div>
       </div>
-      <div class="hint" style="margin:6px 0 4px;font-size:.7rem">الاختصارات الظاهرة داخل الزر المجمّع:</div>
+      <div class="hint u-m-6px-0-4px u-fs-var-fs-micro">الاختصارات الظاهرة داخل الزر المجمّع:</div>
       <div class="fab-cfg-grid" id="fabShortcutsCfgGrid">
         <label class="fab-cfg-chk"><input type="checkbox" value="chart" onchange="onFabSettingsChanged()"><span>◔ الرسم البياني</span></label>
         <label class="fab-cfg-chk"><input type="checkbox" value="search" onchange="onFabSettingsChanged()"><span>🔍 بحث</span></label>
@@ -1014,24 +1050,24 @@
       
       <div id="autoSnapshotsBox" style="display:none"></div>
 
-      <div id="mmbakPreview" style="margin-top:6px"></div></div>
-      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big" onclick="openAboutAppModal()" style="cursor:pointer"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.1.0</span></div>
+      <div class="u-mt-6px" id="mmbakPreview"></div></div>
+      <div class="set-sub-pane" id="setPane_updates" style="display:none"><div class="dev-profile-card xw-id-big u-cur-pointer" onclick="openAboutAppModal()"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div><span class="tag" id="devCardVerBadge">V1.2.0</span></div>
       <div class="c-list aligned-settings-list">
         <div class="c-row">
           <span class="c-lbl">الإصدار الحالي</span>
-          <span class="upd-equal-box" id="appVersionTag">V1.1.0</span>
+          <span class="upd-equal-box" id="appVersionTag">V1.2.0</span>
         </div>
         <div class="c-row">
           <span class="c-lbl">فحص التحديثات</span>
           <button type="button" class="upd-equal-box btn" onclick="checkForUpdate()">🔍 فحص</button>
         </div>
       </div>
-      <div id="updateDetailsBox" style="margin-top:8px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:10px">
-        <div class="hint" id="updateStatus" style="margin:0">يتم تثبيت التحديث الجديد تلقائياً بعد اكتمال تنزيل ملفاته ثم إعادة تحميل التطبيق.</div>
+      <div class="u-mt-8px u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px" id="updateDetailsBox">
+        <div class="hint u-m-0" id="updateStatus">يتم تثبيت التحديث الجديد تلقائياً بعد اكتمال تنزيل ملفاته ثم إعادة تحميل التطبيق.</div>
       </div></div>
       <div class="set-sub-pane" id="setPane_wipe" style="display:none"><div class="c-list aligned-settings-list">
-        <div class="c-row"><span class="c-lbl" style="color:#ffbd69">تصفير المعاملات والأقسام</span><button type="button" class="smallbtn aligned-ctrl-btn" style="border-color:#ffbd69!important;color:#ffbd69!important" onclick="clearTransactionsAndCats()">تصفير</button></div>
-        <div class="c-row"><span class="c-lbl" style="color:var(--xw-red)">حذف كل بيانات التطبيق</span><button type="button" class="smallbtn danger aligned-ctrl-btn" onclick="resetApp()">مسح الكل</button></div>
+        <div class="c-row"><span class="c-lbl u-c-ffbd69">تصفير المعاملات والأقسام</span><button type="button" class="smallbtn aligned-ctrl-btn u-bdc-ffbd69-important u-c-ffbd69-important" onclick="clearTransactionsAndCats()">تصفير</button></div>
+        <div class="c-row"><span class="c-lbl u-c-var-xw-red">حذف كل بيانات التطبيق</span><button type="button" class="smallbtn danger aligned-ctrl-btn" onclick="resetApp()">مسح الكل</button></div>
       </div></div>
     </div>
   </div>
@@ -1039,12 +1075,12 @@
 
 <!-- 2.4 About App Modal -->
 <div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')">
-  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity"  style="cursor:pointer"><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag" id="aboutVerBadge" style="border-color:var(--mint);color:var(--mint);padding:4px 10px;font-size:.74rem">V1.1.0</span></div><div style="background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:.74rem;line-height:1.7;color:var(--text-sub);text-align:right">
+  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V1.2.0</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
       <div>• التخزين: على جهازك وحده، مع قفل برمز PIN أو البصمة</div>
       <div>• النسخ الاحتياطي: ملف تصدير واستيراد تحتفظ به، ونسخ تلقائي محلي، ونسخة على جوجل درايف لحسابك</div>
       <div>• التطبيق يفتح ويشتغل بدون إنترنت؛ النسخ على جوجل درايف يحتاج اتصال</div>
     </div>
-    <div class="actions" style="margin-top:10px">
+    <div class="actions u-mt-10px">
       <button type="button" class="primary" onclick="document.getElementById('aboutAppModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
@@ -1053,7 +1089,7 @@
 <!-- Full-Page Salary Calculator Modal (Reversed Tabs: مدخلات الشهر | إعدادات مرتب السنة) -->
 <div class="modal more-subpage fullpage-modal" id="salaryModal" onclick="if(event.target===this)closeSalaryModal()">
   <div class="sheet fullpage-sheet">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" onclick="closeSalaryModal()">حاسبة المرتب</button>
@@ -1062,11 +1098,11 @@
         <button type="button" class="utb-ico-btn" onclick="closeSalaryModal()" title="رجوع" aria-label="رجوع">←</button>
       </div>
     </header>
-    <div class="sub-tabs salary-detached-tabs" style="flex-shrink:0">
+    <div class="sub-tabs salary-detached-tabs u-fxs-0">
       <button type="button" class="sub-tab-btn active" id="salSubTabMonth" onclick="switchSalarySubView('month')">مدخلات الشهر</button>
       <button type="button" class="sub-tab-btn" id="salSubTabYear" onclick="switchSalarySubView('year')">إعدادات مرتب السنة</button>
     </div>
-    <div class="salary-scroll-body" style="flex:1;overflow-y:auto;padding:10px 12px 24px">
+    <div class="salary-scroll-body u-fx-1 u-ovy-auto u-p-10px-12px-24px">
       <div id="salSubViewMonth">
         <div class="c-list">
           <div class="c-row"><label>الشهر</label><select id="salMonth" onchange="loadSalaryConfig()"></select></div>
@@ -1081,8 +1117,8 @@
           <div class="c-row"><label>حضور 8 ساعات</label><input id="sal8Days" type="number" readonly></div>
           <div class="c-row"><label>مكافآت / خصومات</label><input id="salOther" type="number"></div>
         </div>
-        <button type="button" class="primary" style="margin-top:10px" onclick="saveSalaryMonth()">احسب واحفظ مرتب الشهر</button>
-        <div id="salaryResult" class="panel" style="margin-top:10px;background:var(--surface)"><div class="empty">أدخل بيانات الشهر واضغط احسب لعرض صافي المرتب.</div></div>
+        <button type="button" class="primary u-mt-10px" onclick="saveSalaryMonth()">احسب واحفظ مرتب الشهر</button>
+        <div id="salaryResult" class="panel u-mt-10px u-bg-var-surface"><div class="empty">أدخل بيانات الشهر واضغط احسب لعرض صافي المرتب.</div></div>
       </div>
       <div id="salSubViewYear" style="display:none">
         <div class="c-list" id="salaryYearForm">
@@ -1103,7 +1139,7 @@
           <div class="c-row"><label>التأمين الطبي %</label><input id="salMedicalRate" type="number" step="0.1" value="6"></div>
           <div class="c-row"><label>صندوق الشهداء %</label><input id="salMartyrsRate" type="number" step="0.001" value="0.05"></div>
         </div>
-        <button type="button" class="primary" style="margin-top:10px" onclick="saveSalaryConfig()">حفظ إعدادات السنة</button>
+        <button type="button" class="primary u-mt-10px" onclick="saveSalaryConfig()">حفظ إعدادات السنة</button>
       </div>
     </div>
   </div>
@@ -1112,7 +1148,7 @@
 <!-- Full-Page Plan Modal (الخطة الشهرية) -->
 <div class="modal more-subpage fullpage-modal" id="planModal" onclick="if(event.target===this)closePlanModal()">
   <div class="sheet fullpage-sheet">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" onclick="closePlanModal()">الخطة</button>
@@ -1123,16 +1159,16 @@
         <button type="button" class="utb-ico-btn" onclick="closePlanModal()" title="رجوع" aria-label="رجوع">←</button>
       </div>
     </header>
-    <div class="plan-body" style="flex:1;overflow-y:auto;padding:10px 3px calc(80px + env(safe-area-inset-bottom))">
-      <div class="panel" style="padding:0;overflow:hidden">
+    <div class="plan-body u-fx-1 u-ovy-auto u-p-10px-3px-calc-80px-env-safe-">
+      <div class="panel u-p-0 u-ov-hidden">
         <div id="planTableWrap"></div>
       </div>
     </div>
   </div>
 </div>
 <div class="modal more-subpage fullpage-modal with-bottom-nav" id="planItemsModal">
-  <div class="sheet fullpage-sheet" style="overflow-y:auto;padding-bottom:84px!important">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+  <div class="sheet fullpage-sheet u-ovy-auto u-pb-84px-important">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" onclick="closePlanItems()">بنود الخطة</button>
@@ -1141,29 +1177,29 @@
         <button type="button" class="utb-ico-btn" onclick="closePlanItems()" title="رجوع" aria-label="رجوع">←</button>
       </div>
     </header>
-    <div class="sub-tabs" style="grid-template-columns:1fr 1fr;flex-shrink:0">
+    <div class="sub-tabs u-gtc-1fr-1fr u-fxs-0">
       <button type="button" class="sub-tab-btn active" id="planTabInc" onclick="planItemsTab('inc')">الدخل</button>
       <button type="button" class="sub-tab-btn" id="planTabExp" onclick="planItemsTab('exp')">المصروفات</button>
     </div>
-    <div class="wallet-toolbar cats-toolbar" style="grid-template-columns:repeat(3,1fr);flex-shrink:0">
+    <div class="wallet-toolbar cats-toolbar u-gtc-repeat-3-1fr u-fxs-0">
       <button type="button" class="wt-btn" onclick="planItemAddMain()" title="إضافة بند رئيسي" aria-label="إضافة بند رئيسي">＋</button>
       <button type="button" class="wt-btn" id="planBtnReorder" onclick="planItemsMode('reorder')" title="ترتيب البنود" aria-label="ترتيب البنود">⇅</button>
       <button type="button" class="wt-btn danger-ico" id="planBtnDelete" onclick="planItemsMode('delete')" title="حذف بند" aria-label="حذف بند">🗑</button>
     </div>
-    <div id="planItemsTree" style="flex:1;overflow-y:auto"></div>
+    <div class="u-fx-1 u-ovy-auto" id="planItemsTree"></div>
   </div>
 </div>
 
 <!-- Update Available Card Modal -->
 <div class="modal center-modal" id="updateAvailableModal" onclick="if(event.target===this)dismissUpdateModal()">
-  <div class="sheet" style="max-width:390px">
-    <h3 style="margin-bottom:8px">
-      <span id="updModalTitle" style="color:var(--mint)">🚀 يتوفر تحديث جديد</span>
-      <span style="cursor:pointer;color:var(--muted)" onclick="dismissUpdateModal()">✕</span>
+  <div class="sheet u-maxw-390px">
+    <h3 class="u-mb-8px">
+      <span class="u-c-var-mint" id="updModalTitle">🚀 يتوفر تحديث جديد</span>
+      <span class="u-cur-pointer u-c-var-muted" onclick="dismissUpdateModal()">✕</span>
     </h3>
-    <div id="updModalNotes" style="background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:11px;font-size:.76rem;line-height:1.7;color:var(--text-sub);max-height:220px;overflow-y:auto"></div>
-    <div id="updProgressWrap" style="display:none;margin-top:10px">
-      <div id="updProgressText" style="font-size:.72rem;color:var(--mint);margin-bottom:5px;text-align:center">جاري التحميل... 0%</div>
+    <div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-11px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-maxh-220px u-ovy-auto" id="updModalNotes"></div>
+    <div class="u-mt-10px" id="updProgressWrap" style="display:none">
+      <div class="u-fs-var-fs-caption u-c-var-mint u-mb-5px u-ta-center" id="updProgressText">جاري التحميل... 0%</div>
       <div class="upd-prog-track"><div id="updProgressBar" class="upd-prog-fill"></div></div>
     </div>
     <div class="actions">
@@ -1175,17 +1211,17 @@
 
 <!-- Unified Custom Dialog Modal -->
 <div class="modal center-modal" id="appDialogModal" onclick="if(event.target===this)closeAppDialog()">
-  <div class="sheet" dir="rtl" style="max-width:390px">
-    <h3 style="justify-content:space-between;margin-bottom:8px">
+  <div class="sheet u-maxw-390px" dir="rtl">
+    <h3 class="u-jc-space-between u-mb-8px">
       <span id="appDialogTitle">تأكيد</span>
-      <span style="cursor:pointer;color:var(--muted)" onclick="closeAppDialog()">✕</span>
+      <span class="u-cur-pointer u-c-var-muted" onclick="closeAppDialog()">✕</span>
     </h3>
-    <p class="hint" id="appDialogMsg" style="font-size:.8rem;margin:0 0 10px;display:none"></p>
-    <div id="appDialogInputWrap" style="display:none;margin-bottom:10px">
-      <input id="appDialogInput" style="width:100%;height:38px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:0 11px;color:var(--text);font-size:.8rem;outline:none" onkeydown="if(event.key==='Enter')submitAppDialog()">
-      <textarea id="appDialogTextarea" rows="5" style="display:none;width:100%;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;color:var(--text);font-size:.75rem;outline:none;margin-top:6px"></textarea>
+    <p class="hint u-fs-var-fs-caption u-m-0-0-10px" id="appDialogMsg" style="display:none"></p>
+    <div class="u-mb-10px" id="appDialogInputWrap" style="display:none">
+      <input class="u-w-100 u-h-38px u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-0-11px u-c-var-text u-fs-var-fs-caption u-ol-none" id="appDialogInput" onkeydown="if(event.key==='Enter')submitAppDialog()">
+      <textarea class="u-w-100 u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-9px-11px u-c-var-text u-fs-var-fs-caption u-ol-none u-mt-6px" id="appDialogTextarea" rows="5" style="display:none"></textarea>
     </div>
-    <div id="appDialogCustomBody" style="display:none;margin-bottom:10px;max-height:62vh;overflow-y:auto"></div>
+    <div class="u-mb-10px u-maxh-62vh u-ovy-auto" id="appDialogCustomBody" style="display:none"></div>
     <div class="actions" id="appDialogActionsBar">
       <button type="button" class="primary" id="appDialogOkBtn" onclick="submitAppDialog()">موافق</button>
       <button type="button" class="secondary" onclick="closeAppDialog()">إلغاء</button>
@@ -1195,10 +1231,10 @@
 
 <!-- Custom Centered Select Picker Modal (Placed AFTER appDialogModal with z-index: 100 so it ALWAYS opens in front!) -->
 <div class="modal center-modal" id="customSelectModal" onclick="if(event.target===this)closeCustomSelectModal()">
-  <div class="sheet" style="max-width:350px">
-    <h3 style="justify-content:center;margin-bottom:10px" id="csModalTitle">اختر</h3>
+  <div class="sheet u-maxw-350px">
+    <h3 class="u-jc-center u-mb-10px" id="csModalTitle">اختر</h3>
     <div class="cs-opt-list" id="csModalOptions"></div>
-    <div class="actions" style="margin-top:10px">
+    <div class="actions u-mt-10px">
       <button type="button" class="secondary" onclick="closeCustomSelectModal()">إغلاق</button>
     </div>
   </div>
@@ -1206,7 +1242,7 @@
 
 <!-- Internal App Date Picker Modal (Replaces Native Browser Date Picker Everywhere) -->
 <div class="modal center-modal" id="appDatePickerModal" onclick="if(event.target===this)closeAppDatePicker()">
-  <div class="sheet" dir="rtl" style="max-width:340px;padding:14px">
+  <div class="sheet u-maxw-340px u-p-14px" dir="rtl">
     <div class="adp-head">
       <button type="button" class="adp-nav adp-year" onclick="shiftAppDatePickerYear(-1)" title="سنة لورا" aria-label="سنة لورا">‹‹</button>
       <button type="button" class="adp-nav" onclick="shiftAppDatePickerMonth(-1)" title="شهر لورا" aria-label="شهر لورا">‹</button>
@@ -1218,7 +1254,7 @@
       <span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span><span>س</span>
     </div>
     <div class="adp-days" id="adpDaysGrid"></div>
-    <div class="actions" style="margin-top:10px">
+    <div class="actions u-mt-10px">
       <button type="button" class="secondary" onclick="pickAppDateToday()">اليوم</button>
       <button type="button" class="secondary" onclick="closeAppDatePicker()">إغلاق</button>
     </div>
@@ -1227,12 +1263,12 @@
 
 <!-- Exit Confirmation Modal -->
 <div class="modal center-modal" id="exitConfirmModal" onclick="if(event.target===this)cancelExitApp()">
-  <div class="sheet" dir="rtl" style="max-width:340px;text-align:center">
-    <h3 style="justify-content:center;margin-bottom:8px">تأكيد الخروج</h3>
-    <p class="hint" style="font-size:.82rem;margin:0 0 14px">هل تريد الخروج من تطبيق محفظتي؟</p>
+  <div class="sheet u-maxw-340px u-ta-center" dir="rtl">
+    <h3 class="u-jc-center u-mb-8px">تأكيد الخروج</h3>
+    <p class="hint u-fs-var-fs-caption u-m-0-0-14px">هل تريد الخروج من تطبيق محفظتي؟</p>
     <div class="actions">
       <button type="button" class="secondary" onclick="cancelExitApp()">البقاء في التطبيق</button>
-      <button type="button" class="primary" style="background:var(--red);color:#fff" onclick="confirmExitApp()">نعم، خروج</button>
+      <button type="button" class="primary u-bg-var-red u-c-fff" onclick="confirmExitApp()">نعم، خروج</button>
     </div>
   </div>
 </div>
@@ -1242,7 +1278,7 @@
 <!-- SQL.js reads and writes the .mmbak (Money Manager SQLite) backup: migration.js imports it, mmbak.js exports it. -->
 <div class="modal more-subpage fullpage-modal" id="financialToolsModal" role="dialog" aria-modal="true" aria-labelledby="financialToolsTitle" onclick="if(event.target===this)closeFinancialTools()">
   <div class="sheet fullpage-sheet" dir="rtl">
-    <header class="top unified-top-bar" style="flex-shrink:0">
+    <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
         
         <button type="button" class="utb-tab-btn" id="financialToolsTitle" onclick="backFinancialTools()">أدوات مالية</button>
@@ -1256,34 +1292,34 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script async defer src="https://accounts.google.com/gsi/client"></script>
-<script src="core.js?v=1.1.0"></script>
-<script src="security.js?v=1.1.0"></script>
-<script src="storage.js?v=1.1.0"></script>
-<script src="backup.js?v=1.1.0"></script>
-<script src="financial-engine.js?v=1.1.0"></script>
-<script src="components.js?v=1.1.0"></script>
-<script src="i18n-en.js?v=1.1.0"></script>
-<script src="settings.js?v=1.1.0"></script>
-<script src="dashboard.js?v=1.1.0"></script>
-<script src="transactions.js?v=1.1.0"></script>
-<script src="migration.js?v=1.1.0"></script>
-<script src="mmbak.js?v=1.1.0"></script>
-<script src="accounts.js?v=1.1.0"></script>
-<script src="installments.js?v=1.1.0"></script>
-<script src="cards.js?v=1.1.0"></script>
-<script src="reports.js?v=1.1.0"></script>
-<script src="payroll.js?v=1.1.0"></script>
-<script src="analytics.js?v=1.1.0"></script>
-<script src="quick-entry.js?v=1.1.0"></script>
-<script src="sync.js?v=1.1.0"></script>
-<script src="management.js?v=1.1.0"></script>
-<script src="cloud-backup.js?v=1.1.0"></script>
+<script src="core.js?v=1.2.0"></script>
+<script src="security.js?v=1.2.0"></script>
+<script src="storage.js?v=1.2.0"></script>
+<script src="backup.js?v=1.2.0"></script>
+<script src="financial-engine.js?v=1.2.0"></script>
+<script src="components.js?v=1.2.0"></script>
+<script src="i18n-en.js?v=1.2.0"></script>
+<script src="settings.js?v=1.2.0"></script>
+<script src="dashboard.js?v=1.2.0"></script>
+<script src="transactions.js?v=1.2.0"></script>
+<script src="migration.js?v=1.2.0"></script>
+<script src="mmbak.js?v=1.2.0"></script>
+<script src="accounts.js?v=1.2.0"></script>
+<script src="installments.js?v=1.2.0"></script>
+<script src="cards.js?v=1.2.0"></script>
+<script src="reports.js?v=1.2.0"></script>
+<script src="payroll.js?v=1.2.0"></script>
+<script src="analytics.js?v=1.2.0"></script>
+<script src="quick-entry.js?v=1.2.0"></script>
+<script src="sync.js?v=1.2.0"></script>
+<script src="management.js?v=1.2.0"></script>
+<script src="cloud-backup.js?v=1.2.0"></script>
 <script async defer src="https://apis.google.com/js/api.js"></script>
-<script src="google-drive.js?v=1.1.0"></script>
-<script src="financial-tools.js?v=1.1.0"></script>
-<script src="plan.js?v=1.1.0"></script>
-<script src="single-currency.js?v=1.1.0"></script>
-<script src="home.js?v=1.1.0"></script>
-<script src="app.js?v=1.1.0"></script>
+<script src="google-drive.js?v=1.2.0"></script>
+<script src="financial-tools.js?v=1.2.0"></script>
+<script src="plan.js?v=1.2.0"></script>
+<script src="single-currency.js?v=1.2.0"></script>
+<script src="home.js?v=1.2.0"></script>
+<script src="app.js?v=1.2.0"></script>
 </body>
   </html>

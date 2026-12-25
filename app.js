@@ -195,7 +195,7 @@ function openCloudSyncModal(){
 
 function openImportChoiceModal(){
   const html = `
-    <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="u-fxd-column u-gap-8px" style="display:flex">
       <button type="button" class="primary" onclick="closeAppDialog();openFilePicker('restore')">📂 اختيار ملف من الجهاز</button>
       <button type="button" class="secondary" onclick="closeAppDialog();openAutoSnapshotsDialog()">🔄 استعادة من النسخ التلقائية المحلية</button>
     </div>

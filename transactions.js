@@ -167,15 +167,15 @@ function renderFilterCatColumnsModal(){
   if(!mainColEl || !subColEl) return;
 
   if(!mainCats.length){
-    mainColEl.innerHTML = '<div class="empty" style="padding:14px 6px">لا توجد أقسام مطابقة</div>';
-    subColEl.innerHTML = '<div class="empty" style="padding:14px 6px">—</div>';
+    mainColEl.innerHTML = '<div class="empty u-p-14px-6px">لا توجد أقسام مطابقة</div>';
+    subColEl.innerHTML = '<div class="empty u-p-14px-6px">—</div>';
     return;
   }
 
   mainColEl.innerHTML = mainCats.map(mc => `
     <button type="button" class="mm-cat-item ${mc===_tempFilterMainCat?'active':''}" onclick="pickFilterMainCatCol('${escJs(mc)}')">
       <span>${esc(mc)}</span>
-      <small style="opacity:.7">›</small>
+      <small class="u-op-7">›</small>
     </button>
   `).join('');
 
@@ -214,14 +214,14 @@ function openTransFilterPrompt(kind){
       <div class="c-list">
         <div class="c-row" onclick="openNativeInputPicker('fltDateFromInp')">
           <label>من تاريخ</label>
-          <div class="picker-trigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative">
             <b id="fltFromDisp" dir="ltr">${formatDateDMY(defStart)}</b>
             <input id="fltDateFromInp" type="hidden" value="${esc(defStart)}" onchange="document.getElementById('fltFromDisp').textContent=formatDateDMY(this.value)">
           </div>
         </div>
         <div class="c-row" onclick="openNativeInputPicker('fltDateToInp')">
           <label>إلى تاريخ</label>
-          <div class="picker-trigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative">
             <b id="fltToDisp" dir="ltr">${formatDateDMY(defEnd)}</b>
             <input id="fltDateToInp" type="hidden" value="${esc(defEnd)}" onchange="document.getElementById('fltToDisp').textContent=formatDateDMY(this.value)">
           </div>
@@ -270,9 +270,9 @@ function openTransFilterPrompt(kind){
     // 2.2 Merged Main & Sub Category vertical 2-column picker
     _tempFilterMainCat = transAdvFilter.mainCat || '';
     const html = `
-      <div class="mm-cat-split" style="height:260px;border:1px solid var(--line2);border-radius:8px;overflow:hidden">
-        <div class="mm-cat-col" id="fltMainCatCol" style="background:var(--panel);padding:4px"></div>
-        <div class="mm-cat-col" id="fltSubCatCol" style="background:var(--surface);padding:4px"></div>
+      <div class="mm-cat-split u-h-260px u-bd-1px-solid-var-line2 u-br-var-r u-ov-hidden">
+        <div class="mm-cat-col u-bg-var-panel u-p-4px" id="fltMainCatCol"></div>
+        <div class="mm-cat-col u-bg-var-surface u-p-4px" id="fltSubCatCol"></div>
       </div>
     `;
     showAppCustomForm('فلترة بالقسم الرئيسي والفرعي', html, null, true);
@@ -620,7 +620,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
 
       // 2.2 Direct tap on row opens openEditAnyItem directly!
       let catLabel = it.category || (isEn ? 'Other' : 'أخرى');
-      let accHtml = `${memoLine ? `<span>${esc(memoLine)}</span>` : ''}<small>${esc(accName)}</small>`;
+      let accHtml = `${memoLine ? esc(memoLine) + ' · ' : ''}${esc(accName)}`;
       if(isCardPayRow){
         catLabel = isEn ? 'Transfer' : 'تحويل';
         const _op = (state.cardOps||[]).find(o=>String(o.id)===String(it.linkedCardOpId));
@@ -631,18 +631,17 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         accHtml = `<span class="tx-acc-line" dir="ltr">${esc(accName)} → ${esc(_toName)}</span>`;
       }
       catLabel = xwAppCatLabel(catLabel);
+      const txIco = it.type==='income' ? '↓' : ((it.type==='transfer' || isCardPayRow) ? '⇄' : '↑');
+      const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
       return `
         <div class="tx-wrap" onclick="openEditAnyItem('${escJs(it.id)}','${escJs(itemKind)}')">
           <div class="tx-row${isCardPayRow?' tx-row-xfer':''}">
-            <div class="tx-cat-col" data-xw-raw>
-              <b>${esc(catLabel)}</b>
-              ${it.subCategory ? `<small>${esc(it.subCategory)}</small>` : ''}
+            <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
+            <div class="tx-main" data-xw-raw>
+              <b>${esc(catLabel)}${instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}</b>
+              <small>${it.subCategory ? esc(it.subCategory) + ' · ' : ''}${accHtml}</small>
             </div>
-            <div class="tx-acc-col" data-xw-raw>
-              ${instBadge ? `<span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}
-              ${accHtml}
-            </div>
-            <div class="tx-amt-col ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>
+            <div class="tx-amt-col mh-amt-pill ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>
           </div>
         </div>
       `;
@@ -651,12 +650,10 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
     html += `
       <div class="day-group">
         <div class="day-head">
-          <div class="day-head-right">
-            <span dir="ltr" style="font-size:.8rem;color:var(--text)">${formattedDayHeader}</span>
-          </div>
+          <span class="mh-date-chip" dir="ltr">${formattedDayHeader}</span>
           <div class="day-totals">
-            <span class="blue day-inc ${dayInc>0?'':'is-zero'}">${maskable(fmt(dayInc))}</span>
-            <span class="red">${maskable(fmt(dayExp))}</span>
+            <span class="mh-day-pill inc blue day-inc ${dayInc>0?'':'is-zero'}">${maskable(fmt(dayInc))}</span>
+            <span class="mh-day-pill exp red">${maskable(fmt(dayExp))}</span>
           </div>
         </div>
         ${rowsHtml}

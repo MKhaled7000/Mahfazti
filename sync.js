@@ -142,9 +142,9 @@ function openAutoSnapshotsDialog(){
     return;
   }
   const html = `<div class="cs-opt-list">` + snaps.map((s, idx)=>`
-    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;font-size:.76rem">
+    <div class="u-ai-center u-jc-space-between u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-9px-12px u-fs-var-fs-caption" style="display:flex">
       <span class="bidi-ar">📅 نسخة <bdi>${esc(formatDateDMY(s.date))}</bdi> (<bdi>${s.txCount||0}</bdi> معاملة)</span>
-      <button type="button" class="smallbtn" style="border-color:var(--mint);color:var(--mint)" onclick="closeAppDialog();restoreFromAutoSnapshot(${idx})">استعادة</button>
+      <button type="button" class="smallbtn u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();restoreFromAutoSnapshot(${idx})">استعادة</button>
     </div>
   `).join('') + `</div>`;
   showAppCustomForm('النسخ التلقائية المحفوظة', html, null, true);
@@ -453,7 +453,7 @@ function updateNotesList(notes){
   return String(notes||'تحسينات جديدة في التطبيق').split(/\n|\+/).map(s=>s.trim()).filter(Boolean);
 }
 function renderUpdateNotesHtml(notes){
-  return updateNotesList(notes).map(s=>`<div dir="rtl" style="margin:4px 0;unicode-bidi:isolate">• ${esc(s.replace(/^•\s*/,''))}</div>`).join('');
+  return updateNotesList(notes).map(s=>`<div class="u-m-4px-0 u-ub-isolate" dir="rtl">• ${esc(s.replace(/^•\s*/,''))}</div>`).join('');
 }
 function showUpdateCardModal(ver, notes){
   const m = document.getElementById('updateAvailableModal');
@@ -461,13 +461,13 @@ function showUpdateCardModal(ver, notes){
   _latestRemoteVer = String(ver || '');
   document.getElementById('updModalTitle').textContent = '🚀 تحديث جديد: محفظتي V' + ver;
   document.getElementById('updModalNotes').innerHTML =
-    '<div dir="rtl" style="font-weight:400;margin-bottom:6px;color:var(--text)">ملخص التحديث:</div>' +
+    '<div class="u-fw-400 u-mb-6px u-c-var-text" dir="rtl">ملخص التحديث:</div>' +
     renderUpdateNotesHtml(notes);
   m.classList.add('show');
 }
 function checkForUpdate(silent){
   const box = document.getElementById('updateDetailsBox');
-  if(!silent && box) box.innerHTML = '<div class="hint" style="margin:0">جاري البحث عن تحديثات…</div>';
+  if(!silent && box) box.innerHTML = '<div class="hint u-m-0">جاري البحث عن تحديثات…</div>';
   fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
     const rem = String(v.version||v.appVersion||'').trim();
     const notes = (v.notes === undefined || v.notes === null) ? 'تحسينات عامة في الأداء والاستقرار' : v.notes;
@@ -476,22 +476,22 @@ function checkForUpdate(silent){
       try{ sessionStorage.removeItem('xw_upd_dismissed'); }catch(_){}
       if(!silent){
         if(box) box.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <b style="color:var(--mint);font-size:.8rem">✓ أنت على أحدث إصدار (V${esc(APP_VERSION)})</b>
+          <div class="u-jc-space-between u-ai-center u-mb-6px" style="display:flex">
+            <b class="u-c-var-mint u-fs-var-fs-caption">✓ أنت على أحدث إصدار (V${esc(APP_VERSION)})</b>
           </div>
-          <div class="hint" style="margin:0;font-size:.7rem">${notesHtml}</div>
+          <div class="hint u-m-0 u-fs-var-fs-micro">${notesHtml}</div>
         `;
         toast('أنت على آخر إصدار V' + APP_VERSION);
       }
     } else {
       _latestRemoteVer = rem;
       if(box) box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <b style="color:var(--orange);font-size:.82rem">🚀 يتوفر تحديث جديد: V${esc(rem)}</b>
+        <div class="u-jc-space-between u-ai-center u-mb-6px" style="display:flex">
+          <b class="u-c-var-orange u-fs-var-fs-caption">🚀 يتوفر تحديث جديد: V${esc(rem)}</b>
           <span class="tag">الحالي: V${esc(APP_VERSION)}</span>
         </div>
-        <div class="hint" style="margin:0 0 10px;font-size:.72rem;color:var(--text-sub)"><b>أهم التحسينات:</b>${notesHtml}</div>
-        <button type="button" class="primary" style="padding:9px" onclick="forceAppUpdate()">تحديث</button>
+        <div class="hint u-m-0-0-10px u-fs-var-fs-caption u-c-var-text-sub"><b>أهم التحسينات:</b>${notesHtml}</div>
+        <button type="button" class="primary u-p-9px" onclick="forceAppUpdate()">تحديث</button>
       `;
       let dismissed = '';
       try{ dismissed = sessionStorage.getItem('xw_upd_dismissed') || ''; }catch(_){}
@@ -501,7 +501,7 @@ function checkForUpdate(silent){
     }
   }).catch(()=>{
     if(!silent){
-      if(box) box.innerHTML = '<div class="hint" style="margin:0;color:var(--red)">تعذر الاتصال للبحث عن تحديث. تأكد من الإنترنت.</div>';
+      if(box) box.innerHTML = '<div class="hint u-m-0 u-c-var-red">تعذر الاتصال للبحث عن تحديث. تأكد من الإنترنت.</div>';
       toast('تعذر فحص التحديث');
     }
   });

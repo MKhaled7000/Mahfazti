@@ -6,8 +6,8 @@
    - Separate IndexedDB Store for Auto-Snapshots (Fixes 8.2MB vs 3MB backup size)
    - Selective Screen Rendering on Persist (Instant Save Speed)
    ========================================================= */
-const APP_VERSION = '1.1.0';
-const APP_BUILD = '2026-12-21';
+const APP_VERSION = '1.2.0';
+const APP_BUILD = '2026-12-25';
 const KEY = 'raseed_mobile_v2';
 const SNAP_KEY = 'raseed_auto_snapshots_v1';
 

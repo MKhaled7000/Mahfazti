@@ -113,11 +113,11 @@ function shiftReportPeriod(delta){
 
 function openReportPeriodPicker(){
   const html = `
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px">
-      <button type="button" class="smallbtn ${reportPeriodMode==='monthly'?'active':''}" style="height:36px;border-color:var(--mint);color:var(--mint)" onclick="closeAppDialog();onReportPeriodModeChange('monthly');openHomePeriodPicker()">📅 شهر محدد</button>
-      <button type="button" class="smallbtn ${reportPeriodMode==='yearly'?'active':''}" style="height:36px;border-color:var(--blue);color:var(--blue)" onclick="closeAppDialog();onReportPeriodModeChange('yearly')">📆 سنوي (${reportYear})</button>
-      <button type="button" class="smallbtn ${reportPeriodMode==='all'?'active':''}" style="height:36px" onclick="closeAppDialog();onReportPeriodModeChange('all')">∞ كل الفترات</button>
-      <button type="button" class="smallbtn ${reportPeriodMode==='custom'?'active':''}" style="height:36px" onclick="closeAppDialog();onReportPeriodModeChange('custom')">🗓 فترة محددة</button>
+    <div class="u-gtc-repeat-2-1fr u-gap-7px u-mb-8px" style="display:grid">
+      <button type="button" class="smallbtn ${reportPeriodMode==='monthly'?'active':''} u-h-36px u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();onReportPeriodModeChange('monthly');openHomePeriodPicker()">📅 شهر محدد</button>
+      <button type="button" class="smallbtn ${reportPeriodMode==='yearly'?'active':''} u-h-36px u-bdc-var-blue u-c-var-blue" onclick="closeAppDialog();onReportPeriodModeChange('yearly')">📆 سنوي (${reportYear})</button>
+      <button type="button" class="smallbtn ${reportPeriodMode==='all'?'active':''} u-h-36px" onclick="closeAppDialog();onReportPeriodModeChange('all')">∞ كل الفترات</button>
+      <button type="button" class="smallbtn ${reportPeriodMode==='custom'?'active':''} u-h-36px" onclick="closeAppDialog();onReportPeriodModeChange('custom')">🗓 فترة محددة</button>
     </div>
   `;
   showAppCustomForm('اختيار فترة التحليل', html, null, true);
@@ -210,7 +210,8 @@ function renderReportsScreen(){
     const amt = analyticsBaseAmount(t);
     if(amt <= 0) continue;
     const cat = String(t.category||'أخرى').trim() || 'أخرى';
-    byMain.set(cat, round2((byMain.get(cat)||0) + amt));
+    const prev = byMain.get(cat) || { amt: 0, count: 0 };
+    byMain.set(cat, { amt: round2(prev.amt + amt), count: prev.count + 1 });
     grandTotal = round2(grandTotal + amt);
   }
 
@@ -219,7 +220,8 @@ function renderReportsScreen(){
   if(clrAna) clrAna.style.display = anaQ ? 'block' : 'none';
   const entries = [...byMain.entries()]
     .filter(([cat]) => !anaQ || cat.toLowerCase().includes(anaQ))
-    .sort((a,b)=>b[1]-a[1]);
+    .sort((a,b)=>b[1].amt-a[1].amt)
+    .map(([cat,v])=>[cat, v.amt, v.count]);
   const donutWrap = document.getElementById('repDonutWrap');
   const chipsWrap = document.getElementById('repLegendChips');
   const listEl = document.getElementById('repCatBreakdownList');
@@ -246,17 +248,17 @@ function renderReportsScreen(){
   const segsHtml = window.__xwDonutSlices.map((sl, idx)=>{
     const frac = sl.amt / grandTotal;
     const dashLen = Math.max(1.5, frac * circ);
-    const seg = `<circle class="donut-seg" data-idx="${idx}" cx="82" cy="82" r="${r}" fill="none" stroke="${sl.color}" stroke-width="26" stroke-dasharray="${dashLen.toFixed(2)} ${(circ - dashLen).toFixed(2)}" stroke-dashoffset="${(-offsetAcc).toFixed(2)}" style="cursor:pointer;transition:stroke-width .15s,opacity .15s" onclick="onDonutSliceTap(${idx})"/>`;
+    const seg = `<circle class="donut-seg u-cur-pointer u-tn-stroke-width-15s-opacity-15s" data-idx="${idx}" cx="82" cy="82" r="${r}" fill="none" stroke="${sl.color}" stroke-width="26" stroke-dasharray="${dashLen.toFixed(2)} ${(circ - dashLen).toFixed(2)}" stroke-dashoffset="${(-offsetAcc).toFixed(2)}" onclick="onDonutSliceTap(${idx})"/>`;
     offsetAcc += dashLen;
     return seg;
   }).join('');
   donutWrap.innerHTML = `
-    <div style="position:relative;width:164px;height:164px;display:grid;place-items:center">
-      <svg viewBox="0 0 164 164" width="164" height="164" style="transform:rotate(-90deg);overflow:visible">${segsHtml}</svg>
-      <div id="repDonutCenter" onclick="onDonutCenterTap()" style="position:absolute;width:96px;height:96px;border-radius:50%;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer">
-        <small id="repDonutCenterLbl" style="font-size:.62rem;color:var(--muted);max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${isInc?'الدخل':'المصروفات'}</small>
-        <b id="repDonutCenterVal" style="font-size:.76rem;direction:ltr">${maskable(fmtInt(grandTotal))}</b>
-        <span id="repDonutCenterPct" style="font-size:.62rem;color:var(--mint);display:none"></span>
+    <div class="mh-donut-ring">
+      <svg viewBox="0 0 164 164" width="164" height="164" class="mh-donut-rot">${segsHtml}</svg>
+      <div id="repDonutCenter" class="mh-donut-center" onclick="onDonutCenterTap()">
+        <small id="repDonutCenterLbl">${isInc?'الدخل':'المصروفات'}</small>
+        <b id="repDonutCenterVal" dir="ltr">${maskable(fmtInt(grandTotal))}</b>
+        <span id="repDonutCenterPct" style="display:none"></span>
       </div>
     </div>
   `;
@@ -266,17 +268,20 @@ function renderReportsScreen(){
   chipsWrap.innerHTML = '';
   chipsWrap.style.display = 'none';
 
-  listEl.innerHTML = entries.map(([cat, amt], idx)=>{
+  listEl.innerHTML = entries.map(([cat, amt, count], idx)=>{
     const color = xwChartColor(idx);
     const _pr = Math.round((amt / grandTotal) * 100);
     const pct = _pr < 1 ? '<1' : _pr;
+    const initial = esc(String(xwAppCatLabel(cat)).trim().charAt(0) || '•');
     return `
-      <div class="listitem" style="cursor:pointer;align-items:center;padding:11px 12px" onclick="openCategoryDrillDown('${escJs(cat)}', '${escJs(repTypeStr)}')" title="اضغط لتحليل تفاصيل البند">
-        <span style="background:${color};color:#08121e;font-weight:400;font-size:.72rem;padding:3px 8px;border-radius:8px;min-width:44px;text-align:center">${pct}%</span>
-        <div class="info" data-xw-raw style="padding:0 6px">
+      <div class="listitem mh-cat-card" onclick="openCategoryDrillDown('${escJs(cat)}', '${escJs(repTypeStr)}')" title="اضغط لتحليل تفاصيل البند">
+        <span class="mh-cat-ico" style="background:${color}" aria-hidden="true">${initial}</span>
+        <div class="info mh-cat-main" data-xw-raw>
           <b>${esc(xwAppCatLabel(cat))}</b>
+          <small>${count} ${xwPick('معاملة','transactions')}</small>
         </div>
-        <strong style="direction:ltr;font-size:.86rem">${maskable(egp(amt))} ›</strong>
+        <span class="mh-pct-pill" dir="ltr">${pct}%</span>
+        <strong class="mh-cat-amt" dir="ltr">${maskable(egp(amt))}</strong>
       </div>
     `;
   }).join('');
@@ -296,7 +301,7 @@ function buildSvgLineChartWithYAxis(monthTotals, isInc){
     const y = padT + plotH - ((tv / niceMax) * plotH);
     return `
       <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3,3" stroke-width="1"/>
-      <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" fill="var(--muted)" font-size="9" text-anchor="end">${fmtInt(tv)}</text>
+      <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" fill="var(--muted)" font-size="11" text-anchor="end">${fmtInt(tv)}</text>
     `;
   }).join('');
 
@@ -315,15 +320,15 @@ function buildSvgLineChartWithYAxis(monthTotals, isInc){
   const areaPoints = `${pts[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} ${polyPoints} ${pts[11].x.toFixed(1)},${(padT+plotH).toFixed(1)}`;
 
   const dotsAndLabelsHtml = pts.map(p => `
-    <circle class="line-pt-hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" style="cursor:pointer" onclick="onLineChartPointTap(${p.m}, ${p.val}, this)"/>
-    <circle class="line-pt-dot" data-m="${p.m}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${strokeColor}" stroke="var(--panel)" stroke-width="1.5" style="pointer-events:none;transition:r .15s"/>
-    ${p.val > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(10, p.y - 6).toFixed(1)}" fill="var(--text)" font-size="8.5" text-anchor="middle">${fmtInt(p.val)}</text>` : ''}
-    <text x="${p.x.toFixed(1)}" y="${h - 7}" fill="var(--muted)" font-size="9" text-anchor="middle">${p.m}</text>
+    <circle class="line-pt-hit u-cur-pointer" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" onclick="onLineChartPointTap(${p.m}, ${p.val}, this)"/>
+    <circle class="line-pt-dot u-pe-none u-tn-r-15s" data-m="${p.m}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${strokeColor}" stroke="var(--panel)" stroke-width="1.5"/>
+    ${p.val > 0 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(10, p.y - 6).toFixed(1)}" fill="var(--text)" font-size="11" text-anchor="middle">${fmtInt(p.val)}</text>` : ''}
+    <text x="${p.x.toFixed(1)}" y="${h - 7}" fill="var(--muted)" font-size="11" text-anchor="middle">${p.m}</text>
   `).join('');
 
   return `
     <div id="lineChartTooltip" class="line-chart-tooltip" style="display:none"></div>
-    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;overflow:visible">
+    <svg class="u-w-100 u-h-auto u-ov-visible" viewBox="0 0 ${w} ${h}" style="display:block">
       <defs>
         <linearGradient id="lineAreaGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.32"/>
@@ -445,8 +450,8 @@ function renderCategoryDrillDownContent(){
   const dailyFeedHtml = buildDailyGroupedFeedHtml(displayedTxs, 'لا توجد معاملات مسجلة لهذا البند في هذه الفترة.');
 
   document.getElementById('catDetailBody').innerHTML = `
-    <div class="panel" style="padding:0;overflow:hidden;margin-bottom:4px">${subTableHtml}</div>
-    <div class="panel" id="catDrillChartPanel" style="display:${catDrillChartOpen?'block':'none'};padding:12px 10px;margin-top:8px;margin-bottom:4px">${lineChartHtml}</div>
+    <div class="panel u-p-0 u-ov-hidden u-mb-4px">${subTableHtml}</div>
+    <div class="panel u-p-12px-10px u-mt-8px u-mb-4px" id="catDrillChartPanel" style="display:${catDrillChartOpen?'block':'none'}">${lineChartHtml}</div>
 
     <div>${dailyFeedHtml}</div>
   `;

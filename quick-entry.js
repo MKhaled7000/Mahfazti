@@ -408,7 +408,7 @@ function showLinkedPaymentInfo(t, importedOnly){
   } else {
     targetName = String(t.title||'').trim();
   }
-  const row = (lbl, val) => `<div class="c-row"><label>${esc(lbl)}</label><b dir="ltr" style="font-weight:400">${esc(val)}</b></div>`;
+  const row = (lbl, val) => `<div class="c-row"><label>${esc(lbl)}</label><b class="u-fw-400" dir="ltr">${esc(val)}</b></div>`;
   const body = `
     <div class="c-list">
       ${row(isEn?'Amount':'المبلغ', amtTxt + ' ' + curTxt)}
@@ -416,7 +416,7 @@ function showLinkedPaymentInfo(t, importedOnly){
       ${targetName ? row(isEn?'Card / commitment':'البطاقة / الالتزام', targetName) : ''}
       ${t.date ? row(isEn?'Date':'التاريخ', String(t.date) + (t.time?' '+String(t.time):'')) : ''}
     </div>
-    <p class="hint" style="font-size:.76rem;margin:10px 2px 12px">
+    <p class="hint u-fs-var-fs-caption u-m-10px-2px-12px">
       ${importedOnly
         ? (isEn
             ? 'This card payment came from the Money Manager import. It is not tied to any schedule, so it is shown as a transfer from the account to the card.'
@@ -425,8 +425,8 @@ function showLinkedPaymentInfo(t, importedOnly){
             ? 'This is an installment payment tied to the card or commitment schedule. The amount and date are locked here so the balance stays in sync with the schedule.'
             : 'دي حركة سداد مرتبطة بجدول الأقساط. المبلغ والتاريخ مقفولين من هنا عشان رصيد البطاقة أو الالتزام يفضل مظبوط مع الجدول.')}
     </p>
-    <div class="actions" style="margin-top:2px">
-      ${importedOnly ? '' : `<button type="button" style="background:var(--red);color:#fff;border:0" onclick="askDeleteLinkedPayment('${escJs(t.id)}')">${isEn?'Cancel and delete this payment':'إلغاء السداد وحذفه'}</button>`}
+    <div class="actions u-mt-2px">
+      ${importedOnly ? '' : `<button class="u-bg-var-red u-c-fff u-bd-0" type="button" onclick="askDeleteLinkedPayment('${escJs(t.id)}')">${isEn?'Cancel and delete this payment':'إلغاء السداد وحذفه'}</button>`}
       <button type="button" class="secondary" onclick="closeAppDialog()">${isEn?'Close':'إغلاق'}</button>
     </div>`;
   const _title = importedOnly ? (isEn?'Card payment':'حركة سداد بطاقة') : (isEn?'Installment payment':'حركة سداد مرتبطة بجدول');
@@ -774,7 +774,7 @@ function qmPickerBuild(o){
   const cards = split ? o.items.filter(x=>x.isCard) : [];
   const group = (o.group === 'cards' && cards.length) ? 'cards' : 'accounts';
   const shown = group === 'cards' ? cards : accs;
-  const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small style="opacity:.7">${n}</small></button>`;
+  const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small class="u-op-7">${n}</small></button>`;
   return {
     group,
     grid: (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
@@ -786,11 +786,11 @@ function qmPickerBuild(o){
 /* V15.3.244: نصوص الفراغ في القوائم */
 const QM_EMPTY = {
   accs: '<div class="empty">لا توجد حسابات</div>',
-  items: '<div class="empty" style="padding:14px 6px;font-size:.7rem">لا توجد عناصر</div>',
-  mainCats: '<div class="empty" style="padding:14px 4px;font-size:.68rem">اضغط «＋ رئيسي» للإضافة</div>',
-  dash: '<div class="empty" style="padding:14px 4px;font-size:.68rem">—</div>',
-  pickMain: '<div class="empty" style="padding:14px 6px;font-size:.68rem">اختر القسم الرئيسي</div>',
-  noSubs: '<div class="empty" style="padding:14px 6px;font-size:.68rem">بدون أقسام فرعية</div>'
+  items: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">لا توجد عناصر</div>',
+  mainCats: '<div class="empty u-p-14px-4px u-fs-var-fs-micro">اضغط «＋ رئيسي» للإضافة</div>',
+  dash: '<div class="empty u-p-14px-4px u-fs-var-fs-micro">—</div>',
+  pickMain: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">اختر القسم الرئيسي</div>',
+  noSubs: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">بدون أقسام فرعية</div>'
 };
 const QM_ICON_GRID = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
 const QM_ICON_LIST = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
@@ -884,7 +884,7 @@ function renderQuickPickers(){
       items: mainCats,
       btn: mc => `<button type="button" class="mm-cat-item ${mc===qmState.category?'active':''}" onclick="selectQuickMainCat('${escJs(mc)}')">
           <span>${esc(mc)}</span>
-          ${(tree[mc]||[]).length ? `<small style="opacity:.7">›</small>` : ''}
+          ${(tree[mc]||[]).length ? `<small class="u-op-7">›</small>` : ''}
         </button>`,
       empty: QM_EMPTY.mainCats
     }).list;

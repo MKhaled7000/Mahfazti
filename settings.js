@@ -739,17 +739,17 @@ function renderSettingsCategories(){
       <div class="cat-mgr-subs" data-parent-cat="${esc(mc)}">
         <div class="sub-drag-list" data-parent-cat="${esc(mc)}">
           ${subs.map(sc=>`
-            <div class="cat-mgr-sub-row" data-cat-name="${esc(sc)}" style="margin-bottom:4px">
-              <div style="display:flex;align-items:center;min-width:0;flex:1">
+            <div class="cat-mgr-sub-row u-mb-4px" data-cat-name="${esc(sc)}">
+              <div class="u-ai-center u-minw-0 u-fx-1" style="display:flex">
                 <span class="cat-drag-handle sub-drag-handle cat-mode-reorder-el" title="اسحب لإعادة الترتيب">☰</span>
-                <span data-xw-raw style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(sc)}</span>
+                <span class="u-ov-hidden u-to-ellipsis u-ws-nowrap" data-xw-raw>${esc(sc)}</span>
               </div>
               <button type="button" class="icon-act-btn subcat-move-icon-btn" title="نقل إلى قسم رئيسي آخر" aria-label="نقل إلى قسم رئيسي آخر" onclick="openMoveSubCatModal('${escJs(mc)}','${escJs(sc)}','${isInc?'income':'expense'}')">⇄</button>
               <button type="button" class="icon-act-btn" title="تعديل الفرعي" aria-label="تعديل الفرعي" onclick="renameSubCategoryInSettings('${escJs(mc)}','${escJs(sc)}')">✎</button><button type="button" class="icon-act-btn cat-mode-del-el" title="حذف الفرعي" aria-label="حذف الفرعي" onclick="deleteSubCategoryInSettings('${escJs(mc)}','${escJs(sc)}')">🗑</button>
             </div>
           `).join('')}
         </div>
-        <button type="button" class="smallbtn" style="width:100%;margin-top:2px;border-color:var(--mint);color:var(--mint)" onclick="addSubCategoryInSettings('${escJs(mc)}')">＋ إضافة قسم فرعي</button>
+        <button type="button" class="smallbtn u-w-100 u-mt-2px u-bdc-var-mint u-c-var-mint" onclick="addSubCategoryInSettings('${escJs(mc)}')">＋ إضافة قسم فرعي</button>
       </div>
     ` : '';
     return `

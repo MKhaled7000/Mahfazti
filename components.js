@@ -332,7 +332,7 @@ function renderCompactYMPicker(){
   const _ymNames = (state?.prefs?.lang === 'en') ? monthNamesEn : monthNamesAr;
   const grid = _ymNames.map((n,i)=>`<button type="button" class="ym-cell ${(i+1)===ymPickerState.month?'active':''}" onclick="selectYMCell(${i+1})">${n}</button>`).join('');
   const yearCenterHtml = ymPickerState.onYearPick
-    ? `<button type="button" onclick="selectYMYearOnly()" style="width:auto;padding:0 16px;border-color:var(--mint);color:var(--mint);font-weight:700" title="اضغط لعرض السنة بالكامل">${ymPickerState.year}</button>`
+    ? `<button class="u-w-auto u-p-0-16px u-bdc-var-mint u-c-var-mint u-fw-700" type="button" onclick="selectYMYearOnly()" title="اضغط لعرض السنة بالكامل">${ymPickerState.year}</button>`
     : `<b>${ymPickerState.year}</b>`;
   document.getElementById('ymModalBody').innerHTML = `
     <div class="ym-year-bar">
@@ -341,7 +341,7 @@ function renderCompactYMPicker(){
       <button type="button" onclick="ymPickerState.year++;renderCompactYMPicker()" aria-label="السنة التالية">›</button>
     </div>
     <div class="ym-grid">${grid}</div>
-    ${ymPickerState.allowClear?'<button type="button" class="secondary" style="width:100%;margin-top:8px" onclick="clearYMCell()">مفتوح (بدون نهاية)</button>':''}
+    ${ymPickerState.allowClear?'<button type="button" class="secondary u-w-100 u-mt-8px" onclick="clearYMCell()">مفتوح (بدون نهاية)</button>':''}
   `;
   d.classList.add('show');
 }
@@ -408,7 +408,7 @@ function syncCustomSelectTriggers(){
     const curOpt = sel.options[sel.selectedIndex];
     const optTxt = curOpt ? curOpt.textContent : '';
     if(sel.id === 'repPeriodMode'){
-      trig.querySelector('.cs-val').innerHTML = `<span style="color:var(--mint);font-size:.82rem">📅</span><span>${esc(optTxt)}</span>`;
+      trig.querySelector('.cs-val').innerHTML = `<span class="u-c-var-mint u-fs-var-fs-caption">📅</span><span>${esc(optTxt)}</span>`;
     } else {
       trig.querySelector('.cs-val').textContent = optTxt;
     }

@@ -295,7 +295,7 @@ function openRecurringRulesModal(){
     <span><button type="button" class="smallbtn" onclick="toggleRecurringRule('${escJs(r.id)}')">${r.active === false ? 'تشغيل' : 'إيقاف'}</button>
     <button type="button" class="smallbtn danger" onclick="deleteRecurringRule('${escJs(r.id)}')">حذف</button></span></div>`).join('');
   const html = `<div class="c-list aligned-settings-list">${rows || '<div class="empty">لا توجد معاملات متكررة بعد</div>'}</div>
-    <div class="c-list aligned-settings-list" style="margin-top:8px">
+    <div class="c-list aligned-settings-list u-mt-8px">
       <div class="c-row"><label>الاسم</label><input id="rrTitle" type="text" placeholder="إيجار / مرتب / اشتراك"></div>
       <div class="c-row"><label>المبلغ</label><input id="rrAmount" type="number" min="0" step="0.01" inputmode="decimal"></div>
       <div class="c-row"><label>النوع</label><select id="rrType"><option value="expense">مصروف</option><option value="income">دخل</option></select></div>

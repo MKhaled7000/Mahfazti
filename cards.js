@@ -42,9 +42,9 @@ function exitWalletToolbarMode(){
   return true;
 }
 function openWalletAddChoiceModal(){
-  const html = `<div style="display:flex;flex-direction:column;gap:8px">
+  const html = `<div class="u-fxd-column u-gap-8px" style="display:flex">
     <button type="button" class="primary" onclick="closeAppDialog();openAddAccountFullModal()">🏦 إضافة حساب جديد</button>
-    <button type="button" class="secondary" style="border-color:var(--mint);color:var(--mint)" onclick="closeAppDialog();openAddCardFullModal()">💳 إضافة بطاقة ائتمان</button>
+    <button type="button" class="secondary u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();openAddCardFullModal()">💳 إضافة بطاقة ائتمان</button>
   </div>`;
   showAppCustomForm('إضافة إلى المحفظة', html, null, true);
 }
@@ -222,12 +222,19 @@ function renderAccountsAndCards(){
     const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
     const balCls = b < 0 ? 'red' : (b > 0 ? 'blue' : '');
-    return `<div class="listitem wallet-order-row ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
-      <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-      <div class="info" data-xw-raw><b>${esc(a.name)}</b></div>
-      <div class="xw-wcols" dir="ltr"><span>${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</span><span class="${xwB<0?'red':'blue'}">${maskable(fmtNum(xwB))}</span></div>
-      <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
-      <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
+    return `<div class="listitem wallet-order-row mh-wallet-card ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
+      <div class="mh-wallet-top">
+        <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
+        <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b><small>${esc(a.currency || 'EGP') === 'EGP' ? 'ج.م' : esc(a.currency)} · ${xwTrHead('الرصيد الحالي')}</small></div>
+        <b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(b))}</b>
+        <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
+        <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
+      </div>
+      <div class="mh-wallet-foot">
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></div>
+        <div><small>${xwTrHead('الباقي')}</small><b class="${xwB<0?'red':'blue'}" dir="ltr">${maskable(fmtNum(xwB))}</b></div>
+      </div>
     </div>`;
   };
 
@@ -246,12 +253,19 @@ function renderAccountsAndCards(){
   const renderCardRow = c => {
     const d = cardTotalOutstanding(c), av = cardCurrentAvailable(c), nx = cardNextMonthDue(c);
     const dueMode = walletDueMode();
-    return `<div class="listitem wallet-order-row wallet-card-two-col ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
-      <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-      <div class="info" data-xw-raw><b>${esc(c.name)}</b></div>
-      <div class="xw-wcols" dir="ltr"><span>${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</span><span class="${c.limitUnknown?'':'blue'}">${(c.limitUnknown||!(Number(c.limit)>0))?'—':maskable(fmtNum(Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))))}</span></div>
-      <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
-      <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
+    return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
+      <div class="mh-wallet-top">
+        <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
+        <span class="mh-wallet-ico" aria-hidden="true">💳</span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b><small>${xwTrHead('المستحق')} · ${xwTrHead('المتاح')} <b dir="ltr">${maskable(fmtNum(av))}</b></small></div>
+        <b class="mh-wallet-bal ${d>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b>
+        <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
+        <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
+      </div>
+      <div class="mh-wallet-foot">
+        <div><small>${xwTrHead('مصروفات الشهر')}</small><b dir="ltr">${maskable(fmtNum(xwCardMonthSpent(c,xwYM)))}</b></div>
+        <div><small>${xwTrHead('الباقي')}</small><b class="${c.limitUnknown?'':'blue'}" dir="ltr">${(c.limitUnknown||!(Number(c.limit)>0))?'—':maskable(fmtNum(Math.max(0,round2(Number(c.limit)-xwCardOwedAt(c,xwYM)))))}</b></div>
+      </div>
     </div>`;
   };
 
@@ -328,11 +342,11 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
     const t = terms[m] || {monthlyRate:0, adminRate:0};
     const irPct = round2((Number(t.monthlyRate)||0) * 100);
     const feePct = round2((Number(t.adminRate)||0) * 100);
-    return `<div class="c-row" style="min-height:38px;padding:4px 8px">
+    return `<div class="c-row u-minh-38px u-p-4px-8px">
       <label>${m} شهر</label>
-      <div style="display:flex;gap:6px;width:62%">
-        <input id="edIr${m}" type="number" step="0.01" value="${irPct}" placeholder="فائدة %" style="width:50%">
-        <input id="edFee${m}" type="number" step="0.01" value="${feePct}" placeholder="رسوم %" style="width:50%">
+      <div class="u-gap-6px u-w-62" style="display:flex">
+        <input class="u-w-50" id="edIr${m}" type="number" step="0.01" value="${irPct}" placeholder="فائدة %">
+        <input class="u-w-50" id="edFee${m}" type="number" step="0.01" value="${feePct}" placeholder="رسوم %">
       </div>
     </div>`;
   }).join('');
@@ -345,14 +359,14 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
       <div class="c-row"><label>الرصيد المتاح (EGP)</label><input id="edCardAvail" type="number" step="0.01" value="${curAvail}"></div>
       <div class="c-row"><label>يوم السداد</label><input id="edCardPayDay" type="number" min="1" max="28" value="${card.payDay||3}"></div>
     </div>
-    <div style="margin-top:8px"><button type="button" class="smallbtn" style="width:100%;height:34px;border-color:var(--blue);color:var(--blue)" onclick="openConvertCardToAccountModal('${escJs(card.id)}')">🏦 تحويل هذه البطاقة إلى حساب عادي</button></div>
-    <details class="fold" style="margin-top:8px" open>
+    <div class="u-mt-8px"><button type="button" class="smallbtn u-w-100 u-h-34px u-bdc-var-blue u-c-var-blue" onclick="openConvertCardToAccountModal('${escJs(card.id)}')">🏦 تحويل هذه البطاقة إلى حساب عادي</button></div>
+    <details class="fold u-mt-8px" open>
       <summary><span class="ic-txt"><i>%</i><span>تعديل نظام التقسيط للبطاقة</span></span><span>▼</span></summary>
       <div class="fold-body">
-        <div style="display:grid;grid-template-columns:38% 31% 31%;padding:4px 8px 8px;font-size:.68rem;color:var(--mint);border-bottom:1px solid var(--line);margin-bottom:6px">
+        <div class="u-gtc-38-31-31 u-p-4px-8px-8px u-fs-var-fs-micro u-c-var-mint u-bdb-1px-solid-var-line u-mb-6px" style="display:grid">
           <span>المدة</span>
-          <span style="text-align:center">الفائدة الشهرية %</span>
-          <span style="text-align:center">الرسوم الإدارية %</span>
+          <span class="u-ta-center">الفائدة الشهرية %</span>
+          <span class="u-ta-center">الرسوم الإدارية %</span>
         </div>
         <div class="c-list">${termsRowsHtml}</div>
       </div>
@@ -392,10 +406,10 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
     if(termsChanged && hasExistingInstOps){
       setTimeout(()=>{
         const askHtml = `
-          <p class="hint" style="margin:0 0 12px;font-size:.8rem;color:var(--text)">تم تغيير نظام التقسيط للبطاقة. هل تريد تطبيق التعديل على:</p>
-          <div style="display:flex;flex-direction:column;gap:8px">
+          <p class="hint u-m-0-0-12px u-fs-var-fs-caption u-c-var-text">تم تغيير نظام التقسيط للبطاقة. هل تريد تطبيق التعديل على:</p>
+          <div class="u-fxd-column u-gap-8px" style="display:flex">
             <button type="button" class="primary" onclick="applyCardTermsScope('${escJs(card.id)}', 'new_only')">المعاملات الجديدة فقط</button>
-            <button type="button" class="secondary" style="border-color:var(--mint);color:var(--mint)" onclick="applyCardTermsScope('${escJs(card.id)}', 'all')">الجديدة والحالية غير المسددة فقط</button>
+            <button type="button" class="secondary u-bdc-var-mint u-c-var-mint" onclick="applyCardTermsScope('${escJs(card.id)}', 'all')">الجديدة والحالية غير المسددة فقط</button>
             <small class="hint">لن يعاد احتساب أي عملية عليها سداد سابق؛ حفاظاً على سجل المبالغ المسددة.</small>
           </div>
         `;
@@ -725,7 +739,7 @@ function openPayDueDialog(kind, entityId, opId, month, defaultAmt, itemTitle){
 
   const formHtml = `
     <div class="c-list">
-      <div class="c-row"><label>البند</label><input value="${esc(itemTitle)}" readonly style="color:var(--mint)"></div>
+      <div class="c-row"><label>البند</label><input class="u-c-var-mint" value="${esc(itemTitle)}" readonly></div>
       <div class="c-row"><label>السداد من حساب</label><select id="payDueAccSel">${accOpts}</select></div>
       <div class="c-row" onclick="openNativeInputPicker('payDueDateInp')"><label>تاريخ السداد</label><div class="picker-trigger"><b id="payDueDateDisp" dir="ltr">${formatDateDMY(today())}</b><input id="payDueDateInp" type="hidden" value="${today()}" onchange="document.getElementById('payDueDateDisp').textContent=formatDateDMY(this.value)"></div></div>
       <div class="c-row"><label>المبلغ المسدد (${esc(targetCurrency)})</label><input id="payDueAmtInp" type="number" step="0.01" value="${defaultAmt}"></div>
@@ -898,10 +912,10 @@ function deleteCommitment(id){
 function openMonthlyDueActionsModal(kind, uidStr, opId, month, leftAmt, titleStr){
   const isCardItem = kind !== 'commitment';
   const html = `
-    <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="u-fxd-column u-gap-8px" style="display:flex">
       <button type="button" class="primary" onclick="closeAppDialog();openPayDueDialog('${escJs(kind)}','${escJs(uidStr)}','${escJs(opId)}','${escJs(month)}',${leftAmt},'${escJs(titleStr)}')">${leftAmt > 0 ? '💳 تسجيل سداد المستحق' : '✓ مسدد بالكامل'}</button>
-      <button type="button" class="secondary" style="border-color:var(--blue);color:var(--blue)" onclick="closeAppDialog();${isCardItem ? `openEditCardOpModal('${escJs(opId)}')` : `openEditCommitmentModal('${escJs(uidStr)}')`}">✎ تعديل البيانات</button>
-      <button type="button" class="smallbtn danger" style="padding:10px;border-radius:8px" onclick="closeAppDialog();${isCardItem ? `deleteCardOp('${escJs(opId)}')` : `deleteCommitment('${escJs(uidStr)}')`}">🗑 حذف</button>
+      <button type="button" class="secondary u-bdc-var-blue u-c-var-blue" onclick="closeAppDialog();${isCardItem ? `openEditCardOpModal('${escJs(opId)}')` : `openEditCommitmentModal('${escJs(uidStr)}')`}">✎ تعديل البيانات</button>
+      <button type="button" class="smallbtn danger u-p-10px u-br-var-r" onclick="closeAppDialog();${isCardItem ? `deleteCardOp('${escJs(opId)}')` : `deleteCommitment('${escJs(uidStr)}')`}">🗑 حذف</button>
     </div>
   `;
   showAppCustomForm(titleStr, html, null, true);
@@ -939,7 +953,7 @@ function renderPlanScreen(){
       const actCall=`openMonthlyDueActionsModal('${escJs(it.kind)}','${escJs(it.uid)}','${escJs(it.opId||'')}','${m}',${left},'${escJs(it.title)}')`;
       const amount=value=>`${maskable(fmtNum(value))} ${esc(it.currency||'EGP')}`;
       return `<details class="commitment-entry">
-        <summary class="commitment-compact-summary"><span class="commitment-compact-info"><b data-xw-raw>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${left>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
+        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${left>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
         <div class="commitment-expanded"><span class="commitment-description">${esc(it.categoryType)}</span>
         <span class="commitment-amounts" dir="ltr"><span><small>المبلغ</small><b>${amount(it.amount)}</b></span><span class="mint"><small>المسدد</small><b>${amount(it.paid)}</b></span><span class="${remainingClass}"><small>المتبقي</small><b>${amount(left)}</b></span></span>
         <button type="button" class="smallbtn commitment-open-actions" onclick="${actCall}">السداد والإجراءات</button></div>

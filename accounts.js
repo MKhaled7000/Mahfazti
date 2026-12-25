@@ -286,14 +286,14 @@ function openStmtFilterPrompt(kind){
       <div class="c-list">
         <div class="c-row" onclick="openNativeInputPicker('stmtFltDateFromInp')">
           <label>من تاريخ</label>
-          <div class="picker-trigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative">
             <b id="stmtFltFromDisp" dir="ltr">${formatDateDMY(defStart)}</b>
             <input id="stmtFltDateFromInp" type="hidden" value="${esc(defStart)}" onchange="document.getElementById('stmtFltFromDisp').textContent=formatDateDMY(this.value)">
           </div>
         </div>
         <div class="c-row" onclick="openNativeInputPicker('stmtFltDateToInp')">
           <label>إلى تاريخ</label>
-          <div class="picker-trigger" style="position:relative">
+          <div class="picker-trigger u-pos-relative">
             <b id="stmtFltToDisp" dir="ltr">${formatDateDMY(defEnd)}</b>
             <input id="stmtFltDateToInp" type="hidden" value="${esc(defEnd)}" onchange="document.getElementById('stmtFltToDisp').textContent=formatDateDMY(this.value)">
           </div>
@@ -348,7 +348,7 @@ function openStmtFilterPrompt(kind){
             <span>${esc(c)}</span><span>${stmtAdvFilter.cat===c?'●':'○'}</span>
           </button>
         `).join('') + `</div>`
-      : `<div style="padding:14px;text-align:center;color:var(--muted)">لا أقسام في هذا الشهر</div>`;
+      : `<div class="u-p-14px u-ta-center u-c-var-muted">لا أقسام في هذا الشهر</div>`;
     showAppCustomForm('فلترة بالقسم', listHtml, null, true);
     return;
   }
@@ -636,6 +636,36 @@ function renderFullStatementModalContent(){
   netEl.textContent = maskable(fmtSum(stmtNet));
   netEl.className = stmtNet >= 0 ? 'blue' : 'red';
 
+  const stmtTitleEl = document.getElementById('stmtHeaderTitle');
+  if(stmtTitleEl) stmtTitleEl.textContent = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
+  const heroNameEl = document.getElementById('stmtHeroName');
+  const heroLblEl = document.getElementById('stmtHeroLbl');
+  const heroBalEl = document.getElementById('stmtHeroBal');
+  const heroCurEl = document.getElementById('stmtHeroCur');
+  if(heroNameEl && heroBalEl){
+    let heroBal = 0, heroCur = 'EGP', heroName = '', heroLbl = '';
+    if(kind === 'card'){
+      const card = (state.cards||[]).find(c=>String(c.id)===String(id)) || null;
+      heroName = card ? card.name : (isEn ? 'Card' : 'بطاقة');
+      heroBal = card ? cardTotalOutstanding(card) : 0;
+      heroCur = String(card?.currency || 'EGP').toUpperCase();
+      heroLbl = isEn ? 'Outstanding' : 'المستحق على البطاقة';
+    } else if(!id){
+      heroName = isEn ? 'All accounts' : 'كل الحسابات';
+      heroBal = (state.accounts||[]).filter(a=>!a.hidden && a.includeInTotals!==false)
+        .reduce((s,a)=>round2(s + accountBalance(a)), 0);
+      heroLbl = isEn ? 'Total balance' : 'إجمالي الرصيد';
+    } else {
+      heroName = acc ? acc.name : (isEn ? 'Account' : 'الحساب');
+      heroBal = acc ? accountBalance(acc) : 0;
+      heroCur = String(acc?.currency || 'EGP').toUpperCase();
+      heroLbl = isEn ? 'Current balance' : 'رصيد الحساب الحالي';
+    }
+    heroNameEl.textContent = heroName;
+    if(heroLblEl) heroLblEl.textContent = heroLbl;
+    heroBalEl.textContent = maskable(fmtNum(heroBal));
+    if(heroCurEl) heroCurEl.textContent = heroCur === 'EGP' ? 'ج.م' : heroCur;
+  }
   document.getElementById('stmtTransactionsFeed').innerHTML = buildDailyGroupedFeedHtml(
     combined,
     `لا توجد معاملات مسجلة في (${isYearly ? yStr : formatYMArabic(ym)}).`
@@ -715,11 +745,11 @@ function renderFullAccountCardForm(preserveName){
 
   const cardTermsHtml = termMonths.map(m => {
     const t = terms[m] || {monthlyRate:0, adminRate:0};
-    return `<div class="c-row" style="min-height:38px;padding:4px 10px">
+    return `<div class="c-row u-minh-38px u-p-4px-10px">
       <label>${m} شهور</label>
-      <div style="display:flex;gap:6px;width:54%">
-        <input id="fpIr${m}" type="number" step="0.01" value="${round2((Number(t.monthlyRate)||0)*100)}" placeholder="فائدة %" style="width:50%">
-        <input id="fpFee${m}" type="number" step="0.01" value="${round2((Number(t.adminRate)||0)*100)}" placeholder="رسوم %" style="width:50%">
+      <div class="u-gap-6px u-w-54" style="display:flex">
+        <input class="u-w-50" id="fpIr${m}" type="number" step="0.01" value="${round2((Number(t.monthlyRate)||0)*100)}" placeholder="فائدة %">
+        <input class="u-w-50" id="fpFee${m}" type="number" step="0.01" value="${round2((Number(t.adminRate)||0)*100)}" placeholder="رسوم %">
       </div>
     </div>`;
   }).join('');
@@ -772,11 +802,11 @@ function renderFullAccountCardForm(preserveName){
     </div>
 
     ${isCard ? `
-      <details class="fold" style="margin-top:4px">
+      <details class="fold u-mt-4px">
         <summary><span class="ic-txt"><i>%</i><span>نظام التقسيط للبطاقة</span></span><span class="fold-arrow">▼</span></summary>
         <div class="fold-body">
-          <div style="display:grid;grid-template-columns:46% 27% 27%;padding:4px 8px 8px;font-size:.68rem;color:var(--mint);border-bottom:1px solid var(--line);margin-bottom:6px">
-            <span>المدة</span><span style="text-align:center">فائدة %</span><span style="text-align:center">رسوم %</span>
+          <div class="u-gtc-46-27-27 u-p-4px-8px-8px u-fs-var-fs-micro u-c-var-mint u-bdb-1px-solid-var-line u-mb-6px" style="display:grid">
+            <span>المدة</span><span class="u-ta-center">فائدة %</span><span class="u-ta-center">رسوم %</span>
           </div>
           <div class="c-list">${cardTermsHtml}</div>
         </div>
@@ -887,7 +917,7 @@ function openStatementEntitySwitcher(){
     const sel = (curKind === 'card' && String(c.id) === curId);
     return `<button type="button" class="cs-opt-btn ${sel?'selected':''}" onclick="closeAppDialog();openCardStatement('${escJs(c.id)}')"><span>${esc(c.name)}</span><span>${sel?'●':'○'}</span></button>`;
   }).join('');
-  const editBtn = curId ? `<button type="button" class="cs-opt-btn" style="border-bottom:1px solid var(--line2)" onclick="closeAppDialog();editCurrentStatementEntity()"><span>✎ تعديل</span><span></span></button>` : '';
+  const editBtn = curId ? `<button type="button" class="cs-opt-btn u-bdb-1px-solid-var-line2" onclick="closeAppDialog();editCurrentStatementEntity()"><span>✎ تعديل</span><span></span></button>` : '';
   const html = `<div class="cs-opt-list">${editBtn}${allBtn}${accBtns}${cardBtns}</div>`;
   showAppCustomForm('اختر الحساب أو البطاقة', html, null, true);
 }

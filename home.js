@@ -1,4 +1,4 @@
-/* محفظتي 1.1.0 — الشاشة الرئيسية بهوية بنكية خضراء.
+/* محفظتي 1.2.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
    كل القيم حقيقية من state: الرصيد الكلي، مقارنة الشهر،
    الحسابات والبطاقات، دونات مصروفات الشهر، آخر المعاملات. */
 function mhIsEn(){ return (state.prefs && state.prefs.lang) === 'en'; }
@@ -125,7 +125,7 @@ function renderHomeScreen(){
           <span class="mh-tx-ico ${inc?'inc':'exp'}">${inc?'↓':'↑'}</span>
           <span class="mh-tx-main"><b data-xw-raw>${esc(mhTxTitle(t))}</b>
           <small>${esc(String(t.date||''))}${t.category?' · '+esc(t.category):''}</small></span>
-          <b class="mh-tx-amt ${inc?'blue':'red'}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
+          <b class="mh-tx-amt mh-amt-pill ${inc?'blue':'red'}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
         </button>`;
       }).join('')
     : `<p class="mh-empty">${mhT('لا معاملات بعد. اضغط + لإضافة أول معاملة.','No transactions yet. Tap + to add your first.')}</p>`;
@@ -133,8 +133,12 @@ function renderHomeScreen(){
   wrap.innerHTML = `
   <section class="mh-hero">
     <div class="mh-hero-top">
-      <span class="mh-brand"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-      <button type="button" class="mh-hero-month" onclick="go('trans',null)" title="${mhT('المعاملات','Transactions')}">${esc(monthName)} ‹</button>
+      <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
+      <div class="ym-stepper utb-stepper mh-hero-stepper" dir="ltr">
+        <button type="button" class="step-arrow" onclick="shiftActiveMonth(-1)" aria-label="${mhT('الشهر السابق','Previous month')}"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+        <button type="button" class="step-label" id="homeHeroPeriodLabel" onclick="openHomePeriodPicker()">${esc(monthName)}</button>
+        <button type="button" class="step-arrow" onclick="shiftActiveMonth(1)" aria-label="${mhT('الشهر التالي','Next month')}"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+      </div>
     </div>
     <div class="mh-hero-lbl">${mhT('إجمالي الرصيد','Total balance')}</div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
