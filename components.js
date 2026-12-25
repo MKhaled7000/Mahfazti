@@ -332,7 +332,7 @@ function renderCompactYMPicker(){
   const _ymNames = (state?.prefs?.lang === 'en') ? monthNamesEn : monthNamesAr;
   const grid = _ymNames.map((n,i)=>`<button type="button" class="ym-cell ${(i+1)===ymPickerState.month?'active':''}" onclick="selectYMCell(${i+1})">${n}</button>`).join('');
   const yearCenterHtml = ymPickerState.onYearPick
-    ? `<button class="u-w-auto u-p-0-16px u-bdc-var-mint u-c-var-mint u-fw-700" type="button" onclick="selectYMYearOnly()" title="اضغط لعرض السنة بالكامل">${ymPickerState.year}</button>`
+    ? `<button class="ym-year-btn" type="button" onclick="selectYMYearOnly()" title="اضغط لعرض السنة بالكامل">${ymPickerState.year}</button>`
     : `<b>${ymPickerState.year}</b>`;
   document.getElementById('ymModalBody').innerHTML = `
     <div class="ym-year-bar">
@@ -649,33 +649,58 @@ function renderAppDatePicker(){
    all three searches (actSearch, anaSearchInp, comSearch). Search
    now stays open until the user closes it himself. */
 
-/* ---- category icon by content (1.3.0): keyword -> inline SVG, letter only
-   when unknown. Matches Arabic + English category names. ---- */
+/* ---- category icon by content (1.3.0; broadened 1.6.0 note 10):
+   keyword -> inline SVG for EVERY main category, expenses and
+   income, including categories the user adds later. Matching is on
+   a normalised name (Arabic diacritics/tatweel stripped, إأآ->ا,
+   ة->ه, ى->ي) against Arabic + English keywords; anything unknown
+   gets a sensible generic tag icon — NEVER a letter. ---- */
 const MH_CAT_ICONS = [
-  [/طعام|أكل|اكل|مطعم|قهوة|كافيه|مقهى|بقالة|سوبر|food|restaurant|cafe|coffee|grocer|dining/i,'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v9"/>'],
-  [/مواصلات|نقل|سيارة|بنزين|تاكسي|مترو|transport|car|fuel|taxi|bus/i,'<path d="M5 16 6.5 9h11L19 16M5 16h14M5 16v3M19 16v3M7.5 13h.01M16.5 13h.01M3 16h2M19 16h2"/>'],
-  [/صحة|طبي|دواء|صيدلية|مستشفى|دكتور|health|medical|pharmacy|doctor/i,'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path d="M12 8v6M9 11h6"/>'],
-  [/فواتير|فاتورة|كهرباء|مياه|غاز|إنترنت|انترنت|هاتف|موبايل|شحن|bills|utilities|electric|internet|phone/i,'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'],
-  [/أسرة|اسرة|عائلة|أهل|اولاد|أولاد|أطفال|family|kids|children/i,'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.2 4 1.9 4.5 4.8"/>'],
-  [/أقساط|اقساط|قسط|installment/i,'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h4"/>'],
-  [/رسوم|عمولة|ضريبة|fees|tax|commission/i,'<path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>'],
-  [/مناسبات|هدايا|هدية|عيد|فرح|occasion|gift|celebrat/i,'<rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>'],
-  [/تسوق|ملابس|شراء|shopping|clothes/i,'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
-  [/سكن|إيجار|ايجار|منزل|بيت|housing|rent|home/i,'<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>'],
-  [/راتب|مرتب|دخل|أعمال حرة|salary|income|freelance/i,'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
-  [/تعليم|دراسة|كورس|education|study|course/i,'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>'],
-  [/ترفيه|سينما|ألعاب|entertainment|movie|game/i,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/>'],
-  [/سفر|رحلة|طيران|travel|trip|flight/i,'<path d="M3 11 21 4l-5 16-4-6z"/><path d="M12 14 21 4"/>'],
+  [/طعام|اكل|مطعم|قهوه|كافيه|مقهي|بقاله|سوبر|مخبز|حلويات|خضار|فاكهه|لحوم|food|restaurant|cafe|coffee|grocer|dining|bakery|sweets/i,'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v9"/>'],
+  [/مواصلات|نقل|سياره|بنزين|وقود|تاكسي|مترو|اتوبيس|اوبر|كريم|transport|car|fuel|taxi|bus|uber|metro/i,'<path d="M5 16 6.5 9h11L19 16M5 16h14M5 16v3M19 16v3M7.5 13h.01M16.5 13h.01M3 16h2M19 16h2"/>'],
+  [/صحه|طبي|دواء|صيدليه|مستشفي|دكتور|علاج|تحاليل|اسنان|عيون|health|medical|pharmacy|doctor|dental|clinic/i,'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path d="M12 8v6M9 11h6"/>'],
+  [/فواتير|فاتوره|كهرباء|مياه|غاز|انترنت|هاتف|موبايل|شحن|اتصالات|bills|utilities|electric|internet|phone|telecom/i,'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>'],
+  [/اسره|عائله|اهل|اولاد|اطفال|ابناء|بنات|مصروف البيت|family|kids|children/i,'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.2 4 1.9 4.5 4.8"/>'],
+  [/اقساط|قسط|installment/i,'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h4"/>'],
+  [/قرض|ديون|دين|سداد|loan|debt/i,'<path d="M3 10h18M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 19h18M12 3 3 8h18z"/>'],
+  [/رسوم|عموله|ضريبه|ضرائب|fees|tax|commission/i,'<path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>'],
+  [/مناسبات|هدايا|هديه|عيد|فرح|زفاف|خطوبه|occasion|gift|celebrat|wedding/i,'<rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>'],
+  [/صدقه|زكاه|تبرع|خير|charity|donat|zakat/i,'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/><path d="M8.5 12.5h7"/>'],
+  [/ملابس|حذاء|احذيه|clothes|shoes|fashion/i,'<path d="M8 4 3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>'],
+  [/تسوق|شراء|متجر|متاجر|محل|shopping|store/i,'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
+  [/سكن|ايجار|منزل|بيت|شقه|اثاث|صيانه|سباكه|نجاره|دهان|housing|rent|home|furniture|repair/i,'<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>'],
+  [/راتب|مرتب|اجور|salary|wage|payroll/i,'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
+  [/مكافاه|حوافز|bonus|reward/i,'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.6L17 21l-1.5-7M12 6.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.7l2.1-.3z"/>'],
+  [/استثمار|اسهم|بورصه|ذهب|عملات|كريبتو|ارباح|فوائد|عائد|invest|stock|gold|crypto|profit|interest/i,'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/><path d="M15 6h4v4"/>'],
+  [/عمل|وظيفه|شركه|مكتب|اعمال حره|مشروع|تجاره|بيع|work|job|business|freelance|project|sales/i,'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
+  [/تعليم|دراسه|كورس|مدرسه|جامعه|كتب|دروس|education|study|course|school|book/i,'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>'],
+  [/ترفيه|سينما|العاب|لعب|اشتراك|نتفليكس|موسيقي|entertainment|movie|game|subscription|music/i,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/>'],
+  [/سفر|رحله|طيران|فندق|مصيف|travel|trip|flight|hotel/i,'<path d="M3 11 21 4l-5 16-4-6z"/><path d="M12 14 21 4"/>'],
+  [/رياضه|جيم|نادي|كوره|sport|gym|fitness/i,'<circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9.5 15 9.2M17.5 18.5 13.9 12.8M6.5 18.5 10.1 12.8M3.5 9.5 9 9.2"/>'],
+  [/جمال|حلاقه|عنايه|مكياج|عطور|beauty|salon|perfume/i,'<path d="M6 3h12l-1 7H7z"/><path d="M7 10v11h10V10M10 14h4"/>'],
+  [/حيوان|قطه|كلب|طيور|pet|cat|dog/i,'<circle cx="7" cy="8" r="2.2"/><circle cx="12" cy="5.5" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M12 11c3.4 0 6 2.4 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4C7.6 19.5 6 18.2 6 16.2 6 13.4 8.6 11 12 11z"/>'],
+  [/الكترونيات|كمبيوتر|لابتوب|اجهزه|تلفزيون|electronics|computer|laptop/i,'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 20l1-4h2l1 4"/>'],
+  [/تامين|insurance/i,'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'],
   [/ادخار|توفير|savings/i,'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.3-1.2-4.3.8 0 2.6 5 1.4 5 4 0 2-3.8 1.9-4.7.7"/>'],
+  [/بنك|محفظه|حساب|bank|wallet/i,'<path d="M3 10h18M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 19h18M12 3 3 8h18z"/>'],
+  [/دخل|ايراد|income|revenue/i,'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.7-1-4.3-1.2-4.3.8 0 2.6 5 1.4 5 4 0 2-3.8 1.9-4.7.7"/>'],
   [/تحويل|transfer/i,'<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>'],
-  [/بطاقة|كارت|card/i,'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
+  [/بطاقه|كارت|card/i,'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
   [/مصاريف|مصروفات|expenses/i,'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'],
-  [/أخرى|اخرى|other/i,'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>']
+  [/اخري|other/i,'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>']
 ];
+const MH_CAT_ICON_GENERIC = '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>';
+function mhCatNorm(name){
+  return String(name || '')
+    .replace(/[ً-ٰٟـ]/g,'')
+    .replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .trim().toLowerCase();
+}
 function mhCatIcon(name){
-  const n = String(name || '');
-  for(const [re, paths] of MH_CAT_ICONS){
-    if(re.test(n)) return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const n = mhCatNorm(name);
+  let paths = MH_CAT_ICON_GENERIC;
+  for(const [re, p] of MH_CAT_ICONS){
+    if(re.test(n)){ paths = p; break; }
   }
-  return '';
+  return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }

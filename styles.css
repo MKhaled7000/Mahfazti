@@ -3258,3 +3258,254 @@ html[data-theme="dakna"] .mh-date-chip{
   white-space:normal;text-align:center;line-height:1.35;padding-block:3px;
 }
 html[data-app-dir="ltr"] .back-btn{transform:scaleX(-1)}
+
+/* ============================================================
+   محفظتي 1.6.0 — Mohamed's 21 notes on 1.5.0.
+   Fixed compare chip; close quick-action dots; interactive home
+   donut; wider selected-tab pill; NO page-title pill anywhere
+   (header icons at inline-start, stepper at inline-end);
+   smaller transaction amounts; fixed aligned account chips;
+   reports donut centred with legend, amounts at the edge in a
+   shadow frame; meaningful category icons everywhere; quick
+   actions separated from the hero; year pill fits the number;
+   search full strip width, uncovered, text visible; active
+   filter distinguished; wallet organised with framed section
+   headers; دارك blue-gray (not deleted), داكنة unchanged;
+   comfortable dropdown padding; داكنة month pills scroll,
+   daily-bar chart with peak label; glowing timeline dots gone.
+   ============================================================ */
+
+/* ---- 1: compare chip — one fixed size whatever the text ---- */
+.mh-chip{
+  width:210px;height:32px;flex:0 0 210px;
+  display:inline-flex;align-items:center;justify-content:center;
+  text-align:center;white-space:nowrap;overflow:hidden;
+  padding:0 10px;
+}
+@media (max-width:360px){.mh-chip{width:200px;flex-basis:200px}}
+
+/* ---- 2: المزيد dots close together ---- */
+.q-more{letter-spacing:0;font-size:0}
+.q-more svg{display:block}
+
+/* ---- 3: home donut interactive ---- */
+.mh-donut-seg{cursor:pointer;transition:opacity .18s,stroke-width .18s}
+.mh-legend-row{
+  width:100%;text-align:start;border-radius:12px;padding:4px 8px;
+  cursor:pointer;transition:background .15s;
+}
+.mh-legend-row.mh-legend-active{background:color-mix(in srgb,var(--mint) 13%,transparent)}
+.mh-legend-ico{display:inline-flex;align-items:center;flex:0 0 auto}
+.mh-legend-ico svg{width:18px;height:18px}
+
+/* ---- 4: selected bottom-tab pill wider, clear of icon edges.
+   (Text colours untouched — owner's chosen values stay.) ---- */
+nav.bottom .nav{position:relative;z-index:0}
+nav.bottom .nav.active{background:transparent}
+nav.bottom .nav.active::before{
+  content:"";position:absolute;z-index:-1;
+  inset:1px -5px;border-radius:19px;
+  background:color-mix(in srgb,var(--mint) 16%,transparent);
+  box-shadow:0 4px 14px rgba(6,40,30,.14);
+}
+html[data-theme="dakna"] nav.bottom .nav.active::before{
+  background:rgba(110,231,183,.18);
+  box-shadow:0 0 16px rgba(52,211,153,.35);
+}
+
+/* ---- 5: no page-title pill on any page; header icons at the
+   inline-start side (right in RTL, mirrored in LTR), month
+   stepper at inline-end. Modal titles keep their text (back
+   affordance) but lose the pill frame. ---- */
+#mainUnifiedHeader{grid-template-columns:auto 1fr}
+#mainUnifiedHeader .utb-left{display:none}
+#mainUnifiedHeader .xw-ico-frame{justify-self:start}
+#mainUnifiedHeader .ym-stepper,
+#mainUnifiedHeader .rep-inline-dates{justify-self:end}
+.utb-tab-btn{
+  background:transparent;border:0;box-shadow:none;
+  padding-inline:2px;border-radius:0;
+}
+html[data-header-style] .utb-tab-btn{background:transparent;border:0;box-shadow:none}
+#mainUnifiedHeader[data-drill="1"] #btnDrillBack{display:grid !important}
+
+/* ---- 6: transaction amount font smaller ---- */
+.tx-amt-col,.mh-tx-amt{font-size:calc(var(--fs-amount) * .87)}
+.mh-day-pill{font-size:calc(var(--fs-amount) * .9)}
+
+/* ---- 7: account chips fixed size, aligned ---- */
+.tx-acc-col{align-items:center}
+.tx-acc-chip{
+  display:block;width:100%;height:24px;line-height:22px;
+  text-align:center;padding:0 6px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ---- 8: reports donut centred in its card + legend chips ---- */
+.mh-donut-card{justify-content:center;align-items:center;padding:16px var(--card-pad) 14px}
+.mh-donut-box{width:176px;height:176px;display:grid;place-items:center;margin-inline:auto}
+.mh-donut-ring{width:164px;height:164px}
+.mh-donut-rot{display:block}
+.mh-donut-center{width:96px;height:96px}
+.mh-legend-chips{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  margin-top:12px;max-width:100%;
+}
+.mh-legend-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:var(--surface);color:var(--text);
+  font-size:var(--fs-caption);font-weight:600;cursor:pointer;
+}
+.mh-legend-chip i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.mh-legend-chip b{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* ---- 9: report amounts at the edge, shadow frame like log ---- */
+#repCatBreakdownList .mh-cat-card{padding-inline-end:10px}
+.mh-cat-amt{
+  margin-inline-start:auto;flex:0 0 auto;min-width:96px;
+  text-align:center;padding:6px 10px;border-radius:999px;
+  font-size:calc(var(--fs-amount) * .93);
+  background:color-mix(in srgb,var(--xw-red) 12%,transparent);
+  box-shadow:0 3px 10px rgba(6,40,30,.16),inset 0 0 0 1px color-mix(in srgb,var(--xw-red) 22%,transparent);
+}
+#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{
+  background:color-mix(in srgb,var(--xw-blue) 12%,transparent);
+  box-shadow:0 3px 10px rgba(6,40,30,.16),inset 0 0 0 1px color-mix(in srgb,var(--xw-blue) 22%,transparent);
+}
+html[data-theme="dark"] .mh-cat-amt{box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 1px color-mix(in srgb,var(--xw-red) 30%,transparent)}
+
+/* ---- 10: category icons in lists/manager ---- */
+.mh-cat-item-ico{display:inline-flex;align-items:center;flex:0 0 auto;color:var(--mint2)}
+html[data-theme="dakna"] .mh-cat-item-ico{color:#6ee7b7}
+.mh-cat-item-ico svg{width:17px;height:17px}
+.mm-cat-item{display:flex;align-items:center;gap:7px}
+.mm-cat-item>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-mgr-main-title{display:flex;align-items:center;gap:7px}
+.mh-cat-ico svg{width:20px;height:20px}
+.tx-ico svg,.mh-tx-ico svg{width:19px;height:19px}
+
+/* ---- 11: quick actions separated from hero (no overlap) ---- */
+.mh-quick,
+html[data-theme="calm"] .mh-quick,
+html[data-theme="dark"] .mh-quick,
+html[data-theme="dakna"] .mh-quick{margin-top:12px}
+
+/* ---- 12: month-picker year pill fits the number ---- */
+.ym-year-bar .ym-year-btn{
+  width:auto;min-width:88px;height:40px;padding:0 20px;
+  border-radius:999px;background:var(--panel);
+  border:1px solid var(--line);color:var(--mint2);
+  font-weight:800;font-size:var(--fs-section);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ym-year-bar>b{min-width:88px;text-align:center;font-size:var(--fs-section)}
+
+/* ---- 13+15: search box full width of the strip below it,
+   nothing covering it, typed/placeholder text visible ---- */
+.trans-search-drawer{width:100%;position:relative;z-index:40;margin-top:10px}
+#anaSearchRow,#comSearchBarWrap,#stmtSearchRow{position:relative;z-index:40}
+.tsd-row{width:100%;flex:1 1 auto}
+.mm-inline-search-bar{width:100%;flex:1 1 auto;padding-inline:16px 6px}
+.mm-inline-search-bar input{color:var(--text);caret-color:var(--mint)}
+.mm-inline-search-bar input::placeholder{color:var(--muted);opacity:1}
+
+/* ---- 14: active filter icon clearly distinguished ---- */
+#btnHdrFilter,#btnToggleFilterHdr,#stmtSearchFilterBtn{position:relative}
+#btnHdrFilter.active,#btnToggleFilterHdr.active,#stmtSearchFilterBtn.active,
+.fab-filter.active{
+  background:var(--mint);color:#fff;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 45%,transparent),0 6px 16px rgba(6,40,30,.28);
+}
+#btnHdrFilter.active::after,#btnToggleFilterHdr.active::after{
+  content:"";position:absolute;top:5px;inset-inline-end:5px;
+  width:7px;height:7px;border-radius:50%;
+  background:#f5b04c;box-shadow:0 0 0 2px var(--panel);
+}
+html[data-theme="dakna"] #btnHdrFilter.active,
+html[data-theme="dakna"] #btnToggleFilterHdr.active{color:#04241a}
+
+/* ---- 16: wallet organised; section headers WITH frame ---- */
+#wallet .wallet-top-summary{margin-bottom:12px}
+.wallet-section-card{margin-top:12px}
+.wallet-horiz-sep{display:none}
+.wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:58px;height:auto;padding:10px 14px;margin-bottom:10px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--card-r);box-shadow:var(--shadow);
+}
+html[data-theme="dakna"] .wallet-table-head{
+  background:var(--panel);border-color:var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#accountsList .listitem,#cardsList .listitem{margin-bottom:8px}
+.mh-wallet-foot{border-top:1px solid var(--line)}
+.wth-cards-cols{align-items:center}
+#accountsHeadBox{align-items:center}
+
+/* ---- 17: دارك stays, now blue-gray instead of green-gray.
+   داكنة (dakna) untouched. ---- */
+html[data-theme="dark"]{
+  --bg:#121922; --panel:#1b2633; --panel2:#22303f;
+  --surface:#1a2531; --surface2:#2a3a4b;
+  --line:#2e4154; --line2:#445a70;
+  --text:#e9eff5; --text-sub:#c6d3df; --muted:#9fb2c2;
+  --mint:#4f8fc9; --mint2:#7fb2dd;
+  --hero1:#24507e; --hero2:#1a3a5c; --hero3:#12283e;
+  --nav-bg:rgba(18,25,34,.96); --modal-bg:rgba(0,0,0,.66);
+  --nav-idle:#93a4b4; --nav-active:#3b82f6;
+  --pcard:#22303f;
+}
+html[data-theme="dark"] .mm-stats-card{
+  background:linear-gradient(150deg,#24507e,#1a3a5c 60%,#12283e);
+}
+html[data-theme="dark"] .mh-acc-card{
+  background:linear-gradient(150deg,#24507e,#12283e);
+}
+html[data-theme="dark"] .mh-acc-card:nth-child(even){background:var(--panel2)}
+html[data-theme="dark"] .mh-card-card{background:linear-gradient(150deg,#1d3d5f,#0f2438)}
+html[data-theme="dark"] .q-trn{background:#24507e}
+html[data-theme="dark"] .nav-add{background:linear-gradient(150deg,#2f6dab,#16324f)}
+.xw-th-card[data-xwth="dark"] .xw-th-mock{background:#121922}
+.xw-th-card[data-xwth="dark"] .xw-th-mock u{background:#33506e !important}
+
+/* ---- 18: dropdowns — comfortable padding, frame clear of text ---- */
+.custom-sel-trigger{padding-inline:16px;gap:12px;min-height:40px;height:40px}
+.cs-opt-btn{min-height:52px;padding:10px 18px;gap:14px}
+#settingsSubModal .custom-sel-trigger{padding-inline:16px}
+
+/* ---- 19: داكنة month pills — horizontal scroll strip ---- */
+.mh-month-pills{
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.mh-month-pills::-webkit-scrollbar{display:none}
+.mh-month-pill{
+  flex:0 0 auto;min-width:78px;padding:0 16px;
+  scroll-snap-align:center;white-space:nowrap;
+}
+/* spacers so even the first/last month can sit in the centre */
+.mh-month-pills::before,.mh-month-pills::after{content:"";flex:0 0 118px}
+
+/* ---- 20: داكنة daily bars chart ---- */
+.mh-bars{width:100%;height:56px;margin-top:6px;display:block;direction:ltr}
+.mh-bars-peak{font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.mh-bars-axis{font-size:9px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.mh-bars-cap{font-size:var(--fs-micro);color:var(--muted);font-weight:600}
+.mh-bars-cap b{color:var(--text)}
+
+/* ---- 21: glowing timeline dots (and their line) deleted ---- */
+html[data-theme="dakna"] .mh-timeline::before,
+html[data-theme="dakna"] .mh-tl-row::after,
+html[data-theme="dakna"] .mh-timeline .mh-tl-row::after,
+html[data-theme="dakna"] .tx-wrap::before,
+html[data-theme="dakna"] .tx-wrap::after,
+html[data-theme="dakna"] .mh-tx-row::before,
+html[data-theme="dakna"] .mh-tx-row::after{content:none !important;display:none !important}
+html[data-theme="dakna"] .mh-tl-row{padding-inline-start:2px}
+html[data-theme="dakna"] .mh-tx-row{padding-inline-start:2px}
+html[data-theme="dakna"] .tx-row{margin-inline-start:0}
+html[data-theme="dakna"] .day-head{margin-inline-start:0}

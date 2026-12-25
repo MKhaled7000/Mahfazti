@@ -264,15 +264,19 @@ function renderReportsScreen(){
   `;
 
   const repTypeStr = isInc ? 'income' : 'expense';
-  /* the percentage legend strip is removed; the category list below carries the percentages */
-  chipsWrap.innerHTML = '';
-  chipsWrap.style.display = 'none';
+  /* 1.6.0 note 8: legend chips under the centred donut so it reads
+     as a chart; tapping a chip highlights that slice. */
+  chipsWrap.style.display = '';
+  chipsWrap.innerHTML = window.__xwDonutSlices.slice(0,6).map((sl, idx)=>
+    `<button type="button" class="mh-legend-chip" onclick="onDonutSliceTap(${idx})">
+       <i style="background:${sl.color}"></i><span data-xw-raw>${esc(xwAppCatLabel(sl.cat))}</span><b dir="ltr">${sl.pct < 1 ? '<1' : sl.pct}%</b>
+     </button>`).join('');
 
   listEl.innerHTML = entries.map(([cat, amt, count], idx)=>{
     const color = xwChartColor(idx);
     const _pr = Math.round((amt / grandTotal) * 100);
     const pct = _pr < 1 ? '<1' : _pr;
-    const initial = (typeof mhCatIcon==='function' && mhCatIcon(cat)) || esc(String(xwAppCatLabel(cat)).trim().charAt(0) || '•');
+    const initial = (typeof mhCatIcon==='function' && mhCatIcon(cat)) || ''; /* 1.6.0 note 10: icon, never a letter */
     return `
       <div class="listitem mh-cat-card" onclick="openCategoryDrillDown('${escJs(cat)}', '${escJs(repTypeStr)}')" title="اضغط لتحليل تفاصيل البند">
         <span class="mh-cat-ico" style="background:${color}" aria-hidden="true">${initial}</span>

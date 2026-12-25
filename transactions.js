@@ -174,7 +174,7 @@ function renderFilterCatColumnsModal(){
 
   mainColEl.innerHTML = mainCats.map(mc => `
     <button type="button" class="mm-cat-item ${mc===_tempFilterMainCat?'active':''}" onclick="pickFilterMainCatCol('${escJs(mc)}')">
-      <span>${esc(mc)}</span>
+      <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(mc) : ''}</span><span>${esc(mc)}</span>
       <small class="u-op-7">›</small>
     </button>
   `).join('');
@@ -632,7 +632,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         accHtml = `<span class="tx-acc-chip" dir="ltr">${esc(accName)} → ${esc(_toName)}</span>`;
       }
       catLabel = xwAppCatLabel(catLabel);
-      const txIco = it.type==='income' ? '↓' : ((it.type==='transfer' || isCardPayRow) ? '⇄' : '↑');
+      const txIco = (it.type==='transfer' || isCardPayRow) ? '⇄' : ((typeof mhCatIcon==='function' && mhCatIcon(it.category)) || (it.type==='income' ? '↓' : '↑')); /* 1.6.0 note 10 */
       const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
       return `
         <div class="tx-wrap tx-wrap-${txIcoCls}" onclick="openEditAnyItem('${escJs(it.id)}','${escJs(itemKind)}')">

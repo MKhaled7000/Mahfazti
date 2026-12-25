@@ -813,7 +813,7 @@ function renderSettingsCategories(){
       <div class="cat-mgr-row" data-cat-name="${esc(mc)}">
         <div class="cat-mgr-main">
           <div class="cat-mgr-main-title cat-clean-title" onclick="toggleSettingsMainCatExpand('${escJs(mc)}')">
-            <b data-xw-raw>${esc(mc)}</b>
+            <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(mc) : ''}</span><b data-xw-raw>${esc(mc)}</b>
             <span class="cat-mgr-count-badge">${subs.length}</span>
           </div>
           <div class="cat-mgr-icons">

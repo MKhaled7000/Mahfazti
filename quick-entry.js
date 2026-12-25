@@ -878,7 +878,7 @@ function renderQuickPickers(){
       split: false,
       items: mainCats,
       btn: mc => `<button type="button" class="mm-cat-item ${mc===qmState.category?'active':''}" onclick="selectQuickMainCat('${escJs(mc)}')">
-          <span>${esc(mc)}</span>
+          <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(mc) : ''}</span><span>${esc(mc)}</span>
           ${(tree[mc]||[]).length ? `<small class="u-op-7">›</small>` : ''}
         </button>`,
       empty: QM_EMPTY.mainCats

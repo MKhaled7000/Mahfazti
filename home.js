@@ -1,4 +1,4 @@
-/* محفظتي 1.4.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
+/* محفظتي 1.6.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
    كل القيم حقيقية من state: الرصيد الكلي، مقارنة الشهر،
    الحسابات والبطاقات، دونات مصروفات الشهر، آخر المعاملات. */
 /* 1.5.0: theme switch button on home too (same cycleTheme as the header) */
@@ -56,9 +56,9 @@ function mhDonutSvg(data){
   const segs = data.rows.map((r,i)=>{
     const frac = r.amt / data.total;
     const len = Math.max(0, frac*C - 2);
-    const s = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]}"
+    const s = `<circle class="mh-donut-seg" data-idx="${i}" cx="80" cy="80" r="${R}" fill="none" stroke="${MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]}"
       stroke-width="20" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}"
-      stroke-dashoffset="${(-off*C).toFixed(1)}" transform="rotate(-90 80 80)"/>`;
+      stroke-dashoffset="${(-off*C).toFixed(1)}" transform="rotate(-90 80 80)" onclick="mhHomeDonutTap(${i})"><title>${esc(r.cat)} ${r.pct}%</title></circle>`;
     off += frac;
     return s;
   }).join('');
@@ -66,6 +66,33 @@ function mhDonutSvg(data){
     <circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="20"/>${segs}
     <text x="80" y="76" text-anchor="middle" class="mh-donut-center-num">${esc(mhMoney(data.total))}</text>
     <text x="80" y="96" text-anchor="middle" class="mh-donut-center-lbl">${mhT('إجمالي الإنفاق','Total spent')}</text></svg>`;
+}
+
+/* 1.6.0 note 3: home donut is interactive — tapping a segment or a
+   legend row highlights it, shows its percentage in the centre,
+   then opens the reports page (expenses) after a short beat so the
+   percentage is actually seen. */
+let _mhHomeDonutTimer = null;
+function mhHomeDonutTap(idx){
+  const data = mhDonutData();
+  const r = data.rows[idx];
+  if(!r){ go('analytics',document.querySelector('.nav[data-page="analytics"]')); return; }
+  document.querySelectorAll('.mh-donut-seg').forEach((el,i)=>{
+    el.setAttribute('stroke-width', i===idx ? '25' : '20');
+    el.style.opacity = i===idx ? '1' : '.4';
+  });
+  document.querySelectorAll('.mh-legend-row').forEach((el,i)=>{
+    el.classList.toggle('mh-legend-active', i===idx);
+  });
+  const num = document.querySelector('.mh-donut-center-num');
+  const lbl = document.querySelector('.mh-donut-center-lbl');
+  if(num) num.textContent = r.pct + '%';
+  if(lbl) lbl.textContent = r.cat;
+  clearTimeout(_mhHomeDonutTimer);
+  _mhHomeDonutTimer = setTimeout(()=>{
+    go('analytics',document.querySelector('.nav[data-page="analytics"]'));
+    if(typeof switchReportTab === 'function') switchReportTab('exp');
+  }, 750);
 }
 function mhRecentTx(){
   return (state.transactions || [])
@@ -115,10 +142,10 @@ function renderHomeScreen(){
 
   const donut = mhDonutData();
   const legend = donut.rows.length
-    ? donut.rows.map((r,i)=>`<div class="mh-legend-row">
+    ? donut.rows.map((r,i)=>`<button type="button" class="mh-legend-row" onclick="mhHomeDonutTap(${i})" aria-label="${esc(r.cat)} ${r.pct}%">
         <span class="mh-legend-ico" style="color:${MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]}">${(typeof mhCatIcon==='function' && mhCatIcon(r.cat)) || '<span class="mh-legend-dot" style="background:'+MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]+'"></span>'}</span>
         <span class="mh-legend-cat" data-xw-raw>${esc(r.cat)}</span>
-        <b class="mh-legend-pct" dir="ltr">${r.pct}%</b></div>`).join('')
+        <b class="mh-legend-pct" dir="ltr">${r.pct}%</b></button>`).join('')
     : `<p class="mh-empty">${mhT('لا مصروفات مسجلة هذا الشهر بعد.','No expenses recorded this month yet.')}</p>`;
 
   const recent = mhRecentTx();
@@ -127,7 +154,7 @@ function renderHomeScreen(){
         const inc = t.type === 'income';
         const amt = Math.abs(amountForBaseCurrency(t));
         return `<button type="button" class="mh-tx-row" onclick="go('trans',document.querySelector('.nav[data-page=&quot;trans&quot;]')||null)">
-          <span class="mh-tx-ico ${inc?'inc':'exp'}">${inc?'↓':'↑'}</span>
+          <span class="mh-tx-ico ${inc?'inc':'exp'}">${(typeof mhCatIcon==='function' && mhCatIcon(t.category)) || (inc?'↓':'↑')}</span>
           <span class="mh-tx-main"><b data-xw-raw>${esc(mhTxTitle(t))}</b>
           <small>${esc(String(t.date||''))}${t.category&&t.category!==mhTxTitle(t)?' · '+esc(t.category):''}</small></span>
           <b class="mh-tx-amt mh-amt-pill ${amtCls(amt,inc?'blue':'red')}" dir="ltr">${inc?'+':'−'}${esc(mhMoney(amt))}</b>
@@ -162,7 +189,7 @@ function renderHomeScreen(){
     <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
-    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more">•••</span>${mhT('المزيد','More')}</button>
+    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/></svg></span>${mhT('المزيد','More')}</button>
   </section>
 
   <section class="mh-block">
@@ -192,6 +219,11 @@ function renderHomeScreen(){
    balance card + income/expense cards + budget ring + glowing
    timeline. Data is the same real state. */
 function mhIdentity(){ return document.documentElement.getAttribute('data-theme') || ''; }
+function mhSetMonth(m){
+  activeMonth = m;
+  if(typeof homePeriodMode !== 'undefined') homePeriodMode = 'monthly';
+  renderAll();
+}
 function mhSetMonthOffset(delta){
   let m = activeMonth + delta, y = activeYear;
   while(m < 1){ m += 12; y -= 1; }
@@ -214,18 +246,41 @@ function mhDailySeries(){
   }
   return { days, inc, exp };
 }
-function mhSparkline(series, color){
-  let run = 0; const cum = series.map(v => (run = round2(run + v)));
-  const max = Math.max(...cum, 1);
-  const pts = cum.map((v,i)=>`${(i/Math.max(1,cum.length-1)*96).toFixed(1)},${(26 - v/max*22).toFixed(1)}`).join(' ');
-  return `<svg viewBox="0 0 96 30" class="mh-spark" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 1.6.0 note 20: dakna income/expense chart = daily bars with the
+   peak day labelled (value + day) and day axis 1 / mid / last,
+   instead of the unclear cumulative sparkline. */
+function mhDailyBars(series, color){
+  const days = series.length;
+  const max = Math.max(...series, 0);
+  const peakDay = max > 0 ? series.indexOf(max) + 1 : 0;
+  const W = 132, H = 52, base = 40;
+  const bw = W / days;
+  const bars = series.map((v,i)=>{
+    const h = max > 0 ? Math.max(v > 0 ? 2.5 : 0, v / max * 30) : 0;
+    const isPeak = max > 0 && v === max;
+    return `<rect x="${(i*bw + .6).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${Math.max(1.6,bw-1.2).toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${color}" opacity="${isPeak ? 1 : .55}"><title>${i+1}: ${esc(mhMoney(v))}</title></rect>`;
+  }).join('');
+  const mid = Math.round(days/2);
+  const peakLbl = max > 0
+    ? `<text x="${Math.min(W-2, Math.max(2,(peakDay-.5)*bw))}" y="8" text-anchor="${peakDay > days-6 ? 'end' : peakDay < 6 ? 'start' : 'middle'}" class="mh-bars-peak" fill="${color}">${esc(mhMoney(max))}</text>`
+    : '';
+  return `<svg viewBox="0 0 ${W} ${H}" class="mh-bars" dir="ltr" role="img" aria-label="${mhT('أعلى يوم','Peak day')} ${peakDay}: ${esc(mhMoney(max))}">
+    ${peakLbl}${bars}
+    <line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+    <text x="1" y="${H-2}" class="mh-bars-axis">1</text>
+    <text x="${W/2}" y="${H-2}" text-anchor="middle" class="mh-bars-axis">${mid}</text>
+    <text x="${W-1}" y="${H-2}" text-anchor="end" class="mh-bars-axis">${days}</text>
+  </svg>
+  <span class="mh-bars-cap">${max > 0
+    ? `${mhT('أعلى يوم','Peak')} ${peakDay} · <b dir="ltr">${esc(mhMoney(max))}</b>`
+    : mhT('لا حركة هذا الشهر','No activity this month')}</span>`;
 }
 function mhQuickRow(){
   return `<section class="mh-quick" aria-label="${mhT('إجراءات سريعة','Quick actions')}">
     <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
-    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more">•••</span>${mhT('المزيد','More')}</button>
+    <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/></svg></span>${mhT('المزيد','More')}</button>
   </section>`;
 }
 function mhAccCardsHtml(){
@@ -272,10 +327,9 @@ function renderHomeDakna(wrap){
   const diff = round2(cur.net - prev.net);
   const pct = prev.net !== 0 ? Math.round(Math.abs(diff)/Math.abs(prev.net)*100) : null;
   const names = en ? monthNamesEn : monthNamesAr;
-  const pills = [-2,-1,0,1].map(off=>{
-    let m = activeMonth + off; while(m<1)m+=12; while(m>12)m-=12;
-    return `<button type="button" class="mh-month-pill ${off===0?'active':''}" onclick="mhSetMonthOffset(${off})">${esc(names[m-1])}</button>`;
-  }).join('');
+  const pills = names.map((n,i)=>
+    `<button type="button" class="mh-month-pill ${i+1===activeMonth?'active':''}" data-month="${i+1}" onclick="mhSetMonth(${i+1})">${esc(n)}</button>`
+  ).join('');
   const daily = mhDailySeries();
   const incPct = prev.inc > 0 ? Math.round((cur.inc-prev.inc)/prev.inc*100) : null;
   const expPct = prev.exp > 0 ? Math.round((cur.exp-prev.exp)/prev.exp*100) : null;
@@ -302,14 +356,14 @@ function renderHomeDakna(wrap){
       <span class="mh-dk-stat-ico">↓</span>
       <small>${mhT('الدخل','Income')}</small>
       <b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b>
-      ${mhSparkline(daily.inc,'#6ee7b7')}
+      ${mhDailyBars(daily.inc,'#6ee7b7')}
       ${incPct===null?'':`<span class="mh-dk-pct" dir="ltr">${incPct>=0?'+':''}${incPct}%</span>`}
     </div>
     <div class="mh-dk-stat exp">
       <span class="mh-dk-stat-ico">↑</span>
       <small>${mhT('المصروف','Expenses')}</small>
       <b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b>
-      ${mhSparkline(daily.exp,'#f5b04c')}
+      ${mhDailyBars(daily.exp,'#f5b04c')}
       ${expPct===null?'':`<span class="mh-dk-pct" dir="ltr">${expPct>=0?'+':''}${expPct}%</span>`}
     </div>
   </section>
@@ -341,4 +395,13 @@ function renderHomeDakna(wrap){
       <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
     <div class="mh-tx-list mh-timeline">${mhRecentTimelineHtml()}</div>
   </section>`;
+  requestAnimationFrame(()=>{
+    const nav = wrap.querySelector('.mh-month-pills');
+    const act = nav && nav.querySelector('.mh-month-pill.active');
+    if(nav && act){
+      const want = act.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2;
+      nav.scrollLeft = getComputedStyle(nav).direction === 'rtl'
+        ? want - (nav.scrollWidth - nav.clientWidth) : want;
+    }
+  });
 }
