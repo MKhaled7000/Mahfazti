@@ -1,6 +1,10 @@
 /* محفظتي 1.4.0 — الشاشة الرئيسية بهوية بنكية خضراء، بنفس هندسة عنوان/تاريخ باقي الصفحات.
    كل القيم حقيقية من state: الرصيد الكلي، مقارنة الشهر،
    الحسابات والبطاقات، دونات مصروفات الشهر، آخر المعاملات. */
+/* 1.5.0: theme switch button on home too (same cycleTheme as the header) */
+function mhThemeBtnHtml(extraCls){
+  return `<button type="button" class="mh-theme-btn ${extraCls||''}" onclick="cycleTheme()" title="${mhT('تبديل الثيم','Switch theme')}" aria-label="${mhT('تبديل الثيم','Switch theme')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>`;
+}
 function mhIsEn(){ return (state.prefs && state.prefs.lang) === 'en'; }
 function mhT(ar,en){ return mhIsEn() ? en : ar; }
 function mhMoney(n){ return maskable(fmtNum(n)); }
@@ -135,11 +139,12 @@ function renderHomeScreen(){
   <section class="mh-hero">
     <div class="mh-hero-top">
       <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
+      <span class="mh-hero-tools">${mhThemeBtnHtml()}
       <div class="ym-stepper utb-stepper mh-hero-stepper" dir="ltr">
         <button type="button" class="step-arrow" onclick="shiftActiveMonth(-1)" aria-label="${mhT('الشهر السابق','Previous month')}"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
         <button type="button" class="step-label" id="homeHeroPeriodLabel" onclick="openHomePeriodPicker()">${esc(monthName)}</button>
         <button type="button" class="step-arrow" onclick="shiftActiveMonth(1)" aria-label="${mhT('الشهر التالي','Next month')}"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
-      </div>
+      </div></span>
     </div>
     <div class="mh-hero-lbl">${mhT('إجمالي الرصيد','Total balance')}</div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
@@ -279,7 +284,7 @@ function renderHomeDakna(wrap){
   wrap.innerHTML = `
   <section class="mh-dk-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <button type="button" class="mh-dk-eye" onclick="togglePrivacyMode()" aria-label="${mhT('إخفاء الأرقام','Hide amounts')}">👁</button>
+    <span class="mh-hero-tools">${mhThemeBtnHtml('mh-theme-btn-dk')}<button type="button" class="mh-dk-eye" onclick="togglePrivacyMode()" aria-label="${mhT('إخفاء الأرقام','Hide amounts')}">👁</button></span>
   </section>
   <nav class="mh-month-pills" aria-label="${mhT('اختيار الشهر','Choose month')}">${pills}</nav>
   <section class="mh-dk-balance">

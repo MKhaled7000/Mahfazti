@@ -6,11 +6,11 @@ function syncUnifiedHeaderForPage(pageId){
   const hWal = document.getElementById('hdrWalletControls');
   const hCom = document.getElementById('hdrComControls');
   const hSet = document.getElementById('hdrSettingsControls');
-  if(hTrans) hTrans.style.display = (curId === 'trans') ? 'inline-flex' : 'none';
-  if(hAna) hAna.style.display = (curId === 'analytics') ? 'inline-flex' : 'none';
-  if(hWal) hWal.style.display = (curId === 'wallet') ? 'inline-flex' : 'none';
-  if(hCom) hCom.style.display = (curId === 'commitments') ? 'inline-flex' : 'none';
-  if(hSet) hSet.style.display = (curId === 'settings') ? 'inline-flex' : 'none';
+  if(hTrans) hTrans.style.display = (curId === 'trans') ? '' : 'none';
+  if(hAna) hAna.style.display = (curId === 'analytics') ? '' : 'none';
+  if(hWal) hWal.style.display = (curId === 'wallet') ? '' : 'none';
+  if(hCom) hCom.style.display = (curId === 'commitments') ? '' : 'none';
+  if(hSet) hSet.style.display = (curId === 'settings') ? '' : 'none';
   const setLbl = document.getElementById('settingsPeriodLabel');
   if(setLbl && typeof formatYMArabic === 'function' && typeof selected === 'function'){
     try{ setLbl.textContent = formatYMArabic(selected()); }catch(_){}
@@ -517,10 +517,13 @@ function onPageVisibilityChanged(){
   });
   applyPageVisibilityPrefs();
   persist();
+  /* hiding the page you are on sends you home instead of stranding you */
+  const _active = document.querySelector('.screen.active')?.id;
+  if(_active && state.prefs.hiddenPages[_active]) go('home', document.querySelector('.nav[data-page="home"]'));
 }
 
 (function initSwipeNavigation(){
-  const ALL_MAIN_PAGES = ['home', 'analytics', 'wallet', 'settings'];
+  const ALL_MAIN_PAGES = ['home', 'trans', 'analytics', 'wallet', 'settings'];
   const getVisibleMainPages = () => {
     const hidden = (state.prefs && state.prefs.hiddenPages) || {};
     return ALL_MAIN_PAGES.filter(p => p === 'settings' || !hidden[p]);

@@ -263,22 +263,22 @@ function previewFontFamily(fontKey){
 
 let _pendingFieldStyle = null;
 function previewFieldStyle(st){
-  _pendingFieldStyle = st || 'divider';
+  _pendingFieldStyle = xwNormalizeStyleOpt(st, 'soft', true);
   document.documentElement.setAttribute('data-field-style', _pendingFieldStyle);
 }
 let _pendingHeaderStyle = null;
 function previewHeaderStyle(st){
-  _pendingHeaderStyle = st || 'divider';
+  _pendingHeaderStyle = xwNormalizeStyleOpt(st, 'framed', true);
   document.documentElement.setAttribute('data-header-style', _pendingHeaderStyle);
 }
 let _pendingItemStyle = null;
 function previewItemStyle(st){
-  _pendingItemStyle = st || 'divider';
+  _pendingItemStyle = xwNormalizeStyleOpt(st, 'soft');
   document.documentElement.setAttribute('data-item-style', _pendingItemStyle);
 }
 let _pendingRecordStyle = null;
 function previewRecordStyle(st){
-  _pendingRecordStyle = st || 'frameless';
+  _pendingRecordStyle = xwNormalizeStyleOpt(st, 'frameless');
   document.documentElement.setAttribute('data-record-style', _pendingRecordStyle);
 }
 const pendingTableSeparators={};
@@ -287,6 +287,23 @@ function previewTableSeparators(axis,value){
   if(!['horizontal','vertical'].includes(axis))return;
   pendingTableSeparators[axis]=tableSeparatorMode(value);
   document.documentElement.setAttribute('data-separators-'+axis,pendingTableSeparators[axis]);
+}
+/* 1.5.0: app direction is the user's own choice, independent of language
+   (Arabic can run LTR like X-Wallet). Unset keeps the old behaviour:
+   Arabic RTL, English LTR. Stored in prefs.appDir inside the same state. */
+function xwNormalizeAppDir(v, lang){
+  if(v === 'rtl' || v === 'ltr') return v;
+  return lang === 'en' ? 'ltr' : 'rtl';
+}
+function xwAppDirOf(){
+  const p = (typeof state !== 'undefined' && state.prefs) || {};
+  return xwNormalizeAppDir(p.appDir, p.lang || 'ar');
+}
+/* 1.5.0: the underline style option is gone; a saved 'underline' becomes soft. */
+function xwNormalizeStyleOpt(v, fallback, alsoDivider){
+  if(!v || v === 'underline') return fallback;
+  if(alsoDivider && v === 'divider') return fallback;
+  return v;
 }
 function applyPreferences(){
   const p = state.prefs || {};
@@ -322,16 +339,16 @@ function applyPreferences(){
   else document.documentElement.removeAttribute('data-day-width');
   const dgwCb = document.getElementById('prefDayGroupWidth');
   if(dgwCb) dgwCb.checked = dgw ? dgw==='full' : false;
-  const fs = p.fieldStyle || 'divider';
+  const fs = xwNormalizeStyleOpt(p.fieldStyle, 'soft', true);
   document.documentElement.setAttribute('data-field-style', fs);
   setv('prefFieldStyle', fs);
-  const hs = p.headerStyle || 'divider';
+  const hs = xwNormalizeStyleOpt(p.headerStyle, 'framed', true);
   document.documentElement.setAttribute('data-header-style', hs);
   setv('prefHeaderStyle', hs);
-  const isty = (!p.itemStyle || p.itemStyle==='framed') ? 'divider' : p.itemStyle;
+  const isty = (!p.itemStyle || p.itemStyle==='framed') ? 'divider' : xwNormalizeStyleOpt(p.itemStyle, 'soft');
   document.documentElement.setAttribute('data-item-style', isty);
   setv('prefItemStyle', isty);
-  const rsty = p.recordStyle || 'frameless';
+  const rsty = xwNormalizeStyleOpt(p.recordStyle, 'frameless');
   document.documentElement.setAttribute('data-record-style', rsty);
   setv('prefRecordStyle', rsty);
   if(typeof applyPageVisibilityPrefs === 'function') applyPageVisibilityPrefs();
@@ -354,7 +371,10 @@ function applyPreferences(){
   const lang = p.lang || 'ar';
   setv('prefLang', lang);
   document.documentElement.lang = lang;
-  document.documentElement.dir = 'ltr';
+  const appDir = xwNormalizeAppDir(p.appDir, lang);
+  document.documentElement.dir = appDir;
+  document.documentElement.setAttribute('data-app-dir', appDir);
+  setv('prefAppDir', appDir);
   if(typeof applyFullAppLanguage === 'function') applyFullAppLanguage(lang);
   setv('prefAutoDriveFreq', p.autoDriveFreq || 'off');
   if(typeof updateLocalAutoFreqBtnText === 'function') updateLocalAutoFreqBtnText();
@@ -424,6 +444,7 @@ function saveGeneralSettings(){
   try{getCurrencyRateToBase(requestedDefaultCurrency,today());}catch(err){toast(err.message);return false;}
   state.prefs = state.prefs || {};
   state.prefs.lang = document.getElementById('prefLang')?.value || 'ar';
+  state.prefs.appDir = xwNormalizeAppDir(document.getElementById('prefAppDir')?.value, state.prefs.lang);
   state.prefs.fontFamily = _pendingFontFamily || document.getElementById('prefFontFamily')?.value || 'system';
   state.prefs.fontSize = '1';
   state.prefs.fontScale = xwNormalizeFontScale(_pendingFontScale || state.prefs.fontScale); _pendingFontScale = null;
@@ -434,10 +455,10 @@ function saveGeneralSettings(){
   state.prefs.identity = _pendingIdentity || xwIdentityOf();
   state.prefs.mode = _pendingMode || xwModeOf();
   state.prefs.bgMode = IDENTITIES[state.prefs.identity].legacy;
-  state.prefs.fieldStyle = _pendingFieldStyle || document.getElementById('prefFieldStyle')?.value || 'divider';
-  state.prefs.headerStyle = _pendingHeaderStyle || document.getElementById('prefHeaderStyle')?.value || 'divider';
-  state.prefs.itemStyle = _pendingItemStyle || document.getElementById('prefItemStyle')?.value || 'divider';
-  state.prefs.recordStyle = _pendingRecordStyle || document.getElementById('prefRecordStyle')?.value || 'frameless';
+  state.prefs.fieldStyle = xwNormalizeStyleOpt(_pendingFieldStyle || document.getElementById('prefFieldStyle')?.value, 'soft', true);
+  state.prefs.headerStyle = xwNormalizeStyleOpt(_pendingHeaderStyle || document.getElementById('prefHeaderStyle')?.value, 'framed', true);
+  state.prefs.itemStyle = xwNormalizeStyleOpt(_pendingItemStyle || document.getElementById('prefItemStyle')?.value, 'soft');
+  state.prefs.recordStyle = xwNormalizeStyleOpt(_pendingRecordStyle || document.getElementById('prefRecordStyle')?.value, 'frameless');
   for(const axis of ['horizontal','vertical']){
     const id=axis==='horizontal'?'prefHorizontalSeparators':'prefVerticalSeparators';
     state.prefs[axis+'Separators']=tableSeparatorMode(pendingTableSeparators[axis]??document.getElementById(id)?.value);
@@ -455,7 +476,11 @@ function saveGeneralSettings(){
   applyPreferences();
   syncCustomSelectTriggers();
   persist();
+  if(typeof renderAll === 'function') renderAll();
+  /* 1.5.0: saving settings also exits the settings page, with clear feedback */
+  if(typeof closeSettingsSubPage === 'function') closeSettingsSubPage();
   toast('تم حفظ الإعدادات ✓');
+  return true;
 }
 function toggleDecimalsMode(){
   state.prefs.homeDecimals = !state.prefs?.homeDecimals;
@@ -496,6 +521,7 @@ async function saveSecuritySettings(){
     state.prefs.bioOnPrivacy = cBio ? !!cBio.checked : true;
     applyPreferences();
     persist();
+    if(typeof closeSettingsSubPage === 'function') closeSettingsSubPage();
     toast('تم حفظ إعدادات الخصوصية والأمان 🔒✓');
   }catch(err){
     toast(err?.message || 'تعذر حفظ رمز المرور بأمان؛ لم يتم استخدام تشفير ضعيف');
@@ -897,7 +923,7 @@ const XW_AR_TO_EN = {
   'فحص التحديثات':'Check Updates', // General Settings
   'اللغة':'Language', 'العربية':'Arabic', 'English':'English', 'تبديل القوائم':'Switch Tabs', 'تبديل الشهور':'Switch Months',
   'عرض / إخفاء الصفحات':'Show / Hide Pages',
-  'صفحة المعاملات':'Transactions Page', 'صفحة التحليل':'Analytics Page', 'صفحة المحفظة':'Wallet Page', 'حفظ الإعدادات':'Save Settings',
+  'اتجاه التطبيق':'App Direction', 'يمين — RTL':'Right — RTL', 'شمال — LTR':'Left — LTR', 'حفظ الإعدادات':'Save Settings',
   // Appearance
   'وضع الخلفية':'Background Mode', 'فاتح':'Light', 'تدرج الخلفية':'Background Gradient', 'مموج':'Gradient', 'لون واحد':'Solid', 'متوهج':'Glow',
   'نقشة الخلفية':'Background Pattern', 'سادة':'Plain', 'خطوط':'Lines', 'شبكة':'Grid', 'نقاط':'Dots', 'فريمات':'Frames',

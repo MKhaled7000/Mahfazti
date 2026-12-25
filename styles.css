@@ -2974,3 +2974,287 @@ html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
 .mh-acc-top{gap:5px}
 .mh-acc-kind{padding:2px 5px}
 .mh-acc-ico{font-size:var(--fs-caption)}
+
+/* ============================================================
+   محفظتي 1.5.0 — Mohamed's 21 notes on 1.4.0.
+   No white chip behind summary amounts; add-screen frames all
+   curved with a coloured selection frame; swap inside its
+   frame; description grows; transaction rows in 3 columns
+   (category | account | amount) with day totals over the
+   account/amount columns; wallet frameless headers, fewer
+   frames; السجل tab in the bottom nav; no underline option
+   in settings/More; fit-content option cells; app direction
+   RTL/LTR; framed month stepper, symmetric header; unified
+   page margins; theme button on home.
+   ============================================================ */
+
+/* ---- 16: app direction (independent of language) ---- */
+html[data-app-dir="rtl"] body{direction:rtl}
+html[data-app-dir="ltr"] body{direction:ltr}
+html[data-app-dir="ltr"] .xw-switch input:checked + .xw-slider::after{transform:translateX(20px)}
+html[data-app-dir="rtl"] .xw-switch input:checked + .xw-slider::after{transform:translateX(-20px)}
+.mh-acc-bal,.mh-acc-sub{text-align:start}
+.mh-cat-amt{text-align:end}
+#catDetailStepperBox{margin-inline-start:auto}
+html[data-app-dir="ltr"] .mh-view-all{unicode-bidi:plaintext}
+
+/* ---- 1: summary amounts — no white background anywhere.
+   Saturated blue/red on the green strip measured 1.0–1.5:1
+   (unreadable), so the strip gradient is deepened and the
+   amounts use light blue/red tints: 4.58/4.50 at the light
+   end (#0a6b4f) rising to 8.29/8.14 at the dark end
+   (#06402f); white net 6.50–11.78. Statement amounts stay
+   saturated blue/red on the panel (6.70/4.83 on white). ---- */
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+}
+.mm-stat-box b{background:transparent;padding:1px 2px;color:#ffffff}
+.mm-stat-box b.blue{color:#bfdbfe}
+.mm-stat-box b.red{color:#fecaca}
+html[data-theme="dark"] .mm-stat-box b{background:transparent;color:#ffffff}
+html[data-theme="dark"] .mm-stat-box b.blue{color:#bfdbfe}
+html[data-theme="dark"] .mm-stat-box b.red{color:#fecaca}
+html[data-theme="dakna"] .mm-stat-box b{background:transparent;color:#f2f7f4}
+html[data-theme="dakna"] .mm-stat-box b.blue{color:#6ee7b7}
+html[data-theme="dakna"] .mm-stat-box b.red{color:#f5b04c}
+#statementFullModal .mm-stat-box b{background:transparent;color:var(--text)}
+#statementFullModal .mm-stat-box b.blue{color:#1d4ed8}
+#statementFullModal .mm-stat-box b.red{color:#dc2626}
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.blue{color:#93c5fd}
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.red{color:#fca5a5}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#6ee7b7}
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#f5b04c}
+#commitments .mm-stat-box b{color:#fde68a;background:transparent}
+.mh-hero-stats b{background:transparent;padding:1px 2px;color:#ffffff}
+.mh-hero-stats b.blue{color:#bfdbfe}
+.mh-hero-stats b.red{color:#fecaca}
+html[data-theme="dark"] .mh-hero-stats b{background:transparent;color:var(--text)}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#93c5fd}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#fca5a5}
+
+/* ---- 7+8+9: transaction row = category | account | amount,
+   day totals over the account (income) and amount (expenses)
+   columns. One shared grid for .tx-row and .day-head, so the
+   totals align with the columns below them in log, reports
+   detail and statement (same builder), RTL and LTR. ---- */
+:root{--tx-cols:38px minmax(0,1fr) 104px 92px;--tx-gap:8px}
+.tx-row{
+  display:grid;grid-template-columns:var(--tx-cols);
+  gap:var(--tx-gap);align-items:center;
+}
+.tx-acc-col{
+  display:flex;align-items:center;justify-content:center;min-width:0;
+}
+.tx-acc-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tx-amt-col{width:100%;min-width:0;text-align:center}
+.day-head{
+  display:grid;grid-template-columns:var(--tx-cols);
+  gap:var(--tx-gap);align-items:center;
+}
+.mh-date-chip{grid-column:1/3;justify-self:start;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-day-pill{width:100%;text-align:center;padding-inline:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day-inc{grid-column:3}
+.day-exp{grid-column:4}
+@media (max-width:400px){
+  :root{--tx-cols:34px minmax(0,1fr) 92px 84px;--tx-gap:7px}
+}
+html[data-theme="dakna"] .day-head{
+  margin-inline-start:38px;padding:7px var(--card-pad);
+}
+html[data-record-style="framed"] .day-head,
+html[data-record-style="soft"] .day-head{margin-inline:4px}
+
+/* ---- 10+11: report-item page — same gap under the strip and
+   same row sizes as the other pages ---- */
+#catDetailInlineWrap{margin-top:12px}
+#catDetailBody{display:flex;flex-direction:column;gap:12px;padding-bottom:16px}
+#catDetailBody>.panel{margin:0}
+.subcat-table{font-size:var(--fs-body)}
+.subcat-table th,.subcat-table td{padding:12px var(--card-pad)}
+
+/* ---- 12: wallet — fewer frames; section headers frameless,
+   one card frame per account/card, no inner pill frames ---- */
+.wallet-section-card,html[data-theme="dakna"] .wallet-section-card{
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.wallet-table-head{background:transparent;border:0;box-shadow:none}
+#accountsList .listitem,#cardsList .listitem{border:0;box-shadow:none}
+#accountsList .listitem + .listitem,#cardsList .listitem + .listitem{border-top:0}
+.mh-wallet-foot>div{background:transparent;padding:4px 0;border-radius:0}
+.wallet-horiz-sep{height:2px}
+
+/* ---- 13: السجل tab in the bottom nav (6 items, still roomy) ---- */
+nav.bottom{padding-inline:6px;gap:2px}
+nav.bottom .nav{min-width:0;padding-inline:2px}
+nav.bottom .nav span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav.bottom .nav svg{width:20px;height:20px}
+.nav-add{flex-basis:52px;width:52px;height:52px}
+
+/* ---- 14+18: settings/More — no underline style, no divider
+   lines between items; option cells fit their content ---- */
+#settings *,#settingsSubModal *{text-decoration:none !important}
+#settingsSubModal .c-list{
+  background:transparent;border:0;box-shadow:none;overflow:visible;
+  display:flex;flex-direction:column;gap:6px;
+}
+#settingsSubModal .c-row{
+  background:var(--panel);border:0;border-radius:16px;
+  box-shadow:var(--shadow);padding:5px 14px;
+}
+#settingsSubModal .c-row + .c-row{border-top:0}
+html[data-theme="dakna"] #settingsSubModal .c-row{
+  background:var(--panel);border:1px solid var(--line);
+}
+#settingsSubModal .custom-sel-trigger,
+#settingsSubModal .c-row select{
+  width:fit-content;max-width:100%;justify-self:end;
+  border-radius:12px;background:var(--surface);
+}
+#settingsSubModal .aligned-ctrl-btn{
+  width:fit-content;min-width:84px;padding-inline:18px;justify-self:end;
+}
+#settingsSubModal .c-row-btns{justify-content:flex-end}
+#settingsSubModal .c-row-btns>*{flex:0 1 auto}
+#settingsSubModal .c-row input[type="text"]{
+  width:fit-content;min-width:min(170px,100%);justify-self:end;
+  border-radius:12px;background:var(--surface);
+}
+.more-menu-row + .more-menu-row{border-top:1px solid var(--line)}
+.cs-opt-list{gap:6px}
+.cs-opt-btn{
+  background:var(--panel2);border:0;border-radius:14px;
+}
+.cs-opt-btn + .cs-opt-btn{border-top:0}
+.cs-opt-btn.active,.cs-opt-btn.selected{
+  box-shadow:inset 0 0 0 2px var(--mint);color:var(--text);
+  background:color-mix(in srgb,var(--mint) 10%,var(--panel2));
+}
+
+/* ---- 2+3+4+5+6: add transaction ----
+   all choice frames curved and unified (14px), focused row
+   and picker selection get the coloured frame (like the
+   account grid), swap lives inside the إلى حساب frame with
+   no frame of its own, description grows with its lines. */
+#quickModal .qm-form-scroll .picker-trigger,
+#quickModal .qm-form-scroll input:not([type="checkbox"]),
+#quickModal .qm-form-scroll textarea,
+#quickModal .qm-form-scroll select{border-radius:14px}
+#quickModal .qg-item,#quickModal .mm-cat-item,
+#quickModal .calc-key,#quickModal .imm-opt,
+#quickModal .qm-recur-btn,#quickModal .inline-inst-toggle{border-radius:14px}
+.qm-form-scroll .focused-row .picker-trigger,
+.qm-form-scroll .focused-row input,
+.qm-form-scroll .focused-row textarea{
+  box-shadow:inset 0 0 0 2px var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 9%,var(--surface)) !important;
+}
+.qm-form-scroll .focused-row>label,
+.qm-form-scroll .focused-row .qm-desc-label{color:var(--mint2);font-weight:800}
+html[data-theme="dakna"] .qm-form-scroll .focused-row>label,
+html[data-theme="dakna"] .qm-form-scroll .focused-row .qm-desc-label{color:#6ee7b7}
+#quickModal .qg-item.selected,
+#quickModal .mm-cat-item.active{
+  box-shadow:inset 0 0 0 2px var(--mint);
+  background:color-mix(in srgb,var(--mint) 10%,var(--surface));
+  color:var(--text);font-weight:700;
+}
+.qm-toacc-trigger{position:relative;padding-inline-end:40px !important}
+.swap-acc-btn{
+  position:absolute;top:50%;inset-inline-end:5px;transform:translateY(-50%);
+  width:30px;height:30px;display:grid;place-items:center;
+  background:transparent;border:0;box-shadow:none;border-radius:50%;
+  color:var(--trn);font-size:15px;font-weight:800;z-index:2;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:46px;max-height:none;flex:0 0 auto;
+  overflow:visible;align-items:start;padding-block:5px;
+}
+.qm-desc-label{padding-top:9px}
+.qm-form-scroll .qm-desc-textarea{
+  max-height:none;line-height:1.5;padding:8px 10px;
+  white-space:pre-wrap;overflow:hidden;
+}
+
+/* ---- 19: month stepper framed everywhere, arrows a bit
+   bigger; header strip divided symmetrically
+   (title | icons | stepper, one height, equal gaps) ---- */
+#mainUnifiedHeader{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;gap:8px;
+}
+#mainUnifiedHeader .utb-right{display:contents}
+#mainUnifiedHeader .utb-left{justify-self:start;min-width:0}
+.utb-tab-btn,.xw-ico-frame,.ym-stepper{height:40px;min-height:40px}
+.utb-tab-btn,.xw-ico-frame{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;box-shadow:var(--shadow);
+}
+.xw-ico-frame{padding:0 5px;gap:2px}
+.ym-stepper{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;box-shadow:var(--shadow);overflow:hidden;
+}
+.ym-stepper .step-arrow{width:26px;min-height:40px}
+.ym-stepper .step-arrow svg{width:10px;height:17px}
+.utb-stepper .step-label{
+  min-width:88px;padding:0 6px;border-inline:1px solid var(--line);
+}
+html[data-header-style] .mh-hero .ym-stepper{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.38);box-shadow:none;
+}
+.mh-hero .ym-stepper{height:40px;min-height:40px}
+.mh-hero .ym-stepper .step-arrow{width:26px;min-height:40px}
+.mh-hero .ym-stepper .step-label{min-width:92px}
+html[data-theme="dark"] .mh-hero .ym-stepper{
+  background:var(--surface);border-color:var(--line);
+}
+@media (max-width:400px){
+  #mainUnifiedHeader{gap:6px}
+  .ym-stepper .step-arrow{width:24px}
+  .utb-stepper .step-label{min-width:82px}
+  .mh-hero .ym-stepper .step-label{min-width:86px}
+}
+
+/* ---- 20+21: unified page margins in every theme (16px
+   gutter) + theme switch button on home ---- */
+#home{margin:0}
+.mh-hero{margin:10px 0 0;border-radius:26px}
+html[data-theme="calm"] .mh-hero{margin:10px 0 0}
+html[data-theme="dark"] .mh-hero{margin:10px 0 0}
+.mh-quick{margin:-14px 8px 0}
+html[data-theme="calm"] .mh-quick{margin:-14px 8px 0}
+html[data-theme="dark"] .mh-quick{margin:10px 0 0}
+html[data-theme="dakna"] .mh-quick{margin:10px 0 0}
+.mh-block{margin:12px 0 0}
+.mh-dk-top{padding-inline:2px}
+.mh-month-pills{margin:9px 0 0}
+.mh-dk-balance{margin:10px 0 0}
+.mh-dk-duo{margin:10px 0 0}
+.mh-hero-tools{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+.mh-theme-btn{
+  width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+  display:grid;place-items:center;color:#e9c46a;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.32);
+}
+html[data-theme="dark"] .mh-theme-btn{
+  background:var(--surface);border-color:var(--line);
+}
+html[data-theme="dakna"] .mh-theme-btn{
+  background:var(--panel);border:1px solid var(--line);color:#f5b04c;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+
+/* 1.5.0 review fixes: no stray divider inside the account
+   column; dakna rows narrower columns so the date chip and
+   category fit; back arrows flip with app direction. */
+.tx-acc-col{border-inline-end:0 !important;padding-inline-end:0 !important}
+html[data-theme="dakna"]{--tx-cols:34px minmax(0,1fr) 84px 80px;--tx-gap:6px}
+html[data-theme="dakna"] .mh-date-chip{
+  white-space:normal;text-align:center;line-height:1.35;padding-block:3px;
+}
+html[data-app-dir="ltr"] .back-btn{transform:scaleX(-1)}

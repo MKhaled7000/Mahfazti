@@ -640,8 +640,9 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
             <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
             <div class="tx-main" data-xw-raw>
               <b>${esc(catLabel)}${instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}</b>
-              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}${accHtml}</small>
+              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}</small>
             </div>
+            <div class="tx-acc-col">${accHtml}</div>
             <div class="tx-amt-col mh-amt-pill ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>
           </div>
         </div>
@@ -652,10 +653,8 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       <div class="day-group">
         <div class="day-head">
           <span class="mh-date-chip" dir="ltr">${formattedDayHeader}</span>
-          <div class="day-totals">
-            <span class="mh-day-pill inc ${amtCls(dayInc,'blue',true)} day-inc ${dispVal(dayInc,true)===0?'is-zero':''}">${maskable(fmt(dayInc))}</span>
-            <span class="mh-day-pill exp ${amtCls(dayExp,'red',true)} ${dispVal(dayExp,true)===0?'is-zero':''}">${maskable(fmt(dayExp))}</span>
-          </div>
+          <span class="mh-day-pill inc ${amtCls(dayInc,'blue',true)} day-inc ${dispVal(dayInc,true)===0?'is-zero':''}">${maskable(fmt(dayInc))}</span>
+          <span class="mh-day-pill exp ${amtCls(dayExp,'red',true)} day-exp ${dispVal(dayExp,true)===0?'is-zero':''}">${maskable(fmt(dayExp))}</span>
         </div>
         ${rowsHtml}
       </div>

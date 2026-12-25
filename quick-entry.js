@@ -181,13 +181,21 @@ function setQmTime(v){
 
 document.getElementById('qmDesc')?.addEventListener('input', autoResizeQmDesc);
 function onQmDescFocus(){
+  /* old X-Wallet behaviour: the lower picker dock hides while writing,
+     and the focused row gets the coloured frame (1.5.0 notes 4+6) */
   document.getElementById('quickModal')?.classList.add('hide-bottom-dock');
+  const el = document.activeElement;
+  document.querySelectorAll('#qmUpperScroll .focused-row').forEach(r=>r.classList.remove('focused-row'));
+  el?.closest?.('.c-row, .qm-lower-desc-section')?.classList.add('focused-row');
+  autoResizeQmDesc();
 }
 function onQmDescBlur(){
   autoResizeQmDesc();
   setTimeout(()=>{
-    if(document.activeElement?.id !== 'qmDesc'){
+    const a = document.activeElement;
+    if(a?.id !== 'qmDesc' && a?.id !== 'qmNote'){
       document.getElementById('quickModal')?.classList.remove('hide-bottom-dock');
+      document.querySelectorAll('#qmUpperScroll .focused-row').forEach(r=>r.classList.remove('focused-row'));
     }
   }, 120);
 }
@@ -280,13 +288,12 @@ function qmCalcPress(key){
 function autoResizeQmDesc(){
   const ta = document.getElementById('qmDesc');
   if(!ta) return;
-  if(!ta.value){
-    ta.style.setProperty('height', '30px', 'important');
-    return;
-  }
+  /* 1.5.0: the description box grows line by line — every line stays
+     visible, not only the last one (row height follows in CSS). */
   ta.style.setProperty('height', 'auto', 'important');
-  const h = Math.max(30, ta.scrollHeight + 4);
+  const h = Math.max(36, ta.scrollHeight);
   ta.style.setProperty('height', h + 'px', 'important');
+  ta.closest('.qm-lower-desc-section')?.classList.toggle('qm-desc-grown', h > 40);
 }
 
 function setQmDockMode(mode, calcFieldId){
@@ -335,6 +342,8 @@ function setQmDockMode(mode, calcFieldId){
   [tAcc, tToAcc, tCat].forEach(el=>{
     if(el){ el.classList.remove('focused-field'); el.closest('.c-row')?.classList.remove('focused-row'); }
   });
+  document.querySelectorAll('#qmUpperScroll .focused-row').forEach(r=>r.classList.remove('focused-row'));
+  document.querySelectorAll('#qmUpperScroll .focused-field').forEach(r=>r.classList.remove('focused-field'));
 
   if(dAcc) dAcc.style.display = effectiveMode === 'acc' ? 'flex' : 'none';
   if(dToAcc) dToAcc.style.display = effectiveMode === 'toAcc' ? 'flex' : 'none';
@@ -344,6 +353,10 @@ function setQmDockMode(mode, calcFieldId){
   if(effectiveMode === 'acc' && tAcc){ tAcc.classList.add('focused-field'); tAcc.closest('.c-row')?.classList.add('focused-row'); }
   if(effectiveMode === 'toAcc' && tToAcc){ tToAcc.classList.add('focused-field'); tToAcc.closest('.c-row')?.classList.add('focused-row'); }
   if(effectiveMode === 'cat' && tCat){ tCat.classList.add('focused-field'); tCat.closest('.c-row')?.classList.add('focused-row'); }
+  if(effectiveMode === 'calc'){
+    const amtInp = document.getElementById(qmState.calcTarget || 'qmAmount');
+    if(amtInp){ amtInp.classList.add('focused-field'); amtInp.closest('.c-row')?.classList.add('focused-row'); }
+  }
 }
 
 function swapQuickTransferAccounts(){
@@ -609,7 +622,7 @@ function setQuickTxType(t){
   const isTrn = (t === 'transfer');
   document.getElementById('qmAccRow')?.classList.toggle('is-transfer-from', isTrn);
   document.getElementById('qmToAccRow').style.display = isTrn ? 'grid' : 'none';
-  document.getElementById('qmSwapAccRow').style.display = isTrn ? 'flex' : 'none';
+  const _swapBtn = document.getElementById('qmSwapAccBtn'); if(_swapBtn) _swapBtn.style.display = isTrn ? 'grid' : 'none';
   document.getElementById('qmCatRow').style.display = isTrn ? 'none' : 'grid';
   const _mzForm = document.documentElement.dataset.theme === 'mizan';
   const _enForm = (state.prefs && state.prefs.lang) === 'en';
