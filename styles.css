@@ -4020,3 +4020,168 @@ html[data-theme="dakna"] .cs-opt-list{
 @media (max-width:360px){
   #settingsSubModal .c-row .mh-colour-trigger{width:142px;max-width:142px}
 }
+
+/* ============================================================
+   محفظتي 1.10.0 — Mohamed's 12 notes on 1.9.0.
+   Log/reports strip = home inner strip (translucent white
+   panel inside the green, dividers, same colours) on every
+   strip page; month-comparison chip deleted (home.js); quick
+   actions income|expense|transfer|more (home.js); card scroll
+   never taps through (home.js); month label +1; options to
+   hide the account-type chip frame and the log tx icons;
+   LTR day-then-date (transactions.js); add-screen frames
+   aligned; description never clipped; installment box works
+   (its months menu never displayed: JS adds .open, CSS waited
+   for .show — and the row clipped it); category boxes bigger.
+   Selected-tab colours untouched.
+   ============================================================ */
+
+/* ---- 1: summary strip = home inner strip everywhere ---- */
+:root{--stats-h:64px}
+.mm-stats-card{
+  height:var(--stats-h);padding:6px;
+  border-radius:var(--card-r);
+}
+#statementFullModal .mm-stats-card{height:var(--stats-h)}
+html[data-theme="sadeem"] #statementFullModal .mm-stats-card,
+html[data-theme="calm"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#0a6b4f,#06402f);
+}
+html[data-theme="dark"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#24507e,#1a3a5c 60%,#12283e);
+}
+html[data-theme="dakna"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(155deg,rgba(20,38,30,.94),rgba(7,18,14,.96));
+}
+.mm-stats{
+  height:100%;box-sizing:border-box;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:calc(var(--card-r) - 6px);
+  padding:4px 6px;
+}
+html[data-theme="dakna"] .mm-stats{background:rgba(255,255,255,.05)}
+.mm-stat-box{padding:2px 6px;border-radius:12px}
+.mm-stat-box + .mm-stat-box,
+.mm-stats .mm-stat-box + .mm-stat-box{
+  border-inline-start:1px solid rgba(255,255,255,.22);
+}
+.mm-stat-box small,#statementFullModal .mm-stat-box small{
+  color:#eafff5;font-weight:700;
+}
+.mm-stat-box b,#statementFullModal .mm-stat-box b{color:#ffffff}
+.mm-stat-box b.blue,#statementFullModal .mm-stat-box b.blue,
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.blue,
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#35c4ff}
+.mm-stat-box b.red,#statementFullModal .mm-stat-box b.red,
+html[data-mode="dark"] #statementFullModal .mm-stat-box b.red,
+html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#ff6e6e}
+#commitments .mm-stat-box b{color:#fde68a}
+/* selection stays unmistakable inside the translucent panel */
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.24);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);
+  border-radius:12px;margin:0;
+}
+.mm-stat-box.stat-selected small{color:#ffffff}
+
+/* ---- 5: month label one degree bigger (log/reports/wallet
+   header stepper + report-item stepper) ---- */
+.utb-stepper .step-label,#catDetailStepperBox .step-label{
+  font-size:calc(min(var(--fs-caption),12.5px) + 1px);
+}
+@media (max-width:400px){
+  .utb-stepper .step-label,#catDetailStepperBox .step-label{
+    font-size:calc(min(var(--fs-caption),12px) + 1px);
+  }
+}
+
+/* ---- 6: hide the frame behind the account-type chip ---- */
+html[data-hide-acc-kind-frame="on"] .mh-acc-kind,
+html[data-hide-acc-kind-frame="on"] .mh-acc-card:nth-child(even) .mh-acc-kind{
+  background:transparent;padding-inline:0;opacity:.85;
+}
+
+/* ---- 7: hide transaction icons in the log (same feed rows in
+   statement/report-item collapse the icon column too) ---- */
+html[data-hide-tx-icons="on"] .tx-ico{display:none}
+html[data-hide-tx-icons="on"] .tx-row,
+html[data-hide-tx-icons="on"] .day-head{
+  grid-template-columns:minmax(0,1fr) 104px 92px;
+}
+html[data-hide-tx-icons="on"] .mh-date-chip{grid-column:1/2}
+html[data-hide-tx-icons="on"] .day-inc{grid-column:2}
+html[data-hide-tx-icons="on"] .day-exp{grid-column:3}
+html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-row{margin-inline-start:0}
+html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::before,
+html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::after{content:none}
+html[data-hide-tx-icons="on"][data-theme="dakna"] .day-head{margin-inline-start:0}
+@media (max-width:400px){
+  html[data-hide-tx-icons="on"] .tx-row,
+  html[data-hide-tx-icons="on"] .day-head{
+    grid-template-columns:minmax(0,1fr) 92px 84px;
+  }
+}
+
+/* ---- 9: add-screen frames aligned — same label column and
+   same frame edges/widths on every row. The date row used a
+   narrower label column (20% vs 23%); the installment box sat
+   beside the account frame and shrank it, so it now lives
+   inside the frame like the recurring button in the date row. */
+#qmDateRow{grid-template-columns:minmax(62px,23%) minmax(0,1fr)}
+.qm-acc-inline-wrap{position:relative}
+#qmCardModeWrap{
+  position:absolute;top:50%;inset-inline-end:6px;
+  transform:translateY(-50%);z-index:3;
+}
+.qm-acc-inline-wrap:has(> #qmCardModeWrap[style*="inline-block"]) #qmAccTrigger{
+  padding-inline-end:82px;
+}
+#qmCardModeWrap .inline-inst-toggle{
+  height:28px;min-height:28px;padding:0 12px;
+  background:color-mix(in srgb,var(--mint) 14%,var(--panel));
+  color:var(--mint2);font-weight:800;
+}
+#qmCardModeWrap .inline-inst-toggle.active{
+  background:var(--mint);color:#ffffff;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mint) 70%,#000);
+}
+html[data-theme="dakna"] #qmCardModeWrap .inline-inst-toggle{color:#6ee7b7}
+html[data-theme="dakna"] #qmCardModeWrap .inline-inst-toggle.active{
+  background:#34d399;color:#04241a;
+}
+
+/* ---- 11: installment (and recurring) months menu actually
+   shows and is not clipped by its row ---- */
+.inline-months-menu.open{display:grid}
+.qm-form-scroll .c-row:has(.inline-months-menu.open){
+  overflow:visible;position:relative;z-index:80;
+}
+#qmCardModeWrap .inline-months-menu{top:calc(100% + 12px)}
+
+/* ---- 10: description cell complete, never cut off ---- */
+.qm-form-scroll .qm-desc-textarea{
+  overflow:visible;min-height:36px;
+}
+
+/* ---- 12: category boxes bigger in the picker ---- */
+#quickModal .mm-cat-item{
+  min-height:48px;padding:8px 12px;margin-bottom:7px;gap:9px;
+  font-size:calc(var(--fs-body) + 1.5px);border-radius:14px;
+}
+#quickModal .mh-cat-item-ico svg{width:21px;height:21px}
+#quickModal .mm-cat-split{gap:10px}
+/* 1.10.0 review fixes: statement strip divider/inset = other strips */
+.mm-stats-card{border-color:transparent}
+html[data-theme="dakna"] .mm-stats-card{border-color:rgba(110,231,183,.3)}
+#statementFullModal .mm-stat-box + .mm-stat-box{
+  border-inline-start:1px solid rgba(255,255,255,.22);
+}
+/* 1.10.0 review fixes: day chip spans keep visual order (LTR day
+   first), strip dividers straight like home */
+.mh-date-chip{display:inline-flex;align-items:center;gap:6px}
+.mm-stat-box{border-radius:0}
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected{border-radius:12px}
+/* 1.10.0 review fix: add-form card grows with a long description
+   (the scroll area scrolls) instead of clipping its last lines */
+.qm-form-scroll{flex:0 0 auto}

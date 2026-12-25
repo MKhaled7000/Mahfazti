@@ -468,6 +468,13 @@ function applyPreferences(){
   if(privSw) privSw.checked = !!p.privacy;
   const decSw = document.getElementById('prefDecimalsSwitch');
   if(decSw) decSw.checked = !!p.homeDecimals;
+  /* 1.10.0 notes 6+7: hide account-type chip frame / log tx icons */
+  document.documentElement.setAttribute('data-hide-acc-kind-frame', p.hideAccKindFrame ? 'on' : 'off');
+  document.documentElement.setAttribute('data-hide-tx-icons', p.hideTxIcons ? 'on' : 'off');
+  const hkSw = document.getElementById('prefHideAccKindFrame');
+  if(hkSw) hkSw.checked = !!p.hideAccKindFrame;
+  const hiSw = document.getElementById('prefHideTxIcons');
+  if(hiSw) hiSw.checked = !!p.hideTxIcons;
   const secAppChk = document.getElementById('secAppLockOnStartChk');
   if(secAppChk) secAppChk.checked = (p.appLockOnStart !== false);
   const secBioChk = document.getElementById('secBioOnPrivacyChk');
@@ -534,6 +541,20 @@ function toggleDecimalsMode(){
   state.prefs.homeDecimals = !state.prefs?.homeDecimals;
   applyPreferences();
   persist();
+}
+/* 1.10.0 notes 6+7: persisted in the same state.prefs */
+function toggleHideAccKindFrame(on){
+  state.prefs = state.prefs || {};
+  state.prefs.hideAccKindFrame = !!on;
+  applyPreferences();
+  persist();
+}
+function toggleHideTxIcons(on){
+  state.prefs = state.prefs || {};
+  state.prefs.hideTxIcons = !!on;
+  applyPreferences();
+  persist();
+  if(typeof renderAll === 'function') renderAll();
 }
 
 /* =========================================================
@@ -1118,5 +1139,5 @@ function applyFullAppLanguage(lang){
 });
 
 ['setPane_appearance','setPane_appearanceShape'].forEach(id=>document.getElementById(id)?.addEventListener('change',e=>{
-  if(e.target.matches('select,input[type="checkbox"]'))scheduleAppearancePreview(e.target);
+  if(e.target.matches('select,input[type="checkbox"]')&&typeof scheduleAppearancePreview==='function')scheduleAppearancePreview(e.target);
 }));

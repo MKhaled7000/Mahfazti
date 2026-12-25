@@ -291,9 +291,16 @@ function autoResizeQmDesc(){
   /* 1.5.0: the description box grows line by line — every line stays
      visible, not only the last one (row height follows in CSS). */
   ta.style.setProperty('height', 'auto', 'important');
-  const h = Math.max(36, ta.scrollHeight);
+  /* 1.10.0 note 10: +2px guard so the last line is never clipped */
+  const h = Math.max(36, ta.scrollHeight + 2);
   ta.style.setProperty('height', h + 'px', 'important');
   ta.closest('.qm-lower-desc-section')?.classList.toggle('qm-desc-grown', h > 40);
+  /* 1.10.0 note 10: a grown description scrolls fully into view
+     instead of its last lines hiding under the form card edge */
+  if(h > 40){
+    const area = document.getElementById('qmScrollArea');
+    if(area) requestAnimationFrame(()=>{ area.scrollTop = area.scrollHeight; });
+  }
 }
 
 function setQmDockMode(mode, calcFieldId){
@@ -664,17 +671,19 @@ function qmDescWithoutInstallment(){
   const descEl = document.getElementById('qmDesc');
   return String((descEl && descEl.value) || '').replace(/تم تقسيط هذه المعاملة على \d+ شهور\n?/g, '').trim();
 }
+function qmWriteInstallmentDesc(mVal){
+  const descEl = document.getElementById('qmDesc');
+  if(!descEl) return;
+  const instLine = `تم تقسيط هذه المعاملة على ${mVal} شهور`;
+  const cur = qmDescWithoutInstallment();
+  descEl.value = cur ? (instLine + '\n' + cur) : instLine;
+  autoResizeQmDesc();
+}
 function selectQmCardMonth(mVal){
   syncQmCardMonthsPills(mVal);
   if(qmState.isCard && qmState.type === 'expense'){
     setQmCardMode('installment');
-    const descEl = document.getElementById('qmDesc');
-    if(descEl){
-      const instLine = `تم تقسيط هذه المعاملة على ${mVal} شهور`;
-      const cur = qmDescWithoutInstallment();
-      descEl.value = cur ? (instLine + '\n' + cur) : instLine;
-      autoResizeQmDesc();
-    }
+    qmWriteInstallmentDesc(mVal);
   }
   closeQmMonthsMenu();
 }
@@ -688,7 +697,7 @@ function toggleQmCardInstallment(ev){
     id: 'qmCardMonthsMenu',
     disabled: () => !qmState.isCard || qmState.type !== 'expense',
     isOn: () => qmState.cardMode === 'installment',
-    on: () => setQmCardMode('installment'),
+    on: () => { setQmCardMode('installment'); qmWriteInstallmentDesc(num('qmCardMonths') || 12); },
     off: () => setQmCardMode('swipe'),
     afterOff: () => {
       const descEl = document.getElementById('qmDesc');
@@ -707,6 +716,7 @@ function setQmCardMode(mode){
   }
   if(btn){
     btn.classList.toggle('active', isInst);
+    btn.setAttribute('aria-pressed', String(isInst));
   }
   if(!isCardExp) closeQmMonthsMenu();
 }
@@ -1208,7 +1218,10 @@ function cancelQuickAccLongPress(){
   if(_qmLpTimer){ clearTimeout(_qmLpTimer); _qmLpTimer = null; }
 }
 
-document.addEventListener('click', e => { const rw = document.getElementById('qmRecurWrap'); if(rw && !rw.contains(e.target)) closeQmRecurMenu(); });
+document.addEventListener('click', e => {
+  const rw = document.getElementById('qmRecurWrap'); if(rw && !rw.contains(e.target)) closeQmRecurMenu();
+  const cw = document.getElementById('qmCardModeWrap'); if(cw && !cw.contains(e.target)) closeQmMonthsMenu();
+});
 
 async function cancelAndDeleteLinkedPaymentTx(txId){
   const success=await runCriticalWalletAction('قبل حذف حركة سداد',()=>{

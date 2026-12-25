@@ -113,12 +113,7 @@ function renderHomeScreen(){
   const en = mhIsEn();
   const { assets, debt, net } = mhHomeTotals();
   const cur = totals(selected());
-  const prev = totals(mhPrevMonthKey());
-  const diff = round2(cur.net - prev.net);
-  const pct = prev.net !== 0 ? Math.round(Math.abs(diff)/Math.abs(prev.net)*100) : null;
-  const chip = pct === null
-    ? `<span class="mh-chip">${mhT('صافي الشهر','Month net')} <b dir="ltr">${esc(mhMoney(cur.net))}</b> ج.م</span>`
-    : `<span class="mh-chip">${diff>=0?'▲':'▼'} ${pct}% ${mhT('مقارنة بالشهر الماضي','vs last month')}</span>`;
+  /* 1.10.0 note 2: month-comparison chip deleted */
   const monthName = (en ? monthNamesEn : monthNamesAr)[activeMonth-1] + ' ' + activeYear;
 
   const accs = (state.accounts || []).filter(a=>!a.hidden);
@@ -175,7 +170,7 @@ function renderHomeScreen(){
     </div>
     <div class="mh-hero-lbl">${mhT('إجمالي الرصيد','Total balance')}</div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
-    <div class="mh-hero-row">${chip}
+    <div class="mh-hero-row">
       <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
     </div>
     <div class="mh-hero-stats">
@@ -186,9 +181,9 @@ function renderHomeScreen(){
   </section>
 
   <section class="mh-quick" aria-label="${mhT('إجراءات سريعة','Quick actions')}">
-    <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
+    <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>
 
@@ -277,9 +272,9 @@ function mhDailyBars(series, color){
 }
 function mhQuickRow(){
   return `<section class="mh-quick" aria-label="${mhT('إجراءات سريعة','Quick actions')}">
-    <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
     <button type="button" onclick="openQuickAddModal('expense')"><span class="mh-q-ico q-exp">↑</span>${mhT('إضافة مصروف','Add expense')}</button>
+    <button type="button" onclick="openQuickAddModal('transfer')"><span class="mh-q-ico q-trn">⇄</span>${mhT('تحويل','Transfer')}</button>
     <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>`;
 }
@@ -324,8 +319,6 @@ function renderHomeDakna(wrap){
   const { assets, debt, net } = mhHomeTotals();
   const cur = totals(selected());
   const prev = totals(mhPrevMonthKey());
-  const diff = round2(cur.net - prev.net);
-  const pct = prev.net !== 0 ? Math.round(Math.abs(diff)/Math.abs(prev.net)*100) : null;
   const names = en ? monthNamesEn : monthNamesAr;
   const pills = names.map((n,i)=>
     `<button type="button" class="mh-month-pill ${i+1===activeMonth?'active':''}" data-month="${i+1}" onclick="mhSetMonth(${i+1})">${esc(n)}</button>`
@@ -345,9 +338,6 @@ function renderHomeDakna(wrap){
     <div class="mh-dk-bal-head"><span>${mhT('الرصيد المتاح','Available balance')}</span><span class="mh-dk-year" dir="ltr">${activeYear}</span></div>
     <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
     <div class="mh-hero-row">
-      ${pct===null
-        ? `<span class="mh-chip">${mhT('صافي الشهر','Month net')} <b dir="ltr">${esc(mhMoney(cur.net))}</b></span>`
-        : `<span class="mh-chip">${diff>=0?'▲':'▼'} ${pct}% ${mhT('مقارنة بالشهر الماضي','vs last month')}</span>`}
       <span class="mh-hero-sub">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b> · ${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span>
     </div>
   </section>
@@ -405,3 +395,31 @@ function renderHomeDakna(wrap){
     }
   });
 }
+
+/* 1.10.0 note 4: horizontal scrolling of the home account cards must
+   not fire the card tap (which opened log/statement by mistake).
+   Track the gesture on the scroller; a click after real movement
+   (pointer travel or scroll offset change) is swallowed once, a
+   plain tap still opens the card. */
+(function(){
+  let g = null;
+  document.addEventListener('pointerdown', e=>{
+    const sc = e.target && e.target.closest ? e.target.closest('.mh-acc-scroll') : null;
+    g = sc ? {x:e.clientX, y:e.clientY, sl:sc.scrollLeft, moved:false} : null;
+  }, true);
+  document.addEventListener('pointermove', e=>{
+    if(!g) return;
+    if(Math.abs(e.clientX-g.x) > 10 || Math.abs(e.clientY-g.y) > 14) g.moved = true;
+  }, true);
+  document.addEventListener('click', e=>{
+    if(!g) return;
+    const sc = e.target && e.target.closest ? e.target.closest('.mh-acc-scroll') : null;
+    const wasDrag = g.moved || (sc && Math.abs(sc.scrollLeft - g.sl) > 8);
+    g = null;
+    if(sc && wasDrag){
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+})();

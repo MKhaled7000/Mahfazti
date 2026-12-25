@@ -559,7 +559,16 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
     const monNum = dStr.slice(5,7);
     const yrNum = dStr.slice(0,4);
     const dayName = !isNaN(dtObj) ? (isEn ? dayNamesEn[dtObj.getDay()] : dayNamesAr[dtObj.getDay()]) : '';
-    const formattedDayHeader = isEn ? `${dayName} - ${dayNum}-${monNum}-${yrNum}` : `${dayNum}-${monNum}-${yrNum} &nbsp;|&nbsp; ${dayName}`;
+    /* 1.10.0 note 8: LTR direction reads day first, then the date
+       (direction is the user's appDir choice, not the language) */
+    const _ltrDir = (typeof xwAppDirOf === 'function') ? xwAppDirOf() === 'ltr' : isEn;
+    /* separate spans: one mixed string reorders under bidi and the
+       day ended up after the date visually in LTR */
+    const _daySpan = `<span class="mh-day-name">${dayName}</span>`;
+    const _dateSpan = `<span dir="ltr">${dayNum}-${monNum}-${yrNum}</span>`;
+    const formattedDayHeader = _ltrDir
+      ? `${_daySpan}<span aria-hidden="true">|</span>${_dateSpan}`
+      : `${_dateSpan}<span aria-hidden="true">|</span>${_daySpan}`;
 
     let dayInc = 0, dayExp = 0;
     for(const it of items){
