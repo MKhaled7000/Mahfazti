@@ -356,6 +356,9 @@ let activeTransSubTab = 'daily';
 function switchTransSubTab(mode){
   if(mode === 'inc' || mode === 'exp'){
     activeReportTab = mode;
+    /* 2.0.1 note 5: entering analysis via income/expense shows the
+       chart and lights its header icon */
+    if(typeof mainRepChartOpen !== 'undefined') mainRepChartOpen = true;
     go('analytics', document.querySelector('.nav[data-page="analytics"]'));
     switchReportTab(mode);
     return;

@@ -2,10 +2,17 @@
 let walletToolbarMode = '';
 function toggleWalletToolsMenu(e){
   if(e) e.stopPropagation();
-  document.getElementById('wtOverflowMenu')?.classList.toggle('open');
+  /* 2.0.1 note 8: CSS shows the menu for .wt-overflow-wrap.open —
+     toggling 'open' on the menu itself left the 3-dots dead. */
+  const wrap = document.getElementById('wtOverflowWrap');
+  const open = wrap ? wrap.classList.toggle('open') : false;
+  document.getElementById('wtOverflowMenu')?.classList.toggle('open', open);
+  document.getElementById('wtBtnOverflow')?.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function closeWalletToolsMenu(){
+  document.getElementById('wtOverflowWrap')?.classList.remove('open');
   document.getElementById('wtOverflowMenu')?.classList.remove('open');
+  document.getElementById('wtBtnOverflow')?.setAttribute('aria-expanded', 'false');
 }
 function walletMenuAction(action){
   closeWalletToolsMenu();

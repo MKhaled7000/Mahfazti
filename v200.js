@@ -268,18 +268,52 @@ function mh200SyncTop(){
 }
 
 /* ---------- نموذج الإضافة أ/ب: شرائح وشبكة الحسابات ---------- */
+function mh200AddStyleAB(){ const s = mh200Pref('add'); return s === 'a' || s === 'b'; }
+/* أ/ب: النموذج كامل زي الماكيت والدوك مخفي، بيظهر بس عند لمس
+   المبلغ (آلة حاسبة) أو القسم (منتقي الأقسام) */
+function mh200HideDockAB(){
+  if(mh200AddStyleAB() && typeof setQmDockMode === 'function') setQmDockMode('');
+}
 function mh200PickAcc(id, isCard, field){
   if(field === 'to'){ qmState.toAccountId = id; }
   else { qmState.accountId = id; qmState.isCard = !!isCard; }
   if(typeof renderQuickPickers === 'function') renderQuickPickers();
+  mh200HideDockAB();
 }
 function mh200QuickAmt(v){
   qmState.calcTarget = 'qmAmount';
   qmState.calcExpr = String(v);
   if(typeof updateQmCalcDisplay === 'function') updateQmCalcDisplay(true);
+  mh200HideDockAB();
+}
+function mh200SyncSaveLabel(style){
+  const btn = document.getElementById('qmBtnSavePrimary');
+  if(!btn || typeof qmState === 'undefined') return;
+  const en = state.prefs && state.prefs.lang === 'en';
+  if(style === 'current'){ btn.textContent = en ? 'Save' : 'حفظ'; return; }
+  if(qmState.editId){ btn.textContent = en ? 'Save changes' : 'حفظ التعديلات'; return; }
+  if(style === 'b'){ btn.textContent = en ? 'Save' : 'حفظ'; return; }
+  btn.textContent = qmState.type === 'income' ? (en ? 'Save income' : 'حفظ الدخل')
+    : qmState.type === 'transfer' ? (en ? 'Save transfer' : 'حفظ التحويل')
+    : (en ? 'Save expense' : 'حفظ المصروف');
 }
 function mh200RenderAddExtras(){
   const style = mh200Pref('add');
+  mh200SyncSaveLabel(style);
+  const qm = document.getElementById('quickModal');
+  const hasQm = typeof qmState !== 'undefined' && qmState;
+  /* التقسيط للمصروف بالبطاقة بس — غير كده مفيش صف حساب أصلًا */
+  if(qm){
+    qm.classList.toggle('mh-card-selected', !!(hasQm && qmState.isCard && qmState.type === 'expense'));
+    qm.classList.toggle('mh-transfer', !!(hasQm && qmState.type === 'transfer'));
+  }
+  if(hasQm && typeof setQmCardMode === 'function') setQmCardMode(qmState.cardMode);
+  const note = document.getElementById('qmNote');
+  if(note) note.placeholder = style === 'a' ? 'ملاحظات...' : style === 'b' ? 'اختياري' : '';
+  const dl = document.getElementById('qmDateLabel');
+  if(dl) dl.textContent = style === 'a' ? 'التاريخ والوقت' : 'التاريخ';
+  const desc = document.getElementById('qmDesc');
+  if(desc) desc.placeholder = style === 'b' ? 'اختياري' : '';
   const chips = document.getElementById('mhAddChips');
   const grid = document.getElementById('mhAddGrid');
   const quick = document.getElementById('mhQuickAmts');
@@ -309,11 +343,20 @@ function mh200RenderAddExtras(){
   if(chips){
     chips.style.display = style === 'a' ? '' : 'none';
     if(style === 'a'){
+      /* زي mock A: الشرائح على طول من غير عنوان (العنوان للتحويل بس) */
       chips.innerHTML =
-        `<div class="mh-add-chips-lbl">${isTrn ? mhT('من حساب / بطاقة','From account / card') : mhT('الحساب / البطاقة','Account / card')}</div>
-         <div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'from')).join('')}</div>` +
+        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('من حساب / بطاقة','From account / card')}</div>` : '') +
+        `<div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'from')).join('')}</div>` +
         (isTrn ? `<div class="mh-add-chips-lbl">${mhT('إلى حساب / بطاقة','To account / card')}</div>
          <div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'to')).join('')}</div>` : '');
+      /* الشريحة المختارة تبان: لو بره الشاشة تتوسّط في صفها */
+      chips.querySelectorAll('.mh-add-chips-row').forEach(row=>{
+        const sel = row.querySelector('.mh-add-chip.selected');
+        if(!sel) return;
+        const rr = row.getBoundingClientRect(), sr = sel.getBoundingClientRect();
+        if(sr.left < rr.left || sr.right > rr.right)
+          row.scrollLeft += (sr.left - rr.left) - (rr.width - sr.width) / 2;
+      });
     }
   }
   if(grid){
@@ -348,6 +391,44 @@ function mh200RenderAddExtras(){
       const r = _r.apply(this, arguments);
       mh200ApplyDatasets();
       try{ mh200RenderAddExtras(); }catch(_){}
+      return r;
+    };
+  }
+  if(typeof openQuickAddModal === 'function'){
+    const _open = openQuickAddModal;
+    openQuickAddModal = function(){
+      const r = _open.apply(this, arguments);
+      mh200HideDockAB();
+      const sc = document.getElementById('qmScrollArea');
+      if(sc) sc.scrollTop = 0;
+      return r;
+    };
+  }
+  /* أ/ب: تبديل النوع واختيار حساب/قسم يرجّع النموذج الكامل من غير
+     دوك، فالوصف والملاحظات باينين قبل الحفظ زي الماكيت */
+  const mh200WrapHideDock = (name, when) => {
+    if(typeof window[name] !== 'function') return;
+    const _fn = window[name];
+    window[name] = function(){
+      const r = _fn.apply(this, arguments);
+      if(!when || when()) mh200HideDockAB();
+      return r;
+    };
+  };
+  mh200WrapHideDock('setQuickTxType', ()=>!(typeof qmState !== 'undefined' && qmState && qmState.editId));
+  mh200WrapHideDock('selectQuickAcc');
+  mh200WrapHideDock('selectQuickToAcc');
+  mh200WrapHideDock('selectQuickSubCat');
+  mh200WrapHideDock('selectQuickMainCat',
+    ()=>typeof qmState !== 'undefined' && qmState && qmState.dock === 'calc');
+  if(typeof onQmDescBlur === 'function'){
+    const _blur = onQmDescBlur;
+    onQmDescBlur = function(){
+      const r = _blur.apply(this, arguments);
+      setTimeout(()=>{
+        if(mh200AddStyleAB() && typeof qmState !== 'undefined' && qmState && !qmState.dock)
+          document.getElementById('quickModal')?.classList.add('hide-bottom-dock');
+      }, 180);
       return r;
     };
   }

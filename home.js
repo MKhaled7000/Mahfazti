@@ -102,10 +102,20 @@ function mhHomeDonutTap(idx){
   }, 750);
 }
 function mhRecentTx(){
-  /* 2.0.0 note 4: transfers appear in آخر العمليات too */
-  return (state.transactions || [])
+  /* 2.0.1 note 2: transfers live in state.ledger (from/to), not only
+     in transactions — آخر العمليات merges both, deduped by id so an
+     imported transfer stored in both places shows once. */
+  const txs = (state.transactions || [])
     .filter(t=>!t.deletedAt && (t.type==='income' || t.type==='transfer' ||
-      t.type==='credit_payment' || isActualExpenseTx(t)))
+      t.type==='credit_payment' || isActualExpenseTx(t)));
+  const seen = new Set(txs.map(t=>String(t.id)));
+  const led = (state.ledger || [])
+    .filter(l=>!l.deletedAt && l.type==='transfer' && !seen.has(String(l.id)))
+    .map(l=>({ id:l.id, type:'transfer', amount:Number(l.amount)||0,
+      date:l.date, time:l.time || '', createdAt:l.createdAt || 0,
+      accountId:l.from, toAccountId:l.to, category:'تحويل',
+      subCategory:'', title:l.note || '', currency:l.currency || 'EGP' }));
+  return txs.concat(led)
     .slice()
     .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
       String(b.time||'').localeCompare(String(a.time||'')) ||

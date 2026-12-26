@@ -5987,3 +5987,455 @@ html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
 .mh-acc-card .mh-kind-badge{padding:1px 5px;font-size:9.5px}
 .mh-acc-top{gap:5px}
 .mh-acc-name{font-size:12px}
+
+/* ============================================================
+   Mahfazti 2.0.1 — Mohamed's 12 fixes on 2.0.0 (2026-12-26).
+   Mocks: mock-log-organized, mock-top-fixed (NO white dot),
+   mock-add-a/b, mock-more-b, mock-wallet-c3.
+   ============================================================ */
+
+/* ---- 1: kind dot fully INSIDE the logo box, never clipped ---- */
+.mh-kind-dot{
+  inset-inline-end:2px;bottom:2px;width:10px;height:10px;z-index:2;
+  border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,.14);
+}
+.mh-acc-card .mh-acc-ico{overflow:visible}
+.mh-logo-wrap{overflow:visible}
+
+/* ---- 3: log columns aligned; fixed 36x36 logo box; transfer
+   one line (mock-log-organized) ---- */
+.tx-row{
+  display:grid;grid-template-columns:30px minmax(50px,1fr) 166px 76px;
+  gap:6px;align-items:center;min-height:58px;padding:7px 10px;
+}
+.tx-row .mh-tx-ico{width:30px;height:30px;font-size:14px}
+.tx-main{flex:none;min-width:0}
+.tx-main b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-acc-col{
+  display:flex;flex-direction:row;align-items:center;gap:5px;
+  flex-wrap:nowrap;min-width:0;overflow:hidden;
+}
+.tx-acc-col .mh-acc-chip{
+  display:grid;grid-template-columns:36px minmax(0,1fr) auto;
+  align-items:center;gap:6px;width:100%;max-width:100%;min-width:0;
+}
+.tx-acc-col .mh-logo-sm{
+  width:36px;height:36px;flex:0 0 36px;background:#ffffff;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;
+}
+.tx-acc-col .mh-logo-sm .mh-brand-img,
+.tx-acc-col .mh-logo-sm .mh-brand-svg{
+  width:100%;height:100%;object-fit:contain;border-radius:9px;padding:2px;
+  box-sizing:border-box;background:#ffffff;
+}
+.tx-acc-col .mh-acc-chip-name{
+  font-size:12.5px;font-weight:700;color:var(--text);max-width:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tx-acc-col .mh-kind-badge{padding:1px 7px;font-size:10px}
+.tx-acc-col:has(.mh-trn-arrow){flex-direction:row;align-items:center;gap:4px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow{display:inline;font-size:12px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{
+  grid-template-columns:36px minmax(0,auto);width:auto;flex:0 1 auto;gap:4px;
+}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:34px;font-size:11.5px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-kind-badge{display:none}
+.tx-amt-col{
+  flex:none;width:76px;max-width:76px;padding-inline:6px;text-align:center;
+  font-size:12.5px;white-space:nowrap;overflow:hidden;
+}
+/* recent operations: same one-line transfer, dot inside logo */
+.mh-tx-sub{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.mh-tx-sub .mh-acc-chip{gap:5px;min-width:0}
+.mh-tx-sub .mh-logo-sm{
+  width:30px;height:30px;flex:0 0 30px;background:#ffffff;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;
+}
+.mh-tx-sub .mh-logo-sm .mh-brand-img,
+.mh-tx-sub .mh-logo-sm .mh-brand-svg{
+  width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box;
+  background:#ffffff;border-radius:8px;
+}
+.mh-tx-row.trn .mh-kind-badge{display:none}
+.mh-tx-row.trn .mh-acc-chip-name{max-width:52px}
+
+/* ---- 4: top ج calm colours (mock-top-fixed top) ---- */
+.mh-topc-bar .is-inc{background:#7fa8c9}
+.mh-topc-bar .is-exp{background:#d99a8c}
+.mh-topc-inc{color:#5b7f9e}.mh-topc-inc i{background:#7fa8c9}
+.mh-topc-exp{color:#b06a5c}.mh-topc-exp i{background:#d99a8c}
+.mh-topc-search{background:color-mix(in srgb,var(--mint) 7%,var(--surface))}
+.mh-topc-net{background:color-mix(in srgb,var(--mint) 12%,transparent)}
+html[data-mode="dark"] .mh-topc-inc{color:#9fc3e2}
+html[data-mode="dark"] .mh-topc-exp{color:#e2aca0}
+
+/* ---- 5: analysis (chart) icon clearly highlighted ---- */
+#btnToggleAnaChartHdr.active{
+  color:#0b5c47;background:#d7f0e4;
+  box-shadow:inset 0 0 0 2px #0f9d6e;
+}
+html[data-mh-top="a"][data-tab="analytics"] .top #btnToggleAnaChartHdr.active{
+  background:#ffffff !important;color:#0b5c47 !important;
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+}
+html[data-mode="dark"] #btnToggleAnaChartHdr.active{
+  color:#6ee7b7;background:rgba(52,211,153,.18);
+  box-shadow:inset 0 0 0 2px #34d399;
+}
+
+/* ---- 6: top أ selected cell = filled lighter, white label,
+   NO white dot ---- */
+html[data-mh-top="a"] #trans .mm-stats-card .mm-stat-box.stat-selected,
+html[data-mh-top="a"] #analytics .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.30) !important;
+  box-shadow:none !important;border-radius:16px;
+}
+html[data-mh-top="a"] .mm-stat-box.stat-selected::after,
+html[data-mh-top="a"] .mm-stat-box.stat-selected::before{content:none !important;display:none !important}
+html[data-mh-top="a"] #trans .mm-stat-box.stat-selected small,
+html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected small{
+  color:#ffffff !important;font-weight:800;
+}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{padding:6px}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{padding:8px 2px;border-radius:16px}
+
+/* ---- 7+8: wallet spacing, header not clipped, 3-dots menu ---- */
+#accountsNativeReorder,#cardsNativeReorder{
+  display:flex;flex-direction:column;gap:14px;
+}
+#wallet .mh-visa.listitem{margin:0}
+#wallet .wallet-table-head{
+  padding:16px 4px 12px;gap:10px;box-sizing:border-box;max-width:100%;
+}
+#wallet .wth-left{flex:0 1 auto;min-width:0}
+#wallet .wth-cards-cols{
+  flex:0 1 auto;min-width:0;max-width:62%;box-sizing:border-box;
+}
+#wallet .wth-col-box{min-width:58px;box-sizing:border-box}
+#wallet .wallet-section-card{margin-top:4px}
+.wallet-horiz-sep{height:10px}
+.wt-overflow-menu.open{display:block}
+.wt-overflow-menu{z-index:90;min-width:200px;border-radius:18px;padding:8px}
+.wt-menu-item{min-height:46px;border-radius:12px;font-weight:700}
+header.top{overflow:visible}
+.xw-ico-frame{overflow:visible}
+
+/* ---- 9: More cards like mock B ---- */
+#settings .more-menu-stack{gap:14px;padding:2px 2px 14px}
+#settings .more-menu-row{
+  border-radius:24px;padding:18px;min-height:138px;gap:6px;
+  align-items:flex-start;justify-content:flex-start;
+  box-shadow:0 4px 14px rgba(20,60,45,.06);
+}
+#settings .more-menu-icon{
+  width:54px;height:54px;flex-basis:54px;border-radius:16px;
+  background:rgba(255,255,255,.82);
+  display:grid;place-items:center;
+}
+html[data-theme="dark"] #settings .more-menu-icon,
+html[data-theme="dakna"] #settings .more-menu-icon{background:rgba(255,255,255,.14)}
+#settings .more-menu-icon svg{width:27px;height:27px}
+#settings .more-menu-name{margin-top:auto;font-size:16px;font-weight:800;line-height:1.3}
+#settings .more-menu-row::after{font-size:12.5px;color:var(--muted);font-weight:600}
+#settings .more-menu-danger .more-menu-row{min-height:118px;border-radius:24px}
+
+/* ---- 10: appearance groups ---- */
+.mh-appearance-group{
+  margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--mint2);
+}
+html[data-theme="dakna"] .mh-appearance-group{color:#6ee7b7}
+
+/* ---- 11: add form scrolls ---- */
+#quickModal .qm-scroll-area{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-y;scrollbar-width:none;
+}
+#quickModal .qm-scroll-area::-webkit-scrollbar{display:none}
+#quickModal #qmUpperScroll{flex:0 0 auto}
+#quickModal #qmUpperScroll > *{flex-shrink:0}
+
+/* ---- 12: add form أ / ب like the mocks ---- */
+.mh-add-row-ico{display:none}
+#mhAmtCur{display:none}
+#mhAddDetailsLbl{display:none}
+
+/* shared أ/ب: account row replaced by chips/grid (installment
+   row stays reachable when a card is selected) */
+html[data-mh-add="a"] #qmAccRow,
+html[data-mh-add="a"] #qmToAccRow,
+html[data-mh-add="b"] #qmAccRow,
+html[data-mh-add="b"] #qmToAccRow{display:none !important}
+html[data-mh-add="a"] #quickModal.mh-card-selected #qmAccRow,
+html[data-mh-add="b"] #quickModal.mh-card-selected #qmAccRow{
+  display:flex !important;align-items:center;justify-content:space-between;
+}
+html[data-mh-add="a"] #qmTimeRow,html[data-mh-add="b"] #qmTimeRow{display:none !important}
+
+/* أ tabs: pill container, tinted selected */
+html[data-mh-add="a"] #quickModal .mm-type-tabs{
+  background:var(--surface);border-radius:999px;padding:5px;gap:4px;
+}
+html[data-mh-add="a"] #quickModal .mm-tab{
+  border-radius:999px;background:transparent;border:0;box-shadow:none;
+  color:var(--muted);font-weight:700;min-height:42px;
+}
+html[data-mh-add="a"] #quickModal .mm-tab.active.exp{background:#fbe3e3;color:#c62828}
+html[data-mh-add="a"] #quickModal .mm-tab.active.inc{background:#e1ecfb;color:#1d4ed8}
+html[data-mh-add="a"] #quickModal .mm-tab.active.trn{background:#d7f0e4;color:#0b5c47}
+
+/* أ amount card: label, big centred amount + gold ج.م, quick row */
+html[data-mh-add="a"] #qmUpperScroll{gap:12px;padding:2px}
+html[data-mh-add="a"] #qmUpperScroll #qmAmountRow{
+  order:-5;min-height:0;height:auto;max-height:none;
+  background:linear-gradient(160deg,#0e8a64,#06402f);color:#fff;border:0;
+  border-radius:26px 26px 0 0;padding:20px 16px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:none;overflow:visible;
+}
+html[data-mh-add="a"] #qmAmountRow label{
+  color:#cdeee0;font-size:13px;font-weight:600;align-self:center;
+}
+html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap{
+  display:flex;align-items:baseline;justify-content:center;gap:8px;width:100%;
+}
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{
+  width:auto;max-width:210px;flex:0 1 auto;height:auto;min-height:0;max-height:none;
+  background:transparent !important;border:0;box-shadow:none !important;
+  color:#ffffff;text-align:center;font-size:46px;font-weight:800;
+  line-height:1.15;padding:0;font-variant-numeric:tabular-nums;
+}
+html[data-mh-add="a"] #qmAmount::placeholder{color:rgba(255,255,255,.85)}
+html[data-mh-add="a"] #mhAmtCur{
+  display:inline;color:#e9c46a;font-size:17px;font-weight:800;
+}
+html[data-mh-add="a"] #qmFee{
+  background:rgba(255,255,255,.16) !important;color:#fff;border-radius:999px;
+}
+html[data-mh-add="a"] #mhQuickAmts{
+  order:-4;margin-top:-12px;background:linear-gradient(180deg,#075c43,#06402f);
+  border-radius:0 0 26px 26px;padding:10px 16px 20px;
+  display:flex;justify-content:center;gap:8px;
+}
+html[data-mh-add="a"] .mh-quick-amts button{padding:8px 20px}
+
+/* أ rows: value + label under it + icon, chevron at the far side */
+html[data-mh-add="a"] #qmUpperScroll .c-row,
+html[data-mh-add="a"] #qmDescRow{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:1px;height:auto;min-height:66px;max-height:none;
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:12px 52px 12px 38px;overflow:visible;
+}
+html[data-mh-add="a"] #qmCatRow{order:-3}
+html[data-mh-add="a"] #qmDateRow{order:-2}
+html[data-mh-add="a"] #mhAddChips{order:-1}
+html[data-mh-add="a"] #qmDescRow{order:1}
+html[data-mh-add="a"] #qmNoteRow{order:2}
+html[data-mh-add="a"] .mh-add-row-ico{
+  display:grid;place-items:center;position:absolute;inset-inline-start:14px;
+  top:50%;transform:translateY(-50%);color:#5b7f9e;
+}
+html[data-mh-add="a"] #qmCatRow::after,
+html[data-mh-add="a"] #qmDateRow::after{
+  content:"‹";position:absolute;inset-inline-end:16px;top:50%;
+  transform:translateY(-50%);color:var(--muted);font-size:20px;font-weight:700;
+}
+html[data-mh-add="a"] #qmUpperScroll .c-row label,
+html[data-mh-add="a"] #qmDescRow label{
+  order:2;font-size:12px;color:var(--muted);font-weight:600;padding:0;
+}
+html[data-mh-add="a"] #qmUpperScroll .picker-trigger,
+html[data-mh-add="a"] #qmUpperScroll textarea{
+  order:1;height:auto;min-height:0;max-height:none;background:transparent !important;
+  border:0;box-shadow:none !important;padding:0;font-size:16px;font-weight:800;
+  color:var(--text);width:100%;
+}
+html[data-mh-add="a"] #qmUpperScroll .picker-trigger b{
+  font-size:16px;font-weight:800;color:var(--text);
+}
+html[data-mh-add="a"] #qmDateTrigger{gap:6px}
+html[data-mh-add="a"] #qmRecurWrap{position:absolute;inset-inline-end:36px;top:50%;transform:translateY(-50%)}
+/* أ chips */
+html[data-mh-add="a"] .mh-add-chips-row{padding:2px 2px 8px;gap:10px}
+html[data-mh-add="a"] .mh-add-chip{
+  border-radius:16px;padding:10px 12px;gap:8px;border-width:2px;
+  box-shadow:var(--shadow);
+}
+html[data-mh-add="a"] .mh-add-chip .mh-logo-sm{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;overflow:hidden;
+  background:#fff;
+}
+html[data-mh-add="a"] .mh-add-chip.selected{
+  border-color:#0f9d6e;background:color-mix(in srgb,var(--mint) 10%,var(--panel));
+}
+/* أ save */
+html[data-mh-add="a"] #qmBtnSavePrimary{
+  background:linear-gradient(160deg,#0e9d6e,#0a6b4f);color:#fff;border:0;
+  border-radius:18px;min-height:56px;font-size:17px;font-weight:800;width:100%;
+}
+
+/* ب tabs: separate cards, filled selected */
+html[data-mh-add="b"] #quickModal .mm-type-tabs{gap:10px;background:transparent}
+html[data-mh-add="b"] #quickModal .mm-tab{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  color:var(--text);font-weight:800;min-height:50px;box-shadow:var(--shadow);
+}
+html[data-mh-add="b"] #quickModal .mm-tab.active.exp{background:#c62828;color:#fff;border-color:#c62828}
+html[data-mh-add="b"] #quickModal .mm-tab.active.inc{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+html[data-mh-add="b"] #quickModal .mm-tab.active.trn{background:#0a6b4f;color:#fff;border-color:#0a6b4f}
+/* ب grid then details card */
+html[data-mh-add="b"] #qmUpperScroll{gap:0;padding:2px}
+html[data-mh-add="b"] #mhAddGrid{order:-3;margin-bottom:6px}
+html[data-mh-add="b"] #mhAddDetailsLbl{
+  display:block;order:-2;font-size:14px;font-weight:800;color:var(--muted);
+  margin:10px 2px 8px;
+}
+html[data-mh-add="b"] .mh-add-grid{gap:10px}
+html[data-mh-add="b"] .mh-add-gcard{border-radius:20px;padding:16px 6px;gap:7px}
+html[data-mh-add="b"] #qmAmountRow{order:-1}
+html[data-mh-add="b"] #qmCatRow{order:0}
+html[data-mh-add="b"] #qmDateRow{order:1}
+html[data-mh-add="b"] #qmDescRow{order:2}
+html[data-mh-add="b"] #qmNoteRow{order:3}
+html[data-mh-add="b"] #qmUpperScroll .c-row,
+html[data-mh-add="b"] #qmDescRow{
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:12px;height:auto;min-height:58px;max-height:none;
+  background:var(--panel);border:1px solid var(--line);border-top:0;
+  border-radius:0;box-shadow:none;padding:10px 16px;overflow:visible;
+}
+html[data-mh-add="b"] #qmAmountRow{border-top:1px solid var(--line);border-radius:22px 22px 0 0}
+html[data-mh-add="b"] #qmNoteRow{border-radius:0 0 22px 22px;margin-bottom:4px}
+html[data-mh-add="b"] #qmUpperScroll .c-row label,
+html[data-mh-add="b"] #qmDescRow label{
+  font-size:13.5px;color:var(--muted);font-weight:600;flex:0 0 auto;padding:0;
+}
+html[data-mh-add="b"] #qmUpperScroll .picker-trigger,
+html[data-mh-add="b"] #qmUpperScroll textarea{
+  height:auto;min-height:0;max-height:none;background:transparent !important;
+  border:0;box-shadow:none !important;padding:0;text-align:end;
+  font-size:15.5px;font-weight:800;color:var(--text);flex:1;min-width:0;
+}
+html[data-mh-add="b"] #qmUpperScroll .picker-trigger{justify-content:flex-end}
+html[data-mh-add="b"] #qmUpperScroll .picker-trigger b{font-size:15.5px;font-weight:800}
+html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{
+  display:flex;align-items:baseline;gap:6px;flex:0 1 auto;
+}
+html[data-mh-add="b"] #qmUpperScroll #qmAmount{
+  width:130px;height:auto;min-height:0;max-height:none;background:transparent !important;
+  border:0;box-shadow:none !important;text-align:end;padding:0;
+  font-size:21px;font-weight:800;color:#c62828;font-variant-numeric:tabular-nums;
+}
+html[data-mh-add="b"] #mhAmtCur{display:inline;color:#c62828;font-size:16px;font-weight:800}
+html[data-mh-add="b"] #qmBtnSavePrimary{
+  background:linear-gradient(160deg,#c9a227,#9a7b14);color:#fff;border:0;
+  border-radius:18px;min-height:56px;font-size:17px;font-weight:800;width:100%;
+}
+
+/* 2.0.1 review fixes */
+.wt-overflow-menu{inset-inline-start:0;inset-inline-end:auto}
+#wallet .wallet-table-head{padding-inline:6px}
+#wallet .wth-cards-cols{flex:0 1 198px;max-width:198px}
+#wallet .wth-col-box{flex:1 1 0;min-width:0;padding-inline:8px}
+.tx-row{grid-template-columns:30px minmax(54px,1fr) 158px 76px}
+.tx-main small{font-size:11px}
+html[data-mh-add="a"] #qmUpperScroll .c-row{display:flex !important}
+html[data-mh-add="a"] #qmAccRow,html[data-mh-add="a"] #qmToAccRow{display:none !important}
+html[data-mh-add="a"] #quickModal.mh-card-selected #qmAccRow{display:flex !important}
+html[data-mh-add="a"] #qmAmountRow label{
+  order:0;color:#cdeee0 !important;font-size:13px;margin-bottom:2px;
+}
+html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap{order:1}
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:132px;max-width:132px}
+html[data-mh-add="a"] #qmDateTrigger{padding-inline-end:46px;justify-content:flex-start}
+html[data-mh-add="a"] #qmRecurWrap{inset-inline-end:34px}
+html[data-mh-add="a"] .qm-recur-btn{height:32px;min-width:32px;padding:0 7px}
+html[data-mh-add="a"] #qmUpperScroll #qmAmountRow label{order:0}
+html[data-mh-add="a"] #qmUpperScroll #qmAmountRow .qm-amt-inline-wrap{order:1}
+html[data-mh-add="a"] #qmUpperScroll #qmTimeRow,
+html[data-mh-add="b"] #qmUpperScroll #qmTimeRow{display:none !important}
+html[data-mh-add="a"] #qmRecurWrap{inset-inline-end:0}
+html[data-mh-add="b"] #mhAddDetailsLbl{display:block !important}
+html[data-mh-add="a"] #qmUpperScroll #qmAccRow,
+html[data-mh-add="b"] #qmUpperScroll #qmAccRow{
+  background:transparent;box-shadow:none;border:0;min-height:44px;padding:0 4px;
+}
+html[data-mh-add="a"] #qmAccRow label,html[data-mh-add="a"] #qmAccTrigger,
+html[data-mh-add="b"] #qmAccRow label,html[data-mh-add="b"] #qmAccTrigger{display:none !important}
+html[data-mh-add="a"] #qmAccRow .qm-acc-inline-wrap,
+html[data-mh-add="b"] #qmAccRow .qm-acc-inline-wrap{width:100%;justify-content:flex-end}
+
+/* ---- 2.0.1 add أ/ب mock fix: no empty account rows, compact
+   installment only with a card, description+notes above save ---- */
+/* account/to rows are replaced by chips (أ) / grid (ب); the account
+   row only carries the installment chip for a card expense */
+html[data-mh-add="a"] #qmUpperScroll #qmAccRow,
+html[data-mh-add="a"] #qmUpperScroll #qmToAccRow,
+html[data-mh-add="b"] #qmUpperScroll #qmAccRow,
+html[data-mh-add="b"] #qmUpperScroll #qmToAccRow{display:none !important}
+html[data-mh-add="a"] #quickModal.mh-card-selected #qmUpperScroll #qmAccRow,
+html[data-mh-add="b"] #quickModal.mh-card-selected #qmUpperScroll #qmAccRow{
+  display:flex !important;flex-direction:row;align-items:center;justify-content:flex-start;
+  background:transparent;border:0;box-shadow:none;min-height:0;
+  height:36px;flex:0 0 36px;padding:0 4px;margin:-2px 0;overflow:visible;
+}
+html[data-mh-add="a"] #qmAccRow label,html[data-mh-add="a"] #qmAccTrigger,
+html[data-mh-add="b"] #qmAccRow label,html[data-mh-add="b"] #qmAccTrigger{display:none !important}
+html[data-mh-add="a"] #qmAccRow .qm-acc-inline-wrap,
+html[data-mh-add="b"] #qmAccRow .qm-acc-inline-wrap{
+  width:auto;justify-content:flex-start;
+}
+html[data-mh-add="a"] #qmCardModeWrap,html[data-mh-add="b"] #qmCardModeWrap{
+  position:relative;top:auto;inset-inline-end:auto;transform:none;
+}
+html[data-mh-add="a"] #qmCardModeWrap .inline-inst-toggle,
+html[data-mh-add="b"] #qmCardModeWrap .inline-inst-toggle{
+  height:32px;min-height:32px;padding:0 16px;border-radius:999px;
+}
+/* transfer has no category row in أ/ب (chips/grid carry from/to) */
+html[data-mh-add="a"] #quickModal.mh-transfer #qmUpperScroll #qmCatRow,
+html[data-mh-add="b"] #quickModal.mh-transfer #qmUpperScroll #qmCatRow{display:none !important}
+html[data-mh-add="b"] #qmUpperScroll #qmCatRow{display:flex !important}
+
+/* أ at mock A proportions, description+notes above save, no dead gap */
+html[data-mh-add="a"] #quickModal .mm-tab{min-height:48px}
+html[data-mh-add="a"] #qmUpperScroll{gap:12px}
+html[data-mh-add="a"] #qmUpperScroll #qmAmountRow{padding:20px 16px 6px}
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{font-size:46px}
+html[data-mh-add="a"] #mhQuickAmts{padding:10px 16px 18px}
+html[data-mh-add="a"] .mh-quick-amts button{padding:9px 20px}
+html[data-mh-add="a"] #qmUpperScroll .c-row,
+html[data-mh-add="a"] #qmDescRow{min-height:66px;padding:12px 52px 12px 38px}
+html[data-mh-add="a"] #qmAccRow{order:0}
+html[data-mh-add="a"] .mh-add-chips-row{padding:2px 2px 4px}
+html[data-mh-add="a"] .mh-add-chip{padding:10px 12px}
+html[data-mh-add="a"] .mh-add-chip .mh-logo-sm{width:36px;height:36px;flex:0 0 36px}
+/* amount then ج.م, like both mocks */
+html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap,
+html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{direction:ltr}
+/* mock A notes row: placeholder only, no label under it */
+html[data-mh-add="a"] #qmNoteRow label{display:none !important}
+html[data-mh-add="a"] #qmNoteRow{min-height:58px}
+
+/* ب compact grid + details so description+notes sit above save
+   even with 9 accounts/cards (mock B had 6) */
+html[data-mh-add="b"] #quickModal .mm-tab{min-height:44px}
+html[data-mh-add="b"] #mhAddGrid{order:-4;margin-bottom:2px}
+html[data-mh-add="b"] #qmAccRow{order:-3}
+html[data-mh-add="b"] .mh-add-chips-lbl{margin:4px 2px 6px}
+html[data-mh-add="b"] .mh-add-grid{gap:8px}
+html[data-mh-add="b"] .mh-add-gcard{border-radius:18px;padding:9px 6px;gap:3px}
+html[data-mh-add="b"] .mh-add-gcard .mh-logo-lg{width:36px;height:36px}
+html[data-mh-add="b"] .mh-add-gname{font-size:13.5px;line-height:1.3}
+html[data-mh-add="b"] .mh-add-gcard .mh-kind-badge{padding:1px 9px;line-height:1.55}
+html[data-mh-add="b"] #mhAddDetailsLbl{margin:8px 2px 6px}
+html[data-mh-add="b"] #qmUpperScroll .c-row,
+html[data-mh-add="b"] #qmDescRow{min-height:50px;padding:8px 16px}
+html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{width:auto;flex:0 0 auto}
+html[data-mh-add="b"] #qmUpperScroll #qmAmount{text-align:left}
+html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{margin-inline-end:auto}
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:112px;max-width:112px}
+html[data-mh-add="b"] #qmUpperScroll #qmAmount{width:96px}
