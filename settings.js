@@ -876,7 +876,7 @@ function renderSettingsCategories(){
             <div class="cat-mgr-sub-row u-mb-4px" data-cat-name="${esc(sc)}">
               <div class="u-ai-center u-minw-0 u-fx-1" style="display:flex">
                 <span class="cat-drag-handle sub-drag-handle cat-mode-reorder-el" title="اسحب لإعادة الترتيب">☰</span>
-                <span class="u-ov-hidden u-to-ellipsis u-ws-nowrap" data-xw-raw>${esc(sc)}</span>
+                <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(sc) : ''}</span><span class="u-ov-hidden u-to-ellipsis u-ws-nowrap" data-xw-raw>${esc(sc)}</span>
               </div>
               <button type="button" class="icon-act-btn subcat-move-icon-btn" title="نقل إلى قسم رئيسي آخر" aria-label="نقل إلى قسم رئيسي آخر" onclick="openMoveSubCatModal('${escJs(mc)}','${escJs(sc)}','${isInc?'income':'expense'}')">⇄</button>
               <button type="button" class="icon-act-btn" title="تعديل الفرعي" aria-label="تعديل الفرعي" onclick="renameSubCategoryInSettings('${escJs(mc)}','${escJs(sc)}')">✎</button><button type="button" class="icon-act-btn cat-mode-del-el" title="حذف الفرعي" aria-label="حذف الفرعي" onclick="deleteSubCategoryInSettings('${escJs(mc)}','${escJs(sc)}')">🗑</button>

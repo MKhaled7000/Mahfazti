@@ -4444,3 +4444,220 @@ html[data-hide-acc-kind-frame="on"] .tx-acc-chip{border:0!important}
 html[data-theme="calm"] .mh-quick,html[data-theme="calm"] .mh-block{margin-inline:0}
 #qmDateRow{grid-template-columns:minmax(52px,19%) minmax(0,1fr)}
 #qmDateTrigger{gap:4px;padding-inline:8px}
+
+/* ============================================================
+   محفظتي 1.13.0 — Mohamed's 10 notes on 1.12.0.
+   Add date row aligned with the other rows, date font back
+   to the row font; description frame never overlaps Save;
+   account names in the picker bigger; subcategory rows the
+   same height as main category rows; category names bold;
+   no extra green frame around the translucent strip;
+   selected strip cell = soft inset pill; category icons =
+   white frame + coloured glyph everywhere; wallet section
+   headers light (only the top strip stays green).
+   ============================================================ */
+
+/* ---- 1+2: date row = other rows (same label column, same
+   frame edges/width), date font = row font (the 1.12.0 +1
+   is reverted). Inner gaps tightened so weekday | date |
+   time | recurring still fit the aligned frame. ---- */
+#qmDateRow{grid-template-columns:minmax(62px,23%) minmax(0,1fr)}
+#qmDateTrigger,#qmDateTrigger b,#qmDateTrigger span{font-size:var(--fs-body)}
+#qmDateTrigger{gap:3px;padding-inline:9px 5px;font-variant-numeric:tabular-nums}
+#qmDateWd{color:var(--text);font-weight:700}
+.qm-dt-sep{margin:0}
+#qmDateTrigger .qm-recur-btn{width:27px;height:27px;min-height:27px;min-width:27px}
+#qmDateTrigger .qm-recur-btn svg{width:16px;height:16px}
+
+/* ---- 3: description frame never overlaps the Save frame.
+   The form card is capped at the scroll area and scrolls
+   inside itself, so a grown description stays inside the
+   card; Save sits below it with a clear gap. ---- */
+.qm-scroll-area{overflow:hidden}
+.qm-form-scroll{
+  flex:0 1 auto;min-height:0;max-height:100%;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.qm-form-scroll::-webkit-scrollbar{display:none}
+.qm-mid-actions{margin-top:10px;position:relative;z-index:2}
+
+/* ---- 4: account names in the picker bigger (grid + list) ---- */
+#quickModal .qg-item{
+  font-size:calc(var(--fs-body) + 1.5px);font-weight:700;
+}
+#qmAccListItems .mm-cat-item,#qmAccListGroups .mm-cat-item{
+  font-size:calc(var(--fs-body) + 1.5px);
+}
+
+/* ---- 5+6: subcategory rows = main category rows (same
+   fixed height in the add picker, the log filter and
+   category management); category names bold everywhere. ---- */
+.mm-cat-item{
+  height:46px;min-height:46px;max-height:46px;font-weight:800;
+}
+#quickModal .mm-cat-item{height:46px;min-height:46px;max-height:46px}
+.cat-mgr-main{height:46px;min-height:46px;padding-block:6px}
+.cat-mgr-sub-row{
+  height:46px;min-height:46px;max-height:46px;
+  padding-block:6px;font-weight:800;
+}
+.cat-mgr-sub-row>div{gap:7px}
+.cat-mgr-main-title{font-weight:800}
+.mh-cat-main b,.tx-main>b,.mh-legend-cat,.mh-legend-chip,
+#qmCatSelectedText{font-weight:800}
+.subcat-table td:first-child{font-weight:800}
+
+/* ---- 7: no extra green frame around the translucent
+   strip — the panel fills the strip card edge to edge
+   (log / reports / wallet / statement / report item /
+   commitments all share .mm-stats-card). ---- */
+.mm-stats-card{padding:0}
+.mm-stats{
+  height:100%;border-radius:var(--card-r);
+  border:1px solid rgba(255,255,255,.24);
+}
+html[data-theme="dakna"] .mm-stats{border-color:rgba(110,231,183,.35)}
+
+/* ---- 8: selected strip cell — soft inset pill: lifted
+   translucent fill, hairline light border, top highlight
+   and a soft shadow, inset from the cell edges so the
+   dividers never clash with it (the dividers touching the
+   selected cell fade out). ---- */
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stat-box.stat-selected{
+  margin:2px 3px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.13))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 0 0 1px rgba(255,255,255,.42),
+    0 4px 10px rgba(0,0,0,.20)!important;
+  border-inline-start-color:transparent;
+}
+.mm-stat-box.stat-selected + .mm-stat-box{border-inline-start-color:transparent}
+
+/* ---- 9: category icons = white frame + coloured glyph
+   everywhere: reports list + legend chips, log/statement/
+   report-item rows, home legend + recent, add picker,
+   log filter, category management. The white frame keeps
+   a hairline border + soft shadow so it reads on white
+   cards and in the dark themes. ---- */
+.mh-cat-ico,.mh-tx-ico,.tx-ico,.mh-cat-item-ico,
+.mh-legend-ico,.mh-legend-chip-ico{
+  background:#ffffff!important;
+  border:1px solid rgba(20,60,45,.10);
+  box-shadow:0 2px 6px rgba(20,50,38,.10);
+}
+html[data-theme="dark"] .mh-cat-ico,html[data-theme="dark"] .mh-tx-ico,
+html[data-theme="dark"] .tx-ico,html[data-theme="dark"] .mh-cat-item-ico,
+html[data-theme="dark"] .mh-legend-ico,html[data-theme="dark"] .mh-legend-chip-ico,
+html[data-theme="dakna"] .mh-cat-ico,html[data-theme="dakna"] .mh-tx-ico,
+html[data-theme="dakna"] .tx-ico,html[data-theme="dakna"] .mh-cat-item-ico,
+html[data-theme="dakna"] .mh-legend-ico,html[data-theme="dakna"] .mh-legend-chip-ico{
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.mh-cat-item-ico{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+}
+.mh-legend-ico{
+  display:inline-grid;place-items:center;
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+}
+.mh-legend-ico svg{width:16px;height:16px}
+.mh-legend-chip{padding-inline:7px 10px;gap:6px}
+.mh-legend-chip-ico{
+  display:inline-grid;place-items:center;
+  width:22px;height:22px;flex:0 0 22px;border-radius:50%;
+}
+.mh-legend-chip-ico svg{width:13px;height:13px}
+.tx-ico.trn,.mh-tx-ico.trn{color:var(--mint2)}
+html[data-theme="dakna"] .tx-ico.trn,html[data-theme="dakna"] .mh-tx-ico.trn{color:#0b7a52}
+
+/* ---- 10: wallet lightened — only the top summary strip
+   stays green. The الحسابات / البطاقات section headers
+   are light panel cards with green accents (icon, title,
+   faint green totals panel); column geometry unchanged,
+   so header totals still sit over the item columns. ---- */
+.wallet-table-head,
+html[data-theme="sadeem"] .wallet-table-head,
+html[data-theme="calm"] .wallet-table-head,
+html[data-theme="dark"] .wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  box-shadow:var(--shadow);
+}
+.wallet-table-head .wth-title,
+html[data-theme="sadeem"] .wallet-table-head .wth-title,
+html[data-theme="calm"] .wallet-table-head .wth-title,
+html[data-theme="dark"] .wallet-table-head .wth-title{color:var(--mint2)}
+html[data-theme="dakna"] .wallet-table-head .wth-title{color:#6ee7b7}
+.wallet-table-head .wth-ico,
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,
+html[data-theme="calm"] .wallet-table-head .wth-ico{
+  background:color-mix(in srgb,var(--mint) 14%,transparent);
+  color:var(--mint2);
+}
+html[data-theme="dakna"] .wallet-table-head .wth-ico{
+  background:rgba(110,231,183,.14);color:#6ee7b7;
+}
+.wallet-table-head .wth-cards-cols{
+  background:color-mix(in srgb,var(--mint) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--mint) 16%,transparent);
+}
+.wallet-table-head .wth-col-box small{color:var(--muted)}
+.wallet-table-head .wth-col-box + .wth-col-box{
+  border-inline-start:1px solid var(--line);
+}
+.wallet-table-head .wth-col-box b{color:var(--text)}
+.wallet-table-head .wth-col-box b.blue{color:var(--xw-blue)}
+.wallet-table-head .wth-col-box b.red{color:var(--xw-red)}
+.wallet-table-head .wth-col-box b.mint{color:var(--mint2)}
+.wallet-table-head .wth-col-box b.wth-total-gray{color:var(--muted)}
+
+/* 1.13.0 review fixes (from screenshots) */
+/* strip card itself borderless — panel is the only frame */
+.mm-stats-card{border:0}
+/* divider touching the selected pill fades on both sides */
+.mm-stats .mm-stat-box.stat-selected + .mm-stat-box{border-inline-start-color:transparent}
+/* category bold also when active / in the reports list */
+.mm-cat-item.active,.mm-cat-item.selected-sub{font-weight:800}
+#repCatBreakdownList .mh-cat-main b{font-weight:800}
+/* دارك: wallet header accents readable on the dark panel */
+html[data-theme="dark"] .wallet-table-head .wth-title{color:#7fb2dd}
+html[data-theme="dark"] .wallet-table-head .wth-ico{
+  background:rgba(79,143,201,.16);color:#7fb2dd;
+}
+html[data-theme="dark"] .wallet-table-head .wth-col-box b.mint{color:#7fb2dd}
+html[data-theme="dark"] .wallet-table-head .wth-cards-cols{
+  background:rgba(79,143,201,.08);border-color:rgba(79,143,201,.22);
+}
+#statementFullModal .mm-stats-card{border:0}
+#quickModal .mm-cat-item.active{font-weight:800}
+
+/* 1.13.0 strip correction (parent review): note 7 removes the
+   EXTRA frame only — the strip keeps the home look: green
+   gradient outer card + inner translucent-white panel inset
+   inside it with dividers, one panel border, no border layer
+   on the outer card. Same .mm-stats-card/.mm-stats pair on
+   log / reports / report-item / statement / wallet /
+   commitments, so all match home exactly. */
+.mm-stats-card,#statementFullModal .mm-stats-card{
+  padding:7px 8px;border:0;box-shadow:none;
+}
+.mm-stats{
+  height:100%;box-sizing:border-box;
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:calc(var(--card-r) - 7px);
+  padding:3px 6px;
+}
+html[data-theme="dakna"] .mm-stats{
+  background:rgba(255,255,255,.08)!important;
+  border-color:rgba(110,231,183,.35);
+}
+html[data-theme="dark"] .mm-stats{
+  background:rgba(255,255,255,.10)!important;
+}

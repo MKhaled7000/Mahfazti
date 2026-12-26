@@ -269,7 +269,7 @@ function renderReportsScreen(){
   chipsWrap.style.display = '';
   chipsWrap.innerHTML = window.__xwDonutSlices.slice(0,6).map((sl, idx)=>
     `<button type="button" class="mh-legend-chip" onclick="onDonutSliceTap(${idx})">
-       <i style="background:${sl.color}"></i><span data-xw-raw>${esc(xwAppCatLabel(sl.cat))}</span><b dir="ltr">${sl.pct < 1 ? '<1' : sl.pct}%</b>
+       <span class="mh-legend-chip-ico">${(typeof mhCatIcon==='function' && mhCatIcon(sl.cat)) || ''}</span><span data-xw-raw>${esc(xwAppCatLabel(sl.cat))}</span><b dir="ltr">${sl.pct < 1 ? '<1' : sl.pct}%</b>
      </button>`).join('');
 
   listEl.innerHTML = entries.map(([cat, amt, count], idx)=>{
@@ -279,7 +279,7 @@ function renderReportsScreen(){
     const initial = (typeof mhCatIcon==='function' && mhCatIcon(cat)) || ''; /* 1.6.0 note 10: icon, never a letter */
     return `
       <div class="listitem mh-cat-card" onclick="openCategoryDrillDown('${escJs(cat)}', '${escJs(repTypeStr)}')" title="اضغط لتحليل تفاصيل البند">
-        <span class="mh-cat-ico" style="background:${color}" aria-hidden="true">${initial}</span>
+        <span class="mh-cat-ico" aria-hidden="true">${initial}</span>
         <div class="info mh-cat-main" data-xw-raw>
           <b>${esc(xwAppCatLabel(cat))}</b>
           <small>${count} ${xwPick('معاملة','transactions')}</small>

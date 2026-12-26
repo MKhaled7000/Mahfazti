@@ -182,11 +182,11 @@ function renderFilterCatColumnsModal(){
   const subs = subMap[_tempFilterMainCat] || [];
   subColEl.innerHTML = `
     <button type="button" class="mm-cat-item ${!transAdvFilter.subCat && transAdvFilter.mainCat===_tempFilterMainCat?'active':''}" onclick="applyMergedCatFilter('${escJs(_tempFilterMainCat)}','')">
-      <span>كل «${esc(_tempFilterMainCat)}»</span>
+      <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(_tempFilterMainCat) : ''}</span><span>كل «${esc(_tempFilterMainCat)}»</span>
     </button>
   ` + subs.map(sc => `
     <button type="button" class="mm-cat-item ${transAdvFilter.subCat===sc?'active':''}" onclick="applyMergedCatFilter('${escJs(_tempFilterMainCat)}','${escJs(sc)}')">
-      <span>${esc(sc)}</span>
+      <span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(sc) : ''}</span><span>${esc(sc)}</span>
     </button>
   `).join('');
 }

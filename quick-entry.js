@@ -315,7 +315,7 @@ function autoResizeQmDesc(){
   /* 1.10.0 note 10: a grown description scrolls fully into view
      instead of its last lines hiding under the form card edge */
   if(h > 40){
-    const area = document.getElementById('qmScrollArea');
+    const area = document.getElementById('qmUpperScroll') || document.getElementById('qmScrollArea');
     if(area) requestAnimationFrame(()=>{ area.scrollTop = area.scrollHeight; });
   }
 }
@@ -919,7 +919,7 @@ function renderQuickPickers(){
           split: false,
           items: tree[qmState.category] || [],
           btn: sc => `
-          <button type="button" class="mm-cat-item ${sc===qmState.subCategory?'active':''}" onclick="selectQuickSubCat('${escJs(sc)}')"><span>${esc(sc)}</span></button>
+          <button type="button" class="mm-cat-item ${sc===qmState.subCategory?'active':''}" onclick="selectQuickSubCat('${escJs(sc)}')"><span class="mh-cat-item-ico">${typeof mhCatIcon==='function' ? mhCatIcon(sc) : ''}</span><span>${esc(sc)}</span></button>
         `,
           empty: qmState.category ? QM_EMPTY.noSubs : QM_EMPTY.pickMain
         }).list;
