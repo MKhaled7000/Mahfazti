@@ -39,6 +39,10 @@ function toggleWalletToolbarMode(mode){
   document.getElementById('wtBtnOverflow')?.classList.toggle('active', !!walletToolbarMode);
   renderAccountsAndCards();
 }
+function mhWalletTabSet(tab){
+  window.__mhWalletTab = ['all','acc','card'].includes(tab) ? tab : 'all';
+  renderAccountsAndCards();
+}
 function toggleWalletSectionCollapse(cardId){
   document.getElementById(cardId)?.classList.toggle('collapsed');
 }
@@ -225,35 +229,199 @@ function renderAccountsAndCards(){
   const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${xwTrHead('السحب')}</small><b class="wth-right-total ${amtCls(vS,'red')}" dir="ltr" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box wth-col-box--end"><small>${xwTrHead(lblL)}</small><b class="wth-right-total ${signCls(vL)}" dir="ltr" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
   const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,balanceLabel);
   const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
-  const renderAccountRow = a => {
-    const xwB = xwAccountBalanceAt(a, xwYM);
-    const spent = xwAccountMonthSpent(a, xwYM);
-    const barPct = (spent + Math.abs(xwB)) > 0
-      ? Math.min(100, Math.round(spent / (spent + Math.abs(xwB)) * 100)) : 0;
-    /* 2.0.0 note 12: wallet ج — visa-shaped gradient cards */
-    return `<div class="listitem wallet-order-row mh-wallet-card mh-visa ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" style="--visa-bg:${mhVisaBg(a.name,false)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
-      <div class="mh-visa-top">
-        <span class="mh-visa-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(a.name,a.type,false)}</span>
-        <span class="mh-visa-name" data-xw-raw>${esc(a.name)}</span>
-        ${mhKindBadge(false)}
-        <span class="mh-visa-chip" aria-hidden="true"></span>
+  /* 2.0.3: أشكال المحفظة — القديم / فيزا هادية / 2 في الصف /
+     تبويبات / جيوب منقطة / بسيط. نفس البيانات ونفس أزرار
+     الوضع (ترتيب/إخفاء/حذف) في كل شكل. */
+  const mhWStyle = (typeof mh200Pref === 'function') ? mh200Pref('wallet') : 'visa';
+  const mhWTab = window.__mhWalletTab || 'all';
+  document.documentElement.setAttribute('data-mh-wtab', mhWTab);
+  const mhWAccItems = visibleAccounts.map(a => ({
+    id:a.id, name:a.name, kind:a.type, isCard:false, hidden:!!a.hidden,
+    currency:a.currency, spent:xwAccountMonthSpent(a,xwYM),
+    avail:xwAccountBalanceAt(a,xwYM), availLabel:balanceLabel
+  }));
+  const mhWCardItems = visibleCards.map(c => ({
+    id:c.id, name:c.name, kind:'card', isCard:true, hidden:!!c.hidden,
+    currency:c.currency, spent:cardTotalOutstanding(c),
+    avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
+  }));
+  const mhWTotSpent = round2(accSpentSum + cardSpentSum);
+  const mhWTotAvail = round2(accLeftSum + cardLeftSum);
+  const mhWPct = (part, whole) => whole > 0
+    ? Math.max(0, Math.min(100, Math.round(part / whole * 100))) : 0;
+
+  /* أعلى الصفحة حسب الشكل: ملخص/تبويبات (باقي الأشكال من غير) */
+  const mhWTop = document.getElementById('walletStyleTop');
+  if(mhWTop){
+    if(mhWStyle === 'tabs'){
+      const pct = mhWPct(mhWTotSpent, mhWTotSpent + Math.abs(mhWTotAvail));
+      const R = 34, C = 2 * Math.PI * R;
+      const tabBtn = (key, lbl) => `<button type="button" class="mh-wtab ${mhWTab===key?'active':''}"
+        onclick="mhWalletTabSet('${key}')">${lbl}</button>`;
+      mhWTop.innerHTML = `
+      <section class="mh-wsum mh-wsum-tabs">
+        <div class="mh-wsum-main">
+          <small>${mhT('إجمالي المتاح','Total available')}</small>
+          <b dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b>
+          <span>${mhT(`في ${visibleAccounts.length} حسابات و${visibleCards.length} بطاقات`,
+                      `${visibleAccounts.length} accounts · ${visibleCards.length} cards`)}</span>
+          <div class="mh-wsum-minis">
+            <div><small>${mhT('سحب الحسابات','Accounts withdrawn')}</small><b dir="ltr">${maskable(fmtNum(accSpentSum))}</b></div>
+            <div><small>${mhT('سحب البطاقات','Cards withdrawn')}</small><b dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></div>
+          </div>
+        </div>
+        <div class="mh-wring" aria-hidden="true">
+          <svg viewBox="0 0 84 84">
+            <circle cx="42" cy="42" r="${R}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/>
+            <circle cx="42" cy="42" r="${R}" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/>
+          </svg>
+          <span><b dir="ltr">${pct}%</b><small>${mhT('من الحد','of limit')}</small></span>
+        </div>
+      </section>
+      <div class="mh-wtabs" role="tablist">
+        ${tabBtn('all', mhT('الكل','All'))}${tabBtn('acc', mhT('حسابات','Accounts'))}${tabBtn('card', mhT('بطاقات','Cards'))}
+      </div>`;
+    } else if(mhWStyle === 'pockets'){
+      mhWTop.innerHTML = `
+      <h2 class="mh-wpockets-title">${mhT('جيوب المحفظة','Wallet pockets')}</h2>
+      <section class="mh-wsum mh-wsum-pockets">
+        <div><small>${mhT('إجمالي المتاح','Total available')}</small><b dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b></div>
+        <div><small>${mhT('إجمالي السحب','Total withdrawn')}</small><b dir="ltr">${maskable(fmtNum(mhWTotSpent))}</b></div>
+      </section>`;
+    } else if(mhWStyle === 'simple'){
+      mhWTop.innerHTML = `
+      <section class="mh-wsum mh-wsum-simple">
+        <div><small>${mhT('إجمالي المتاح','Total available')}</small><b class="mh-wsum-avail" dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b></div>
+        <div><small>${mhT('إجمالي السحب','Total withdrawn')}</small><b class="mh-wsum-spent" dir="ltr">${maskable(fmtNum(mhWTotSpent))}</b></div>
+      </section>`;
+    } else {
+      mhWTop.innerHTML = '';
+    }
+  }
+  /* تبويبات: إظهار القسم المختار بس */
+  const mhWAccView = document.getElementById('walletViewAcc');
+  const mhWCardView = document.getElementById('walletViewCard');
+  if(mhWAccView) mhWAccView.style.display =
+    (mhWStyle === 'tabs' && mhWTab === 'card') ? 'none' : '';
+  if(mhWCardView) mhWCardView.style.display =
+    (mhWStyle === 'tabs' && mhWTab === 'acc') ? 'none' : '';
+  document.querySelectorAll('#wallet .wallet-horiz-sep').forEach(el => {
+    el.style.display = ['tabs','pockets','simple'].includes(mhWStyle) ? 'none' : '';
+  });
+
+  const mhWOpen = it => walletToolbarMode === 'edit'
+    ? (it.isCard ? `openEditCardModal('${escJs(it.id)}')` : `openEditAccountModal('${escJs(it.id)}')`)
+    : (it.isCard ? `openCardStatement('${escJs(it.id)}')` : `openAccountStatement('${escJs(it.id)}')`);
+  const mhWBtns = it => `
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
-        <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
+        <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('${it.isCard?'card':'account'}','${escJs(it.id)}')" title="${it.hidden?'إظهار':'إخفاء'}" aria-label="${it.hidden?'إظهار':'إخفاء'}">${it.hidden?'🙈':'👁'}</button>
+        <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();${it.isCard?'deleteCard':'deleteAccount'}('${escJs(it.id)}')" title="حذف" aria-label="حذف">🗑</button>`;
+  const mhWCur = it => esc(it.currency || 'EGP') === 'EGP' ? ''
+    : `<small class="mh-wcur">${esc(it.currency)}</small>`;
+
+  const mhWRenderItem = it => {
+    const spentPct = mhWPct(it.spent, it.spent + Math.abs(it.avail));
+    const availPct = mhWPct(Math.abs(it.avail), it.spent + Math.abs(it.avail));
+    const brand = mhVisaBg(it.name, it.isCard);
+    const base = `listitem wallet-order-row ${it.isCard?'wallet-card-two-col ':''}${it.hidden?'is-hidden-item':''}`;
+    if(mhWStyle === 'visa'){
+      return `<div class="${base} mh-wallet-card ${it.isCard?'mh-wallet-card--card ':''}mh-visa" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand}" onclick="${mhWOpen(it)}">
+      <div class="mh-visa-top">
+        <span class="mh-visa-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-visa-name" data-xw-raw>${esc(it.name)}</span>
+        ${mhKindBadge(it.isCard)}
+        <span class="mh-visa-chip" aria-hidden="true"></span>
+        ${mhWBtns(it)}
       </div>
       <div class="mh-visa-nums">
-        <span class="mh-visa-col"><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(spent))}</b></span>
-        <span class="mh-visa-col mh-visa-col--end"><small>${balanceLabel}</small><b dir="ltr">${maskable(fmtNum(xwB))}</b></span>
+        <span class="mh-visa-col"><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+        <span class="mh-visa-col mh-visa-col--end"><small>${it.availLabel}</small><b dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
       </div>
-      <div class="mh-visa-bar" aria-hidden="true"><i style="width:${barPct}%"></i></div>
-      ${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small class="mh-visa-cur">${esc(a.currency)}</small>`}
+      <div class="mh-visa-bar" ${it.isCard?`title="${xwTrHead('المستخدم من الحد')}"`:'aria-hidden="true"'}><i style="width:${spentPct}%"></i></div>
+      ${mhWCur(it)}
+    </div>`;
+    }
+    if(mhWStyle === 'grid'){
+      /* 2 في الصف: أبيض، الكلمة مكان الشريحة، من غير شريحة */
+      return `<div class="${base} mh-wgrid-card" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand}" onclick="${mhWOpen(it)}">
+      <div class="mh-wgrid-top">
+        <span class="mh-wgrid-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-wgrid-name" data-xw-raw>${esc(it.name)}</span>
+        ${mhKindBadge(it.isCard)}
+        ${mhWBtns(it)}
+      </div>
+      <div class="mh-wgrid-nums">
+        <span><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+        <span class="mh-wgrid-end"><small>${it.availLabel}</small><b dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
+      </div>
+      <div class="mh-wbar" aria-hidden="true"><i style="width:${spentPct}%"></i></div>
+      ${mhWCur(it)}
+    </div>`;
+    }
+    if(mhWStyle === 'tabs'){
+      return `<div class="${base} mh-wtab-row" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand};--wring:${spentPct}" onclick="${mhWOpen(it)}">
+        <span class="mh-wtab-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-wtab-main">
+          <span class="mh-wtab-name-line"><b data-xw-raw>${esc(it.name)}</b>${mhKindBadge(it.isCard)}</span>
+          <small>${mhT(`استخدمت ${spentPct}% من الحد`, `Used ${spentPct}% of limit`)}</small>
+        </span>
+        <span class="mh-wtab-nums">
+          <b dir="ltr">${maskable(fmtNum(it.avail))}</b>
+          <small class="mh-wtab-spent">${xwTrHead('السحب')} <span dir="ltr">${maskable(fmtNum(it.spent))}</span></small>
+        </span>
+        ${mhWBtns(it)}
+      </div>`;
+    }
+    if(mhWStyle === 'pockets'){
+      /* جيوب: إطار منقط، من غير كيرف ومن غير تداخل */
+      return `<div class="${base} mh-wpocket" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand}" onclick="${mhWOpen(it)}">
+      <div class="mh-wpocket-line">
+        <span class="mh-wpocket-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-wpocket-main">
+          <span class="mh-wpocket-name-line"><b data-xw-raw>${esc(it.name)}</b>${mhKindBadge(it.isCard)}</span>
+          ${mhWCur(it)}
+        </span>
+        <span class="mh-wpocket-nums">
+          <b><small>${it.availLabel}</small> <span dir="ltr">${maskable(fmtNum(it.avail))}</span></b>
+          <small class="mh-wpocket-spent">${xwTrHead('السحب')} <span dir="ltr">${maskable(fmtNum(it.spent))}</span></small>
+        </span>
+        ${mhWBtns(it)}
+      </div>
+      <div class="mh-wbar mh-wbar-avail" aria-hidden="true"><i style="width:${availPct}%"></i></div>
+    </div>`;
+    }
+    if(mhWStyle === 'simple'){
+      return `<div class="${base} mh-wsimple-row" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand}" onclick="${mhWOpen(it)}">
+        <span class="mh-wsimple-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-wsimple-main">
+          <span class="mh-wsimple-name-line"><b data-xw-raw>${esc(it.name)}</b>${mhKindBadge(it.isCard)}</span>
+          ${mhWCur(it)}
+        </span>
+        <span class="mh-wsimple-nums">
+          <b><small>${it.availLabel}</small> <span dir="ltr">${maskable(fmtNum(it.avail))}</span></b>
+          <small class="mh-wsimple-spent">${xwTrHead('السحب')} <span dir="ltr">${maskable(fmtNum(it.spent))}</span></small>
+        </span>
+        ${mhWBtns(it)}
+      </div>`;
+    }
+    /* القديم: صف واحد قبل الفيزا */
+    return `<div class="${base} mh-wallet-card ${it.isCard?'mh-wallet-card--card':''}" data-cat-name="${esc(it.id)}" onclick="${mhWOpen(it)}">
+      <div class="mh-wallet-line">
+        <span class="mh-wallet-ico mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <div class="info mh-wallet-main" data-xw-raw><b>${esc(it.name)}</b><span class="mh-wold-sub">${mhKindBadge(it.isCard)}${mhWCur(it)}</span></div>
+        <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${amtCls(it.spent,'red')}" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+        <span class="mh-wallet-col mh-wallet-col--end"><small>${it.availLabel}</small><b class="mh-wallet-bal ${it.isCard?amtCls(it.avail,'blue'):signCls(it.avail)}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
+        ${mhWBtns(it)}
+      </div>
+      ${it.isCard && (it.spent+it.avail)>0 ? `<div class="mh-card-usage" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${spentPct}%"></i></div>` : ''}
     </div>`;
   };
 
   const accList = document.getElementById('accountsList');
   if(accList){
-    accList.innerHTML = visibleAccounts.length
-      ? `<div id="accountsNativeReorder">${visibleAccounts.map(renderAccountRow).join('')}</div>`
+    accList.innerHTML = mhWAccItems.length
+      ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
         ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p></div>'
         : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
@@ -262,33 +430,10 @@ function renderAccountsAndCards(){
     }
   }
 
-  const renderCardRow = c => {
-    const d = cardTotalOutstanding(c), av = cardCurrentAvailable(c);
-    const barPct = (d + av) > 0 ? Math.min(100, Math.round(d / (d + av) * 100)) : 0;
-    /* 2.0.0 note 12: wallet ج — visa-shaped gradient cards */
-    return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card mh-visa ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" style="--visa-bg:${mhVisaBg(c.name,true)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
-      <div class="mh-visa-top">
-        <span class="mh-visa-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(c.name,'card',true)}</span>
-        <span class="mh-visa-name" data-xw-raw>${esc(c.name)}</span>
-        ${mhKindBadge(true)}
-        <span class="mh-visa-chip" aria-hidden="true"></span>
-        <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
-        <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
-      </div>
-      <div class="mh-visa-nums">
-        <span class="mh-visa-col"><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(d))}</b></span>
-        <span class="mh-visa-col mh-visa-col--end"><small>${xwTrHead('المتاح')}</small><b dir="ltr">${maskable(fmtNum(av))}</b></span>
-      </div>
-      <div class="mh-visa-bar" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${barPct}%"></i></div>
-      ${esc(c.currency || 'EGP') === 'EGP' ? '' : `<small class="mh-visa-cur">${esc(c.currency)}</small>`}
-    </div>`;
-  };
-
   const cardList = document.getElementById('cardsList');
   if(cardList){
-    cardList.innerHTML = visibleCards.length
-      ? `<div id="cardsNativeReorder">${visibleCards.map(renderCardRow).join('')}</div>`
+    cardList.innerHTML = mhWCardItems.length
+      ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
       : (allCards.length
         ? '<div class="empty xw-empty-state"><p>كل البطاقات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p></div>'
         : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn" onclick="openAddCardFullModal()" aria-label="إضافة بطاقة">＋ إضافة بطاقة</button></div>');

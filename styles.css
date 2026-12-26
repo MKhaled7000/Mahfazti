@@ -5989,7 +5989,7 @@ html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
 .mh-acc-name{font-size:12px}
 
 /* ============================================================
-   Mahfazti 2.0.2 — Mohamed's 12 fixes on 2.0.0 (2026-12-26).
+   Mahfazti 2.0.3 — Mohamed's 12 fixes on 2.0.0 (2026-12-26).
    Mocks: mock-log-organized, mock-top-fixed (NO white dot),
    mock-add-a/b, mock-more-b, mock-wallet-c3.
    ============================================================ */
@@ -6440,7 +6440,7 @@ html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{margin-inline-end:auto}
 html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:112px;max-width:112px}
 html[data-mh-add="b"] #qmUpperScroll #qmAmount{width:96px}
 
-/* ================= 2.0.2: أشكال السجل + زر تبديل الشكل ================= */
+/* ================= 2.0.3: أشكال السجل + زر تبديل الشكل ================= */
 .mh-cycle-btn{color:var(--mint2)}
 html[data-theme="dark"] .mh-cycle-btn,html[data-theme="dakna"] .mh-cycle-btn{color:#6ee7b7}
 .mh-hero-tools{display:inline-flex;align-items:center;gap:6px}
@@ -6550,7 +6550,7 @@ html[data-theme="dark"] .mh-log-r3-head b,html[data-theme="dakna"] .mh-log-r3-he
   padding-top:9px;border-top:1.5px dashed var(--line)}
 .mh-log-s3-acc .mh-acc-chip-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 
-/* 2.0.2: نموذج الإضافة أ — خط على مقياس التطبيق */
+/* 2.0.3: نموذج الإضافة أ — خط على مقياس التطبيق */
 html[data-mh-add="a"] #qmUpperScroll #qmAmount{font-size:calc(var(--fs-title) * 1.45);width:150px;max-width:150px}
 html[data-mh-add="a"] #mhAmtCur{font-size:var(--fs-section)}
 html[data-mh-add="a"] #qmAmountRow label{font-size:var(--fs-caption)}
@@ -6567,7 +6567,7 @@ html[data-mh-add="a"] #qmBtnSavePrimary{font-size:var(--fs-section)}
 html[data-mh-add="a"] #qmUpperScroll .c-row,
 html[data-mh-add="a"] #qmDescRow{min-height:56px}
 
-/* 2.0.2 fixes: S1 name wrap, wallet header side clip, calm visa */
+/* 2.0.3 fixes: S1 name wrap, wallet header side clip, calm visa */
 .mh-log-s1-row{grid-template-columns:minmax(86px,1fr) minmax(118px,auto) auto}
 .mh-log-s1-acc .mh-acc-chip{flex-wrap:wrap}
 .mh-log-s1-acc .mh-acc-chip-name{white-space:nowrap;overflow-wrap:normal;word-break:normal}
@@ -6604,3 +6604,221 @@ html[data-mh-add="a"] #qmDescRow{min-height:56px}
 .mh-log-s1-row{grid-template-columns:minmax(76px,1fr) minmax(112px,auto) auto;gap:6px}
 .mh-log-s1 .mh-amt-pill{font-size:var(--fs-caption);padding:5px 8px}
 html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
+
+/* ================= 2.0.3: أشكال المحفظة ================= */
+#walletStyleTop:empty{display:none}
+.mh-wcur{font-size:var(--fs-micro);color:var(--muted);font-weight:700}
+.mh-wbar{height:5px;border-radius:99px;background:var(--surface);overflow:hidden}
+.mh-wbar i{display:block;height:100%;border-radius:99px;
+  background:color-mix(in srgb,var(--visa-bg) 62%,#8a9791)}
+.mh-wbar-avail i{background:color-mix(in srgb,#0f7a5f 68%,#8a9791)}
+
+/* --- القديم: صفوف قبل الفيزا --- */
+html[data-mh-wallet="old"] #wallet .wallet-table-head{
+  background:color-mix(in srgb,var(--mint) 16%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--mint) 26%,var(--line));
+  border-radius:18px;padding:10px 12px;margin-bottom:10px;
+}
+html[data-mh-wallet="old"] #wallet .listitem{
+  background:color-mix(in srgb,var(--mint) 5%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--mint) 18%,var(--line));
+  border-radius:18px;padding:10px 14px;margin:0;
+}
+html[data-mh-wallet="old"] #accountsNativeReorder,
+html[data-mh-wallet="old"] #cardsNativeReorder{gap:8px}
+.mh-wold-sub{display:flex;align-items:center;gap:6px;margin-top:2px}
+.mh-wold-sub:empty{display:none}
+.mh-wold-sub .mh-kind-badge{padding:0 8px;font-size:10px;line-height:1.6}
+html[data-mh-wallet="old"] .mh-wallet-line .mh-logo-wrap{width:30px;height:30px}
+html[data-mh-wallet="old"] .mh-wallet-line .mh-brand-img,
+html[data-mh-wallet="old"] .mh-wallet-line .mh-brand-svg{border-radius:8px;object-fit:cover}
+
+/* --- 2 في الصف: أبيض، الكلمة مكان الشريحة، خط صغير بسيط --- */
+html[data-mh-wallet="grid"] #accountsNativeReorder,
+html[data-mh-wallet="grid"] #cardsNativeReorder{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+html[data-mh-wallet="grid"] #wallet .listitem.mh-wgrid-card{
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-inline-start:4px solid
+    color-mix(in srgb,var(--visa-bg) 58%,#9aa7a1);
+  border-radius:16px;padding:12px;margin:0;min-height:0;
+  display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+}
+.mh-wgrid-top{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.mh-wgrid-logo{width:34px;height:34px;flex:0 0 34px;border-radius:9px;overflow:hidden;background:#fff}
+.mh-wgrid-logo .mh-logo-wrap{width:34px;height:34px}
+.mh-wgrid-logo .mh-brand-img,.mh-wgrid-logo .mh-brand-svg{width:34px;height:34px;object-fit:cover;border-radius:9px}
+.mh-wgrid-name{font-size:var(--fs-body);font-weight:600;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wgrid-top .mh-kind-badge{margin-inline-start:auto;padding:1px 9px;font-size:10px}
+.mh-wgrid-nums{display:flex;justify-content:space-between;gap:8px}
+.mh-wgrid-nums span{display:flex;flex-direction:column;gap:0}
+.mh-wgrid-nums small{font-size:var(--fs-micro);color:var(--muted)}
+.mh-wgrid-nums b{font-size:var(--fs-amount);font-weight:700;font-variant-numeric:tabular-nums}
+.mh-wgrid-end{text-align:end;align-items:flex-end}
+html[data-mh-wallet="grid"] #wallet .wallet-table-head{padding-inline:4px}
+
+/* --- ملخصات تبويبات/جيوب/بسيط --- */
+.mh-wsum{border-radius:24px;padding:16px;margin:6px 0 12px}
+.mh-wsum-tabs{
+  display:flex;justify-content:space-between;gap:12px;color:#fff;
+  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
+  box-shadow:0 10px 24px rgba(6,64,47,.25);
+}
+.mh-wsum-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mh-wsum-main>small{font-size:var(--fs-caption);color:#cdeee0;font-weight:700}
+.mh-wsum-main>b{font-size:calc(var(--fs-title)*1.5);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.mh-wsum-main>span{font-size:var(--fs-caption);color:#cdeee0}
+.mh-wsum-minis{display:flex;gap:8px;margin-top:10px}
+.mh-wsum-minis>div{flex:1;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 10px;
+  display:flex;flex-direction:column;gap:1px;min-width:0}
+.mh-wsum-minis small{font-size:var(--fs-micro);color:#cdeee0;white-space:nowrap}
+.mh-wsum-minis b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-wring{position:relative;width:84px;height:84px;flex:0 0 84px;align-self:center}
+.mh-wring svg{width:84px;height:84px;display:block}
+.mh-wring>span{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0}
+.mh-wring b{font-size:var(--fs-section);font-weight:800}
+.mh-wring small{font-size:10px;color:#cdeee0}
+.mh-wtabs{display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-bottom:12px}
+.mh-wtab{flex:1;min-height:40px;border-radius:999px;font-size:var(--fs-body);
+  font-weight:700;color:var(--muted)}
+.mh-wtab.active{background:var(--panel);color:var(--mint2);box-shadow:var(--shadow)}
+html[data-theme="dark"] .mh-wtab.active,html[data-theme="dakna"] .mh-wtab.active{color:#6ee7b7}
+
+/* --- تبويبات: قائمة بيضاء واحدة ولوجو بحلقة --- */
+html[data-mh-wallet="tabs"] #wallet .wallet-table-head{display:none}
+html[data-mh-wallet="tabs"] #wallet .wallet-section-card{margin-top:0}
+html[data-mh-wallet="tabs"] #accountsNativeReorder,
+html[data-mh-wallet="tabs"] #cardsNativeReorder{gap:0}
+html[data-mh-wallet="tabs"] #wallet .listitem.mh-wtab-row{
+  background:var(--panel);color:var(--text);margin:0;border:0;border-radius:0;
+  border-bottom:1px solid var(--line);padding:12px 14px;min-height:0;
+  display:flex;align-items:center;gap:11px;
+}
+html[data-mh-wallet="tabs"] #walletViewAcc .listitem.mh-wtab-row:first-child{border-radius:20px 20px 0 0}
+html[data-mh-wallet="tabs"] #walletViewCard .listitem.mh-wtab-row:last-child{
+  border-radius:0 0 20px 20px;border-bottom:0}
+html[data-mh-wallet="tabs"][data-mh-wtab="acc"] #walletViewAcc .listitem.mh-wtab-row:last-child,
+html[data-mh-wallet="tabs"] #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:0}
+.mh-wtab-logo{width:46px;height:46px;flex:0 0 46px;border-radius:50%;padding:3px;
+  background:conic-gradient(color-mix(in srgb,var(--visa-bg) 70%,#8a9791)
+    calc(var(--wring)*1%),var(--surface) 0)}
+.mh-wtab-logo .mh-logo-wrap{width:40px;height:40px}
+.mh-wtab-logo .mh-brand-img,.mh-wtab-logo .mh-brand-svg{
+  width:40px;height:40px;border-radius:50%;object-fit:cover}
+.mh-wtab-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mh-wtab-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.mh-wtab-name-line b{font-size:var(--fs-body);font-weight:800;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wtab-main>small{font-size:var(--fs-caption);color:var(--muted)}
+.mh-wtab-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.mh-wtab-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-wtab-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
+
+/* --- جيوب منقطة: إطار منقط، بلا كيرف وبلا تداخل --- */
+.mh-wpockets-title{font-size:var(--fs-title);font-weight:800;margin:8px 2px 10px}
+.mh-wsum-pockets{display:flex;gap:0;color:#fff;
+  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
+  box-shadow:0 10px 24px rgba(6,64,47,.25)}
+.mh-wsum-pockets>div{flex:1;display:flex;flex-direction:column;gap:2px;padding-inline:8px;min-width:0}
+.mh-wsum-pockets>div+div{border-inline-start:1px solid rgba(255,255,255,.35)}
+.mh-wsum-pockets small{font-size:var(--fs-caption);color:#cdeee0;font-weight:700}
+.mh-wsum-pockets b{font-size:calc(var(--fs-title)*1.25);font-weight:800;font-variant-numeric:tabular-nums}
+html[data-mh-wallet="pockets"] #wallet .wallet-table-head{display:none}
+html[data-mh-wallet="pockets"] #wallet .wallet-section-card{margin-top:0}
+html[data-mh-wallet="pockets"] #accountsNativeReorder,
+html[data-mh-wallet="pockets"] #cardsNativeReorder{gap:12px}
+html[data-mh-wallet="pockets"] #walletViewCard{margin-top:12px}
+html[data-mh-wallet="pockets"] #wallet .listitem.mh-wpocket{
+  position:relative;margin:0;min-height:0;border-radius:20px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;color:var(--text);
+  background:color-mix(in srgb,var(--visa-bg) 13%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--visa-bg) 24%,var(--line));
+}
+.mh-wpocket::after{content:"";position:absolute;inset:6px;border-radius:15px;
+  border:2px dashed color-mix(in srgb,var(--visa-bg) 45%,#9aa7a1);
+  pointer-events:none}
+.mh-wpocket-line{display:flex;align-items:center;gap:11px;min-width:0;position:relative;z-index:1}
+.mh-wpocket .mh-wbar{position:relative;z-index:1}
+.mh-wpocket-logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px;
+  overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.mh-wpocket-logo .mh-logo-wrap{width:48px;height:48px}
+.mh-wpocket-logo .mh-brand-img,.mh-wpocket-logo .mh-brand-svg{
+  width:48px;height:48px;object-fit:cover;border-radius:14px}
+.mh-wpocket-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mh-wpocket-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.mh-wpocket-name-line b{font-size:var(--fs-section);font-weight:800;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wpocket-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.mh-wpocket-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-wpocket-nums>b small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
+.mh-wpocket-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
+
+/* --- بسيط: صفوف بيضاء --- */
+.mh-wsum-simple{display:flex;background:var(--panel);border:1px solid var(--line);
+  box-shadow:var(--shadow)}
+.mh-wsum-simple>div{flex:1;display:flex;flex-direction:column;gap:2px;padding-inline:8px;min-width:0}
+.mh-wsum-simple>div+div{border-inline-start:1px solid var(--line)}
+.mh-wsum-simple small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
+.mh-wsum-simple b{font-size:calc(var(--fs-title)*1.15);font-weight:800;font-variant-numeric:tabular-nums}
+.mh-wsum-avail{color:var(--mint2)}
+html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{color:#6ee7b7}
+.mh-wsum-spent{color:var(--xw-red)}
+html[data-mh-wallet="simple"] #wallet .wallet-table-head{padding:12px 4px 8px}
+html[data-mh-wallet="simple"] #wallet .wth-ico,
+html[data-mh-wallet="simple"] #wallet .wth-cards-cols{display:none}
+html[data-mh-wallet="simple"] #wallet .wth-title{font-size:var(--fs-body);color:var(--muted)}
+html[data-mh-wallet="simple"] #accountsNativeReorder,
+html[data-mh-wallet="simple"] #cardsNativeReorder{gap:8px}
+html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
+  background:var(--panel);color:var(--text);margin:0;min-height:0;
+  border:1px solid var(--line);border-radius:16px;padding:11px 14px;
+  display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);
+}
+.mh-wsimple-logo{width:40px;height:40px;flex:0 0 40px;border-radius:11px;overflow:hidden;background:#fff}
+.mh-wsimple-logo .mh-logo-wrap{width:40px;height:40px}
+.mh-wsimple-logo .mh-brand-img,.mh-wsimple-logo .mh-brand-svg{
+  width:40px;height:40px;object-fit:cover;border-radius:11px}
+.mh-wsimple-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mh-wsimple-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.mh-wsimple-name-line b{font-size:var(--fs-body);font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wsimple-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.mh-wsimple-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-wsimple-nums>b small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
+.mh-wsimple-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
+
+/* أزرار الوضع في الأشكال الجديدة */
+#wallet .mh-wgrid-card .wallet-order-handle,
+#wallet .mh-wtab-row .wallet-order-handle,
+#wallet .mh-wpocket .wallet-order-handle,
+#wallet .mh-wsimple-row .wallet-order-handle{order:0}
+
+/* 2.0.3 screenshot fixes: bars full width, grid top one line,
+   tabs one list, summary number at start, header no overlap */
+#wallet .wallet-table-head .wth-cards-cols{margin-inline:0}
+#wallet .wth-left{flex:0 0 auto}
+html[data-mh-wallet="grid"] #wallet .listitem.mh-wgrid-card,
+html[data-mh-wallet="pockets"] #wallet .listitem.mh-wpocket{align-items:stretch}
+.mh-wbar{flex:0 0 6px;height:6px;background:color-mix(in srgb,var(--line2) 45%,var(--panel))}
+.mh-wgrid-top{flex-wrap:nowrap}
+.mh-wgrid-logo{width:30px;height:30px;flex-basis:30px}
+.mh-wgrid-logo .mh-logo-wrap,.mh-wgrid-logo .mh-brand-img,.mh-wgrid-logo .mh-brand-svg{width:30px;height:30px}
+.mh-wgrid-name{flex:1}
+.mh-wgrid-top .mh-kind-badge{padding:1px 7px;font-size:9.5px}
+.mh-wgrid-nums>span{flex:1;min-width:0}
+.mh-wsum-main{align-items:flex-start}
+.mh-wsum-minis{align-self:stretch}
+html[data-mh-wallet="tabs"] #walletViewCard{margin-top:0}
+html[data-mh-wallet="tabs"][data-mh-wtab="all"] #wallet #walletViewAcc .listitem.mh-wtab-row:last-child,
+html[data-mh-wallet="tabs"][data-mh-wtab="all"] #wallet #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:0}
+html[data-mh-wallet="tabs"][data-mh-wtab="acc"] #wallet #walletViewAcc .listitem.mh-wtab-row:last-child{border-radius:0 0 20px 20px;border-bottom:0}
+html[data-mh-wallet="tabs"][data-mh-wtab="card"] #wallet #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:20px 20px 0 0}
+html[data-mh-wallet="grid"] #accountsNativeReorder,
+html[data-mh-wallet="grid"] #cardsNativeReorder{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-mh-wallet="tabs"] #wallet .wallet-section-card{
+  border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+.mh-wgrid-nums>span{align-items:flex-start}
+.mh-wgrid-nums>.mh-wgrid-end{align-items:flex-end}

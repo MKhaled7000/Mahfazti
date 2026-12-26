@@ -1,11 +1,12 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', wallet:'visa' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
   top:['current','a','c'], add:['current','a','b'],
-  log:['current','r1','r2','r3','s1','s2','s3']
+  log:['current','r1','r2','r3','s1','s2','s3'],
+  wallet:['old','visa','grid','tabs','pockets','simple']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
@@ -13,7 +14,9 @@ const MH200_LABELS = {
   add:{current:'نموذج: الحالي',a:'نموذج: أ',b:'نموذج: ب'},
   log:{current:'سجل: الحالي',r1:'سجل: خط زمني',r2:'سجل: المبلغ أولًا',
     r3:'سجل: كشف بنكي',s1:'سجل: أعمدة واسعة',s2:'سجل: حسب الحساب',s3:'سجل: تقويم وكروت'},
-  kind:{badge:'شارة',dot:'نقطة'}
+  kind:{badge:'شارة',dot:'نقطة'},
+  wallet:{old:'محفظة: القديم',visa:'محفظة: فيزا هادية',grid:'محفظة: 2 في الصف',
+    tabs:'محفظة: تبويبات',pockets:'محفظة: جيوب منقطة',simple:'محفظة: بسيط'}
 };
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
@@ -33,7 +36,7 @@ function mhCycleBtnHtml(key, cls){
    لأعلى السجل/التقارير في الصفحتين دول بس */
 function mhPageCycleKey(){
   const page = document.querySelector('.screen.active')?.id || 'trans';
-  return {home:'hero', trans:'log', analytics:'top', wallet:'kind'}[page] || null;
+  return {home:'hero', trans:'log', analytics:'top', wallet:'wallet'}[page] || null;
 }
 function mhSyncCycleBtns(){
   const pageKey = mhPageCycleKey();
@@ -87,13 +90,14 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-top', mh200Pref('top'));
   h.setAttribute('data-mh-add', mh200Pref('add'));
   h.setAttribute('data-mh-log', mh200Pref('log'));
+  h.setAttribute('data-mh-wallet', mh200Pref('wallet'));
   try{ mhInjectCycleBtns(); }catch(_){}
   const qm = document.getElementById('quickModal');
   if(qm) qm.setAttribute('data-mh-add', mh200Pref('add'));
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log' };
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptWallet:'wallet' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
