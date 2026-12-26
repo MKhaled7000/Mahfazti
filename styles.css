@@ -5292,3 +5292,117 @@ html[data-theme="dakna"] .wallet-table-head{
   border-inline-start:1px solid var(--wsec-line);
   padding-inline-start:17px;
 }
+
+/* ============================================================
+   Mahfazti 1.17.0 — Mohamed's 6 notes on 1.16.0.
+   1 real brand logos (brand-logos.js, mhBrandIcon in
+     components.js) in wallet rows + home cards + statement.
+   2 home expense rows: colours kept, frame/border removed.
+   3 selected strip cell: darker shade, not white.
+   4 statement title كشف الحساب inside the header card.
+   5 sixth category row fully visible in the picker.
+   6 picker label القسم font +1px.
+   ============================================================ */
+
+/* ---- 1: real logo image fills the brand slot ---- */
+.mh-brand-img{display:block;width:100%;height:100%;object-fit:cover;background:#ffffff}
+.mh-stmt-ico{
+  width:34px;height:34px;flex:0 0 34px;border-radius:10px;overflow:hidden;
+  display:inline-grid;place-items:center;
+  box-shadow:0 1px 3px rgba(20,50,38,.18);
+}
+html[data-mode="dark"] .mh-stmt-ico{box-shadow:0 1px 4px rgba(0,0,0,.45)}
+
+/* ---- 2: home expense rows — no frame/border, basic ----
+   The light varied colours from 1.16.0 stay; the 1px border
+   (incl. the per-row tinted border-color), the shadow and the
+   white icon frame are gone. Same 42px row height and gap,
+   so the donut block geometry does not move. The active row
+   keeps only its mint selection ring. */
+.mh-donut-block .mh-legend-row{
+  border:0;border-color:transparent;box-shadow:none;border-radius:12px;
+}
+.mh-donut-block .mh-legend-ico{
+  background:transparent !important;border:0;box-shadow:none;
+}
+.mh-donut-block .mh-legend-row.mh-legend-active{
+  box-shadow:inset 0 0 0 2px var(--mint);
+}
+
+/* ---- 3: selected strip cell — darker shade, not white ----
+   Was a lifted near-white pill (rgba(255,255,255,.85)) on the
+   calm strip. Now a darker shade of the strip itself per
+   theme, mint ring kept, label/amount colours unchanged and
+   still readable on the darker tint. Geometry (taller pill
+   from 1.16.0) untouched; dark themes go darker too instead
+   of translucent white. */
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
+.mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(11,92,71,.17) !important;
+  box-shadow:inset 0 0 0 1.5px var(--mint),0 3px 8px rgba(20,50,38,.14) !important;
+}
+html[data-theme="calm"] .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(122,95,40,.20) !important;
+}
+html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(0,0,0,.32) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(110,231,183,.75),0 3px 8px rgba(0,0,0,.35) !important;
+}
+
+/* ---- 4: statement title inside the header card ----
+   كشف الحساب / كشف البطاقة is now the card's title row,
+   separated by a hairline from the account name + balance
+   row (brand icon beside the name), then the stats strip.
+   The top bar keeps only a back arrow where the title was. */
+.mh-stmt-title-row{
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:9px;border-bottom:1px solid var(--strip-line);
+}
+.mh-stmt-title{
+  font-size:var(--fs-section);font-weight:800;color:var(--strip-ink);
+  letter-spacing:.1px;
+}
+.mh-stmt-title-row::after{
+  content:"";flex:1;height:1px;
+}
+#statementFullModal .mh-stmt-merged .mh-stmt-top{margin-top:10px}
+.mh-stmt-who{display:flex;align-items:center;gap:9px;min-width:0}
+#stmtBackBtn{font-size:var(--fs-title);font-weight:800}
+
+/* ---- 5+6: category picker — sixth row fully visible,
+   القسم label +1px ----
+   Rows were a fixed 46px + 6px margin: six rows need 306px
+   of column, so on shorter phones / larger font the sixth
+   row sat clipped at the dock's bottom edge. Row height now
+   derives from the column height so exactly six rows (plus
+   their 6px gaps) fit the visible column at any dock
+   height, capped at the old 46px on tall screens and
+   floored at 36px so text/icon stay readable on very short
+   ones. Main and sub columns share the rule, so both stay
+   the same height. Split padding trims 2px top/bottom to
+   pay for the head label growing by 1px. */
+#qmDockCat .quick-grid-head{min-height:40px;padding-block:4px}
+#qmDockCat .quick-grid-head>span{
+  font-size:calc(var(--fs-caption) + 1px);font-weight:800;
+}
+#qmDockCat .mm-cat-split{padding:8px var(--pad) 10px}
+/* the list wrappers take the column's full height so the
+   rows' percentage height resolves against the visible
+   column (not the list's own content height) */
+#qmMainCatList,#qmSubCatList{height:100%}
+#qmDockCat .mm-cat-item{
+  height:clamp(32px,calc((100% - 25px) / 6),46px);
+  min-height:clamp(32px,calc((100% - 25px) / 6),46px);
+  max-height:clamp(32px,calc((100% - 25px) / 6),46px);
+  margin-bottom:5px;padding-block:3px;flex:0 0 auto;
+}
+#qmDockCat .mh-cat-item-ico{width:27px;height:27px;flex-basis:27px}
+#qmDockCat .mh-cat-item-ico svg{width:16px;height:16px}
+/* 1.17.0 review fix: dark themes' icon-frame rule outranked
+   the frameless legend icon above */
+html[data-theme="dark"] .mh-donut-block .mh-legend-ico,
+html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
+  background:transparent !important;border:0;box-shadow:none;
+}

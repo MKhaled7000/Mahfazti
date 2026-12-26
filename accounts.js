@@ -664,6 +664,8 @@ function renderFullStatementModalContent(){
       heroLbl = isEn ? 'Current balance' : 'رصيد الحساب الحالي';
     }
     heroNameEl.textContent = heroName;
+    const heroIcoEl = document.getElementById('stmtHeroIco');
+    if(heroIcoEl && typeof mhBrandIcon === 'function') heroIcoEl.innerHTML = mhBrandIcon(heroName, kind === 'card' ? 'card' : 'bank');
     if(heroLblEl) heroLblEl.textContent = heroLbl;
     heroBalEl.textContent = maskable(fmtNum(heroBal));
     if(heroCurEl) heroCurEl.textContent = heroCur === 'EGP' ? 'ج.م' : heroCur;

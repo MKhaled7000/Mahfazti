@@ -731,63 +731,68 @@ function mhCatIcon(name){
 }
 
 /* ============================================================
-   Mahfazti 1.16.0 note 3+6: account/card brand marks.
-   Simplified inline-SVG marks drawn locally (brand colour +
-   simplified symbol / wordmark), matched by account NAME in
-   Arabic or English. No external images, no network fetch.
+   Mahfazti 1.17.0 note 1: account/card brand logos.
+   ACTUAL brand logos from the internet (official favicons /
+   logo files, Wikimedia, image search — see brand-logos.js
+   for sources), embedded as base64 PNG data URIs in
+   brand-logos.js, matched by account NAME in Arabic or
+   English. No network fetch at runtime; the simplified
+   1.16.0 SVG marks below remain only as the fallback if a
+   logo is missing, and Cash / unknown names keep the
+   generic glyph.
    Unknown names fall back to a generic bank / wallet / cash /
    card glyph in the app's mint/gold family. Used in the wallet
    rows and the home account cards (all themes, incl. dakna).
    ============================================================ */
 const MH_BRANDS = [
   /* [name pattern (normalised), bg, fg, label, mark, accent] */
-  [/wechat|وي ?شات|ويتشات/, '#07c160', '#ffffff', '', 'wechat'],
-  [/binance|بينانس|باينانس|بينانص/, '#181a20', '#f0b90b', '', 'binance'],
-  [/vodafone|فودافون|فودفون/, '#e60000', '#ffffff', '', 'vodafone'],
-  [/fawry|فوري/, '#ffc72c', '#003087', 'fawry', 'text'],
-  [/qnb|قطر الوطني|كيو ان بي/, '#8a1538', '#ffffff', 'QNB', 'text'],
-  [/suez|canal|قناه السويس|السويس/, '#005b96', '#ffffff', 'SCB', 'wave'],
-  [/banque du caire|bdc|cairo|بنك القاهره|القاهره/, '#f26522', '#ffffff', 'BDC', 'text'],
-  [/contact|كونتكت|كونتاكت|كونتكت/, '#111111', '#ff7a00', 'contact', 'text'],
-  [/\bvalu\b|\bvalue\b|فاليو|ڤاليو/, '#4b2e83', '#ffffff', 'valU', 'text'],
-  [/instapay|انستا ?باي|انستاباي/, '#5b2ee5', '#ffffff', 'InstaPay', 'text'],
-  [/orange|اورانج|أورانج/, '#ff7900', '#ffffff', 'orange', 'orange'],
-  [/etisalat|اتصالات|e&|اي اند/, '#e2001a', '#ffffff', 'e&', 'text'],
-  [/(^|\s)we($|\s)|telecom egypt|المصريه للاتصالات|(^|\s)وي($|\s)/, '#5a2d81', '#ffffff', 'we', 'text'],
-  [/meeza|ميزه|ميزة/, '#0057a8', '#ffffff', 'meeza', 'text'],
-  [/telda|تلده|تيلدا/, '#6c3df4', '#ffffff', 'telda', 'text'],
-  [/khazna|خزنه|خزنة/, '#0b7a52', '#ffffff', 'خزنة', 'text'],
-  [/aman|امان|أمان/, '#f26522', '#ffffff', 'أمان', 'text'],
-  [/masary|مصاري/, '#c8102e', '#ffffff', 'مصاري', 'text'],
-  [/paymob|باي موب|بايموب/, '#0a2540', '#ffffff', 'Paymob', 'text'],
-  [/sympl|سيمبل/, '#111111', '#c8f169', 'sympl', 'text'],
-  [/lucky|لاكي/, '#7c3aed', '#ffffff', 'Lucky', 'text'],
-  [/klivvr|كليفر/, '#0f172a', '#ffffff', 'Klivvr', 'text'],
+  [/wechat|وي ?شات|ويتشات/, '#07c160', '#ffffff', '', 'wechat', 'wechat'],
+  [/binance|بينانس|باينانس|بينانص/, '#181a20', '#f0b90b', '', 'binance', 'binance'],
+  [/vodafone|فودافون|فودفون/, '#e60000', '#ffffff', '', 'vodafone', 'vodafone'],
+  [/fawry|فوري/, '#ffc72c', '#003087', 'fawry', 'text', 'fawry'],
+  [/qnb|قطر الوطني|كيو ان بي/, '#8a1538', '#ffffff', 'QNB', 'text', 'qnb'],
+  [/suez|canal|قناه السويس|السويس/, '#005b96', '#ffffff', 'SCB', 'wave', 'suez'],
+  [/banque du caire|bdc|cairo|بنك القاهره|القاهره/, '#f26522', '#ffffff', 'BDC', 'text', 'bdc'],
+  [/contact|كونتكت|كونتاكت|كونتكت/, '#111111', '#ff7a00', 'contact', 'text', 'contact'],
+  [/\bvalu\b|\bvalue\b|فاليو|ڤاليو/, '#4b2e83', '#ffffff', 'valU', 'text', 'valu'],
+  [/instapay|انستا ?باي|انستاباي/, '#5b2ee5', '#ffffff', 'InstaPay', 'text', 'instapay'],
+  [/orange|اورانج|أورانج/, '#ff7900', '#ffffff', 'orange', 'orange', 'orange'],
+  [/etisalat|اتصالات|e&|اي اند/, '#e2001a', '#ffffff', 'e&', 'text', 'etisalat'],
+  [/(^|\s)we($|\s)|telecom egypt|المصريه للاتصالات|(^|\s)وي($|\s)/, '#5a2d81', '#ffffff', 'we', 'text', 'we'],
+  [/meeza|ميزه|ميزة/, '#0057a8', '#ffffff', 'meeza', 'text', 'meeza'],
+  [/telda|تلده|تيلدا/, '#6c3df4', '#ffffff', 'telda', 'text', 'telda'],
+  [/khazna|خزنه|خزنة/, '#0b7a52', '#ffffff', 'خزنة', 'text', 'khazna'],
+  [/aman|امان|أمان/, '#f26522', '#ffffff', 'أمان', 'text', 'aman'],
+  [/masary|مصاري/, '#c8102e', '#ffffff', 'مصاري', 'text', 'masary'],
+  [/paymob|باي موب|بايموب/, '#0a2540', '#ffffff', 'Paymob', 'text', 'paymob'],
+  [/sympl|سيمبل/, '#111111', '#c8f169', 'sympl', 'text', 'sympl'],
+  [/lucky|لاكي/, '#7c3aed', '#ffffff', 'Lucky', 'text', 'lucky'],
+  [/klivvr|كليفر/, '#0f172a', '#ffffff', 'Klivvr', 'text', 'klivvr'],
   /* Egyptian banks */
-  [/attijari|التجاري وفا|تجاري وفا/, '#c8102e', '#ffffff', 'AWB', 'text'],
-  [/\bcib\b|التجاري الدولي|سي اي بي/, '#003da5', '#ffffff', 'CIB', 'text'],
-  [/national bank|nbe|الاهلي المصري|البنك الاهلي|(^|\s)الاهلي($|\s)/, '#007a3d', '#ffffff', 'NBE', 'text'],
-  [/banque misr|بنك مصر|بانك مصر/, '#0b2c5f', '#ffffff', 'BM', 'text'],
-  [/alexbank|الاسكندريه|اليكس/, '#c8102e', '#ffffff', 'ALEX', 'text'],
-  [/aaib|العربي الافريقي/, '#8a1538', '#ffffff', 'AAIB', 'text'],
-  [/hsbc|اتش اس بي سي/, '#db0011', '#ffffff', 'HSBC', 'text'],
-  [/fabmisr|fab|الاول ابوظبي|ابوظبي الاول/, '#003087', '#ffffff', 'FAB', 'text'],
-  [/adib|ابوظبي الاسلامي/, '#00594f', '#ffffff', 'ADIB', 'text'],
-  [/emirates nbd|الامارات دبي|nbd/, '#c8102e', '#ffffff', 'ENBD', 'text'],
-  [/mashreq|المشرق/, '#f26522', '#ffffff', 'Mashreq', 'text'],
-  [/credit agricole|كريدي اجريكول|اجريكول/, '#006a4e', '#ffffff', 'CA', 'text'],
-  [/saib|الشركه المصرفيه/, '#005baa', '#ffffff', 'saib', 'text'],
-  [/egbank|المصري الخليجي|اي جي بنك/, '#6a1b9a', '#ffffff', 'EGB', 'text'],
-  [/housing|التعمير والاسكان|hdb/, '#007a3d', '#ffffff', 'HDB', 'text'],
-  [/ebank|تنميه الصادرات|الصادرات/, '#0b2c5f', '#ffffff', 'EBank', 'text'],
-  [/al ?baraka|البركه|البركة/, '#c8102e', '#ffffff', 'البركة', 'text'],
-  [/faisal|فيصل الاسلامي|بنك فيصل/, '#007a3d', '#ffffff', 'فيصل', 'text'],
-  [/midbank|ميدبنك|ميد بنك/, '#5a2d81', '#ffffff', 'MID', 'text'],
-  [/aub|المتحد/, '#005baa', '#ffffff', 'AUB', 'text'],
-  [/blom|بلوم/, '#003087', '#ffffff', 'BLOM', 'text'],
-  [/piraeus|بيريوس/, '#ffc72c', '#111111', 'Piraeus', 'text'],
-  [/visa|فيزا/, '#1a1f71', '#ffffff', 'VISA', 'text'],
-  [/mastercard|ماستر ?كارد/, '#111111', '#ffffff', '', 'mastercard'],
+  [/attijari|التجاري وفا|تجاري وفا/, '#c8102e', '#ffffff', 'AWB', 'text', 'attijari'],
+  [/\bcib\b|التجاري الدولي|سي اي بي/, '#003da5', '#ffffff', 'CIB', 'text', 'cib'],
+  [/national bank|nbe|الاهلي المصري|البنك الاهلي|(^|\s)الاهلي($|\s)/, '#007a3d', '#ffffff', 'NBE', 'text', 'nbe'],
+  [/banque misr|بنك مصر|بانك مصر/, '#0b2c5f', '#ffffff', 'BM', 'text', 'banquemisr'],
+  [/alexbank|الاسكندريه|اليكس/, '#c8102e', '#ffffff', 'ALEX', 'text', 'alexbank'],
+  [/aaib|العربي الافريقي/, '#8a1538', '#ffffff', 'AAIB', 'text', 'aaib'],
+  [/hsbc|اتش اس بي سي/, '#db0011', '#ffffff', 'HSBC', 'text', 'hsbc'],
+  [/fabmisr|fab|الاول ابوظبي|ابوظبي الاول/, '#003087', '#ffffff', 'FAB', 'text', 'fab'],
+  [/adib|ابوظبي الاسلامي/, '#00594f', '#ffffff', 'ADIB', 'text', 'adib'],
+  [/emirates nbd|الامارات دبي|nbd/, '#c8102e', '#ffffff', 'ENBD', 'text', 'enbd'],
+  [/mashreq|المشرق/, '#f26522', '#ffffff', 'Mashreq', 'text', 'mashreq'],
+  [/credit agricole|كريدي اجريكول|اجريكول/, '#006a4e', '#ffffff', 'CA', 'text', 'creditagricole'],
+  [/saib|الشركه المصرفيه/, '#005baa', '#ffffff', 'saib', 'text', 'saib'],
+  [/egbank|المصري الخليجي|اي جي بنك/, '#6a1b9a', '#ffffff', 'EGB', 'text', 'egbank'],
+  [/housing|التعمير والاسكان|hdb/, '#007a3d', '#ffffff', 'HDB', 'text', 'hdb'],
+  [/ebank|تنميه الصادرات|الصادرات/, '#0b2c5f', '#ffffff', 'EBank', 'text', 'ebank'],
+  [/al ?baraka|البركه|البركة/, '#c8102e', '#ffffff', 'البركة', 'text', 'albaraka'],
+  [/faisal|فيصل الاسلامي|بنك فيصل/, '#007a3d', '#ffffff', 'فيصل', 'text', 'faisal'],
+  [/midbank|ميدبنك|ميد بنك/, '#5a2d81', '#ffffff', 'MID', 'text', 'midbank'],
+  [/aub|المتحد/, '#005baa', '#ffffff', 'AUB', 'text', 'aub'],
+  [/blom|بلوم/, '#003087', '#ffffff', 'BLOM', 'text', 'blom'],
+  [/piraeus|بيريوس/, '#ffc72c', '#111111', 'Piraeus', 'text', 'piraeus'],
+  [/visa|فيزا/, '#1a1f71', '#ffffff', 'VISA', 'text', 'visa'],
+  [/mastercard|ماستر ?كارد/, '#111111', '#ffffff', '', 'mastercard', 'mastercard'],
   [/cash|كاش|نقدي|نقديه|نقدية/, '#0f7a5f', '#ffffff', '', 'cash']
 ];
 function mhBrandMatch(name){
@@ -810,6 +815,8 @@ function mhBrandIcon(name, kind){
     const bg = kind === 'card' ? '#f7e8c1' : '#d7eee9';
     return head + '<rect width="40" height="40" rx="10" fill="' + bg + '"/>' + glyph + '</svg>';
   }
+  const logo = (b[5] && typeof MH_BRAND_LOGOS !== 'undefined') ? MH_BRAND_LOGOS[b[5]] : null;
+  if(logo) return '<img class="mh-brand-img" src="' + logo + '" alt="" aria-hidden="true" draggable="false">';
   const bg = b[1], fg = b[2], label = b[3], mark = b[4] || 'text';
   let inner = '<rect width="40" height="40" rx="10" fill="' + bg + '"/>';
   if(mark === 'vodafone'){
