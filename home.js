@@ -128,7 +128,7 @@ function renderHomeScreen(){
   const accCards = accs.map(a=>{
     const b = accountBalance(a);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(a.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhBrandIcon(a.name,a.type)}</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
       <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
@@ -136,7 +136,7 @@ function renderHomeScreen(){
     const d = cardTotalOutstanding(c);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(c.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhBrandIcon(c.name,'card')}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
       <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
       <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
     </button>`;
@@ -292,7 +292,7 @@ function mhAccCardsHtml(){
   const a = accs.map(x=>{
     const b = accountBalance(x);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">🏦</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhBrandIcon(x.name,x.type)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('حساب','Account')}</span></span>
       <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
@@ -300,7 +300,7 @@ function mhAccCardsHtml(){
     const d = cardTotalOutstanding(x);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(x) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico">💳</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhBrandIcon(x.name,'card')}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span><span class="mh-acc-kind">${mhT('بطاقة','Card')}</span></span>
       <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
       <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
     </button>`;

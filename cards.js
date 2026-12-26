@@ -228,7 +228,7 @@ function renderAccountsAndCards(){
     return `<div class="listitem wallet-order-row mh-wallet-card ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
       <div class="mh-wallet-line">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <span class="mh-wallet-ico" aria-hidden="true">🏦</span>
+        <span class="mh-wallet-ico mh-brand-ico" aria-hidden="true">${mhBrandIcon(a.name,a.type)}</span>
         <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b>${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(a.currency)}</small>`}</div>
         <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
         <span class="mh-wallet-col mh-wallet-col--end"><small>${balanceLabel}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(xwB))}</b></span>
@@ -259,7 +259,7 @@ function renderAccountsAndCards(){
     return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
       <div class="mh-wallet-line">
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <span class="mh-wallet-ico" aria-hidden="true">💳</span>
+        <span class="mh-wallet-ico mh-brand-ico" aria-hidden="true">${mhBrandIcon(c.name,'card')}</span>
         <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b>${esc(c.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(c.currency)}</small>`}</div>
         <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${dispVal(d)>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
         <span class="mh-wallet-col mh-wallet-col--end"><small>${xwTrHead('المتاح')}</small><b class="${amtCls(av,'blue')}" dir="ltr">${maskable(fmtNum(av))}</b></span>

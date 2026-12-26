@@ -4754,7 +4754,7 @@ html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#45ccff!important}
 html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
 
 /* ============================================================
-   Mahfazti 1.15.0 — Mohamed's 5 notes on 1.14.0.
+   Mahfazti 1.15.1 — Mohamed's 5 notes on 1.14.0.
    1 home account cards light VARIED colours (not white, not
    dark green); 2 add screen: Save lower, clear spacing, no
    frame crowding; 3 summary strip much calmer light colour
@@ -5058,7 +5058,7 @@ html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
 .qm-acc-grid-grouped{padding:10px var(--pad) 12px}
 .mm-cat-split{padding:10px var(--pad) 12px}
 
-/* 1.15.0 review fixes (from screenshots) */
+/* 1.15.1 review fixes (from screenshots) */
 /* statement inner strip labels/amounts: beat the old
    white-on-green statement rules (id specificity) */
 #statementFullModal .mh-stmt-stats .mm-stat-box small{color:var(--strip-label)}
@@ -5092,3 +5092,203 @@ html[data-mode="dark"] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{col
 /* dakna wallet header totals sat 2px off the row columns */
 html[data-theme="dakna"] .wallet-table-head{padding-inline-end:10.5px}
 html[dir="ltr"][data-theme="dakna"] .wallet-table-head{padding-inline-end:12.5px}
+
+/* ============================================================
+   Mahfazti 1.15.1 — add screen description row clipped: ROOT
+   CAUSE + definitive fix. The form card was capped
+   (max-height:100%, overflow-y:auto, flex-shrink) inside a
+   hidden-overflow scroll area, so whenever the six rows were
+   taller than the space left (shorter phone / bigger font /
+   1.15.1's wider spacing) the card silently scrolled inside
+   itself and the last row (الوصف) sat clipped at the card's
+   bottom edge. Fix: spacing back to the pre-1.15.1 (1.14.0)
+   values, the cap/internal scroll removed — the form card is
+   always its natural height with the description row fully
+   inside it — and the picker dock below Save is the flexible
+   part that absorbs the remaining height (its grid scrolls
+   internally), so nothing above it can ever be clipped.
+   ============================================================ */
+#quickModal .qm-scroll-area{flex:0 0 auto;min-height:0;overflow:visible}
+.qm-form-scroll{
+  flex:0 0 auto;max-height:none;overflow:visible;
+  gap:0;padding:6px;
+}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;
+  padding:5px 10px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:46px;max-height:none;flex:0 0 auto;
+  overflow:visible;padding-block:5px;
+}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:36px;min-height:36px;max-height:36px;
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none;min-height:36px;overflow:visible}
+.qm-mid-actions{margin-top:10px;flex:0 0 auto}
+.qm-divider-line{height:8px;flex:0 0 8px}
+.qm-bottom-dock{
+  flex:1 1 auto;min-height:0;height:auto;max-height:none;
+}
+/* keyboard / writing mode: dock hidden, the form area itself
+   scrolls as one piece (Save stays pinned below it) */
+#quickModal.hide-bottom-dock .qm-scroll-area{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+}
+#quickModal.hide-bottom-dock .qm-scroll-area::-webkit-scrollbar{display:none}
+
+/* ============================================================
+   Mahfazti 1.16.0 — Mohamed's notes 2-6 on 1.15.0
+   (note 1, the add-screen description fix, is 1.15.1 above
+   and stays untouched).
+   2 wallet rows: coloured side accent removed.
+   3+6 brand marks (components.js mhBrandIcon) in wallet rows
+   and home account cards.
+   4 summary strip: background frame under it deleted — one
+   frame only, everywhere the strip appears.
+   5 selected strip cell: taller frame, clear of the text.
+   6 home expense category rows: each a light varied colour
+   like the home account cards.
+   ============================================================ */
+
+/* ---- 2: wallet rows — no coloured side accent ----
+   The 4px inline-start accent becomes the same 1px section
+   line as the other three sides; inline-start padding grows
+   by the 3px difference so the row content and the
+   السحب | المتاح columns stay exactly where they were,
+   aligned under the section header totals (header keeps its
+   own accent and geometry). All themes. */
+#accountsList .listitem,#cardsList .listitem{
+  border-inline-start:1px solid var(--wsec-line);
+  padding-inline-start:15px;
+}
+html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),
+html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
+  border-inline-start-color:transparent;
+}
+
+/* ---- 3+6: brand marks fill their icon slot ----
+   The SVG carries its own rounded-square brand background,
+   so the slot drops its tinted circle/frame and clips to the
+   same radius. Wallet slot keeps its 30px geometry, home
+   card slot its 26px; names keep the space they had. */
+.mh-wallet-ico.mh-brand-ico,.mh-acc-card .mh-acc-ico.mh-brand-ico{
+  padding:0;overflow:hidden;border:0;background:transparent;
+  border-radius:9px;box-shadow:0 1px 3px rgba(20,50,38,.18);
+}
+html[data-mode="dark"] .mh-wallet-ico.mh-brand-ico,
+html[data-mode="dark"] .mh-acc-card .mh-acc-ico.mh-brand-ico{
+  background:transparent;border:0;
+  box-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+.mh-brand-svg{display:block;width:100%;height:100%}
+
+/* ---- 4: summary strip — single frame only ----
+   The outer .mm-stats-card was a tinted background frame
+   (background + border + padding + shadow) sitting under
+   the inner .mm-stats panel: two frames. The outer card is
+   now fully transparent with no padding/border/shadow and
+   the inner panel is THE frame, carrying the calm strip
+   colour itself. Applies to log / reports (+ report-item,
+   same strip) / commitments. The sticky ::before page-bg
+   backing stays (it stops text showing through on scroll,
+   it is not a visible frame). Home hero unchanged.
+   Statement: the merged header is the one frame there, so
+   its inner strip stays frameless inside it. */
+.mm-stats-card,
+html[data-theme="sadeem"] .mm-stats-card,
+html[data-theme="calm"] .mm-stats-card,
+html[data-theme="dark"] .mm-stats-card,
+html[data-theme="dakna"] .mm-stats-card{
+  background:transparent;border:0;box-shadow:none;padding:0;
+}
+.mm-stats-card .mm-stats{
+  background:var(--strip-bg) !important;
+  border:1px solid var(--strip-line);
+  border-radius:18px;
+  padding:4px 6px;
+  box-shadow:var(--shadow);
+}
+/* dark themes: beat the old translucent-white inner-panel rules
+   so the single frame carries the calm strip gradient there too */
+html[data-theme="dark"] .mm-stats-card .mm-stats,
+html[data-theme="dakna"] .mm-stats-card .mm-stats{
+  background:var(--strip-bg) !important;
+}
+#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
+  background:transparent !important;border:0;box-shadow:none;
+  padding:0 2px;
+}
+
+/* ---- 5: selected strip cell — taller frame, clear of text ----
+   With the outer frame gone the strip's full 56px is the
+   panel's; the selected pill now spans the panel's inner
+   height (no vertical margin shrinking it) with real
+   padding, so its frame sits well clear of the label and
+   amount instead of touching them. Every cell keeps the
+   same grid column and height, selected or not, so moving
+   the selection shifts nothing. */
+.mm-stats-card .mm-stat-box{padding:7px 6px}
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
+.mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+  margin:0 3px;padding:7px 6px;border-radius:14px;
+}
+#commitments .mm-stats{grid-template-columns:1fr}
+#commitments .mm-stat-box{padding:7px 16px}
+
+/* ---- 6: home expense category rows — light varied colours ----
+   Same --pa*/--ps* pastel family and gradient as the home
+   account cards (1.15.0 note 1), cycling per row, so each
+   category row reads as its own light card in every theme
+   that shows the donut block (فاتح/كريمي/دارك; داكنة home
+   has no category rows). Text stays --text, the percentage
+   --text-sub, both readable on the light tints (muted dark
+   tints in دارك). The white icon frame stays. */
+.mh-donut-block .mh-legend{gap:6px}
+.mh-donut-block .mh-legend-row{
+  min-height:42px;padding:6px 10px;border-radius:14px;
+  border:1px solid var(--line);color:var(--text);
+  box-shadow:0 1px 3px rgba(20,50,38,.07);
+}
+.mh-donut-block .mh-legend-row:nth-child(14n+1){background:linear-gradient(150deg,var(--pa4),color-mix(in srgb,var(--pa4) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps4) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+2){background:linear-gradient(150deg,var(--pa0),color-mix(in srgb,var(--pa0) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps0) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+3){background:linear-gradient(150deg,var(--pa2),color-mix(in srgb,var(--pa2) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps2) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+4){background:linear-gradient(150deg,var(--pa1),color-mix(in srgb,var(--pa1) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps1) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+5){background:linear-gradient(150deg,var(--pa3),color-mix(in srgb,var(--pa3) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps3) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+6){background:linear-gradient(150deg,var(--pa6),color-mix(in srgb,var(--pa6) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps6) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+7){background:linear-gradient(150deg,var(--pa9),color-mix(in srgb,var(--pa9) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps9) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+8){background:linear-gradient(150deg,var(--pa10),color-mix(in srgb,var(--pa10) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps10) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+9){background:linear-gradient(150deg,var(--pa5),color-mix(in srgb,var(--pa5) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps5) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+10){background:linear-gradient(150deg,var(--pa7),color-mix(in srgb,var(--pa7) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps7) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+11){background:linear-gradient(150deg,var(--pa8),color-mix(in srgb,var(--pa8) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps8) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+12){background:linear-gradient(150deg,var(--pa11),color-mix(in srgb,var(--pa11) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps11) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+13){background:linear-gradient(150deg,var(--pa12),color-mix(in srgb,var(--pa12) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps12) 38%,var(--line))}
+.mh-donut-block .mh-legend-row:nth-child(14n+14){background:linear-gradient(150deg,var(--pa13),color-mix(in srgb,var(--pa13) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps13) 38%,var(--line))}
+.mh-donut-block .mh-legend-cat{font-weight:700;color:var(--text)}
+.mh-donut-block .mh-legend-pct{color:var(--text-sub);font-weight:800}
+.mh-donut-block .mh-legend-row.mh-legend-active{
+  box-shadow:inset 0 0 0 2px var(--mint),0 2px 8px rgba(20,50,38,.16);
+}
+
+/* ---- 2 (cont.): wallet section headers — no coloured
+   side accent either (parent screenshot review). Same
+   treatment as the rows: the 4px inline-start accent
+   becomes the same 1px section line as the other three
+   sides, inline-start padding grows by the 3px difference
+   so header title/totals stay exactly where they were,
+   aligned over the row columns. All themes. ---- */
+.wallet-table-head,
+html[data-theme="sadeem"] .wallet-table-head,
+html[data-theme="calm"] .wallet-table-head,
+html[data-theme="dark"] .wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  border-inline-start:1px solid var(--wsec-line);
+  padding-inline-start:17px;
+}

@@ -729,3 +729,109 @@ function mhCatIcon(name){
   }
   return `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="${mhCatColor(name)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
+
+/* ============================================================
+   Mahfazti 1.16.0 note 3+6: account/card brand marks.
+   Simplified inline-SVG marks drawn locally (brand colour +
+   simplified symbol / wordmark), matched by account NAME in
+   Arabic or English. No external images, no network fetch.
+   Unknown names fall back to a generic bank / wallet / cash /
+   card glyph in the app's mint/gold family. Used in the wallet
+   rows and the home account cards (all themes, incl. dakna).
+   ============================================================ */
+const MH_BRANDS = [
+  /* [name pattern (normalised), bg, fg, label, mark, accent] */
+  [/wechat|وي ?شات|ويتشات/, '#07c160', '#ffffff', '', 'wechat'],
+  [/binance|بينانس|باينانس|بينانص/, '#181a20', '#f0b90b', '', 'binance'],
+  [/vodafone|فودافون|فودفون/, '#e60000', '#ffffff', '', 'vodafone'],
+  [/fawry|فوري/, '#ffc72c', '#003087', 'fawry', 'text'],
+  [/qnb|قطر الوطني|كيو ان بي/, '#8a1538', '#ffffff', 'QNB', 'text'],
+  [/suez|canal|قناه السويس|السويس/, '#005b96', '#ffffff', 'SCB', 'wave'],
+  [/banque du caire|bdc|cairo|بنك القاهره|القاهره/, '#f26522', '#ffffff', 'BDC', 'text'],
+  [/contact|كونتكت|كونتاكت|كونتكت/, '#111111', '#ff7a00', 'contact', 'text'],
+  [/\bvalu\b|\bvalue\b|فاليو|ڤاليو/, '#4b2e83', '#ffffff', 'valU', 'text'],
+  [/instapay|انستا ?باي|انستاباي/, '#5b2ee5', '#ffffff', 'InstaPay', 'text'],
+  [/orange|اورانج|أورانج/, '#ff7900', '#ffffff', 'orange', 'orange'],
+  [/etisalat|اتصالات|e&|اي اند/, '#e2001a', '#ffffff', 'e&', 'text'],
+  [/(^|\s)we($|\s)|telecom egypt|المصريه للاتصالات|(^|\s)وي($|\s)/, '#5a2d81', '#ffffff', 'we', 'text'],
+  [/meeza|ميزه|ميزة/, '#0057a8', '#ffffff', 'meeza', 'text'],
+  [/telda|تلده|تيلدا/, '#6c3df4', '#ffffff', 'telda', 'text'],
+  [/khazna|خزنه|خزنة/, '#0b7a52', '#ffffff', 'خزنة', 'text'],
+  [/aman|امان|أمان/, '#f26522', '#ffffff', 'أمان', 'text'],
+  [/masary|مصاري/, '#c8102e', '#ffffff', 'مصاري', 'text'],
+  [/paymob|باي موب|بايموب/, '#0a2540', '#ffffff', 'Paymob', 'text'],
+  [/sympl|سيمبل/, '#111111', '#c8f169', 'sympl', 'text'],
+  [/lucky|لاكي/, '#7c3aed', '#ffffff', 'Lucky', 'text'],
+  [/klivvr|كليفر/, '#0f172a', '#ffffff', 'Klivvr', 'text'],
+  /* Egyptian banks */
+  [/attijari|التجاري وفا|تجاري وفا/, '#c8102e', '#ffffff', 'AWB', 'text'],
+  [/\bcib\b|التجاري الدولي|سي اي بي/, '#003da5', '#ffffff', 'CIB', 'text'],
+  [/national bank|nbe|الاهلي المصري|البنك الاهلي|(^|\s)الاهلي($|\s)/, '#007a3d', '#ffffff', 'NBE', 'text'],
+  [/banque misr|بنك مصر|بانك مصر/, '#0b2c5f', '#ffffff', 'BM', 'text'],
+  [/alexbank|الاسكندريه|اليكس/, '#c8102e', '#ffffff', 'ALEX', 'text'],
+  [/aaib|العربي الافريقي/, '#8a1538', '#ffffff', 'AAIB', 'text'],
+  [/hsbc|اتش اس بي سي/, '#db0011', '#ffffff', 'HSBC', 'text'],
+  [/fabmisr|fab|الاول ابوظبي|ابوظبي الاول/, '#003087', '#ffffff', 'FAB', 'text'],
+  [/adib|ابوظبي الاسلامي/, '#00594f', '#ffffff', 'ADIB', 'text'],
+  [/emirates nbd|الامارات دبي|nbd/, '#c8102e', '#ffffff', 'ENBD', 'text'],
+  [/mashreq|المشرق/, '#f26522', '#ffffff', 'Mashreq', 'text'],
+  [/credit agricole|كريدي اجريكول|اجريكول/, '#006a4e', '#ffffff', 'CA', 'text'],
+  [/saib|الشركه المصرفيه/, '#005baa', '#ffffff', 'saib', 'text'],
+  [/egbank|المصري الخليجي|اي جي بنك/, '#6a1b9a', '#ffffff', 'EGB', 'text'],
+  [/housing|التعمير والاسكان|hdb/, '#007a3d', '#ffffff', 'HDB', 'text'],
+  [/ebank|تنميه الصادرات|الصادرات/, '#0b2c5f', '#ffffff', 'EBank', 'text'],
+  [/al ?baraka|البركه|البركة/, '#c8102e', '#ffffff', 'البركة', 'text'],
+  [/faisal|فيصل الاسلامي|بنك فيصل/, '#007a3d', '#ffffff', 'فيصل', 'text'],
+  [/midbank|ميدبنك|ميد بنك/, '#5a2d81', '#ffffff', 'MID', 'text'],
+  [/aub|المتحد/, '#005baa', '#ffffff', 'AUB', 'text'],
+  [/blom|بلوم/, '#003087', '#ffffff', 'BLOM', 'text'],
+  [/piraeus|بيريوس/, '#ffc72c', '#111111', 'Piraeus', 'text'],
+  [/visa|فيزا/, '#1a1f71', '#ffffff', 'VISA', 'text'],
+  [/mastercard|ماستر ?كارد/, '#111111', '#ffffff', '', 'mastercard'],
+  [/cash|كاش|نقدي|نقديه|نقدية/, '#0f7a5f', '#ffffff', '', 'cash']
+];
+function mhBrandMatch(name){
+  const n = mhCatNorm(name);
+  for(const b of MH_BRANDS){ if(b[0].test(n)) return b; }
+  return null;
+}
+function mhBrandIcon(name, kind){
+  const b = mhBrandMatch(name);
+  const head = '<svg class="mh-brand-svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">';
+  if(!b){
+    /* generic fallback: bank / e-wallet / cash / card */
+    const glyph = kind === 'card'
+      ? '<rect x="7" y="12" width="26" height="17" rx="3" fill="none" stroke="#8a6d1a" stroke-width="2.4"/><path d="M7 17.5h26" stroke="#8a6d1a" stroke-width="2.4"/><path d="M11 24.5h7" stroke="#8a6d1a" stroke-width="2.4" stroke-linecap="round"/>'
+      : kind === 'wallet'
+      ? '<rect x="8" y="11" width="24" height="19" rx="4" fill="none" stroke="#0b5c47" stroke-width="2.4"/><path d="M8 16h24" stroke="#0b5c47" stroke-width="2.4"/><circle cx="27" cy="24" r="2.2" fill="#0b5c47"/>'
+      : kind === 'cash'
+      ? '<rect x="6" y="12" width="28" height="16" rx="3" fill="none" stroke="#0b5c47" stroke-width="2.4"/><circle cx="20" cy="20" r="4.4" fill="none" stroke="#0b5c47" stroke-width="2.2"/><path d="M10 16h.1M30 24h.1" stroke="#0b5c47" stroke-width="2.6" stroke-linecap="round"/>'
+      : '<path d="M20 7 6 15h28z" fill="#0b5c47"/><path d="M10 18v9M16 18v9M24 18v9M30 18v9" stroke="#0b5c47" stroke-width="2.8" stroke-linecap="round"/><path d="M7 31h26" stroke="#0b5c47" stroke-width="2.8" stroke-linecap="round"/>';
+    const bg = kind === 'card' ? '#f7e8c1' : '#d7eee9';
+    return head + '<rect width="40" height="40" rx="10" fill="' + bg + '"/>' + glyph + '</svg>';
+  }
+  const bg = b[1], fg = b[2], label = b[3], mark = b[4] || 'text';
+  let inner = '<rect width="40" height="40" rx="10" fill="' + bg + '"/>';
+  if(mark === 'vodafone'){
+    /* simplified speech-mark: white droplet with red core */
+    inner += '<path d="M27.5 8.5c-6.8 1.2-12 6.6-12 13.4 0 5.4 4 9.6 9.2 9.6 2.2 0 4.2-.8 5.7-2.1-1.5.4-3 .2-4.3-.7-2-1.4-2.7-4-1.7-6.2 1-2.3 3.5-3.6 6-3.1-1.6-2.2-2-5-.9-7.5.7-1.6 2-2.9 3.7-3.6-1.8-.4-3.7-.3-5.7.2z" fill="#ffffff"/>';
+  } else if(mark === 'wechat'){
+    inner += '<ellipse cx="17" cy="18" rx="10" ry="8" fill="#ffffff"/><path d="M11 24.5 9.5 30l6-3.4" fill="#ffffff"/><circle cx="13.5" cy="17" r="1.5" fill="#07c160"/><circle cx="20.5" cy="17" r="1.5" fill="#07c160"/><ellipse cx="27" cy="26" rx="7.5" ry="6" fill="#ffffff" opacity=".92"/><path d="M31 30.5l1.2 4-4.4-2.4" fill="#ffffff" opacity=".92"/><circle cx="24.8" cy="25.2" r="1.1" fill="#07c160"/><circle cx="29.4" cy="25.2" r="1.1" fill="#07c160"/>';
+  } else if(mark === 'binance'){
+    inner += '<g fill="#f0b90b"><rect x="16.6" y="6.6" width="6.8" height="6.8" transform="rotate(45 20 10)"/><rect x="6.6" y="16.6" width="6.8" height="6.8" transform="rotate(45 10 20)"/><rect x="26.6" y="16.6" width="6.8" height="6.8" transform="rotate(45 30 20)"/><rect x="16.6" y="26.6" width="6.8" height="6.8" transform="rotate(45 20 30)"/><rect x="15.4" y="15.4" width="9.2" height="9.2" transform="rotate(45 20 20)"/></g>';
+  } else if(mark === 'mastercard'){
+    inner += '<circle cx="16" cy="20" r="8.5" fill="#eb001b"/><circle cx="24" cy="20" r="8.5" fill="#f79e1b" fill-opacity=".88"/>';
+  } else if(mark === 'cash'){
+    inner += '<rect x="6" y="12" width="28" height="16" rx="3" fill="none" stroke="#ffffff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.6" fill="#ffffff"/><text x="20" y="23.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="#0f7a5f">ج</text>';
+  } else if(mark === 'orange'){
+    inner += '<rect x="7" y="7" width="26" height="26" rx="2" fill="#ffffff" opacity=".18"/><text x="20" y="24.5" text-anchor="middle" font-family="Arial,sans-serif" direction="ltr" font-size="8.5" font-weight="800" fill="#ffffff">orange</text>';
+  } else {
+    const len = label.length;
+    const fs = len <= 2 ? 15 : len === 3 ? 12.5 : len === 4 ? 10.5 : len === 5 ? 9 : len === 6 ? 8 : 7;
+    if(mark === 'wave'){
+      inner += '<path d="M6 29c4-3.4 8-3.4 12 0s8 3.4 12 0" fill="none" stroke="#7fd4ff" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    inner += '<text x="20" y="' + (mark === 'wave' ? 21 : 24.5) + '" text-anchor="middle" font-family="Arial,sans-serif" direction="ltr" font-size="' + fs + '" font-weight="800" letter-spacing=".2" fill="' + fg + '">' + esc(label) + '</text>';
+  }
+  return head + inner + '</svg>';
+}
