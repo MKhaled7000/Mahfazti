@@ -219,22 +219,27 @@ function renderAccountsAndCards(){
   const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,balanceLabel);
   const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   const renderAccountRow = a => {
-    const b = accountBalance(a);
     const xwB = xwAccountBalanceAt(a, xwYM);
-    const balCls = signCls(xwB);
-    /* 1.8.0 note 4: one line — name | month expense | current
-       balance. No month-income box, no «حساب · ج.م» (a non-EGP
-       currency still shows, it changes what the numbers mean). */
-    return `<div class="listitem wallet-order-row mh-wallet-card ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
-      <div class="mh-wallet-line">
+    const spent = xwAccountMonthSpent(a, xwYM);
+    const barPct = (spent + Math.abs(xwB)) > 0
+      ? Math.min(100, Math.round(spent / (spent + Math.abs(xwB)) * 100)) : 0;
+    /* 2.0.0 note 12: wallet ج — visa-shaped gradient cards */
+    return `<div class="listitem wallet-order-row mh-wallet-card mh-visa ${a.hidden?'is-hidden-item':''}" data-cat-name="${esc(a.id)}" style="--visa-bg:${mhVisaBg(a.name,false)}" onclick="${walletToolbarMode==='edit' ? `openEditAccountModal('${escJs(a.id)}')` : `openAccountStatement('${escJs(a.id)}')`}">
+      <div class="mh-visa-top">
+        <span class="mh-visa-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(a.name,a.type,false)}</span>
+        <span class="mh-visa-name" data-xw-raw>${esc(a.name)}</span>
+        ${mhKindBadge(false)}
+        <span class="mh-visa-chip" aria-hidden="true"></span>
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <span class="mh-wallet-ico mh-brand-ico" aria-hidden="true">${mhBrandIcon(a.name,a.type)}</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(a.name)}</b>${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(a.currency)}</small>`}</div>
-        <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${amtCls(xwAccountMonthSpent(a,xwYM),'red')}" dir="ltr">${maskable(fmtNum(xwAccountMonthSpent(a,xwYM)))}</b></span>
-        <span class="mh-wallet-col mh-wallet-col--end"><small>${balanceLabel}</small><b class="mh-wallet-bal ${balCls}" dir="ltr">${maskable(fmtNum(xwB))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('account','${escJs(a.id)}')" title="${a.hidden?'إظهار':'إخفاء'}" aria-label="${a.hidden?'إظهار الحساب':'إخفاء الحساب'}">${a.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteAccount('${escJs(a.id)}')" title="حذف" aria-label="حذف الحساب">🗑</button>
       </div>
+      <div class="mh-visa-nums">
+        <span class="mh-visa-col"><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(spent))}</b></span>
+        <span class="mh-visa-col mh-visa-col--end"><small>${balanceLabel}</small><b dir="ltr">${maskable(fmtNum(xwB))}</b></span>
+      </div>
+      <div class="mh-visa-bar" aria-hidden="true"><i style="width:${barPct}%"></i></div>
+      ${esc(a.currency || 'EGP') === 'EGP' ? '' : `<small class="mh-visa-cur">${esc(a.currency)}</small>`}
     </div>`;
   };
 
@@ -251,22 +256,25 @@ function renderAccountsAndCards(){
   }
 
   const renderCardRow = c => {
-    const d = cardTotalOutstanding(c), av = cardCurrentAvailable(c), nx = cardNextMonthDue(c);
-    const dueMode = walletDueMode();
-    /* 1.8.0 note 5: one line — name | withdrawn | available.
-       «السحب» is the used/outstanding amount against the limit,
-       so withdrawn + available = the limit. Usage bar stays. */
-    return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
-      <div class="mh-wallet-line">
+    const d = cardTotalOutstanding(c), av = cardCurrentAvailable(c);
+    const barPct = (d + av) > 0 ? Math.min(100, Math.round(d / (d + av) * 100)) : 0;
+    /* 2.0.0 note 12: wallet ج — visa-shaped gradient cards */
+    return `<div class="listitem wallet-order-row wallet-card-two-col mh-wallet-card mh-wallet-card--card mh-visa ${c.hidden?'is-hidden-item':''}" data-cat-name="${esc(c.id)}" style="--visa-bg:${mhVisaBg(c.name,true)}" onclick="${walletToolbarMode==='edit' ? `openEditCardModal('${escJs(c.id)}')` : `openCardStatement('${escJs(c.id)}')`}">
+      <div class="mh-visa-top">
+        <span class="mh-visa-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(c.name,'card',true)}</span>
+        <span class="mh-visa-name" data-xw-raw>${esc(c.name)}</span>
+        ${mhKindBadge(true)}
+        <span class="mh-visa-chip" aria-hidden="true"></span>
         <button type="button" class="cat-drag-handle wallet-order-handle wallet-left-drag" onclick="event.stopPropagation()" title="اسحب لإعادة الترتيب" aria-label="اسحب لإعادة الترتيب">☰</button>
-        <span class="mh-wallet-ico mh-brand-ico" aria-hidden="true">${mhBrandIcon(c.name,'card')}</span>
-        <div class="info mh-wallet-main" data-xw-raw><b>${esc(c.name)}</b>${esc(c.currency || 'EGP') === 'EGP' ? '' : `<small>${esc(c.currency)}</small>`}</div>
-        <span class="mh-wallet-col"><small>${xwTrHead('السحب')}</small><b class="${dispVal(d)>0?'red':''}" dir="ltr">${maskable(fmtNum(d))}</b></span>
-        <span class="mh-wallet-col mh-wallet-col--end"><small>${xwTrHead('المتاح')}</small><b class="${amtCls(av,'blue')}" dir="ltr">${maskable(fmtNum(av))}</b></span>
         <button type="button" class="wallet-row-mode-btn wallet-row-hide-btn" onclick="event.stopPropagation();toggleWalletItemHidden('card','${escJs(c.id)}')" title="${c.hidden?'إظهار':'إخفاء'}" aria-label="${c.hidden?'إظهار البطاقة':'إخفاء البطاقة'}">${c.hidden?'🙈':'👁'}</button>
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();deleteCard('${escJs(c.id)}')" title="حذف" aria-label="حذف البطاقة">🗑</button>
       </div>
-      ${(d+av)>0?`<div class="mh-card-usage" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${Math.min(100,Math.round(d/(d+av)*100))}%"></i></div>`:''}
+      <div class="mh-visa-nums">
+        <span class="mh-visa-col"><small>${xwTrHead('السحب')}</small><b dir="ltr">${maskable(fmtNum(d))}</b></span>
+        <span class="mh-visa-col mh-visa-col--end"><small>${xwTrHead('المتاح')}</small><b dir="ltr">${maskable(fmtNum(av))}</b></span>
+      </div>
+      <div class="mh-visa-bar" title="${xwTrHead('المستخدم من الحد')}"><i style="width:${barPct}%"></i></div>
+      ${esc(c.currency || 'EGP') === 'EGP' ? '' : `<small class="mh-visa-cur">${esc(c.currency)}</small>`}
     </div>`;
   };
 

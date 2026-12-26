@@ -810,14 +810,14 @@ function qmEnsureSelected(items, id){
   if(!id || items.some(x=>String(x.id)===String(id))) return;
   const acc = state.accounts.find(a=>String(a.id)===String(id));
   const card = !acc && state.cards.find(c=>String(c.id)===String(id));
-  if(acc) items.push({id:acc.id, name:acc.name, isCard:false});
-  else if(card) items.push({id:card.id, name:card.name, isCard:true});
+  if(acc) items.push({id:acc.id, name:acc.name, isCard:false, kind:acc.type});
+  else if(card) items.push({id:card.id, name:card.name, isCard:true, kind:'card'});
 }
 /* V15.3.145: المخفي من المحفظة لا يظهر في شاشة الإضافة */
 function qmPickerItems(includeCards){
-  const items = state.accounts.filter(a=>!a.hidden).map(a=>({id:a.id, name:a.name, isCard:false}));
+  const items = state.accounts.filter(a=>!a.hidden).map(a=>({id:a.id, name:a.name, isCard:false, kind:a.type}));
   // V15.3.125: البطاقات بتظهر في Expense و Income و Transfer
-  if(includeCards) state.cards.filter(c=>!c.hidden).forEach(c=>items.push({id:c.id, name:c.name, isCard:true}));
+  if(includeCards) state.cards.filter(c=>!c.hidden).forEach(c=>items.push({id:c.id, name:c.name, isCard:true, kind:'card'}));
   return items;
 }
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */
@@ -829,7 +829,7 @@ ${o.ind}onpointerup="cancelQuickAccLongPress()"
 ${o.ind}onpointermove="moveQuickAccLongPress(event)"
 ${o.ind}onpointercancel="cancelQuickAccLongPress()"
 ${o.ind}oncontextmenu="event.preventDefault()"
-${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${o.span ? `<span>${esc(a.name)}</span>` : esc(a.name)}</button>`;
+${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
 }
 const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      ', span:true};
 const QM_ACC_LIST = {field:'accountId', cls:'mm-cat-item', on:'active', fn:'selectQuickAcc', cardArg:true, ind:'        ', span:true};

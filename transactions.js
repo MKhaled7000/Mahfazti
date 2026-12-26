@@ -546,6 +546,11 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
   if(!itemsList || !itemsList.length){
     return `<div class="panel"><div class="empty">${emptyMsg || (isEn ? 'No transactions found.' : 'لا توجد معاملات مسجلة.')}</div></div>`;
   }
+  /* 2.0.0 note 2: same day, newest first (time, then created order) */
+  itemsList = itemsList.slice()
+    .map((it, idx)=> (it._order === undefined || it._order === null)
+      ? Object.assign({}, it, { _order: getItemTimestampOrder(it, idx) }) : it)
+    .sort(compareTxNewestFirst);
   const byDay = Object.create(null); /* keyed by date string from data */
   for(const it of itemsList){
     const dStr = String(it.date||'').slice(0,10);
@@ -629,8 +634,18 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
 
       // 2.2 Direct tap on row opens openEditAnyItem directly!
       let catLabel = it.category || (isEn ? 'Other' : 'أخرى');
-      const _accIsCard = isCardPurchaseTx(it) || (state.cards||[]).some(c=>String(c.name||'')===String(accName||''));
-      let accHtml = `<span class="tx-acc-chip" title="${isEn?'Account':'الحساب'}">${_accIsCard?'💳':'🏦'} ${esc(accName)}</span>`;
+      /* 2.0.0 note 1: account logo + حساب/بطاقة badge (or dot);
+         transfers show both sides. Stored names are unchanged. */
+      const _fromSide = mhResolveSide(it.accountId, accName) ||
+        { name: accName, kind: isCardPurchaseTx(it) ? 'card' : 'bank',
+          isCard: isCardPurchaseTx(it) || (state.cards||[]).some(c=>String(c.name||'')===String(accName||'')) };
+      let accHtml = mhAccChipHtml(_fromSide.name, _fromSide.kind, _fromSide.isCard);
+      if(it.type === 'transfer'){
+        catLabel = isEn ? 'Transfer' : 'تحويل';
+        const _toSide = mhResolveSide(it.toAccountId, it.toAccountLabel);
+        if(_toSide) accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
+          mhAccChipHtml(_toSide.name, _toSide.kind, _toSide.isCard);
+      }
       if(isCardPayRow){
         catLabel = isEn ? 'Transfer' : 'تحويل';
         const _op = (state.cardOps||[]).find(o=>String(o.id)===String(it.linkedCardOpId));
@@ -638,7 +653,10 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         const _tm = String(it.title||'').match(/سداد(?:\s+قسط)?\s+بطاقة\s*\(([^)]+)\)/);
         const _lbl = String(it.accountLabel||'').trim();
         const _toName = (_card && _card.name) || (_tm && _tm[1].trim()) || ((_lbl && _lbl.toLowerCase()!==String(accName).toLowerCase()) ? _lbl : '') || String(it.title||'').trim() || (isEn?'Card':'بطاقة');
-        accHtml = `<span class="tx-acc-chip" dir="ltr">${esc(accName)} → ${esc(_toName)}</span>`;
+        const _toSide = mhResolveSide(_card && _card.id, _toName) ||
+          { name: _toName, kind:'card', isCard:true };
+        accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
+          mhAccChipHtml(_toSide.name, _toSide.kind, true);
       }
       catLabel = xwAppCatLabel(catLabel);
       const txIco = (it.type==='transfer' || isCardPayRow) ? '⇄' : ((typeof mhCatIcon==='function' && mhCatIcon(it.category)) || (it.type==='income' ? '↓' : '↑')); /* 1.6.0 note 10 */
@@ -649,7 +667,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
             <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
             <div class="tx-main" data-xw-raw>
               <b>${esc(catLabel)}${instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}</b>
-              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}</small>
+              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !it.subCategory && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}</small>
             </div>
             <div class="tx-acc-col">${accHtml}</div>
             <div class="tx-amt-col mh-amt-pill ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>

@@ -1,0 +1,355 @@
+/* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
+   أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
+   الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current' };
+const MH200_ALLOWED = {
+  kind:['badge','dot'], hero:['a','b','c'],
+  top:['current','a','c'], add:['current','a','b']
+};
+function mh200Pref(key){
+  const p = (state && state.prefs && state.prefs.mh200) || {};
+  const v = p[key];
+  return MH200_ALLOWED[key].includes(v) ? v : MH200_DEFAULTS[key];
+}
+function mh200ApplyDatasets(){
+  const h = document.documentElement;
+  h.setAttribute('data-mh-kind', mh200Pref('kind'));
+  h.setAttribute('data-mh-hero', mh200Pref('hero'));
+  h.setAttribute('data-mh-top', mh200Pref('top'));
+  h.setAttribute('data-mh-add', mh200Pref('add'));
+  const qm = document.getElementById('quickModal');
+  if(qm) qm.setAttribute('data-mh-add', mh200Pref('add'));
+  mh200SyncOptionSelects();
+}
+function mh200SyncOptionSelects(){
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add' };
+  for(const id in map){
+    const el = document.getElementById(id);
+    if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
+  }
+}
+function mh200Set(key, value){
+  if(!MH200_ALLOWED[key] || !MH200_ALLOWED[key].includes(value)) return;
+  state.prefs = state.prefs || {};
+  state.prefs.mh200 = Object.assign({}, state.prefs.mh200 || {}, { [key]: value });
+  const saved = persist();
+  mh200ApplyDatasets();
+  if(typeof renderAll === 'function') renderAll();
+  if(document.getElementById('quickModal')?.classList.contains('show') &&
+     typeof renderQuickPickers === 'function') renderQuickPickers();
+  mh200SyncTop();
+  return saved;
+}
+
+/* ---------- شارة حساب/بطاقة أو نقطة ملوّنة ---------- */
+function mhKindBadge(isCard){
+  if(mh200Pref('kind') === 'dot') return '';
+  return `<span class="mh-kind-badge ${isCard ? 'is-card' : 'is-acc'}">${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}</span>`;
+}
+function mhLogoWrap(name, kind, isCard, extraCls){
+  const dot = mh200Pref('kind') === 'dot'
+    ? `<i class="mh-kind-dot ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
+  return `<span class="mh-logo-wrap ${extraCls || ''}">${mhBrandIcon(name, kind)}${dot}</span>`;
+}
+/* اسم + لوجو + شارة في سطر واحد (سجل/منتقي/رئيسية) */
+function mhAccChipHtml(name, kind, isCard){
+  return `<span class="mh-acc-chip">${mhLogoWrap(name, kind, isCard, 'mh-logo-sm')}<span class="mh-acc-chip-name" data-xw-raw>${esc(name)}</span>${mhKindBadge(isCard)}</span>`;
+}
+function mhVisaBg(name, isCard){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  if(b && b[1]) return b[1];
+  return isCard ? '#8a6d1a' : '#0a6b4f';
+}
+
+/* ---------- هيرو الرئيسية أ/ب/ج ---------- */
+function mhHeroTopHtml(){
+  return `<div class="mh-hero-top">
+    <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
+    <span class="mh-hero-tools">${mhThemeBtnHtml()}</span>
+  </div>`;
+}
+function mhHeroStripHtml(cur){
+  return `<div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
+  <div class="mh-hero-stats">
+    <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
+    <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
+    <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(cur.net)}" dir="ltr">${esc(mhMoney(cur.net))}</b></div>
+  </div>`;
+}
+function mhHeroHtml(assets, debt, net, cur){
+  const style = mh200Pref('hero');
+  const proj = mhHomeProjectionHtml(net);
+  if(style === 'b'){
+    const pct = assets > 0 ? Math.max(0, Math.min(100, Math.round(net / assets * 100))) : 0;
+    const R = 52, C = 2 * Math.PI * R;
+    const mx = Math.max(cur.inc, cur.exp, 1);
+    return `<section class="mh-hero mh-hero-b">
+      ${mhHeroTopHtml()}
+      <div class="mh-hero-b-main">
+        <div class="mh-hero-gauge">
+          <svg viewBox="0 0 124 124" aria-hidden="true">
+            <circle cx="62" cy="62" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
+            <circle cx="62" cy="62" r="${R}" fill="none" stroke="#e9c46a" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 62 62)"/>
+          </svg>
+          <span class="mh-hero-gauge-c"><small>${mhT('صافي الرصيد','Net balance')}</small>
+          <b dir="ltr">${esc(mhMoney(net))}</b><small class="mh-hero-gauge-pct">${mhT('ج.م','EGP')} · <span dir="ltr">${pct}%</span> ${mhT('من الأصول','of assets')}</small></span>
+        </div>
+        <div class="mh-hero-b-bars">
+          <div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
+          <small>${mhT('دخل الشهر','Month income')}</small>
+          <b class="mh-hero-b-inc" dir="ltr">${esc(mhMoney(cur.inc))}</b>
+          <span class="mh-hero-bar"><i class="is-inc" style="width:${Math.round(cur.inc/mx*100)}%"></i></span>
+          <small>${mhT('مصروفات الشهر','Month expenses')}</small>
+          <b class="mh-hero-b-exp" dir="ltr">${esc(mhMoney(cur.exp))}</b>
+          <span class="mh-hero-bar"><i class="is-exp" style="width:${Math.round(cur.exp/mx*100)}%"></i></span>
+          <span class="mh-hero-b-net">${mhT('صافي الشهر','Month net')} <b dir="ltr">${esc(mhMoney(cur.net))}</b></span>
+        </div>
+      </div>
+      ${proj}
+      <div class="mh-hero-minis">
+        <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
+        <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
+      </div>
+    </section>`;
+  }
+  if(style === 'c'){
+    return `<section class="mh-hero mh-hero-c">
+      ${mhHeroTopHtml()}
+      <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
+      <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
+      ${proj}
+      <div class="mh-hero-c-rows">
+        <div><span>${mhT('أصول','Assets')}</span><b dir="ltr">${esc(mhMoney(assets))}</b></div>
+        <div><span>${mhT('مديونيات','Debts')}</span><b dir="ltr">${esc(mhMoney(debt))}</b></div>
+      </div>
+      <div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
+      <div class="mh-hero-caps">
+        <span>${mhT('دخل الشهر','Income')} <b class="mh-cap-inc" dir="ltr">${esc(mhMoney(cur.inc))}</b></span>
+        <span>${mhT('مصروفات','Expenses')} <b class="mh-cap-exp" dir="ltr">${esc(mhMoney(cur.exp))}</b></span>
+        <span>${mhT('الصافي','Net')} <b class="mh-cap-inc" dir="ltr">${esc(mhMoney(cur.net))}</b></span>
+      </div>
+    </section>`;
+  }
+  /* أ (الافتراضي المعتمد) */
+  return `<section class="mh-hero mh-hero-a">
+    ${mhHeroTopHtml()}
+    <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
+    <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
+    <div class="mh-hero-minis">
+      <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
+      <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
+    </div>
+    ${proj}
+    ${mhHeroStripHtml(cur)}
+  </section>`;
+}
+
+/* ---------- بحث الرئيسية السريع ---------- */
+let _mhHomeSearchQ = '';
+function mhHomeSearchHtml(){
+  if(_mhHomeSearchQ.trim())
+    requestAnimationFrame(()=>mhHomeSearchInput(_mhHomeSearchQ));
+  return `<section class="mh-home-search">
+    <div class="mh-home-search-bar">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="mhHomeSearchInp" type="search" autocomplete="off" value="${esc(_mhHomeSearchQ)}"
+        placeholder="${mhT('بحث سريع في العمليات والحسابات...','Quick search transactions and accounts...')}"
+        oninput="mhHomeSearchInput(this.value)" onkeydown="if(event.key==='Enter')mhHomeSearchGoLog()">
+    </div>
+    <div id="mhHomeSearchResults" class="mh-home-search-results"></div>
+  </section>`;
+}
+function mhHomeSearchInput(q){
+  _mhHomeSearchQ = String(q || '');
+  const box = document.getElementById('mhHomeSearchResults');
+  if(!box) return;
+  const needle = _mhHomeSearchQ.trim().toLowerCase();
+  if(!needle){ box.innerHTML = ''; box.classList.remove('show'); return; }
+  const accs = (state.accounts || []).filter(a=>!a.hidden && String(a.name||'').toLowerCase().includes(needle));
+  const cards = (state.cards || []).filter(c=>!c.hidden && String(c.name||'').toLowerCase().includes(needle));
+  const txs = (state.transactions || []).filter(t=>{
+    if(t.deletedAt) return false;
+    const hay = [t.title, t.note, t.category, t.subCategory, t.accountLabel, t.description]
+      .map(x=>String(x||'').toLowerCase()).join(' ');
+    return hay.includes(needle);
+  }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
+    String(b.time||'').localeCompare(String(a.time||''))).slice(0,6);
+  let html = '';
+  for(const a of accs.slice(0,4))
+    html += `<button type="button" class="mh-hs-row" onclick="openAccountStatement('${escJs(a.id)}')">${mhAccChipHtml(a.name, a.type, false)}<b dir="ltr">${esc(mhMoney(accountBalance(a)))}</b></button>`;
+  for(const c of cards.slice(0,4))
+    html += `<button type="button" class="mh-hs-row" onclick="openCardStatement('${escJs(c.id)}')">${mhAccChipHtml(c.name, 'card', true)}<b dir="ltr">${esc(mhMoney(cardTotalOutstanding(c)))}</b></button>`;
+  for(const t of txs){
+    const inc = t.type === 'income';
+    const trn = t.type === 'transfer' || t.type === 'credit_payment';
+    const amt = Math.abs(amountForBaseCurrency(t));
+    html += `<button type="button" class="mh-hs-row" onclick="mhHomeSearchGoLog()">
+      <span class="mh-hs-tx"><b data-xw-raw>${esc(trn ? mhT('تحويل','Transfer') : mhTxTitle(t))}</b>
+      <small>${esc(String(t.date||''))}${t.category ? ' · ' + esc(t.category) : ''}</small></span>
+      <b class="${trn ? '' : (inc ? 'blue' : 'red')}" dir="ltr">${trn ? '' : (inc ? '+' : '−')}${esc(mhMoney(amt))}</b></button>`;
+  }
+  box.innerHTML = html || `<p class="mh-empty mh-hs-empty">${mhT('لا نتائج مطابقة.','No matching results.')}</p>`;
+  box.classList.add('show');
+}
+function mhHomeSearchGoLog(){
+  go('trans', document.querySelector('.nav[data-page="trans"]'));
+  const inp = document.getElementById('actSearch');
+  if(inp && _mhHomeSearchQ.trim()){
+    const row = document.getElementById('transSearchRow');
+    if(row) row.style.display = '';
+    inp.value = _mhHomeSearchQ.trim();
+    if(typeof onTransactionsSearchInput === 'function') onTransactionsSearchInput();
+  }
+}
+
+/* ---------- أعلى السجل/التقارير: تصميم ج (شريط مقارنة) ---------- */
+function mh200ParseNum(txt){
+  const n = parseFloat(String(txt || '').replace(/[^0-9.\-]/g, ''));
+  return isNaN(n) ? 0 : Math.abs(n);
+}
+function mh200TopSearch(kind, val){
+  if(kind === 'trans'){
+    const inp = document.getElementById('actSearch');
+    if(inp){ inp.value = val; if(typeof onTransactionsSearchInput === 'function') onTransactionsSearchInput(); }
+  } else {
+    const inp = document.getElementById('anaSearchInp');
+    if(inp){ inp.value = val; if(typeof renderReportsScreen === 'function') renderReportsScreen(); }
+  }
+}
+function mh200SyncTopOne(kind){
+  const sec = document.getElementById(kind === 'trans' ? 'trans' : 'analytics');
+  if(!sec) return;
+  const strip = sec.querySelector('.mm-stats-card');
+  let box = sec.querySelector('.mh-topc');
+  if(mh200Pref('top') !== 'c'){
+    if(box) box.remove();
+    if(strip) strip.style.display = '';
+    return;
+  }
+  if(!strip) return;
+  const incEl = document.getElementById(kind === 'trans' ? 'incomeHero' : 'repStatsInc');
+  const expEl = document.getElementById(kind === 'trans' ? 'expenseHero' : 'repStatsExp');
+  const netEl = document.getElementById(kind === 'trans' ? 'remaining' : 'repStatsNet');
+  const inc = mh200ParseNum(incEl && incEl.textContent);
+  const exp = mh200ParseNum(expEl && expEl.textContent);
+  const total = inc + exp;
+  const incPct = total > 0 ? Math.round(inc / total * 100) : 50;
+  if(!box){
+    box = document.createElement('div');
+    box.className = 'mh-topc';
+    box.innerHTML = `
+      <div class="mh-topc-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" autocomplete="off" placeholder="${mhT('ابحث في العمليات...','Search transactions...')}"
+          oninput="mh200TopSearch('${kind}', this.value)">
+        <button type="button" class="mh-topc-filter" aria-label="${mhT('فلترة','Filter')}"
+          onclick="${kind === 'trans' ? 'toggleFilterFromFab()' : 'toggleAnaSearchBar()'}">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="20.5 3.5 3.5 3.5 10 12.4 10 18.4 14 20.5 14 12.4 20.5 3.5"/></svg>
+        </button>
+      </div>
+      <div class="mh-topc-bar" dir="ltr"><i class="is-exp"></i><i class="is-inc"></i></div>
+      <div class="mh-topc-legend">
+        <button type="button" class="mh-topc-inc" onclick="${kind === 'trans' ? "switchTransSubTab('inc')" : "toggleAnalyticsStatTab('inc')"}"><i></i>${mhT('الدخل','Income')} <b dir="ltr"></b></button>
+        <button type="button" class="mh-topc-exp" onclick="${kind === 'trans' ? "switchTransSubTab('exp')" : "toggleAnalyticsStatTab('exp')"}"><i></i>${mhT('المصروفات','Expenses')} <b dir="ltr"></b></button>
+      </div>
+      <div class="mh-topc-net">${mhT('الصافي','Net')} <b dir="ltr"></b> ${mhT('ج.م','EGP')}</div>`;
+    strip.parentNode.insertBefore(box, strip);
+  }
+  strip.style.display = 'none';
+  box.querySelector('.mh-topc-bar .is-inc').style.width = incPct + '%';
+  box.querySelector('.mh-topc-bar .is-exp').style.width = (100 - incPct) + '%';
+  box.querySelector('.mh-topc-inc b').textContent = incEl ? incEl.textContent : '0';
+  box.querySelector('.mh-topc-exp b').textContent = expEl ? expEl.textContent : '0';
+  box.querySelector('.mh-topc-net b').textContent = netEl ? netEl.textContent : '0';
+}
+function mh200SyncTop(){
+  try{ mh200SyncTopOne('trans'); mh200SyncTopOne('analytics'); }catch(_){}
+}
+
+/* ---------- نموذج الإضافة أ/ب: شرائح وشبكة الحسابات ---------- */
+function mh200PickAcc(id, isCard, field){
+  if(field === 'to'){ qmState.toAccountId = id; }
+  else { qmState.accountId = id; qmState.isCard = !!isCard; }
+  if(typeof renderQuickPickers === 'function') renderQuickPickers();
+}
+function mh200QuickAmt(v){
+  qmState.calcTarget = 'qmAmount';
+  qmState.calcExpr = String(v);
+  if(typeof updateQmCalcDisplay === 'function') updateQmCalcDisplay(true);
+}
+function mh200RenderAddExtras(){
+  const style = mh200Pref('add');
+  const chips = document.getElementById('mhAddChips');
+  const grid = document.getElementById('mhAddGrid');
+  const quick = document.getElementById('mhQuickAmts');
+  if(quick) quick.style.display = style === 'a' ? '' : 'none';
+  if(!chips && !grid) return;
+  if(style === 'current'){
+    if(chips) chips.style.display = 'none';
+    if(grid) grid.style.display = 'none';
+    return;
+  }
+  const items = (typeof qmPickerItems === 'function') ? qmPickerItems(true) : [];
+  const isTrn = qmState && qmState.type === 'transfer';
+  const chipBtn = (a, field) => {
+    const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
+    return `<button type="button" class="mh-add-chip ${on ? 'selected' : ''}"
+      onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
+      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}
+      <span class="mh-add-chip-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
+  };
+  const gridBtn = (a, field) => {
+    const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
+    return `<button type="button" class="mh-add-gcard ${on ? 'selected' : ''}"
+      onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
+      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-lg')}
+      <span class="mh-add-gname" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
+  };
+  if(chips){
+    chips.style.display = style === 'a' ? '' : 'none';
+    if(style === 'a'){
+      chips.innerHTML =
+        `<div class="mh-add-chips-lbl">${isTrn ? mhT('من حساب / بطاقة','From account / card') : mhT('الحساب / البطاقة','Account / card')}</div>
+         <div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'from')).join('')}</div>` +
+        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('إلى حساب / بطاقة','To account / card')}</div>
+         <div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'to')).join('')}</div>` : '');
+    }
+  }
+  if(grid){
+    grid.style.display = style === 'b' ? '' : 'none';
+    if(style === 'b'){
+      grid.innerHTML =
+        `<div class="mh-add-chips-lbl">${isTrn ? mhT('من حساب / بطاقة','From account / card') : mhT('من حساب / بطاقة','Account / card')}</div>
+         <div class="mh-add-grid">${items.map(a=>gridBtn(a,'from')).join('')}</div>` +
+        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('إلى حساب / بطاقة','To account / card')}</div>
+         <div class="mh-add-grid">${items.map(a=>gridBtn(a,'to')).join('')}</div>` : '');
+    }
+  }
+}
+
+/* ---------- لفّ الدوال الحالية ---------- */
+(function(){
+  if(typeof applyPreferences === 'function'){
+    const _apply = applyPreferences;
+    applyPreferences = function(){ const r = _apply.apply(this, arguments); mh200ApplyDatasets(); return r; };
+  }
+  if(typeof renderTransactionsScreen === 'function'){
+    const _r = renderTransactionsScreen;
+    renderTransactionsScreen = function(){ const r = _r.apply(this, arguments); mh200SyncTop(); return r; };
+  }
+  if(typeof renderReportsScreen === 'function'){
+    const _r = renderReportsScreen;
+    renderReportsScreen = function(){ const r = _r.apply(this, arguments); mh200SyncTop(); return r; };
+  }
+  if(typeof renderQuickPickers === 'function'){
+    const _r = renderQuickPickers;
+    renderQuickPickers = function(){
+      const r = _r.apply(this, arguments);
+      mh200ApplyDatasets();
+      try{ mh200RenderAddExtras(); }catch(_){}
+      return r;
+    };
+  }
+  mh200ApplyDatasets();
+})();

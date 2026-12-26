@@ -753,8 +753,8 @@ const MH_BRANDS = [
   [/qnb|قطر الوطني|كيو ان بي/, '#8a1538', '#ffffff', 'QNB', 'text', 'qnb'],
   [/suez|canal|قناه السويس|السويس/, '#005b96', '#ffffff', 'SCB', 'wave', 'suez'],
   [/banque du caire|bdc|cairo|بنك القاهره|القاهره/, '#f26522', '#ffffff', 'BDC', 'text', 'bdc'],
-  [/contact|كونتكت|كونتاكت|كونتكت/, '#111111', '#ff7a00', 'contact', 'text', 'contact'],
-  [/\bvalu\b|\bvalue\b|فاليو|ڤاليو/, '#4b2e83', '#ffffff', 'valU', 'text', 'valu'],
+  [/contact|كونتكت|كونتاكت|كونتكت/, '#14206e', '#ff7a00', 'contact', 'text', 'contact'],
+  [/\bvalu\b|\bvalue\b|فاليو|ڤاليو/, '#ff5a00', '#ffffff', 'valU', 'text', 'valu'],
   [/instapay|انستا ?باي|انستاباي/, '#5b2ee5', '#ffffff', 'InstaPay', 'text', 'instapay'],
   [/orange|اورانج|أورانج/, '#ff7900', '#ffffff', 'orange', 'orange', 'orange'],
   [/etisalat|اتصالات|e&|اي اند/, '#e2001a', '#ffffff', 'e&', 'text', 'etisalat'],
@@ -810,7 +810,7 @@ function mhBrandIcon(name, kind){
       : kind === 'wallet'
       ? '<rect x="8" y="11" width="24" height="19" rx="4" fill="none" stroke="#0b5c47" stroke-width="2.4"/><path d="M8 16h24" stroke="#0b5c47" stroke-width="2.4"/><circle cx="27" cy="24" r="2.2" fill="#0b5c47"/>'
       : kind === 'cash'
-      ? '<rect x="6" y="12" width="28" height="16" rx="3" fill="none" stroke="#0b5c47" stroke-width="2.4"/><circle cx="20" cy="20" r="4.4" fill="none" stroke="#0b5c47" stroke-width="2.2"/><path d="M10 16h.1M30 24h.1" stroke="#0b5c47" stroke-width="2.6" stroke-linecap="round"/>'
+      ? '<rect x="11" y="7" width="18" height="7" rx="2.5" fill="#e9c46a"/><rect x="6" y="13" width="28" height="20" rx="4.5" fill="#0a6b4f"/><path d="M34 20.5h-7.5a4 4 0 0 0 0 8H34z" fill="#06402f"/><circle cx="29.5" cy="24.5" r="1.9" fill="#e9c46a"/>'
       : '<path d="M20 7 6 15h28z" fill="#0b5c47"/><path d="M10 18v9M16 18v9M24 18v9M30 18v9" stroke="#0b5c47" stroke-width="2.8" stroke-linecap="round"/><path d="M7 31h26" stroke="#0b5c47" stroke-width="2.8" stroke-linecap="round"/>';
     const bg = kind === 'card' ? '#f7e8c1' : '#d7eee9';
     return head + '<rect width="40" height="40" rx="10" fill="' + bg + '"/>' + glyph + '</svg>';
@@ -829,7 +829,12 @@ function mhBrandIcon(name, kind){
   } else if(mark === 'mastercard'){
     inner += '<circle cx="16" cy="20" r="8.5" fill="#eb001b"/><circle cx="24" cy="20" r="8.5" fill="#f79e1b" fill-opacity=".88"/>';
   } else if(mark === 'cash'){
-    inner += '<rect x="6" y="12" width="28" height="16" rx="3" fill="none" stroke="#ffffff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.6" fill="#ffffff"/><text x="20" y="23.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="#0f7a5f">ج</text>';
+    /* 2.0.0 note 10: cash icon wallet أ (gold card + green wallet) */
+    inner = '<rect width="40" height="40" rx="10" fill="#d7eee9"/>'
+      + '<rect x="11" y="7" width="18" height="7" rx="2.5" fill="#e9c46a"/>'
+      + '<rect x="6" y="13" width="28" height="20" rx="4.5" fill="#0a6b4f"/>'
+      + '<path d="M34 20.5h-7.5a4 4 0 0 0 0 8H34z" fill="#06402f"/>'
+      + '<circle cx="29.5" cy="24.5" r="1.9" fill="#e9c46a"/>';
   } else if(mark === 'orange'){
     inner += '<rect x="7" y="7" width="26" height="26" rx="2" fill="#ffffff" opacity=".18"/><text x="20" y="24.5" text-anchor="middle" font-family="Arial,sans-serif" direction="ltr" font-size="8.5" font-weight="800" fill="#ffffff">orange</text>';
   } else {
