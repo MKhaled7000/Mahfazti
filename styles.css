@@ -5294,7 +5294,7 @@ html[data-theme="dakna"] .wallet-table-head{
 }
 
 /* ============================================================
-   Mahfazti 1.17.0 — Mohamed's 6 notes on 1.16.0.
+   Mahfazti 1.17.1 — Mohamed's 6 notes on 1.16.0.
    1 real brand logos (brand-logos.js, mhBrandIcon in
      components.js) in wallet rows + home cards + statement.
    2 home expense rows: colours kept, frame/border removed.
@@ -5305,7 +5305,7 @@ html[data-theme="dakna"] .wallet-table-head{
    ============================================================ */
 
 /* ---- 1: real logo image fills the brand slot ---- */
-.mh-brand-img{display:block;width:100%;height:100%;object-fit:cover;background:#ffffff}
+.mh-brand-img{display:block;width:100%;height:100%;object-fit:contain;background:#ffffff}
 .mh-stmt-ico{
   width:34px;height:34px;flex:0 0 34px;border-radius:10px;overflow:hidden;
   display:inline-grid;place-items:center;
@@ -5400,9 +5400,11 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
 }
 #qmDockCat .mh-cat-item-ico{width:27px;height:27px;flex-basis:27px}
 #qmDockCat .mh-cat-item-ico svg{width:16px;height:16px}
-/* 1.17.0 review fix: dark themes' icon-frame rule outranked
+/* 1.17.1 review fix: dark themes' icon-frame rule outranked
    the frameless legend icon above */
 html[data-theme="dark"] .mh-donut-block .mh-legend-ico,
 html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
   background:transparent !important;border:0;box-shadow:none;
 }
+
+/* 1.17.1: brand logos shown whole (contain), trimmed+enlarged in brand-logos.js */

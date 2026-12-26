@@ -731,7 +731,7 @@ function mhCatIcon(name){
 }
 
 /* ============================================================
-   Mahfazti 1.17.0 note 1: account/card brand logos.
+   Mahfazti 1.17.1 note 1: account/card brand logos.
    ACTUAL brand logos from the internet (official favicons /
    logo files, Wikimedia, image search — see brand-logos.js
    for sources), embedded as base64 PNG data URIs in
