@@ -402,6 +402,7 @@ function toggleAnaChartFromHeader(){
   }
 }
 function go(id, btn){
+  if(typeof _txReturnScroll !== 'undefined'){ _txReturnScroll = null; _txReturnKeep = false; _txReturnExpectDialog = false; }
   closeAllOpenModalsForce(true);
   if(id === 'trans'){
     homePeriodMode = 'monthly';

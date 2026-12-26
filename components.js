@@ -2,6 +2,7 @@
 
 /* ---- Original app.js lines 193-430 ---- */
 let _appDialogState = null;
+let _appDialogSubmitted = false;
 function closeAppDialog(){
   const m = document.getElementById('appDialogModal');
   if(m) m.classList.remove('show');
@@ -10,8 +11,20 @@ function closeAppDialog(){
   const secretInput = document.getElementById('appDialogInput');
   if(secretInput?.type === 'password') secretInput.value = '';
   _appDialogState = null;
+  /* 1.14.0 note 4: closing the transaction info dialog (or
+     cancelling its delete confirm) returns to the same scroll
+     position; a submitted delete restores after it finishes. */
+  if(typeof _txReturnExpectDialog !== 'undefined' && _txReturnExpectDialog){
+    _txReturnExpectDialog = false; /* handing over to the delete confirm */
+  } else if(typeof _txReturnScroll !== 'undefined' && _txReturnScroll
+     && (!_txReturnKeep || !_appDialogSubmitted)
+     && !document.getElementById('quickModal')?.classList.contains('show')){
+    mhRestoreTxReturnScroll();
+  }
+  _appDialogSubmitted = false;
 }
 function showAppConfirm(title, msg, onConfirm, isDanger){
+  _appDialogSubmitted = false;
   _appDialogState = { mode:'confirm', onConfirm };
   document.getElementById('appDialogTitle').textContent = title || 'تأكيد';
   const msgEl = document.getElementById('appDialogMsg');
@@ -27,6 +40,7 @@ function showAppConfirm(title, msg, onConfirm, isDanger){
   document.getElementById('appDialogModal').classList.add('show'); if(typeof syncCustomSelectTriggers==='function') setTimeout(syncCustomSelectTriggers, 10);
 }
 function showAppPrompt(title, placeholder, initialValue, onSubmit, multiline, inputType){
+  _appDialogSubmitted = false;
   _appDialogState = { mode: multiline ? 'textarea' : 'prompt', onSubmit };
   document.getElementById('appDialogTitle').textContent = title || 'إدخال';
   document.getElementById('appDialogMsg').style.display = 'none';
@@ -57,6 +71,7 @@ function showAppPrompt(title, placeholder, initialValue, onSubmit, multiline, in
   document.getElementById('appDialogModal').classList.add('show'); if(typeof syncCustomSelectTriggers==='function') setTimeout(syncCustomSelectTriggers, 10);
 }
 function showAppCustomForm(title, bodyHtml, onSubmit, hideDefaultActions){
+  _appDialogSubmitted = false;
   _appDialogState = { mode:'custom', onSubmit };
   document.getElementById('appDialogTitle').textContent = title || 'تعديل';
   document.getElementById('appDialogMsg').style.display = 'none';
@@ -74,6 +89,7 @@ function showAppCustomForm(title, bodyHtml, onSubmit, hideDefaultActions){
 }
 function submitAppDialog(){
   if(!_appDialogState) return;
+  _appDialogSubmitted = true;
   const st = _appDialogState;
   if(st.mode === 'confirm'){
     closeAppDialog();

@@ -213,7 +213,6 @@ header.top[data-drill="1"] .xw-theme-cycle-btn{display:none}
 .clickable-stat{cursor:pointer;border-radius:var(--r)}
 .mm-stat-box.stat-selected{background:color-mix(in srgb,var(--mint) 10%,transparent)}
 .compact-stats-strip{height:var(--stats-h)}
-.wallet-top-summary{margin-top:6px}
 
 /* bottom tab bar — selected colours are the owner's exact values */
 nav.bottom{
@@ -1520,7 +1519,6 @@ details.fold .c-list,.panel .c-list,.panel .panel,details.fold .panel,
 .mm-stat-box + .mm-stat-box{border-inline-start:1px solid rgba(255,255,255,.18)}
 .mm-stat-box.stat-selected{background:rgba(255,255,255,.16);border-radius:14px;margin:6px}
 .clickable-stat{border-radius:14px}
-.wallet-top-summary{margin-top:6px}
 
 /* ---- shared row language: icon circle + name/caption + amount pill ---- */
 .mh-tx-ico,.tx-ico,.mh-row-ico{
@@ -3426,7 +3424,6 @@ html[data-theme="dakna"] #btnHdrFilter.active,
 html[data-theme="dakna"] #btnToggleFilterHdr.active{color:#04241a}
 
 /* ---- 16: wallet organised; section headers WITH frame ---- */
-#wallet .wallet-top-summary{margin-bottom:12px}
 .wallet-section-card{margin-top:12px}
 .wallet-horiz-sep{display:none}
 .wallet-table-head,
@@ -4661,3 +4658,97 @@ html[data-theme="dakna"] .mm-stats{
 html[data-theme="dark"] .mm-stats{
   background:rgba(255,255,255,.10)!important;
 }
+
+/* ============================================================
+   محفظتي 1.14.0 — Mohamed's 5 notes on 1.13.0.
+   Home account cards all light (no dark alternating card);
+   wallet assets/debts/net top strip deleted (index.html +
+   cards.js); wallet rows more compact; returning from a
+   transaction restores the log scroll position (quick-entry.js
+   + transactions.js + components.js); summary strip colour
+   calmer and fitting each page, home hero unchanged.
+   ============================================================ */
+
+/* ---- 1: home account/card cards — every card light, one
+   calm surface in every theme (dark themes keep their own
+   panel, just no dark gradient card and no alternation).
+   Balance stays clear blue/red on the light card. ---- */
+.mh-acc-card,.mh-acc-card:nth-child(even),.mh-card-card,
+html[data-theme="dark"] .mh-acc-card,
+html[data-theme="dark"] .mh-acc-card:nth-child(even),
+html[data-theme="dark"] .mh-card-card,
+html[data-theme="dakna"] .mh-acc-card,
+html[data-theme="dakna"] .mh-acc-card:nth-child(even),
+html[data-theme="dakna"] .mh-card-card{
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--mint) 7%,var(--panel)),
+    var(--panel2));
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.mh-acc-card .mh-acc-name{color:var(--text)}
+.mh-acc-card .mh-acc-kind,
+.mh-acc-card:nth-child(even) .mh-acc-kind{
+  background:var(--surface);color:var(--text-sub);opacity:1;
+}
+html[data-hide-acc-kind-frame="on"] .mh-acc-card .mh-acc-kind{
+  background:transparent;padding-inline:0;opacity:.85;
+}
+.mh-acc-card .mh-acc-balrow small{color:var(--muted);opacity:1}
+.mh-acc-card .mh-acc-sub{color:var(--muted);opacity:1}
+.mh-acc-card .mh-acc-bal{color:var(--text)}
+.mh-acc-card .mh-acc-bal.blue,
+.mh-acc-card:nth-child(even) .mh-acc-bal.blue{color:var(--xw-blue)}
+.mh-acc-card .mh-acc-bal.red,
+.mh-acc-card:nth-child(even) .mh-acc-bal.red{color:var(--xw-red)}
+html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.blue{color:#6ee7b7}
+html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
+
+/* ---- 2+3: wallet — top strip gone, so the accounts section
+   starts where other pages' strips sit; rows more compact
+   (tighter padding/gap/icon, closer together) with the
+   section header compacted the same way, so header totals
+   still sit exactly over the row columns. ---- */
+#walletViewAcc .wallet-section-card{margin-top:6px}
+.wallet-section-card{margin-top:10px}
+.wallet-table-head{
+  min-height:50px;padding:5px 12px;margin-bottom:7px;
+}
+.wallet-table-head .wth-cards-cols{gap:8px;padding-block:3px}
+#accountsList .listitem,#cardsList .listitem{
+  padding:7px 12px;margin-bottom:6px;
+}
+.mh-wallet-line{gap:8px}
+.mh-wallet-line .mh-wallet-ico{width:30px;height:30px;flex:0 0 30px}
+.mh-wallet-col{gap:0;line-height:1.25}
+.mh-wallet-main b{line-height:1.3}
+.mh-card-usage{margin-top:6px}
+@media (max-width:360px){
+  .mh-wallet-line{gap:6px}
+  .wallet-table-head .wth-cards-cols{gap:6px}
+}
+
+/* ---- 5: summary strip calmer, fitting the page — softer,
+   less saturated sage (cooler on فاتح's blue-grey page,
+   warmer on كريمي's cream), softer slate on دارك; داكنة
+   already muted. The inner translucent panel, its border
+   and the dividers stay exactly as approved; amounts a
+   touch brighter so red/blue stay clear on the calmer
+   strip. Home hero gradient and its amounts untouched. ---- */
+html[data-theme="sadeem"] .mm-stats-card,
+html[data-theme="sadeem"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#33685c,#254f45);
+}
+html[data-theme="calm"] .mm-stats-card,
+html[data-theme="calm"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#3a6b57,#2a5041);
+}
+html[data-theme="dark"] .mm-stats-card,
+html[data-theme="dark"] #statementFullModal .mm-stats-card{
+  background:linear-gradient(150deg,#2e4c6a,#1e3449);
+}
+.mm-stats-card .mm-stat-box b.blue,
+html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#45ccff!important}
+.mm-stats-card .mm-stat-box b.red,
+html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}

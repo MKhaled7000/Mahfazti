@@ -167,17 +167,12 @@ function renderAccountsAndCards(){
   const visibleAccounts = showHidden ? allAccounts : allAccounts.filter(a => !a.hidden);
   const visibleCards = showHidden ? allCards : allCards.filter(c => !c.hidden);
 
-  //  summary math:
-  // الأصول (Assets) = signed sum of account balances, month-capped exactly like the section's Left total
-  // المديونيات (Liabilities) = card debts only (a negative account lowers Assets, it does not move here)
-  // الصافي (Net) = الأصول - المديونيات
-  let accountsNet = 0, assetsSum = 0;
-  const xwYMTotals = xwWalletYM();
-  const assetsLabel=document.getElementById('walletAssetsLabel');if(assetsLabel)assetsLabel.textContent=xwYMTotals>today().slice(0,7)?(state.prefs?.lang==='en'?'Projected assets':'أصول متوقعة'):(state.prefs?.lang==='en'?'Assets':'الأصول');
+  // 1.14.0 note 2: the assets/debts/net top strip is deleted;
+  // only the accounts section total is still computed here.
+  let accountsNet = 0;
   for(const a of allAccounts){
     if(a.hidden || a.includeInTotals === false) continue;
     accountsNet = round2(accountsNet + accountBalance(a));
-    assetsSum = round2(assetsSum + xwAccountBalanceAt(a, xwYMTotals));
   }
   let cardsDebtSum = 0, cardsAvailSum = 0, cardsNextSum = 0;
   for(const c of allCards){
@@ -186,16 +181,6 @@ function renderAccountsAndCards(){
     cardsAvailSum = round2(cardsAvailSum + cardCurrentAvailable(c));
     cardsNextSum = round2(cardsNextSum + cardNextMonthDue(c));
   }
-  const liabilitiesTotal = round2(cardsDebtSum);
-  const netTotal = round2(assetsSum - liabilitiesTotal);
-
-  const wsAcc = document.getElementById('walletSumAccounts');
-  const wsCard = document.getElementById('walletSumCards');
-  const wsNet = document.getElementById('walletSumNet');
-  if(wsAcc){ wsAcc.textContent = maskable(fmtNum(assetsSum)); wsAcc.className = amtCls(assetsSum,'blue'); }
-  if(wsCard){ wsCard.textContent = maskable(fmtNum(liabilitiesTotal)); wsCard.className = amtCls(liabilitiesTotal,'red'); }
-  if(wsNet){ wsNet.textContent = maskable(fmtNum(netTotal)); wsNet.className = signCls(netTotal); }
-
   const accountsTotalEl = document.getElementById('accountsTotal');
   if(accountsTotalEl){
     accountsTotalEl.textContent = maskable(fmtSum(accountsNet));

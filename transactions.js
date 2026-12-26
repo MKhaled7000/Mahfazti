@@ -865,6 +865,7 @@ function deleteCurrentQuickModalItem(){
   if(!qmState.editId) return;
   const id = qmState.editId;
   const kind = qmState.editKind || 'tx';
+  _txReturnKeep = true; /* confirm dialog next; restore after it */
   closeQuickModal();
   deleteAnyItem(id, kind);
 }
@@ -988,6 +989,7 @@ function duplicateItemToday(id, kind){
 }
 
 function openEditAnyItem(id, kind){
+  if(typeof mhCaptureTxReturnScroll === 'function') mhCaptureTxReturnScroll();
   if(kind === 'ledger'){
     const l = state.ledger.find(x=>String(x.id)===String(id));
     if(!l) return;
@@ -1133,6 +1135,11 @@ function refreshSecondaryFeeds(){
   }
   if(activeCatDrillState){
     renderCategoryDrillDownContent();
+  }
+  /* 1.14.0 note 4: a finished deletion restores the log position */
+  if(typeof _txReturnScroll !== 'undefined' && _txReturnScroll && _txReturnKeep
+     && !document.getElementById('quickModal')?.classList.contains('show')){
+    mhRestoreTxReturnScroll();
   }
 }
 

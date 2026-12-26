@@ -469,6 +469,8 @@ function showLinkedPaymentInfo(t, importedOnly){
 
 function askDeleteLinkedPayment(txId){
   const isEn = (state.prefs && state.prefs.lang) === 'en';
+  _txReturnKeep = true; /* confirm dialog next; restore after it */
+  _txReturnExpectDialog = true;
   closeAppDialog();
   setTimeout(()=>{
     showAppConfirm(
@@ -476,7 +478,9 @@ function askDeleteLinkedPayment(txId){
       isEn
         ? 'The payment entry will be cancelled and deleted, and the card or commitment balance will be restored automatically.'
         : 'حركة السداد هتتلغي وتتحذف، ورصيد البطاقة أو الالتزام هيرجع تلقائياً.',
-      () => { cancelAndDeleteLinkedPaymentTx(txId); },
+      () => { cancelAndDeleteLinkedPaymentTx(txId).then(() => {
+        if(typeof refreshSecondaryFeeds === 'function') refreshSecondaryFeeds();
+      }); },
       true
     );
   }, 80);
@@ -606,9 +610,48 @@ function openEditLedgerModal(l){
   });
 }
 
+/* 1.14.0 note 4: returning from a transaction (back, save, copy,
+   delete, linked-payment info) lands back at the same scroll
+   position in the log / report item / statement, not at the top.
+   The position is captured when the row is tapped
+   (openEditAnyItem); saving/deleting re-renders the feed, which
+   is what used to throw the page back to the top. */
+let _txReturnScroll = null;
+let _txReturnKeep = false; /* delete flow: a confirm dialog follows */
+let _txReturnExpectDialog = false; /* info dialog handing over to that confirm */
+function mhCaptureTxReturnScroll(){
+  const stmt = document.getElementById('statementFullModal');
+  const feed = document.getElementById('stmtTransactionsFeed');
+  _txReturnScroll = {
+    y: window.scrollY || 0,
+    page: document.querySelector('.screen.active')?.id || '',
+    stmtY: (stmt && stmt.classList.contains('show') && feed) ? feed.scrollTop : null
+  };
+  _txReturnKeep = false;
+  _txReturnExpectDialog = false;
+}
+function mhRestoreTxReturnScroll(){
+  const saved = _txReturnScroll;
+  _txReturnScroll = null;
+  _txReturnKeep = false;
+  _txReturnExpectDialog = false;
+  if(!saved) return;
+  const apply = () => {
+    const page = document.querySelector('.screen.active')?.id || '';
+    if(saved.page && page !== saved.page) return;
+    window.scrollTo({top: saved.y, left: 0, behavior: 'instant'});
+    if(saved.stmtY !== null){
+      const feed = document.getElementById('stmtTransactionsFeed');
+      if(feed) feed.scrollTop = saved.stmtY;
+    }
+  };
+  /* twice: once now, once after the re-rendered feed settles */
+  requestAnimationFrame(() => { apply(); requestAnimationFrame(apply); });
+}
 function closeQuickModal(){
   closeQmMonthsMenu();
   document.getElementById('quickModal').classList.remove('show');
+  if(_txReturnScroll && !_txReturnKeep) mhRestoreTxReturnScroll();
 }
 
 /* V15.3.132: تثبيت ارتفاع صفوف شاشة الإدخال — أي صف ميتقلصش لما الكيبورد يفتح مهما كانت الشاشة صغيرة */
