@@ -5408,3 +5408,82 @@ html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
 }
 
 /* 1.17.1: brand logos shown whole (contain), trimmed+enlarged in brand-logos.js */
+
+/* ============================================================
+   Mahfazti 1.18.0 — Mohamed's 4 notes on 1.17.1.
+   1 selected strip cell: soft light frame (like the wallet
+     accounts header inner frame) with a darker inside; the
+     odd dark mint border is gone.
+   2 Vodafone logo complete (brand-logos.js: the old source
+     was flat-cut on the right; now the whole speech-mark,
+     white on Vodafone red, full-bleed).
+   3 logo fills its square (brand-logos.js: every logo's
+     content scaled to the slot with a 2px margin; CSS:
+     contain, no padding, squarer corners so nothing clips).
+   4 statement income/expenses/net inside an inner frame
+     like the home hero strip (translucent panel + dividers
+     inside the statement header card).
+   ============================================================ */
+
+/* ---- 1: selected strip cell — soft light frame, darker
+   inside. The frame is the wallet header inner frame's soft
+   light edge (pale translucent line, no hard colour); the
+   fill stays a darker shade of the strip so the selection
+   still reads at a glance. No mint ring, no dark shadow.
+   Same .mm-stats-card strip on log / reports / report-item /
+   commitments, all themes; geometry untouched. ---- */
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
+.mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(11,92,71,.20) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85) !important;
+  border-inline-start-color:transparent;
+}
+html[data-theme="calm"] .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(122,95,40,.24) !important;
+}
+html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(0,0,0,.38) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.38) !important;
+}
+/* divider beside the selected cell stays faded both sides */
+.mm-stats-card .mm-stat-box.stat-selected + .mm-stat-box{border-inline-start-color:transparent}
+
+/* ---- 2+3: logo fills its square, complete, no clipping.
+   The image is contain (whole logo, never cropped) with no
+   padding in any slot — statement, wallet rows, home cards —
+   and the slot corners are squarer (8px) so a full-bleed
+   logo's corners are not eaten by the radius. Slot sizes
+   unchanged (statement 34, wallet 30, home 26). ---- */
+.mh-brand-img{display:block;width:100%;height:100%;object-fit:contain;padding:0;background:#ffffff}
+.mh-stmt-ico,.mh-wallet-ico.mh-brand-ico,.mh-acc-card .mh-acc-ico.mh-brand-ico{
+  padding:0;overflow:hidden;border:0;border-radius:8px;
+}
+.mh-stmt-ico{background:#ffffff}
+
+/* ---- 4: statement stats inside an inner frame like the
+   home hero strip: translucent inner panel with dividers,
+   inside the merged statement header card. Panel = the
+   strip's pale translucent surface (--strip-panel) with the
+   soft strip line, same family as the home hero inner strip
+   and the log/reports inner panel; labels/amounts keep
+   their strip colours. Height unchanged. ---- */
+#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
+html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
+  background:var(--strip-panel) !important;
+  border:1px solid var(--strip-line);
+  border-radius:16px;
+  padding:3px 6px;
+  box-shadow:none;
+}
+#statementFullModal .mh-stmt-stats .mm-stat-box + .mm-stat-box{
+  border-inline-start:1px solid var(--strip-line);
+}
+/* 1.18.0 review fix: wallet slot border (id rule) shrank the
+   logo to 28px inside its 30px square — logo fills it now */
+#accountsList .mh-wallet-ico.mh-brand-ico,
+#cardsList .mh-wallet-ico.mh-brand-ico{border:0;padding:0;background:transparent}

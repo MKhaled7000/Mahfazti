@@ -6,7 +6,7 @@
    - Separate IndexedDB Store for Auto-Snapshots (Fixes 8.2MB vs 3MB backup size)
    - Selective Screen Rendering on Persist (Instant Save Speed)
    ========================================================= */
-const APP_VERSION = '1.17.1';
+const APP_VERSION = '1.18.0';
 const APP_BUILD = '2026-12-26';
 const KEY = 'mahfazti_wallet_v2';
 const LEGACY_SHARED_KEY = 'raseed_mobile_v2';
