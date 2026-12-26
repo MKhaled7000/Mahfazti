@@ -39,7 +39,15 @@ function xwPlaceThemeButtonInIconsFrame(){
       if(f){ frame = f; break; }
     }
   }
-  if(frame && btn.parentElement !== frame) frame.insertBefore(btn, frame.firstChild);
+  if(frame){
+    /* 2.0.2: أزرار تبديل الشكل جنب زر الثيم وتتنقل معاه */
+    const cyc = [document.getElementById('mhCycleMain'), document.getElementById('mhCycleTop')].filter(Boolean);
+    if(btn.parentElement !== frame || cyc.some(b=>b.parentElement !== frame)){
+      frame.insertBefore(btn, frame.firstChild);
+      let after = btn;
+      for(const b of cyc){ after.after(b); after = b; }
+    }
+  }
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', xwPlaceThemeButtonInIconsFrame);
 else setTimeout(xwPlaceThemeButtonInIconsFrame, 0);

@@ -561,7 +561,9 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
     byDay[dStr].push(it);
   }
   let html = '';
-  for(const [dStr, items] of Object.entries(byDay)){
+  const _allDates = Object.keys(byDay);
+  let _dayIdx = 0;
+  for(const [dStr, items] of Object.entries(byDay)){ _dayIdx++;
     const dtObj = new Date(dStr + 'T12:00:00');
     const dayNum = dStr.slice(8,10);
     const monNum = dStr.slice(5,7);
@@ -585,7 +587,9 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       else if(isActualExpenseTx(it) || isCardPurchaseTx(it)) dayExp += baseValue;
     }
 
-    const rowsHtml = items.map(it=>{
+    const baseValueOf = (x)=> typeof transactionBaseAmount==='function'
+      ? transactionBaseAmount(x) : (Number(x.amount)||0);
+    const rowData = items.map(it=>{
       const accName = resolveAccountDisplayLabel(it, isEn);
       const _isMz = document.documentElement.dataset.theme === 'mizan';
       const isCardPayRow = String(it.source||'') === 'card-payment' || String(it.type||'') === 'credit_payment';
@@ -643,9 +647,10 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         { name: accName, kind: isCardPurchaseTx(it) ? 'card' : 'bank',
           isCard: isCardPurchaseTx(it) || (state.cards||[]).some(c=>String(c.name||'')===String(accName||'')) };
       let accHtml = mhAccChipHtml(_fromSide.name, _fromSide.kind, _fromSide.isCard);
+      let _toSide = null;
       if(it.type === 'transfer'){
         catLabel = isEn ? 'Transfer' : 'تحويل';
-        const _toSide = mhResolveSide(it.toAccountId, it.toAccountLabel);
+        _toSide = mhResolveSide(it.toAccountId, it.toAccountLabel);
         if(_toSide) accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
           mhAccChipHtml(_toSide.name, _toSide.kind, _toSide.isCard);
       }
@@ -656,7 +661,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         const _tm = String(it.title||'').match(/سداد(?:\s+قسط)?\s+بطاقة\s*\(([^)]+)\)/);
         const _lbl = String(it.accountLabel||'').trim();
         const _toName = (_card && _card.name) || (_tm && _tm[1].trim()) || ((_lbl && _lbl.toLowerCase()!==String(accName).toLowerCase()) ? _lbl : '') || String(it.title||'').trim() || (isEn?'Card':'بطاقة');
-        const _toSide = mhResolveSide(_card && _card.id, _toName) ||
+        _toSide = mhResolveSide(_card && _card.id, _toName) ||
           { name: _toName, kind:'card', isCard:true };
         accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
           mhAccChipHtml(_toSide.name, _toSide.kind, true);
@@ -664,20 +669,18 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       catLabel = xwAppCatLabel(catLabel);
       const txIco = (it.type==='transfer' || isCardPayRow) ? '⇄' : ((typeof mhCatIcon==='function' && mhCatIcon(it.category)) || (it.type==='income' ? '↓' : '↑')); /* 1.6.0 note 10 */
       const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
-      return `
-        <div class="tx-wrap tx-wrap-${txIcoCls}" onclick="openEditAnyItem('${escJs(it.id)}','${escJs(itemKind)}')">
-          <div class="tx-row${isCardPayRow?' tx-row-xfer':''}">
-            <span class="mh-tx-ico tx-ico ${txIcoCls}" aria-hidden="true">${txIco}</span>
-            <div class="tx-main" data-xw-raw>
-              <b>${esc(catLabel)}${instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(instBadge)}</span>` : ''}</b>
-              <small class="tx-sub">${it.subCategory ? `<span class="tx-sub-cat">${esc(it.subCategory)}</span>` : ''}${memoLine && !it.subCategory && !isCardPayRow ? `<span class="tx-sub-memo">${esc(memoLine)}</span>` : ''}</small>
-            </div>
-            <div class="tx-acc-col">${accHtml}</div>
-            <div class="tx-amt-col mh-amt-pill ${amtClass}">${maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0)))}${itemCurrency==='EGP'?'':' '+esc(itemCurrency)}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
+      return { it, catLabel, instBadge, sub: it.subCategory || '',
+        memo: (memoLine && !it.subCategory && !isCardPayRow) ? memoLine : '',
+        accHtml, fromSide:_fromSide, toSide:_toSide, amtClass, amtPrefix,
+        amtTxt: maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0))) +
+          (itemCurrency==='EGP' ? '' : ' ' + esc(itemCurrency)),
+        amtAbs: Math.abs(Number(it.amount)||0), baseAmt: baseValueOf(it),
+        txIco, txIcoCls, isCardPayRow, itemKind,
+        isTransfer: it.type==='transfer' || isCardPayRow };
+    });
+    const rowsHtml = mhLogRowsHtml(rowData, { dStr, dayName, dayNum, monNum, yrNum,
+      dayInc, dayExp, formattedDayHeader, isEn, allDates:_allDates, isFirstDay:_dayIdx===1 });
+    if(rowsHtml !== null){ html += rowsHtml; continue; }
 
     html += `
       <div class="day-group">

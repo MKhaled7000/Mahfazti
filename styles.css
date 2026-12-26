@@ -5989,7 +5989,7 @@ html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
 .mh-acc-name{font-size:12px}
 
 /* ============================================================
-   Mahfazti 2.0.1 — Mohamed's 12 fixes on 2.0.0 (2026-12-26).
+   Mahfazti 2.0.2 — Mohamed's 12 fixes on 2.0.0 (2026-12-26).
    Mocks: mock-log-organized, mock-top-fixed (NO white dot),
    mock-add-a/b, mock-more-b, mock-wallet-c3.
    ============================================================ */
@@ -6439,3 +6439,168 @@ html[data-mh-add="b"] #qmUpperScroll #qmAmount{text-align:left}
 html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{margin-inline-end:auto}
 html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:112px;max-width:112px}
 html[data-mh-add="b"] #qmUpperScroll #qmAmount{width:96px}
+
+/* ================= 2.0.2: أشكال السجل + زر تبديل الشكل ================= */
+.mh-cycle-btn{color:var(--mint2)}
+html[data-theme="dark"] .mh-cycle-btn,html[data-theme="dakna"] .mh-cycle-btn{color:#6ee7b7}
+.mh-hero-tools{display:inline-flex;align-items:center;gap:6px}
+.mh-cycle-hero{
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.16);color:#fff;display:inline-flex;
+  align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;
+}
+.mh-cycle-add-frame{margin-inline-start:auto}
+.mh-log{margin:0 var(--gutter) 14px;display:flex;flex-direction:column;gap:10px}
+.mh-log-amt{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-log-sub{display:block;font-size:var(--fs-caption);color:var(--muted);margin-top:1px}
+.mh-log-day-totals{display:inline-flex;gap:6px;margin-inline-start:auto}
+.mh-log-day-totals .mh-day-pill{width:auto;padding:2px 10px;font-size:var(--fs-caption);
+  font-weight:800;font-variant-numeric:tabular-nums}
+.mh-log-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--shadow);padding:12px var(--card-pad);cursor:pointer;
+}
+.mh-log-card.is-trn{background:color-mix(in srgb,var(--mint) 10%,var(--panel))}
+.mh-log-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mh-log-card-top b{font-size:var(--fs-body);min-width:0;overflow-wrap:anywhere}
+.mh-log-acc-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;min-width:0}
+.mh-log-acc-line .mh-acc-chip-name{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+/* R1 خط زمني */
+.mh-log-r1{position:relative;padding-inline-start:22px}
+.mh-log-r1::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;
+  width:2px;background:color-mix(in srgb,var(--mint) 35%,transparent);border-radius:2px}
+.mh-log-r1-head{display:flex;align-items:center;gap:8px;position:relative}
+.mh-log-r1-head i{position:absolute;inset-inline-start:-22px;width:16px;height:16px;
+  border-radius:50%;background:var(--mint);border:3px solid var(--bg)}
+.mh-log-r1-head b{font-size:var(--fs-section)}
+/* R2 المبلغ أولًا */
+.mh-log-r2-head{display:flex;align-items:center;gap:8px;background:linear-gradient(155deg,#0e6b4f,#06402f);
+  color:#fff;border-radius:16px;padding:10px var(--card-pad)}
+.mh-log-r2-head b{font-size:var(--fs-section)}
+.mh-log-r2-card{display:flex;gap:12px;padding:0;overflow:hidden}
+.mh-log-r2-main{flex:1;min-width:0;padding:12px var(--card-pad)}
+.mh-log-r2-main b{font-size:var(--fs-body)}
+.mh-log-r2-amt{flex:0 0 104px;background:var(--panel2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;padding:10px 6px}
+.mh-log-r2-amt .mh-log-amt{font-size:var(--fs-section)}
+.mh-log-r2-amt small{font-size:var(--fs-micro);color:var(--muted)}
+/* R3 كشف بنكي */
+.mh-log-r3{background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--shadow);padding:6px var(--card-pad) 10px;gap:0}
+.mh-log-r3-head{display:flex;align-items:center;gap:8px;padding:10px 0 6px}
+.mh-log-r3-head b{color:var(--mint2);font-size:var(--fs-section)}
+html[data-theme="dark"] .mh-log-r3-head b,html[data-theme="dakna"] .mh-log-r3-head b{color:#6ee7b7}
+.mh-log-r3-head>span{font-size:var(--fs-caption);color:var(--muted)}
+.mh-log-r3-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 2px;border-top:1px solid var(--line);cursor:pointer}
+.mh-log-r3-row.is-trn{background:color-mix(in srgb,var(--mint) 10%,var(--panel));
+  border-radius:14px;padding-inline:10px;margin-inline:-8px}
+.mh-log-r3-main{min-width:0}
+.mh-log-r3-main b{font-size:var(--fs-body)}
+.mh-log-r3-main small{display:block;font-size:var(--fs-caption);color:var(--muted);
+  overflow-wrap:anywhere;margin-top:1px}
+/* S1 أعمدة واسعة */
+.mh-log-s1-head,.mh-log-s2-head,.mh-log-s3-head{display:flex;align-items:center;gap:8px}
+.mh-log-s1-head b,.mh-log-s2-head b,.mh-log-s3-head b{font-size:var(--fs-section)}
+.mh-log-s1-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--shadow);padding:2px var(--card-pad)}
+.mh-log-s1-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;
+  align-items:center;gap:10px;padding:11px 0;cursor:pointer}
+.mh-log-s1-row + .mh-log-s1-row{border-top:1px solid var(--line)}
+.mh-log-s1-cat{min-width:0}
+.mh-log-s1-cat b{font-size:var(--fs-body);overflow-wrap:anywhere}
+.mh-log-s1-acc{min-width:0}
+.mh-log-s1-acc .mh-acc-chip-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.mh-log-s1-trn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--mint) 9%,var(--panel));
+  border:1.5px dashed color-mix(in srgb,var(--mint) 55%,transparent);
+  border-radius:var(--card-r);padding:11px var(--card-pad);cursor:pointer}
+.mh-log-s1-trn .mh-log-acc-line{margin-top:0;flex:1}
+.mh-log-s1 .mh-amt-pill,.mh-log-s1-trn .mh-amt-pill{padding:5px 12px;border-radius:999px}
+/* S2 حسب الحساب */
+.mh-log-s2-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);
+  box-shadow:var(--shadow);overflow:hidden}
+.mh-log-s2-acc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--mint) 9%,var(--panel));padding:10px var(--card-pad)}
+.mh-log-s2-acc .mh-acc-chip-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.mh-log-s2-total{margin-inline-start:auto;display:inline-flex;gap:8px;
+  font-size:var(--fs-amount);font-variant-numeric:tabular-nums}
+.mh-log-s2-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px var(--card-pad);cursor:pointer}
+.mh-log-s2-row + .mh-log-s2-row{border-top:1px solid var(--line)}
+.mh-log-s2-row b{font-size:var(--fs-body)}
+.mh-log-s2-trn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:linear-gradient(155deg,#0e6b4f,#06402f);color:#fff;
+  border-radius:var(--card-r);padding:12px var(--card-pad);cursor:pointer}
+.mh-log-s2-trn .mh-log-acc-line{margin-top:0;flex:1}
+.mh-log-s2-trn .mh-acc-chip-name{color:#fff}
+.mh-log-s2-trn .mh-trn-arrow{color:#cdeee0}
+/* S3 تقويم وكروت */
+.mh-log-s3-strip{display:flex;gap:8px;overflow-x:auto;padding:2px var(--gutter) 12px;
+  scrollbar-width:none}
+.mh-log-s3-strip::-webkit-scrollbar{display:none}
+.mh-log-s3-day{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:9px 4px;color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
+.mh-log-s3-day small{font-size:var(--fs-micro);color:var(--muted)}
+.mh-log-s3-day b{font-size:var(--fs-section);font-variant-numeric:tabular-nums}
+.mh-log-s3-day.active{background:linear-gradient(155deg,#0e6b4f,#06402f);color:#fff;border-color:transparent}
+.mh-log-s3-day.active small{color:#cdeee0}
+.mh-log-s3-acc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;
+  padding-top:9px;border-top:1.5px dashed var(--line)}
+.mh-log-s3-acc .mh-acc-chip-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* 2.0.2: نموذج الإضافة أ — خط على مقياس التطبيق */
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{font-size:calc(var(--fs-title) * 1.45);width:150px;max-width:150px}
+html[data-mh-add="a"] #mhAmtCur{font-size:var(--fs-section)}
+html[data-mh-add="a"] #qmAmountRow label{font-size:var(--fs-caption)}
+html[data-mh-add="a"] .mh-quick-amts button{font-size:var(--fs-caption);padding:6px 16px}
+html[data-mh-add="a"] #qmUpperScroll .c-row label,
+html[data-mh-add="a"] #qmDescRow label{font-size:var(--fs-body)}
+html[data-mh-add="a"] #qmUpperScroll .picker-trigger b,
+html[data-mh-add="a"] #qmUpperScroll input,
+html[data-mh-add="a"] #qmDesc,
+html[data-mh-add="a"] #qmNote{font-size:var(--fs-body)}
+html[data-mh-add="a"] .mh-add-chip-name{font-size:var(--fs-body)}
+html[data-mh-add="a"] #quickModal .mm-tab{font-size:var(--fs-body);min-height:44px}
+html[data-mh-add="a"] #qmBtnSavePrimary{font-size:var(--fs-section)}
+html[data-mh-add="a"] #qmUpperScroll .c-row,
+html[data-mh-add="a"] #qmDescRow{min-height:56px}
+
+/* 2.0.2 fixes: S1 name wrap, wallet header side clip, calm visa */
+.mh-log-s1-row{grid-template-columns:minmax(86px,1fr) minmax(118px,auto) auto}
+.mh-log-s1-acc .mh-acc-chip{flex-wrap:wrap}
+.mh-log-s1-acc .mh-acc-chip-name{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.mh-log-acc-line .mh-acc-chip-name,.mh-log-s2-acc .mh-acc-chip-name,
+.mh-log-s3-acc .mh-acc-chip-name{overflow-wrap:normal;word-break:normal}
+#wallet .wallet-table-head{
+  padding-inline:10px;flex-wrap:wrap;row-gap:4px;overflow:visible;
+}
+#wallet .wth-left{flex:0 1 auto;min-width:0}
+#wallet .wth-title{white-space:nowrap}
+#wallet .wth-cards-cols{flex:1 1 auto;max-width:none;min-width:0;
+  justify-content:flex-end;gap:10px}
+#wallet .wth-col-box{flex:0 1 auto;min-width:0;padding-inline:6px}
+.mh-visa{
+  background:
+    radial-gradient(circle at 12% 0%,rgba(255,255,255,.16) 0 90px,transparent 91px),
+    linear-gradient(135deg,
+      color-mix(in srgb,var(--visa-bg) 42%,#e9edeb) 0%,
+      color-mix(in srgb,var(--visa-bg) 60%,#7e8b87) 52%,
+      color-mix(in srgb,var(--visa-bg) 46%,#3d4a46) 100%);
+  box-shadow:0 8px 20px rgba(20,32,27,.14);
+}
+.mh-visa-chip{
+  background:linear-gradient(160deg,#e3c98d,#c3a356 55%,#a8873f);
+}
+#wallet .mh-visa.listitem{
+  background:
+    radial-gradient(circle at 12% 0%,rgba(255,255,255,.15) 0 90px,transparent 91px),
+    linear-gradient(135deg,
+      color-mix(in srgb,var(--visa-bg) 40%,#e9edeb) 0%,
+      color-mix(in srgb,var(--visa-bg) 58%,#7e8b87) 52%,
+      color-mix(in srgb,var(--visa-bg) 44%,#3d4a46) 100%);
+}
+.mh-log-s1-row{grid-template-columns:minmax(76px,1fr) minmax(112px,auto) auto;gap:6px}
+.mh-log-s1 .mh-amt-pill{font-size:var(--fs-caption);padding:5px 8px}
+html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
