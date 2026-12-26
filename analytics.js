@@ -61,7 +61,7 @@ function paintAnalyticsStatSel(){
     const box=document.getElementById(id);const sm=box&&box.querySelector('small');if(!sm)return;
     const on=activeReportTab===k;
     box.classList.toggle('stat-selected',on);
-    if(on){sm.style.setProperty('color','#ffffff','important');sm.style.setProperty('font-weight','800','important');}
+    if(on){sm.style.setProperty('color',document.documentElement.getAttribute('data-mode')==='dark'?'#a7f3d0':'#0b5c47','important'); /* 1.15.0: calm light strip, white label would vanish */sm.style.setProperty('font-weight','800','important');}
     else{sm.style.removeProperty('color');sm.style.removeProperty('font-weight');}
   });
 }

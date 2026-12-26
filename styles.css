@@ -4752,3 +4752,343 @@ html[data-theme="dark"] #statementFullModal .mm-stats-card{
 html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#45ccff!important}
 .mm-stats-card .mm-stat-box b.red,
 html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
+
+/* ============================================================
+   Mahfazti 1.15.0 — Mohamed's 5 notes on 1.14.0.
+   1 home account cards light VARIED colours (not white, not
+   dark green); 2 add screen: Save lower, clear spacing, no
+   frame crowding; 3 summary strip much calmer light colour
+   fitting the page cards, amounts saturated red/blue (log /
+   reports / report-item / commitments; home hero unchanged);
+   4 wallet redesign: grouped section panels, tinted headers,
+   accounts vs cards visibly different, compact kept, no green
+   top strip; 5 statement: ONE merged header (name + balance +
+   income/expenses/net), calmer colour.
+   Selected-tab colours untouched.
+   ============================================================ */
+
+/* ---- 1: home account/card cards — light varied tints ----
+   Palette = the existing --pa*/--ps* day-tile tokens, which
+   already have a light set and a muted dark set, so every
+   theme gets varied cards that are neither white nor the old
+   dark-green gradient. Cards cycle through 14 tints in scroll
+   order, accounts and cards alike (home + dakna home share
+   .mh-acc-scroll). */
+.mh-block .mh-acc-scroll .mh-acc-card{
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+1){background:linear-gradient(150deg,var(--pa0),color-mix(in srgb,var(--pa0) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps0) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+2){background:linear-gradient(150deg,var(--pa2),color-mix(in srgb,var(--pa2) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps2) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+3){background:linear-gradient(150deg,var(--pa4),color-mix(in srgb,var(--pa4) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps4) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+4){background:linear-gradient(150deg,var(--pa1),color-mix(in srgb,var(--pa1) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps1) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+5){background:linear-gradient(150deg,var(--pa3),color-mix(in srgb,var(--pa3) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps3) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+6){background:linear-gradient(150deg,var(--pa6),color-mix(in srgb,var(--pa6) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps6) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+7){background:linear-gradient(150deg,var(--pa9),color-mix(in srgb,var(--pa9) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps9) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+8){background:linear-gradient(150deg,var(--pa10),color-mix(in srgb,var(--pa10) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps10) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+9){background:linear-gradient(150deg,var(--pa5),color-mix(in srgb,var(--pa5) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps5) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+10){background:linear-gradient(150deg,var(--pa7),color-mix(in srgb,var(--pa7) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps7) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+11){background:linear-gradient(150deg,var(--pa8),color-mix(in srgb,var(--pa8) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps8) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+12){background:linear-gradient(150deg,var(--pa11),color-mix(in srgb,var(--pa11) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps11) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+13){background:linear-gradient(150deg,var(--pa12),color-mix(in srgb,var(--pa12) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps12) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+14){background:linear-gradient(150deg,var(--pa13),color-mix(in srgb,var(--pa13) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps13) 38%,var(--line))}
+.mh-acc-card .mh-acc-name{color:var(--text)}
+.mh-acc-card .mh-acc-ico{
+  display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;
+  border-radius:50%;background:rgba(255,255,255,.55);
+  border:1px solid rgba(20,60,45,.08);font-size:15px;
+}
+html[data-mode="dark"] .mh-acc-card .mh-acc-ico{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14)}
+.mh-acc-card .mh-acc-kind,
+.mh-acc-card:nth-child(even) .mh-acc-kind{
+  background:rgba(255,255,255,.55);color:var(--text-sub);opacity:1;
+}
+html[data-mode="dark"] .mh-acc-card .mh-acc-kind{background:rgba(255,255,255,.10);color:var(--text-sub)}
+html[data-hide-acc-kind-frame="on"] .mh-acc-card .mh-acc-kind{background:transparent;padding-inline:0;opacity:.85}
+.mh-acc-card .mh-acc-balrow small{color:var(--text-sub);opacity:1}
+.mh-acc-card .mh-acc-sub{color:var(--text-sub);opacity:1}
+.mh-acc-card .mh-acc-bal{color:var(--text)}
+html[data-mode="light"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue{color:#1d4ed8}
+html[data-mode="light"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red{color:#dc2626}
+html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue,
+html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue{color:#4db8ff}
+html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red,
+html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red{color:#ff6b6b}
+
+/* ---- 3: summary strip — much calmer light colour fitting
+   the page cards. Outer card = soft tint of the page, inner
+   panel = pale card surface, labels muted ink, amounts
+   saturated blue/red. Home hero (.mh-hero-stats) untouched. */
+html[data-theme="sadeem"]{
+  --strip-bg:linear-gradient(150deg,#e7f1ec,#d8e9df);
+  --strip-panel:rgba(255,255,255,.60);
+  --strip-line:rgba(11,92,71,.18);
+  --strip-label:#47635a; --strip-ink:#1e2b36;
+}
+html[data-theme="calm"]{
+  --strip-bg:linear-gradient(150deg,#f5eedd,#eadfc2);
+  --strip-panel:rgba(255,250,240,.65);
+  --strip-line:rgba(122,95,40,.20);
+  --strip-label:#6b5d43; --strip-ink:#33302a;
+}
+html[data-theme="dark"]{
+  --strip-bg:linear-gradient(150deg,#2b4034,#21332a);
+  --strip-panel:rgba(255,255,255,.07);
+  --strip-line:rgba(255,255,255,.15);
+  --strip-label:#b9cec2; --strip-ink:#e6efe9;
+}
+html[data-theme="dakna"]{
+  --strip-bg:linear-gradient(155deg,rgba(30,50,40,.92),rgba(17,33,26,.94));
+  --strip-panel:rgba(255,255,255,.06);
+  --strip-line:rgba(110,231,183,.28);
+  --strip-label:#a9cbbd; --strip-ink:#eef7f2;
+}
+html[data-theme="sadeem"] .mm-stats-card,
+html[data-theme="calm"] .mm-stats-card,
+html[data-theme="dark"] .mm-stats-card,
+html[data-theme="dakna"] .mm-stats-card{
+  background:var(--strip-bg);
+  border:1px solid var(--strip-line);
+  box-shadow:var(--shadow);
+}
+.mm-stats-card .mm-stats{
+  background:var(--strip-panel) !important;
+  border:1px solid var(--strip-line);
+}
+.mm-stats-card .mm-stat-box + .mm-stat-box{border-inline-start:1px solid var(--strip-line)}
+.mm-stats-card .mm-stat-box small{color:var(--strip-label)}
+.mm-stats-card .mm-stat-box b{color:var(--strip-ink)}
+html[data-mode="light"] .mm-stats-card .mm-stat-box b.blue{color:#1d4ed8 !important}
+html[data-mode="light"] .mm-stats-card .mm-stat-box b.red{color:#dc2626 !important}
+html[data-mode="dark"] .mm-stats-card .mm-stat-box b.blue{color:#38b6ff !important}
+html[data-mode="dark"] .mm-stats-card .mm-stat-box b.red{color:#ff6b6b !important}
+html[data-mode="light"] #commitments .mm-stat-box b{color:#b45309}
+html[data-mode="dark"] #commitments .mm-stat-box b{color:#fbbf24}
+/* selected cell on the calm strip: lifted pale pill, mint ring */
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
+.mm-stats-card .mm-stat-box.stat-selected,
+html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+  margin:2px 3px;border-radius:14px;
+  background:rgba(255,255,255,.85) !important;
+  box-shadow:inset 0 0 0 1.5px var(--mint),0 3px 8px rgba(20,50,38,.16) !important;
+  border-inline-start-color:transparent;
+}
+html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected{
+  background:rgba(255,255,255,.16) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(110,231,183,.75),0 3px 8px rgba(0,0,0,.35) !important;
+}
+.mm-stats-card .mm-stat-box.stat-selected small{color:var(--strip-label)}
+.mm-stats-card .mm-stat-box.stat-selected + .mm-stat-box{border-inline-start-color:transparent}
+
+/* ---- 5: statement — ONE merged header, calmer colour ----
+   Name + balance row and the income/expenses/net strip now
+   live in a single card (index.html); the strip inside is a
+   pale panel like the home hero stats, not a second header. */
+#statementFullModal .mh-stmt-merged{
+  display:block;flex:0 0 auto;margin-top:8px;
+  padding:13px 14px 11px;border-radius:var(--card-r);
+  background:var(--strip-bg);color:var(--strip-ink);
+  border:1px solid var(--strip-line);box-shadow:var(--shadow);
+}
+.mh-stmt-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#statementFullModal .mh-stmt-hero-main small{color:var(--strip-label)}
+#statementFullModal .mh-stmt-name{color:var(--strip-ink)}
+#statementFullModal .mh-stmt-bal b{color:var(--strip-ink)}
+#statementFullModal .mh-stmt-bal small{color:var(--mint2)}
+html[data-mode="dark"] #statementFullModal .mh-stmt-bal small{color:#6ee7b7}
+html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
+html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
+html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
+html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats{
+  position:static;height:56px;margin-top:10px;padding:0;
+  background:transparent;border:0;box-shadow:none;
+}
+#statementFullModal .mh-stmt-stats::before{display:none}
+#stmtTransactionsFeed{margin-top:10px}
+
+/* ---- 4: wallet redesign — grouped section panels ----
+   Each section is one tinted panel: a stronger tinted header
+   band (title + totals) over compact rows on a paler tint of
+   the same hue. Accounts = mint/green family, cards = gold
+   family, so the two sections and their rows are visibly
+   different instead of identical white rows. Geometry inside
+   (column widths/gaps/edge padding) is unchanged, and the
+   header carries the same 4px inline-start accent as the
+   rows, so السحب | المتاح totals still sit exactly over the
+   row columns in RTL and LTR. No green top strip (1.14.0). */
+#accountsSectionCard{
+  --wsec-accent:#0b7a52; --wsec-title:#0b5c47;
+  --wsec-panel:linear-gradient(160deg,#eef6f1,#e0eee5);
+  --wsec-head:linear-gradient(150deg,#d5ebdd,#c0dfcd);
+  --wsec-row:color-mix(in srgb,#0b7a52 4%,#ffffff);
+  --wsec-line:rgba(11,122,82,.24);
+  --wsec-cols:rgba(255,255,255,.58);
+}
+#cardsSectionCard{
+  --wsec-accent:#a16207; --wsec-title:#7c5a08;
+  --wsec-panel:linear-gradient(160deg,#faf3df,#f3e7c6);
+  --wsec-head:linear-gradient(150deg,#f0dfae,#e6cf8f);
+  --wsec-row:color-mix(in srgb,#a16207 5%,#ffffff);
+  --wsec-line:rgba(161,98,7,.30);
+  --wsec-cols:rgba(255,255,255,.58);
+}
+html[data-theme="calm"] #accountsSectionCard{
+  --wsec-panel:linear-gradient(160deg,#f2f3e4,#e6ecd2);
+  --wsec-head:linear-gradient(150deg,#dde8c4,#cbd9a6);
+  --wsec-row:color-mix(in srgb,#5f7a1e 4%,#fffaf0);
+  --wsec-line:rgba(95,122,30,.28); --wsec-title:#4c6414; --wsec-accent:#5f7a1e;
+}
+html[data-theme="calm"] #cardsSectionCard{
+  --wsec-panel:linear-gradient(160deg,#f7ecd2,#efdcb2);
+  --wsec-head:linear-gradient(150deg,#ecd29a,#dfbc72);
+  --wsec-line:rgba(161,98,7,.38);
+}
+html[data-theme="dark"] #accountsSectionCard,
+html[data-theme="dakna"] #accountsSectionCard{
+  --wsec-accent:#34d399; --wsec-title:#8fd8b8;
+  --wsec-panel:linear-gradient(160deg,#20362b,#1a2b22);
+  --wsec-head:linear-gradient(150deg,#2b4c3b,#223d30);
+  --wsec-row:color-mix(in srgb,#34d399 6%,var(--panel));
+  --wsec-line:rgba(110,231,183,.26);
+  --wsec-cols:rgba(0,0,0,.20);
+}
+html[data-theme="dark"] #cardsSectionCard,
+html[data-theme="dakna"] #cardsSectionCard{
+  --wsec-accent:#e6c15a; --wsec-title:#f0cd7a;
+  --wsec-panel:linear-gradient(160deg,#352c1c,#2b2417);
+  --wsec-head:linear-gradient(150deg,#4d3f21,#3e331c);
+  --wsec-row:color-mix(in srgb,#e6c15a 6%,var(--panel));
+  --wsec-line:rgba(240,205,122,.32);
+  --wsec-cols:rgba(0,0,0,.20);
+}
+html[data-theme="dakna"] #accountsSectionCard{--wsec-panel:linear-gradient(160deg,rgba(24,44,34,.92),rgba(15,30,23,.94))}
+html[data-theme="dakna"] #cardsSectionCard{--wsec-panel:linear-gradient(160deg,rgba(52,42,24,.92),rgba(36,29,16,.94))}
+.wallet-section-card{
+  background:var(--wsec-panel);
+  border:1px solid var(--wsec-line);
+  border-radius:22px;box-shadow:var(--shadow);
+  padding:8px;margin-top:12px;overflow:hidden;
+}
+#walletViewAcc .wallet-section-card{margin-top:6px}
+.wallet-horiz-sep{height:4px}
+.wallet-table-head,
+html[data-theme="sadeem"] .wallet-table-head,
+html[data-theme="calm"] .wallet-table-head,
+html[data-theme="dark"] .wallet-table-head,
+html[data-theme="dakna"] .wallet-table-head{
+  background:var(--wsec-head);
+  border:1px solid var(--wsec-line);
+  border-inline-start:4px solid var(--wsec-accent);
+  border-radius:16px;color:var(--text);
+  box-shadow:none;margin-bottom:7px;
+}
+.wallet-table-head .wth-title,
+html[data-theme="sadeem"] .wallet-table-head .wth-title,
+html[data-theme="calm"] .wallet-table-head .wth-title,
+html[data-theme="dark"] .wallet-table-head .wth-title,
+html[data-theme="dakna"] .wallet-table-head .wth-title{color:var(--wsec-title);font-weight:800}
+.wallet-table-head .wth-ico,
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,
+html[data-theme="calm"] .wallet-table-head .wth-ico,
+html[data-theme="dark"] .wallet-table-head .wth-ico,
+html[data-theme="dakna"] .wallet-table-head .wth-ico{
+  background:rgba(255,255,255,.62);color:var(--wsec-title);
+  border:1px solid var(--wsec-line);
+}
+html[data-mode="dark"] .wallet-table-head .wth-ico{background:rgba(255,255,255,.10)}
+.wallet-table-head .wth-cards-cols{
+  background:var(--wsec-cols);
+  border:1px solid var(--wsec-line);
+}
+.wallet-table-head .wth-col-box + .wth-col-box{border-inline-start:1px solid var(--wsec-line)}
+#accountsList .listitem,#cardsList .listitem{
+  background:var(--wsec-row);
+  border:1px solid var(--wsec-line);
+  border-inline-start:4px solid var(--wsec-accent);
+  border-radius:16px;box-shadow:0 1px 3px rgba(20,50,38,.07);
+  margin-bottom:6px;
+}
+#accountsList .listitem:last-child,#cardsList .listitem:last-child{margin-bottom:0}
+.mh-wallet-main b{font-weight:700}
+#accountsList .mh-wallet-ico{
+  background:color-mix(in srgb,var(--mint) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--mint) 30%,transparent);
+}
+#cardsList .mh-wallet-ico{
+  background:color-mix(in srgb,var(--gold) 26%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);
+}
+#cardsList .mh-card-usage{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+/* appearance options still honoured on the new panels */
+html[data-item-style="frameless"] .wallet-section-card,
+html[data-group-frames="off"] .wallet-section-card{
+  background:transparent;border-color:transparent;box-shadow:none;
+}
+html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),
+html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
+  border-color:transparent;box-shadow:none;
+}
+
+/* ---- 2: add screen — Save lower, clear spacing ----
+   Rows get a real gap between frames (was 0, frames touched),
+   the form card gets breathing padding, Save sits 18px below
+   the form (was 10) and the picker dock is a touch shorter
+   with a wider divider, so description / notes / Save /
+   picker never crowd or overlap. Row and frame heights stay
+   fixed and identical for income/expense/transfer. */
+.qm-form-scroll{gap:9px;padding:12px 10px 14px}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:50px;min-height:50px;max-height:50px;flex:0 0 50px;padding:5px 8px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:50px;max-height:none;flex:0 0 auto;padding-block:6px;
+}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:40px;min-height:40px;max-height:40px;
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none}
+.qm-mid-actions{margin-top:18px}
+.qm-divider-line{height:16px;flex:0 0 16px}
+.qm-bottom-dock{
+  height:min(348px,43dvh);min-height:min(348px,43dvh);max-height:min(348px,43dvh);
+}
+.quick-grid-head,.shaded-dock-head{min-height:40px;padding:5px var(--pad)}
+.qm-acc-grid-grouped{padding:10px var(--pad) 12px}
+.mm-cat-split{padding:10px var(--pad) 12px}
+
+/* 1.15.0 review fixes (from screenshots) */
+/* statement inner strip labels/amounts: beat the old
+   white-on-green statement rules (id specificity) */
+#statementFullModal .mh-stmt-stats .mm-stat-box small{color:var(--strip-label)}
+#statementFullModal .mh-stmt-stats .mm-stat-box b{color:var(--strip-ink)}
+html[data-mode="light"] #statementFullModal .mh-stmt-stats .mm-stat-box b.blue{color:#1d4ed8 !important}
+html[data-mode="light"] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{color:#dc2626 !important}
+html[data-mode="dark"] #statementFullModal .mh-stmt-stats .mm-stat-box b.blue{color:#38b6ff !important}
+html[data-mode="dark"] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{color:#ff6b6b !important}
+/* selected strip cell label stays readable on the pale pill */
+.mm-stats-card .mm-stat-box.stat-selected small{color:var(--strip-label) !important}
+/* home card name not clipped by the icon circle */
+.mh-acc-card .mh-acc-ico{width:26px;height:26px;flex-basis:26px;font-size:14px}
+.mh-acc-top{gap:5px}
+.mh-acc-kind{padding-inline:5px}
+/* add form: all six rows visible without scrolling at 390x844
+   (47px rows + 7px gaps), Save still well below the old spot,
+   picker dock a touch shorter to pay for the spacing */
+.qm-form-scroll{gap:7px;padding:10px 10px 12px}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:47px;min-height:47px;max-height:47px;flex:0 0 47px;
+}
+.qm-form-scroll .qm-lower-desc-section{height:auto;max-height:none;flex:0 0 auto}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:38px;min-height:38px;max-height:38px;
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none}
+.qm-bottom-dock{
+  height:min(320px,38dvh);min-height:min(320px,38dvh);max-height:min(320px,38dvh);
+}
+/* dakna wallet header totals sat 2px off the row columns */
+html[data-theme="dakna"] .wallet-table-head{padding-inline-end:10.5px}
+html[dir="ltr"][data-theme="dakna"] .wallet-table-head{padding-inline-end:12.5px}
