@@ -218,8 +218,7 @@ function renderHomeScreen(){
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(c.id)}')">
       <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(c.name,'card',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span>${mhKindBadge(true)}</span>
-      <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
-      <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
+      <span class="mh-acc-balrow mh-card-nums"><span class="mh-card-num"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-card-num mh-card-num-end"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
     </button>`;
   }).join('');
 
@@ -347,8 +346,7 @@ function mhAccCardsHtml(){
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(x) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(x.id)}')">
       <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(x.name,'card',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span>${mhKindBadge(true)}</span>
-      <span class="mh-acc-balrow"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
-      <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
+      <span class="mh-acc-balrow mh-card-nums"><span class="mh-card-num"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-card-num mh-card-num-end"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
     </button>`;
   }).join('');
   return {acc:a, card:c};

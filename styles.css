@@ -7171,3 +7171,88 @@ html[data-mh-wallet="simple"] #wallet .wth-cards-cols{
 .mh-log-s1-row .mh-log-amt{width:82px;box-sizing:border-box;text-align:center}
 .tx-row{grid-template-columns:28px minmax(46px,1fr) 174px 70px;gap:4px}
 .tx-row .mh-tx-ico{width:28px;height:28px}
+
+/* ============================================================
+   Mahfazti 2.0.7 — notes 1-3 (2026-12-28)
+   ============================================================ */
+
+/* ---- 1: home البطاقات cards compact, same height as الحسابات.
+   المستحق + المتاح share one bottom row as two mini columns. ---- */
+.mh-acc-card.mh-card-card{padding:9px 12px;gap:3px}
+.mh-card-nums{align-items:flex-end}
+.mh-card-num{display:flex;flex-direction:column;gap:0;min-width:0}
+.mh-card-num small{font-size:var(--fs-micro);color:var(--text-sub);font-weight:600;white-space:nowrap}
+.mh-card-num .mh-acc-bal{font-size:calc(var(--fs-title) - 1px);line-height:1.2}
+.mh-card-num-end{align-items:flex-end;text-align:end}
+.mh-acc-avail{font-size:var(--fs-body);font-weight:700;color:var(--text-sub);
+  font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+
+/* ---- 2: log columns — category 6px away from the edge, amount
+   6px closer to its edge, account column shifted 6px toward the
+   category (left in LTR, mirrored in RTL). Day head matches. ---- */
+.tx-row{grid-template-columns:28px minmax(40px,1fr) 186px 70px;gap:4px;
+  padding-inline-start:16px;padding-inline-end:4px}
+.day-head{padding-inline-start:16px;padding-inline-end:4px}
+html[data-hide-tx-icons="on"] .tx-row,
+html[data-hide-tx-icons="on"] .day-head{
+  grid-template-columns:minmax(0,1fr) 104px 84px;
+}
+.mh-log-s1-row{grid-template-columns:minmax(52px,1fr) 160px 82px;
+  padding-inline-start:16px;padding-inline-end:4px}
+
+/* ---- 3: wallet بسيط — no empty space under section headers
+   (fixed 42px head height vs two-line totals), rows more
+   compact, smaller logo, distinct defined header strip. ---- */
+html[data-mh-wallet="simple"] #wallet .wallet-section-card{padding:10px}
+html[data-mh-wallet="simple"] #wallet .wallet-table-head{
+  height:auto;min-height:0;align-items:center;
+  background:color-mix(in srgb,var(--mint) 14%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--mint) 26%,var(--line));
+  border-radius:15px;padding:7px 12px;margin-bottom:8px;
+}
+html[data-theme="dark"][data-mh-wallet="simple"] #wallet .wallet-table-head,
+html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .wallet-table-head{
+  background:color-mix(in srgb,#6ee7b7 12%,var(--panel));
+  border-color:color-mix(in srgb,#6ee7b7 30%,var(--line));
+}
+html[data-mh-wallet="simple"] #wallet .wth-title{font-size:var(--fs-body)}
+html[data-mh-wallet="simple"] #wallet .wth-col-box{gap:0}
+html[data-mh-wallet="simple"] #wallet .wth-col-box b{font-size:var(--fs-body);line-height:1.2}
+html[data-mh-wallet="simple"] #accountsNativeReorder,
+html[data-mh-wallet="simple"] #cardsNativeReorder{gap:6px}
+html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
+  padding:7px 10px;gap:8px;border-radius:15px;
+}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo{
+  width:32px;height:32px;flex-basis:32px;border-radius:10px;
+}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-logo-wrap,
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-img,
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-svg{
+  width:32px;height:32px;border-radius:10px;
+}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-main>b{font-size:13.5px;line-height:1.25}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-kind{line-height:1.2}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-nums{gap:8px}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-col{min-width:48px;gap:0}
+html[data-mh-wallet="simple"] #wallet .mh-wsimple-col b{font-size:13.5px;line-height:1.25}
+
+/* 2.0.7 screenshot fixes: home cards exactly accounts height;
+   hide-icons amount pill fills its column to the edge. */
+.mh-acc-card.mh-card-card{padding:11px 12px;gap:4px}
+html[data-hide-tx-icons="on"] .tx-amt-col{width:84px;max-width:84px}
+
+/* 2.0.7 log fix pass: account shift via negative start margin so
+   the category column only loses 6px (not 12); S1 amount stays
+   inside its card, category inset, account shifted, amount end. */
+.tx-row{grid-template-columns:28px minmax(46px,1fr) 180px 70px}
+.tx-acc-col{margin-inline-start:-6px}
+html[data-hide-tx-icons="on"] .tx-row,
+html[data-hide-tx-icons="on"] .day-head{
+  grid-template-columns:minmax(0,1fr) 98px 84px;
+}
+.mh-log-s1-row{grid-template-columns:minmax(52px,1fr) 154px 82px;
+  padding-inline-start:0;padding-inline-end:0}
+.mh-log-s1-cat{padding-inline-start:6px}
+.mh-log-s1-acc{margin-inline-start:-6px}
+.mh-log-s1-row .mh-log-amt{justify-self:end}
