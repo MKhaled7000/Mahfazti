@@ -6822,3 +6822,84 @@ html[data-mh-wallet="tabs"] #wallet .wallet-section-card{
   border-radius:0;overflow:visible;background:transparent;box-shadow:none}
 .mh-wgrid-nums>span{align-items:flex-start}
 .mh-wgrid-nums>.mh-wgrid-end{align-items:flex-end}
+
+/* ============================================================
+   Mahfazti 2.0.4 — notes 1-3 (2026-12-28)
+   ============================================================ */
+
+/* ---- 1: account chip without logo (last ops / log / analysis).
+   Grid columns shrink to name+badge; dot sits inline. ---- */
+.mh-kind-dot-inline{
+  position:static;flex:0 0 auto;width:9px;height:9px;border:0;box-shadow:none;
+}
+.tx-acc-col .mh-acc-chip{grid-template-columns:minmax(0,1fr) auto}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{grid-template-columns:minmax(0,auto)}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:56px}
+.mh-tx-row.trn .mh-acc-chip-name{max-width:76px}
+
+/* ---- 2: wallet بسيط = mock B. Green summary, accounts frame and
+   cards frame with the section title INSIDE the frame, light
+   tinted rows, السحب/المتاح columns with labels. ---- */
+.mh-wsum-simple{
+  color:#fff;border:0;
+  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
+  box-shadow:0 10px 24px rgba(6,64,47,.25);
+  padding:18px 20px;
+}
+.mh-wsum-simple small{color:#cdeee0}
+.mh-wsum-simple b{color:#fff;font-size:calc(var(--fs-title)*1.3)}
+.mh-wsum-simple>div{padding-inline:0}
+.mh-wsum-simple>div+div{border-inline-start:0}
+.mh-wsum-simple-end{align-items:flex-end;text-align:end}
+html[data-mh-wallet="simple"] #wallet .wallet-section-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);
+  padding:14px;margin-top:12px;
+}
+html[data-mh-wallet="simple"] #wallet .wallet-table-head{padding:2px 4px 12px}
+html[data-mh-wallet="simple"] #wallet .wth-title{
+  font-size:var(--fs-section);font-weight:800;color:var(--mint2);
+}
+html[data-theme="dark"][data-mh-wallet="simple"] #wallet .wth-title,
+html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .wth-title{color:#6ee7b7}
+html[data-mh-wallet="simple"] #accountsNativeReorder,
+html[data-mh-wallet="simple"] #cardsNativeReorder{gap:10px}
+html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
+  background:color-mix(in srgb,var(--visa-bg) 13%,var(--panel));
+  border:0;border-radius:20px;padding:14px;gap:12px;box-shadow:none;
+}
+html[data-theme="dark"][data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row,
+html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
+  background:color-mix(in srgb,var(--visa-bg) 22%,var(--panel));
+}
+.mh-wsimple-logo{width:46px;height:46px;flex-basis:46px;border-radius:13px}
+.mh-wsimple-logo .mh-logo-wrap{width:46px;height:46px}
+.mh-wsimple-logo .mh-brand-img,.mh-wsimple-logo .mh-brand-svg{
+  width:46px;height:46px;border-radius:13px}
+.mh-wsimple-main{gap:2px}
+.mh-wsimple-main>b{
+  font-size:var(--fs-section);font-weight:800;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.mh-wsimple-kind{font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+.mh-wsimple-nums{flex-direction:row;align-items:flex-start;gap:14px}
+.mh-wsimple-col{
+  display:flex;flex-direction:column;gap:2px;min-width:58px;
+}
+.mh-wsimple-col small{
+  font-size:var(--fs-caption);color:var(--muted);font-weight:600;white-space:nowrap;
+}
+.mh-wsimple-col b{
+  font-size:var(--fs-amount);font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+
+/* ---- 3: More — no اضغط للفتح, smaller icons and cards ---- */
+.more-menu-row::after{content:none;display:none}
+#settings .more-menu-row{min-height:104px;padding:14px;gap:8px}
+#settings .more-menu-icon{width:38px;height:38px;flex-basis:38px;border-radius:12px}
+#settings .more-menu-icon svg{width:20px;height:20px}
+#settings .more-menu-name{font-size:15px}
+#settings .more-menu-danger .more-menu-row{min-height:88px}
+.tx-acc-col .mh-acc-chip-dot{grid-template-columns:auto minmax(0,1fr)}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-dot{grid-template-columns:auto minmax(0,auto)}

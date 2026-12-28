@@ -292,8 +292,8 @@ function renderAccountsAndCards(){
     } else if(mhWStyle === 'simple'){
       mhWTop.innerHTML = `
       <section class="mh-wsum mh-wsum-simple">
-        <div><small>${mhT('إجمالي المتاح','Total available')}</small><b class="mh-wsum-avail" dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b></div>
-        <div><small>${mhT('إجمالي السحب','Total withdrawn')}</small><b class="mh-wsum-spent" dir="ltr">${maskable(fmtNum(mhWTotSpent))}</b></div>
+        <div><small>${mhT('إجمالي السحب','Total withdrawn')}</small><b dir="ltr">${maskable(fmtNum(mhWTotSpent))}</b></div>
+        <div class="mh-wsum-simple-end"><small>${mhT('إجمالي المتاح','Total available')}</small><b dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b></div>
       </section>`;
     } else {
       mhWTop.innerHTML = '';
@@ -392,15 +392,19 @@ function renderAccountsAndCards(){
     </div>`;
     }
     if(mhWStyle === 'simple'){
+      /* 2.0.4 note 2 (mock-wallet-simple-b): صفوف ملونة خفيفة،
+         كلمة حساب/بطاقة تحت الاسم، عمودا السحب/المتاح بعناوين */
+      const kindWord = mh200Pref('kind') === 'dot' ? ''
+        : `<small class="mh-wsimple-kind">${it.isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}</small>`;
       return `<div class="${base} mh-wsimple-row" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand}" onclick="${mhWOpen(it)}">
         <span class="mh-wsimple-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
         <span class="mh-wsimple-main">
-          <span class="mh-wsimple-name-line"><b data-xw-raw>${esc(it.name)}</b>${mhKindBadge(it.isCard)}</span>
-          ${mhWCur(it)}
+          <b data-xw-raw>${esc(it.name)}</b>
+          ${kindWord}${mhWCur(it)}
         </span>
         <span class="mh-wsimple-nums">
-          <b><small>${it.availLabel}</small> <span dir="ltr">${maskable(fmtNum(it.avail))}</span></b>
-          <small class="mh-wsimple-spent">${xwTrHead('السحب')} <span dir="ltr">${maskable(fmtNum(it.spent))}</span></small>
+          <span class="mh-wsimple-col"><small>${xwTrHead('السحب')}</small><b class="red" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+          <span class="mh-wsimple-col"><small>${it.availLabel}</small><b class="${signCls(it.avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
         </span>
         ${mhWBtns(it)}
       </div>`;

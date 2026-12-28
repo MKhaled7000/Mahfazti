@@ -126,9 +126,13 @@ function mhLogoWrap(name, kind, isCard, extraCls){
     ? `<i class="mh-kind-dot ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
   return `<span class="mh-logo-wrap ${extraCls || ''}">${mhBrandIcon(name, kind)}${dot}</span>`;
 }
-/* اسم + لوجو + شارة في سطر واحد (سجل/منتقي/رئيسية) */
-function mhAccChipHtml(name, kind, isCard){
-  return `<span class="mh-acc-chip">${mhLogoWrap(name, kind, isCard, 'mh-logo-sm')}<span class="mh-acc-chip-name" data-xw-raw>${esc(name)}</span>${mhKindBadge(isCard)}</span>`;
+/* 2.0.4 note 1: اسم + شارة من غير لوجو الحساب (آخر العمليات/
+   السجل/التحليل). وضع النقطة: النقطة جنب الاسم بدل على اللوجو.
+   بحث الرئيسية بس بيمرر withLogo فيفضل اللوجو هناك. */
+function mhAccChipHtml(name, kind, isCard, withLogo){
+  const dot = (!withLogo && mh200Pref('kind') === 'dot')
+    ? `<i class="mh-kind-dot mh-kind-dot-inline ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
+  return `<span class="mh-acc-chip${dot ? ' mh-acc-chip-dot' : ''}">${withLogo ? mhLogoWrap(name, kind, isCard, 'mh-logo-sm') : dot}<span class="mh-acc-chip-name" data-xw-raw>${esc(name)}</span>${mhKindBadge(isCard)}</span>`;
 }
 function mhVisaBg(name, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
@@ -252,9 +256,9 @@ function mhHomeSearchInput(q){
     String(b.time||'').localeCompare(String(a.time||''))).slice(0,6);
   let html = '';
   for(const a of accs.slice(0,4))
-    html += `<button type="button" class="mh-hs-row" onclick="openAccountStatement('${escJs(a.id)}')">${mhAccChipHtml(a.name, a.type, false)}<b dir="ltr">${esc(mhMoney(accountBalance(a)))}</b></button>`;
+    html += `<button type="button" class="mh-hs-row" onclick="openAccountStatement('${escJs(a.id)}')">${mhAccChipHtml(a.name, a.type, false, true)}<b dir="ltr">${esc(mhMoney(accountBalance(a)))}</b></button>`;
   for(const c of cards.slice(0,4))
-    html += `<button type="button" class="mh-hs-row" onclick="openCardStatement('${escJs(c.id)}')">${mhAccChipHtml(c.name, 'card', true)}<b dir="ltr">${esc(mhMoney(cardTotalOutstanding(c)))}</b></button>`;
+    html += `<button type="button" class="mh-hs-row" onclick="openCardStatement('${escJs(c.id)}')">${mhAccChipHtml(c.name, 'card', true, true)}<b dir="ltr">${esc(mhMoney(cardTotalOutstanding(c)))}</b></button>`;
   for(const t of txs){
     const inc = t.type === 'income';
     const trn = t.type === 'transfer' || t.type === 'credit_payment';
