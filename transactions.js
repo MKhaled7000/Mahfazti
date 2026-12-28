@@ -651,7 +651,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       if(it.type === 'transfer'){
         catLabel = isEn ? 'Transfer' : 'تحويل';
         _toSide = mhResolveSide(it.toAccountId, it.toAccountLabel);
-        if(_toSide) accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
+        if(_toSide) accHtml += `<span class="mh-trn-arrow" aria-hidden="true">${mhTrnArrow()}</span>` +
           mhAccChipHtml(_toSide.name, _toSide.kind, _toSide.isCard);
       }
       if(isCardPayRow){
@@ -663,7 +663,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         const _toName = (_card && _card.name) || (_tm && _tm[1].trim()) || ((_lbl && _lbl.toLowerCase()!==String(accName).toLowerCase()) ? _lbl : '') || String(it.title||'').trim() || (isEn?'Card':'بطاقة');
         _toSide = mhResolveSide(_card && _card.id, _toName) ||
           { name: _toName, kind:'card', isCard:true };
-        accHtml += `<span class="mh-trn-arrow" aria-hidden="true">←</span>` +
+        accHtml += `<span class="mh-trn-arrow" aria-hidden="true">${mhTrnArrow()}</span>` +
           mhAccChipHtml(_toSide.name, _toSide.kind, true);
       }
       catLabel = xwAppCatLabel(catLabel);

@@ -151,7 +151,7 @@ function mhRecentRowHtml(t, extraCls){
       if(op) to = mhResolveSide(op.cardId, null);
     }
     sub = [from, to].filter(Boolean)
-      .map(s=>mhAccChipHtml(s.name, s.kind, s.isCard)).join('<span class="mh-trn-arrow" aria-hidden="true">←</span>');
+      .map(s=>mhAccChipHtml(s.name, s.kind, s.isCard)).join(`<span class="mh-trn-arrow" aria-hidden="true">${mhTrnArrow()}</span>`);
     if(!sub) sub = esc(String(t.date||''));
   } else {
     title = mhTxTitle(t);

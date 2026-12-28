@@ -6903,3 +6903,184 @@ html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-r
 #settings .more-menu-danger .more-menu-row{min-height:88px}
 .tx-acc-col .mh-acc-chip-dot{grid-template-columns:auto minmax(0,1fr)}
 .tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-dot{grid-template-columns:auto minmax(0,auto)}
+
+/* ============================================================
+   Mahfazti 2.0.5 — notes 1-5 (2026-12-28)
+   ============================================================ */
+
+/* ---- 3: log page font unified, smaller, not bold ----
+   Every log style (current + r1/r2/r3/s1/s2/s3), the statement
+   feed and the analysis drill-down share these rows, so they
+   get the same treatment. Top strip on the log page too. */
+#trans .mm-stat-box b{font-size:var(--fs-caption);font-weight:600}
+#trans .mm-stat-box small{font-size:var(--fs-micro);font-weight:500}
+#dailyTransactionsFeed .tx-main>b,
+#stmtTransactionsFeed .tx-main>b,
+#catDetailBody .tx-main>b,
+#dailyTransactionsFeed .mh-log b,
+#stmtTransactionsFeed .mh-log b,
+#catDetailBody .mh-log b{
+  font-size:calc(var(--fs-body) - .5px);font-weight:500;
+}
+#dailyTransactionsFeed .tx-sub,
+#stmtTransactionsFeed .tx-sub,
+#catDetailBody .tx-sub,
+#dailyTransactionsFeed .mh-log-sub,
+#stmtTransactionsFeed .mh-log-sub,
+#catDetailBody .mh-log-sub{font-size:var(--fs-micro);font-weight:400}
+#dailyTransactionsFeed .mh-acc-chip-name,
+#stmtTransactionsFeed .mh-acc-chip-name,
+#catDetailBody .mh-acc-chip-name{font-size:var(--fs-caption);font-weight:500}
+#dailyTransactionsFeed .mh-kind-badge,
+#stmtTransactionsFeed .mh-kind-badge,
+#catDetailBody .mh-kind-badge{font-weight:500}
+#dailyTransactionsFeed .tx-amt-col,
+#stmtTransactionsFeed .tx-amt-col,
+#catDetailBody .tx-amt-col,
+#dailyTransactionsFeed .mh-log-amt,
+#stmtTransactionsFeed .mh-log-amt,
+#catDetailBody .mh-log-amt,
+#dailyTransactionsFeed .mh-log-s2-total,
+#stmtTransactionsFeed .mh-log-s2-total{
+  font-size:var(--fs-caption);font-weight:600;
+}
+#dailyTransactionsFeed .mh-day-pill,
+#stmtTransactionsFeed .mh-day-pill,
+#catDetailBody .mh-day-pill,
+#dailyTransactionsFeed .mh-date-chip,
+#stmtTransactionsFeed .mh-date-chip,
+#catDetailBody .mh-date-chip{font-size:var(--fs-micro);font-weight:600}
+#dailyTransactionsFeed .mh-log-r2-amt .mh-log-amt,
+#dailyTransactionsFeed .mh-log-s3-day b{font-size:var(--fs-caption);font-weight:600}
+#dailyTransactionsFeed .tx-inst-badge{font-weight:600}
+
+/* ---- 4: add screen fits — form never clipped, picker shows
+   every account/card without scroll. Heights scale with dvh
+   so shorter phones shrink rows/tiles instead of clipping
+   الوصف or hiding the last picker row. ---- */
+#quickModal .qm-scroll-area{flex:0 1 auto;min-height:0;overflow:visible}
+.qm-form-scroll{gap:0;padding:6px}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:clamp(38px,5.4dvh,46px);min-height:clamp(38px,5.4dvh,46px);
+  max-height:clamp(38px,5.4dvh,46px);flex:0 0 clamp(38px,5.4dvh,46px);
+  padding:4px 10px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;max-height:none;flex:0 0 auto;overflow:visible;
+}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:clamp(30px,4.4dvh,36px);min-height:clamp(30px,4.4dvh,36px);
+  max-height:clamp(30px,4.4dvh,36px);
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none;overflow:visible}
+.qm-mid-actions{margin-top:8px}
+.qm-divider-line{height:6px;flex:0 0 6px}
+.qm-bottom-dock{flex:1 1 auto;min-height:0;height:auto;max-height:none}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{
+  min-height:34px;padding:3px var(--pad);
+}
+#quickModal .qm-acc-grid-grouped{padding:6px var(--pad) 8px}
+#quickModal .qm-acc-group-lbl{margin:4px 0 4px;font-size:var(--fs-micro)}
+#quickModal .quick-grid{gap:6px}
+#quickModal .qg-item{
+  min-height:0;height:auto;padding:6px 4px;gap:3px;border-radius:14px;
+  font-size:var(--fs-caption);
+}
+#quickModal .qg-item .mh-logo-sm{width:clamp(24px,3.6dvh,30px);height:clamp(24px,3.6dvh,30px)}
+#quickModal .qg-item .mh-kind-badge{padding:0 7px;font-size:10px;line-height:1.6}
+#quickModal .qg-item .qm-acc-btn-name{line-height:1.25}
+/* add styles a/b keep their look, same fit rules for the dock */
+html[data-mh-add="a"] .qm-form-scroll .c-row,
+html[data-mh-add="b"] .qm-form-scroll .c-row{
+  height:clamp(38px,5.4dvh,46px);min-height:clamp(38px,5.4dvh,46px);
+  max-height:clamp(38px,5.4dvh,46px);flex:0 0 clamp(38px,5.4dvh,46px);
+}
+html[data-mh-add="a"] #qmDescRow,html[data-mh-add="b"] #qmDescRow{
+  height:auto;max-height:none;flex:0 0 auto;
+}
+
+/* ---- 5: More page shrink again + smaller font ---- */
+#settings .more-menu-row{min-height:84px;padding:12px;gap:6px}
+#settings .more-menu-icon{width:30px;height:30px;flex-basis:30px;border-radius:10px}
+#settings .more-menu-icon svg{width:17px;height:17px}
+#settings .more-menu-name{font-size:13.5px;line-height:1.3}
+#settings .more-menu-danger .more-menu-row{min-height:72px}
+#settings .more-menu-stack{gap:10px}
+
+/* 2.0.5 note 4 fit pass 2: badge beside the name in picker
+   tiles (was its own line, +19px/row), tighter dvh scaling,
+   short screens put accounts/cards groups side by side. */
+#quickModal .qg-item{
+  display:grid;grid-template-areas:"logo logo" "name badge";
+  justify-items:center;align-items:center;column-gap:5px;row-gap:3px;
+  padding:5px 4px;
+}
+#quickModal .qg-item .mh-logo-sm{grid-area:logo;width:clamp(22px,3.4dvh,28px);height:clamp(22px,3.4dvh,28px)}
+#quickModal .qg-item .qm-acc-btn-name{grid-area:name;min-width:0}
+#quickModal .qg-item .mh-kind-badge{grid-area:badge}
+#quickModal .qg-item:not(:has(.mh-kind-badge)){grid-template-areas:"logo" "name"}
+.qm-form-scroll .c-row,.qm-form-scroll .qm-lower-desc-section{
+  height:clamp(34px,5dvh,46px);min-height:clamp(34px,5dvh,46px);
+  max-height:clamp(34px,5dvh,46px);flex:0 0 clamp(34px,5dvh,46px);
+}
+.qm-form-scroll .qm-lower-desc-section{height:auto;max-height:none;flex:0 0 auto}
+.qm-form-scroll .picker-trigger,
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:clamp(28px,4.2dvh,36px);min-height:clamp(28px,4.2dvh,36px);
+  max-height:clamp(28px,4.2dvh,36px);
+}
+html[data-mh-add="a"] .qm-form-scroll .c-row,
+html[data-mh-add="b"] .qm-form-scroll .c-row{
+  height:clamp(34px,5dvh,46px);min-height:clamp(34px,5dvh,46px);
+  max-height:clamp(34px,5dvh,46px);flex:0 0 clamp(34px,5dvh,46px);
+}
+html[data-mh-add="a"] #qmDescRow,html[data-mh-add="b"] #qmDescRow{
+  height:auto;max-height:none;flex:0 0 auto;
+}
+html[data-mh-add="b"] .mh-add-grid{gap:6px}
+html[data-mh-add="b"] .mh-add-gcard{padding:6px 4px;gap:2px}
+html[data-mh-add="b"] .mh-add-gcard .mh-logo-lg{width:28px;height:28px}
+html[data-mh-add="b"] .mh-add-gname{font-size:12.5px}
+@media (max-height:680px){
+  #quickModal .qm-acc-grid-grouped{
+    display:grid !important;grid-template-columns:1fr 1fr;column-gap:10px;
+    align-content:start;
+  }
+  #quickModal .qm-acc-grid-grouped>.qm-acc-group-lbl{margin:2px 0}
+  #quickModal .qm-acc-grid-grouped>.qm-acc-group-lbl:first-child{grid-column:1;grid-row:1}
+  #quickModal .qm-acc-grid-grouped>.quick-grid:nth-child(2){grid-column:1;grid-row:2}
+  #quickModal .qm-acc-grid-grouped>.qm-acc-group-lbl.cards{grid-column:2;grid-row:1}
+  #quickModal .qm-acc-grid-grouped>.quick-grid:nth-child(4){grid-column:2;grid-row:2}
+  #quickModal .qm-acc-grid-grouped .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #quickModal .quick-grid-head,#quickModal .shaded-dock-head{min-height:30px}
+}
+/* note 3: icons/arrows in the log feed are not bold either */
+#dailyTransactionsFeed .mh-tx-ico,#stmtTransactionsFeed .mh-tx-ico,
+#catDetailBody .mh-tx-ico{font-size:var(--fs-caption);font-weight:500}
+#dailyTransactionsFeed .mh-trn-arrow,#stmtTransactionsFeed .mh-trn-arrow,
+#catDetailBody .mh-trn-arrow{font-weight:500}
+
+/* 2.0.5 note 4 fit pass 3: form area never shrinks (الوصف
+   cannot slide under Save); dock absorbs the remainder. */
+#quickModal .qm-scroll-area{flex:0 0 auto}
+.qm-bottom-dock{flex:1 1 0;min-height:0}
+@media (max-height:720px){
+  #quickModal .quick-grid-head,#quickModal .shaded-dock-head{min-height:32px}
+  #quickModal .qm-acc-grid-grouped{padding:4px var(--pad) 6px}
+  #quickModal .qm-acc-group-lbl{margin:2px 0 3px}
+  #quickModal .qg-item{padding:4px}
+  #quickModal .qg-item .mh-logo-sm{width:clamp(20px,3.2dvh,26px);height:clamp(20px,3.2dvh,26px)}
+}
+@media (max-height:680px){
+  /* narrow side-by-side tiles: group labels already say
+     حسابات/بطاقات, badge would wrap the tile taller */
+  #quickModal .qm-acc-grid-grouped .qg-item .mh-kind-badge{display:none}
+  #quickModal .qm-acc-grid-grouped .qg-item{grid-template-areas:"logo" "name"}
+}
+
+/* picker tile: name + badge share one line without truncating
+   an 8-letter name (Vodafone) */
+#quickModal .qg-item{grid-template-columns:minmax(0,1fr) auto}
+#quickModal .qg-item .qm-acc-btn-name{font-size:calc(var(--fs-caption) - .5px)}
+#quickModal .qg-item .mh-kind-badge{padding:0 5px}

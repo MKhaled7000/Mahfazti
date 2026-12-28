@@ -129,6 +129,14 @@ function mhLogoWrap(name, kind, isCard, extraCls){
 /* 2.0.4 note 1: اسم + شارة من غير لوجو الحساب (آخر العمليات/
    السجل/التحليل). وضع النقطة: النقطة جنب الاسم بدل على اللوجو.
    بحث الرئيسية بس بيمرر withLogo فيفضل اللوجو هناك. */
+/* 2.0.5 note 2: transfer reads in the interface direction —
+   RTL: from (right) \u2190 to (left); LTR (يسار): from (left) \u2192 to (right).
+   DOM order is always from, arrow, to; flex follows dir. */
+function mhTrnArrow(){
+  const ltr = (typeof xwAppDirOf === 'function') ? xwAppDirOf() === 'ltr'
+    : document.documentElement.dir === 'ltr';
+  return ltr ? '\u2192' : '\u2190';
+}
 function mhAccChipHtml(name, kind, isCard, withLogo){
   const dot = (!withLogo && mh200Pref('kind') === 'dot')
     ? `<i class="mh-kind-dot mh-kind-dot-inline ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
@@ -519,7 +527,7 @@ function mhLogRowsHtml(rows, d){
       ${rows.map(r=>`<div class="mh-log-r3-row ${r.isTransfer?'is-trn':''}" ${mhLogOpen(r)}>
         <div class="mh-log-r3-main"><b data-xw-raw>${mhLogTitle(r)}</b>
           <small data-xw-raw>${[r.sub||r.memo,
-            r.isTransfer && r.toSide ? `${r.fromSide.name} ← ${r.toSide.name}` : r.fromSide.name]
+            r.isTransfer && r.toSide ? `${r.fromSide.name} ${mhTrnArrow()} ${r.toSide.name}` : r.fromSide.name]
             .filter(Boolean).map(esc).join(' · ')}</small></div>
         <span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span>
       </div>`).join('')}
