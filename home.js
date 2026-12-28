@@ -169,6 +169,30 @@ function mhRecentRowHtml(t, extraCls){
 function mhTxTitle(t){
   return String(t.title || t.note || t.category || mhT('معاملة','Transaction')).trim();
 }
+
+/* 2.0.6 note 1: home wallet split — الحسابات card and البطاقات
+   card, titles inside each frame, current card size/style and
+   horizontal scroll in each. */
+function mhHomeWalletSections(accCards, cardCards){
+  if(!accCards && !cardCards){
+    return `<section class="mh-block mh-home-wallet">
+      <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2>
+        <button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
+      <p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}
+       <button type="button" class="primary mh-empty-add" onclick="openAddAccountFullModal()">${mhT('＋ إضافة حساب','＋ Add account')}</button></p>
+    </section>`;
+  }
+  const viewAll = `<button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button>`;
+  return `
+  ${accCards ? `<section class="mh-block mh-home-wallet mh-home-accounts">
+    <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2>${viewAll}</div>
+    <div class="mh-acc-scroll">${accCards}</div>
+  </section>` : ''}
+  ${cardCards ? `<section class="mh-block mh-home-wallet mh-home-cards">
+    <div class="mh-block-head"><h2>${mhT('البطاقات','Cards')}</h2>${accCards ? '' : viewAll}</div>
+    <div class="mh-acc-scroll">${cardCards}</div>
+  </section>` : ''}`;
+}
 function renderHomeScreen(){
   const wrap = document.getElementById('homeContent');
   if(!wrap) return;
@@ -224,14 +248,7 @@ function renderHomeScreen(){
     <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>
 
-  <section class="mh-block">
-    <div class="mh-block-head"><h2>${mhT('المحفظة','Wallet')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
-    ${accCards || cardCards
-      ? `<div class="mh-acc-scroll">${accCards}${cardCards}</div>`
-      : `<p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}
-         <button type="button" class="primary mh-empty-add" onclick="openAddAccountFullModal()">${mhT('＋ إضافة حساب','＋ Add account')}</button></p>`}
-  </section>
+  ${mhHomeWalletSections(accCards, cardCards)}
 
   <section class="mh-block mh-donut-block">
     <div class="mh-block-head"><h2>${mhT('مصروفات هذا الشهر','This month\'s expenses')}</h2>
@@ -334,7 +351,7 @@ function mhAccCardsHtml(){
       <span class="mh-acc-sub">${mhT('المتاح','Available')} <b dir="ltr">${esc(mhMoney(av))}</b></span>
     </button>`;
   }).join('');
-  return a + c;
+  return {acc:a, card:c};
 }
 function mhRecentTimelineHtml(){
   const recent = mhRecentTx();
@@ -402,12 +419,7 @@ function renderHomeDakna(wrap){
   </section>
   ${mhHomeSearchHtml()}
   ${mhQuickRow()}
-  <section class="mh-block">
-    <div class="mh-block-head"><h2>${mhT('المحفظة','Wallet')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
-    ${mhAccCardsHtml() ? `<div class="mh-acc-scroll">${mhAccCardsHtml()}</div>`
-      : `<p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}</p>`}
-  </section>
+  ${(()=>{const p=mhAccCardsHtml();return mhHomeWalletSections(p.acc,p.card);})()}
   <section class="mh-block">
     <div class="mh-block-head"><h2>${mhT('المعاملات','Transactions')}</h2>
       <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
