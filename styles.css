@@ -7116,3 +7116,32 @@ html[data-tab="settings"] body{background-image:none!important}
 .mh-visa-logo-suez{max-width:34px;max-height:14px;margin-inline-end:0}
 .mh-visa-logo-valu{max-width:32px;max-height:11px}
 .mh-visa-logo-contact{max-width:40px;max-height:15px}
+
+/* ============================================================
+   Mahfazti 2.0.14 — wallet green card one line (yellow title
+   frame = same size/shape as framed glass boxes, 3 frames
+   smaller with gaps, display left, no counts), Vodafone new
+   icon in picker B/current, visa gaps bigger
+   ============================================================ */
+/* 1: wallet green one line */
+.mh-wsum-oneline{padding:10px 12px}
+.mh-wsum-ol-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;align-items:stretch}
+.mh-wsum-title-frame{background:#f4c542;color:#123b2c;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:calc(var(--fs-base) + 2px);font-weight:800;line-height:1.2;padding:7px 6px}
+.mh-wsum-oneline .mh-wsum-inner{direction:ltr;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.38);border-radius:13px;
+  padding:6px 10px;gap:1px;align-items:flex-start;text-align:left;justify-content:center}
+.mh-wsum-oneline .mh-wsum-inner small{display:flex;align-items:center;gap:5px;
+  font-size:var(--fs-micro);opacity:.9}
+.mh-wsum-oneline .mh-wsum-inner b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-wsum-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;display:inline-block}
+.mh-wsum-dot.is-avail{background:#6ec1ff}
+.mh-wsum-dot.is-spent{background:#ff8a8a}
+/* 2: Vodafone new icon (white circle smaller, more red) —
+   picker B + current picker too */
+#quickModal .mh-picker-b-row .mh-brand-img[data-brand="vodafone"],
+#quickModal .qg-item .mh-brand-img[data-brand="vodafone"]{
+  padding:11%;background:#e60000;object-fit:contain}
+/* 3: visa gaps bigger */
+.mh-visa-pick-grid{gap:11px}

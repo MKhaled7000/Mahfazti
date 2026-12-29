@@ -240,22 +240,20 @@ function renderAccountsAndCards(){
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
 
-  /* 2.0.13: بطاقة خضراء فوق الحسابات وبطاقة خضراء فوق
-     البطاقات، وكل واحدة جواها بطاقتين أصغر: المتاح والسحب.
-     من غير الرقم الكبير المكرر ولا سطر تحت. */
-  const mhWGreen = (title, count, availVal, spentVal) => `
-      <section class="mh-wsum mh-wsum-onelist mh-wsum-split">
-        <div class="mh-wsum-ol-top">
-          <div class="mh-wsum-ol-end"><small>${title} · ${count}</small></div>
-        </div>
-        <div class="mh-wsum-ol-boxes mh-wsum-two">
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
+  /* 2.0.14: الكارت الأخضر سطر واحد — العنوان في كارت أصفر
+     بنفس حجم وشكل فريم المتاح والسحب، والـ3 فريمات أصغر
+     وبينهم فواصل، والعرض والأرقام جهة الشمال، من غير عدد. */
+  const mhWGreen = (title, availVal, spentVal) => `
+      <section class="mh-wsum mh-wsum-onelist mh-wsum-split mh-wsum-oneline">
+        <div class="mh-wsum-ol-row">
+          <div class="mh-wsum-title-frame">${title}</div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-avail" aria-hidden="true"></i>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-spent" aria-hidden="true"></i>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
         </div>
       </section>`;
   const mhWTop = document.getElementById('walletStyleTop');
   if(mhWTop){
-    mhWTop.innerHTML = mhWGreen(mhT('الحسابات','Accounts'), visibleAccounts.length,
+    mhWTop.innerHTML = mhWGreen(mhT('الحسابات','Accounts'),
       accLeftSum, accSpentSum);
   }
   const mhWOpen = it => walletToolbarMode === 'edit'
@@ -297,7 +295,7 @@ function renderAccountsAndCards(){
   const cardsBlock = document.getElementById('walletCardsBlock');
   if(cardsBlock){
     cardsBlock.innerHTML =
-      mhWGreen(mhT('البطاقات','Cards'), visibleCards.length,
+      mhWGreen(mhT('البطاقات','Cards'),
         cardLeftSum, cardSpentSum) +
       `<div class="wallet-section-card mh-wcards-card"><div class="wallet-section-body">` +
       (mhWCardItems.length
