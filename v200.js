@@ -7,7 +7,7 @@ const MH200_ALLOWED = {
   top:['current','a','c'], add:['current','a','b'],
   log:['current','r1','r2','r3','s1','s2','s3'],
   wallet:['old','visa','grid','tabs','pockets','simple'],
-  picker:['current','b'], more:['current','a','b']
+  picker:['current','b','visa'], more:['current','a','b']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
@@ -18,13 +18,14 @@ const MH200_LABELS = {
   kind:{badge:'شارة',dot:'نقطة'},
   wallet:{old:'محفظة: القديم',visa:'محفظة: فيزا هادية',grid:'محفظة: 2 في الصف',
     tabs:'محفظة: قائمة واحدة',pockets:'محفظة: جيوب منقطة',simple:'محفظة: بسيط'},
-  picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب'},
+  picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
   more:{current:'المزيد: الحالي',a:'المزيد: أ',b:'المزيد: ب'}
 };
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
   const list = MH200_ALLOWED[key]; if(!list) return;
   const next = list[(list.indexOf(mh200Pref(key)) + 1) % list.length];
+  if(key === 'picker' && state.prefs) state.prefs.qmAccViewMode = 'grid';
   mh200Set(key, next);
   mhSyncCycleBtns();
   if(typeof toast === 'function') toast(MH200_LABELS[key][next]);
@@ -79,6 +80,11 @@ function mhInjectCycleBtns(){
     d.innerHTML = mhCycleBtnHtml('add').replace('data-mh-cycle=', 'id="mhCycleAdd" data-mh-cycle=');
     qmHead.appendChild(d);
   }
+  /* اختيار الحساب/البطاقة: ⇄ جنب أيقونة القائمة في رأس الدوك */
+  const accToggle = document.getElementById('qmAccViewToggleBtn');
+  if(accToggle && !document.getElementById('mhCyclePicker'))
+    accToggle.insertAdjacentHTML('beforebegin',
+      mhCycleBtnHtml('picker','mh-cycle-picker').replace('data-mh-cycle=', 'id="mhCyclePicker" data-mh-cycle='));
   mhSyncCycleBtns();
 }
 function mh200Pref(key){
@@ -126,8 +132,8 @@ function mhKindBadge(isCard){
   if(mh200Pref('kind') === 'dot') return '';
   return `<span class="mh-kind-badge ${isCard ? 'is-card' : 'is-acc'}">${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}</span>`;
 }
-function mhLogoWrap(name, kind, isCard, extraCls){
-  const dot = mh200Pref('kind') === 'dot'
+function mhLogoWrap(name, kind, isCard, extraCls, noDot){
+  const dot = (!noDot && mh200Pref('kind') === 'dot')
     ? `<i class="mh-kind-dot ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
   return `<span class="mh-logo-wrap ${extraCls || ''}">${mhBrandIcon(name, kind)}${dot}</span>`;
 }
@@ -151,6 +157,45 @@ function mhVisaBg(name, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   if(b && b[1]) return b[1];
   return isCard ? '#8a6d1a' : '#0a6b4f';
+}
+/* 2.0.9: picker visa cards — saturated logo-derived colours
+   (account vs card can differ for the same brand). */
+function mhPickerVisaBg(name, isCard){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  const key = b && b[5];
+  const over = {
+    qnb:['#0b4fc0','#c9971c'], suez:['#0f6fb8','#0a2a52'],
+    fawry:['#f58a07','#b07d10'], bdc:['#e64a19','#e64a19'],
+    vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
+    contact:['#14206e','#14206e']
+  };
+  if(key && over[key]) return over[key][isCard ? 1 : 0];
+  if(!b) return isCard ? '#8a6d1a' : '#0a7a55';
+  return b[1];
+}
+function mhHexLum(hex){
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if(!m) return 0;
+  const n = parseInt(m[1], 16);
+  return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+}
+/* Real logo, transparent version, no white frame. Dark marks
+   become a white silhouette on dark/saturated cards; on a
+   light/gold card the original colours stay. Cash and unknown
+   names keep a plain glyph drawn for the card. */
+function mhPickerVisaLogo(name, kind, isCard, bg){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  const key = b && b[5];
+  const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
+  if(logo){
+    const light = typeof MH_VISA_LOGO_LIGHT !== 'undefined' &&
+      MH_VISA_LOGO_LIGHT.includes(key) && mhHexLum(bg) < 0.52;
+    return `<img class="mh-visa-pick-logo${light ? ' is-light' : ''}" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
+  }
+  if(b && b[4] === 'cash')
+    return `<svg class="mh-visa-pick-glyph" viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="6" width="18" height="8" rx="2.5" fill="#e9c46a"/><path d="M6 15a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M34 21h-7a3.5 3.5 0 0 0 0 7h7z" fill="#ffffff"/><circle cx="29.5" cy="24.5" r="1.8" fill="#0a7a55"/></svg>`;
+  const initial = esc(String(name || '?').trim().charAt(0).toUpperCase() || '?');
+  return `<span class="mh-visa-pick-initial" aria-hidden="true">${initial}</span>`;
 }
 
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */
@@ -422,14 +467,14 @@ function mh200RenderAddExtras(){
     const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
     return `<button type="button" class="mh-add-chip ${on ? 'selected' : ''}"
       onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
-      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}
+      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}
       <span class="mh-add-chip-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
   };
   const gridBtn = (a, field) => {
     const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
     return `<button type="button" class="mh-add-gcard ${on ? 'selected' : ''}"
       onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
-      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-lg')}
+      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-lg', true)}
       <span class="mh-add-gname" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
   };
   if(chips){

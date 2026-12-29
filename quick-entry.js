@@ -823,13 +823,20 @@ function qmPickerItems(includeCards){
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */
 function qmAccBtn(a, o){
   const on = String(a.id) === String(qmState[o.field]);
-  return `${o.lead || ''}<button type="button" class="${o.cls} ${on ? o.on : ''}"
+  const head = `${o.lead || ''}<button type="button" class="${o.cls} ${on ? o.on : ''}"
 ${o.ind}onpointerdown="startQuickAccLongPress(event, '${escJs(a.id)}', ${a.isCard})"
 ${o.ind}onpointerup="cancelQuickAccLongPress()"
 ${o.ind}onpointermove="moveQuickAccLongPress(event)"
 ${o.ind}onpointercancel="cancelQuickAccLongPress()"
 ${o.ind}oncontextmenu="event.preventDefault()"
-${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
+${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">`;
+  /* 2.0.9: no kind dot anywhere in the picker, any style */
+  if(o.cls === 'mh-visa-pick'){
+    const bg = mhPickerVisaBg(a.name, a.isCard);
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg}" class="mh-visa-pick`)}<span class="mh-visa-pick-top"><span class="mh-visa-pick-wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a8.5 8.5 0 0 1 0 12M13 3.5a12 12 0 0 1 0 17"/></svg></span>${on ? '<span class="mh-visa-pick-check" aria-hidden="true">✓</span>' : ''}<span class="mh-visa-pick-logo-slot">${mhPickerVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, bg)}</span></span><span class="mh-visa-pick-mid"><span class="mh-visa-pick-dots" dir="ltr" aria-hidden="true">•••• ••••</span><span class="mh-visa-pick-chip" aria-hidden="true"></span></span><span class="qm-acc-btn-name mh-visa-pick-name" data-xw-raw>${esc(a.name)}</span></button>`;
+  }
+  const badge = o.cls === 'mh-picker-b-row' ? '' : mhKindBadge(a.isCard);
+  return `${head}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${badge}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
 }
 const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      ', span:true};
 const QM_ACC_LIST = {field:'accountId', cls:'mm-cat-item', on:'active', fn:'selectQuickAcc', cardArg:true, ind:'        ', span:true};
@@ -843,12 +850,29 @@ function qmPickerBuild(o){
   const group = (o.group === 'cards' && cards.length) ? 'cards' : 'accounts';
   const shown = group === 'cards' ? cards : accs;
   const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small class="u-op-7">${n}</small></button>`;
-  const pickerB = split && typeof mh200Pref==='function' && mh200Pref('picker')==='b';
+  const style = (split && typeof mh200Pref === 'function') ? mh200Pref('picker') : 'current';
+  const isTo = String(o.btn).includes('QM_ACC_TO');
+  const btnFor = cls => a => qmAccBtn(a, {...QM_ACC_GRID,
+    field: isTo ? 'toAccountId' : 'accountId', cls,
+    fn: isTo ? 'selectQuickToAcc' : 'selectQuickAcc', cardArg: !isTo});
+  let grid;
+  if(style === 'b'){
+    /* 2.0.9 picker B: two tinted panels, centre divider, counts */
+    const panel = (cls, label, items) => `<div class="mh-picker-b-col ${cls}">
+      <div class="mh-picker-b-head"><span class="qm-acc-group-lbl">${label}</span><span class="mh-picker-b-count" dir="ltr">${items.length}</span></div>
+      ${items.map(btnFor('mh-picker-b-row')).join('')}</div>`;
+    grid = `<div class="mh-picker-b">${panel('is-acc','الحسابات',accs)}${panel('is-card','البطاقات',cards)}</div>`;
+  } else if(style === 'visa'){
+    const section = (label, items) => items.length
+      ? `<div class="qm-acc-group-lbl mh-visa-pick-lbl">${label}</div><div class="mh-visa-pick-grid">${items.map(btnFor('mh-visa-pick')).join('')}</div>` : '';
+    grid = section('الحسابات', accs) + section('البطاقات', cards);
+  } else {
+    grid = (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
+      (cards.length ? `<div class="qm-acc-group-lbl cards">البطاقات</div><div class="quick-grid qm-sub-grid">${cards.map(o.btn).join('')}</div>` : '');
+  }
   return {
     group,
-    grid: pickerB ? `<div class="mh-picker-b"><div class="mh-picker-b-col"><div class="qm-acc-group-lbl">الحسابات</div>${accs.map(a=>qmAccBtn(a,{...QM_ACC_GRID,field:o.btn===undefined?'accountId':(String(o.btn).includes('QM_ACC_TO')?'toAccountId':'accountId'),cls:'mh-picker-b-row',fn:String(o.btn).includes('QM_ACC_TO')?'selectQuickToAcc':'selectQuickAcc',cardArg:!String(o.btn).includes('QM_ACC_TO')})).join('')}</div><div class="mh-picker-b-col"><div class="qm-acc-group-lbl cards">البطاقات</div>${cards.map(a=>qmAccBtn(a,{...QM_ACC_GRID,field:String(o.btn).includes('QM_ACC_TO')?'toAccountId':'accountId',cls:'mh-picker-b-row',fn:String(o.btn).includes('QM_ACC_TO')?'selectQuickToAcc':'selectQuickAcc',cardArg:!String(o.btn).includes('QM_ACC_TO')})).join('')}</div></div>`
-      : (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
-      (cards.length ? `<div class="qm-acc-group-lbl cards">البطاقات</div><div class="quick-grid qm-sub-grid">${cards.map(o.btn).join('')}</div>` : ''),
+    grid,
     tabs: o.groupFn ? tab('accounts', 'الحسابات', accs.length) + (cards.length ? tab('cards', 'البطاقات', cards.length) : '') : '',
     list: shown.length ? shown.map(o.listBtn || o.btn).join('') : (o.empty || '')
   };

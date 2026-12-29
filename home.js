@@ -172,25 +172,35 @@ function mhTxTitle(t){
 /* 2.0.6 note 1: home wallet split — الحسابات card and البطاقات
    card, titles inside each frame, current card size/style and
    horizontal scroll in each. */
-function mhHomeWalletSections(accCards, cardCards){
+function mhHomeWalletSections(accCards, cardCards, totals){
   if(!accCards && !cardCards){
     return `<section class="mh-block mh-home-wallet">
-      <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2>
-        <button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button></div>
+      <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2></div>
       <p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}
        <button type="button" class="primary mh-empty-add" onclick="openAddAccountFullModal()">${mhT('＋ إضافة حساب','＋ Add account')}</button></p>
     </section>`;
   }
-  const viewAll = `<button type="button" class="mh-view-all" onclick="go('wallet',document.querySelector('.nav[data-page=&quot;wallet&quot;]'))">${mhT('عرض الكل','View all')} ‹</button>`;
-  return `
-  ${accCards ? `<section class="mh-block mh-home-wallet mh-home-accounts">
-    <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2>${viewAll}</div>
-    <div class="mh-acc-scroll">${accCards}</div>
-  </section>` : ''}
-  ${cardCards ? `<section class="mh-block mh-home-wallet mh-home-cards">
-    <div class="mh-block-head"><h2>${mhT('البطاقات','Cards')}</h2>${accCards ? '' : viewAll}</div>
-    <div class="mh-acc-scroll">${cardCards}</div>
-  </section>` : ''}`;
+  const t = totals || {acc:0, due:0, avail:0};
+  /* 2.0.9: ONE card, accounts row + divider + cards row,
+     totals in both headers, no عرض الكل. */
+  return `<section class="mh-block mh-home-wallet mh-home-onecard">
+    ${accCards ? `<div class="mh-home-row-head"><h2>${mhT('الحسابات','Accounts')}</h2>
+      <span class="mh-home-head-totals"><span class="mh-home-head-total"><small>${mhT('الإجمالي','Total')}</small><b class="mh-home-total-acc" dir="ltr">${esc(mhMoney(t.acc))}</b></span></span></div>
+    <div class="mh-acc-scroll">${accCards}</div>` : ''}
+    ${accCards && cardCards ? '<hr class="mh-home-onecard-divider">' : ''}
+    ${cardCards ? `<div class="mh-home-row-head"><h2>${mhT('البطاقات','Cards')}</h2>
+      <span class="mh-home-head-totals"><span class="mh-home-head-total"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-home-total-due" dir="ltr">${esc(mhMoney(t.due))}</b></span><span class="mh-home-head-total"><small>${mhT('المتاح','Available')}</small><b class="mh-home-total-avail" dir="ltr">${esc(mhMoney(t.avail))}</b></span></span></div>
+    <div class="mh-acc-scroll">${cardCards}</div>` : ''}
+  </section>`;
+}
+function mhHomeCardTotals(accs, cards){
+  let acc = 0, due = 0, avail = 0;
+  for(const a of accs) acc = round2(acc + accountBalance(a));
+  for(const c of cards){
+    due = round2(due + cardTotalOutstanding(c));
+    avail = round2(avail + ((typeof cardCurrentAvailable === 'function') ? cardCurrentAvailable(c) : 0));
+  }
+  return {acc, due, avail};
 }
 function renderHomeScreen(){
   const wrap = document.getElementById('homeContent');
@@ -208,16 +218,16 @@ function renderHomeScreen(){
   const accCards = accs.map(a=>{
     const b = accountBalance(a);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(a.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(a.name,a.type,false)}</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(false)}</span>
-      <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(a.name,a.type,false,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span></span>
+      <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
   const cardCards = cards.map(c=>{
     const d = cardTotalOutstanding(c);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(c.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(c.name,'card',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span>${mhKindBadge(true)}</span>
-      <span class="mh-acc-balrow mh-card-nums"><span class="mh-card-num"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-card-num mh-card-num-end"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(c.name,'card',true,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span></span>
+      <span class="mh-acc-strip mh-acc-strip-card"><span class="mh-acc-strip-col"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-acc-strip-col"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
     </button>`;
   }).join('');
 
@@ -246,7 +256,7 @@ function renderHomeScreen(){
     <button type="button" onclick="go('settings',document.querySelector('.nav[data-page=&quot;settings&quot;]'))"><span class="mh-q-ico q-more"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="15.4" cy="12" r="1.3"/></svg></span>${mhT('المزيد','More')}</button>
   </section>
 
-  ${mhHomeWalletSections(accCards, cardCards)}
+  ${mhHomeWalletSections(accCards, cardCards, mhHomeCardTotals(accs, cards))}
 
   <section class="mh-block mh-donut-block">
     <div class="mh-block-head"><h2>${mhT('مصروفات هذا الشهر','This month\'s expenses')}</h2>
@@ -336,19 +346,19 @@ function mhAccCardsHtml(){
   const a = accs.map(x=>{
     const b = accountBalance(x);
     return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(x.name,x.type,false)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span>${mhKindBadge(false)}</span>
-      <span class="mh-acc-balrow"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(x.name,x.type,false,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span></span>
+      <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
   }).join('');
   const c = cards.map(x=>{
     const d = cardTotalOutstanding(x);
     const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(x) : 0;
     return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(x.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(x.name,'card',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span>${mhKindBadge(true)}</span>
-      <span class="mh-acc-balrow mh-card-nums"><span class="mh-card-num"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-card-num mh-card-num-end"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
+      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(x.name,'card',true,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(x.name)}</span></span>
+      <span class="mh-acc-strip mh-acc-strip-card"><span class="mh-acc-strip-col"><small>${mhT('المستحق','Outstanding')}</small><b class="mh-acc-bal ${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span><span class="mh-acc-strip-col"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span></span>
     </button>`;
   }).join('');
-  return {acc:a, card:c};
+  return {acc:a, card:c, totals:mhHomeCardTotals(accs, cards)};
 }
 function mhRecentTimelineHtml(){
   const recent = mhRecentTx();
@@ -416,7 +426,7 @@ function renderHomeDakna(wrap){
   </section>
   ${mhHomeSearchHtml()}
   ${mhQuickRow()}
-  ${(()=>{const p=mhAccCardsHtml();return mhHomeWalletSections(p.acc,p.card);})()}
+  ${(()=>{const p=mhAccCardsHtml();return mhHomeWalletSections(p.acc,p.card,p.totals);})()}
   <section class="mh-block">
     <div class="mh-block-head"><h2>${mhT('المعاملات','Transactions')}</h2>
       <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
