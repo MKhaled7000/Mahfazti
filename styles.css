@@ -7025,3 +7025,48 @@ html[data-mh-more="a"] #settings .mh-profile-main span{font-size:var(--fs-micro)
 .mh-visa-pick-chip{flex-basis:17px;width:17px;height:12px}
 .mh-visa-pick-dots{font-size:9.5px;line-height:1.1}
 .mh-visa-pick-name{flex:0 0 auto;min-height:14px;line-height:1.2}
+
+/* ============================================================
+   Mahfazti 2.0.11 — visa mock9 (no dots, shorter, thin name),
+   More header bg, log day totals equal + account shift again
+   ============================================================ */
+/* 1+4: visa shorter so all 11 show without scroll; dots gone;
+   chip bottom-start, name bottom-end thin not bold; logos
+   trimmed (no white remnants), valU smaller, Contact on edge. */
+#quickModal .mh-visa-pick{aspect-ratio:1.85;padding:6px 9px;gap:2px;
+  justify-content:space-between}
+.mh-visa-pick-top{min-height:18px}
+.mh-visa-pick-logo-slot{height:18px;justify-content:flex-end}
+.mh-visa-pick-logo{max-width:52px;max-height:18px;object-position:right center}
+.mh-visa-logo-valu{max-width:38px;max-height:13px}
+.mh-visa-logo-contact{margin-inline-end:-1px}
+.mh-visa-pick-bot{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:6px;position:relative;z-index:1}
+.mh-visa-pick-chip{flex-basis:17px;width:17px;height:12px;margin-bottom:1px}
+.mh-visa-pick-name{font-weight:400;text-align:end;min-height:0;line-height:1.15}
+
+/* 2: More A/B profile header — no mismatched background band;
+   header sits on the page background like the groups below. */
+html[data-mh-more="a"] #settings .mh-profile,
+html[data-mh-more="b"] #settings .mh-profile{
+  background:transparent;box-shadow:none;color:var(--text)}
+html[data-mh-more="a"] #settings .mh-profile-main span,
+html[data-mh-more="b"] #settings .mh-profile-main span{color:var(--muted)}
+html[data-mh-more="a"] #settings .mh-profile-ver,
+html[data-mh-more="b"] #settings .mh-profile-ver{
+  background:var(--mint,#0a6b4f);border-color:transparent;color:#fff}
+
+/* 3: log day income total same size as expense total;
+   account column shifted toward category again. */
+.day-head .mh-day-pill{width:62px;justify-self:center;text-align:center}
+html[data-hide-tx-icons="on"] .day-head .mh-day-pill{width:68px}
+.mh-log-day-totals .mh-day-pill{min-width:64px;text-align:center}
+.tx-acc-col{margin-inline-start:-26px}
+.mh-log-s1-acc{margin-inline-start:-20px}
+
+/* 2.0.11 fixes from screenshot review: header band on More
+   (solid header bg cutting the body gradient), log account
+   shift without overlapping the category in icon mode. */
+html[data-tab="settings"] #mainUnifiedHeader{background:transparent}
+.tx-acc-col{margin-inline-start:-18px}
+html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:-26px}

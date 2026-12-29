@@ -192,7 +192,7 @@ function mhPickerVisaLogo(name, kind, isCard, bg){
   const key = b && b[5];
   const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
   if(!logo) return '';
-  return `<img class="mh-visa-pick-logo" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
+  return `<img class="mh-visa-pick-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
 }
 
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */
