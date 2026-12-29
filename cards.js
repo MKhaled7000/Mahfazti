@@ -240,26 +240,26 @@ function renderAccountsAndCards(){
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
 
+  /* 2.0.12: بطاقة خضراء فوق الحسابات وبطاقة خضراء فوق
+     البطاقات، وكل بطاقة فيها بيانات اللي تحتها. */
+  const netBal = round2(accLeftSum - cardSpentSum);
+  const mhWGreen = (title, count, totalLbl, totalVal, totalCls, availVal, spentVal, footLbl, footVal) => `
+      <section class="mh-wsum mh-wsum-onelist mh-wsum-split">
+        <div class="mh-wsum-ol-top">
+          <div><small>${totalLbl}</small><b class="${totalCls}" dir="ltr">${maskable(fmtNum(totalVal))}</b></div>
+          <div class="mh-wsum-ol-end"><small>${title} · ${count}</small></div>
+        </div>
+        <div class="mh-wsum-ol-boxes mh-wsum-split-box">
+          <div class="mh-wsum-ol-box"><span><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></span>
+            <span><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></span></div>
+        </div>
+        <div class="mh-wsum-ol-foot"><span>${footLbl} <b dir="ltr">${maskable(fmtNum(footVal))}</b></span></div>
+      </section>`;
   const mhWTop = document.getElementById('walletStyleTop');
   if(mhWTop){
-    const netBal = round2(accLeftSum - cardSpentSum);
-    mhWTop.innerHTML = `
-      <section class="mh-wsum mh-wsum-onelist">
-        <div class="mh-wsum-ol-top">
-          <div><small>${mhT('إجمالي الأرصدة','Total balances')}</small><b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></div>
-          <div class="mh-wsum-ol-end"><small>${mhT('إجمالي المديونات','Total debts')}</small><b class="mh-wsum-debt" dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></div>
-        </div>
-        <div class="mh-wsum-ol-boxes">
-          <div class="mh-wsum-ol-box"><b>${mhT('الحسابات','Accounts')} · ${visibleAccounts.length}</b>
-            <span><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></span>
-            <span><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(accSpentSum))}</b></span></div>
-          <div class="mh-wsum-ol-box"><b>${mhT('البطاقات','Cards')} · ${visibleCards.length}</b>
-            <span><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(cardLeftSum))}</b></span>
-            <span><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></span></div>
-        </div>
-        <div class="mh-wsum-ol-foot"><span>${mhT('صافي الرصيد','Net balance')} <b dir="ltr">${maskable(fmtNum(netBal))}</b></span>
-          <span>${mhT('إجمالي السحب','Total withdrawn')} <b dir="ltr">${maskable(fmtNum(round2(accSpentSum + cardSpentSum)))}</b></span></div>
-      </section>`;
+    mhWTop.innerHTML = mhWGreen(mhT('الحسابات','Accounts'), visibleAccounts.length,
+      mhT('إجمالي الأرصدة','Total balances'), accLeftSum, '',
+      accLeftSum, accSpentSum, mhT('صافي الرصيد','Net balance'), netBal);
   }
   const mhWOpen = it => walletToolbarMode === 'edit'
     ? (it.isCard ? `openEditCardModal('${escJs(it.id)}')` : `openEditAccountModal('${escJs(it.id)}')`)
@@ -288,16 +288,31 @@ function renderAccountsAndCards(){
 
   const accList = document.getElementById('accountsList');
   if(accList){
-    accList.innerHTML = (mhWAccItems.length+mhWCardItems.length)
-      ? `<div id="accountsNativeReorder">${mhWAccItems.concat(mhWCardItems).map(mhWRenderItem).join('')}</div>`
+    accList.innerHTML = mhWAccItems.length
+      ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
         ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p></div>'
         : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
-    if(typeof initDragReorderContainer === 'function'){
+    if(typeof initDragReorderContainer === 'function' && mhWAccItems.length){
       initDragReorderContainer(document.getElementById('accountsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('account', ids));
     }
   }
-
+  const cardsBlock = document.getElementById('walletCardsBlock');
+  if(cardsBlock){
+    cardsBlock.innerHTML =
+      mhWGreen(mhT('البطاقات','Cards'), visibleCards.length,
+        mhT('إجمالي المديونات','Total debts'), cardSpentSum, 'mh-wsum-debt',
+        cardLeftSum, cardSpentSum, mhT('إجمالي السحب','Total withdrawn'),
+        round2(accSpentSum + cardSpentSum)) +
+      `<div class="wallet-section-card mh-wcards-card"><div class="wallet-section-body">` +
+      (mhWCardItems.length
+        ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
+        : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p></div>') +
+      `</div></div>`;
+    if(typeof initDragReorderContainer === 'function' && mhWCardItems.length){
+      initDragReorderContainer(document.getElementById('cardsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('card', ids));
+    }
+  }
 }
 
 function cardOperationHasPayments(op){
