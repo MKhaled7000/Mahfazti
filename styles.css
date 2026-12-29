@@ -1461,15 +1461,6 @@ header.top{gap:6px}
 .mh-hero .ym-stepper .step-arrow{color:#cdeee0}
 .mh-brand{font-size:var(--fs-title)}
 .mh-brand-logo{width:34px;height:34px;border-radius:10px}
-
-/* ---- one card style everywhere ---- */
-.panel,.mh-block,.mh-quick,.c-list,details.fold,.day-group,.cat-mgr-row,
-.ft-card,.dev-profile-card,.lock-card,.plan-scroll,.plan-selbar,
-.mh-cat-card,.mh-wallet-card,.more-menu-rows,.mm-filter-chips-grid,
-.cs-opt-list,.qm-form-scroll,.qm-bottom-dock{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--card-r);box-shadow:var(--shadow);
-}
 .panel{padding:var(--card-pad)}
 .c-list{padding:0;overflow:hidden}
 details.fold{overflow:hidden}
@@ -1601,24 +1592,6 @@ details.fold .c-list,.panel .c-list,.panel .panel,details.fold .panel,
   display:block;padding:var(--card-pad);margin-bottom:10px;cursor:pointer;
 }
 #accountsList .listitem + .listitem,#cardsList .listitem + .listitem{border-top:1px solid var(--line)}
-.mh-wallet-top{display:flex;align-items:center;gap:12px}
-.mh-wallet-ico{
-  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--mint) 16%,transparent);
-  font-size:var(--fs-section);flex:0 0 auto;border:0;
-}
-.mh-wallet-card--card .mh-wallet-ico{background:color-mix(in srgb,var(--gold) 22%,transparent)}
-.mh-wallet-main{flex:1;min-width:0}
-.mh-wallet-main b{font-size:var(--fs-body);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wallet-main small{font-size:var(--fs-caption);color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wallet-bal{font-size:var(--fs-title);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-wallet-foot{
-  display:flex;gap:12px;margin-top:12px;padding-top:10px;
-  border-top:1px solid var(--line);
-}
-.mh-wallet-foot>div{flex:1;min-width:0}
-.mh-wallet-foot small{display:block;font-size:var(--fs-micro);color:var(--muted)}
-.mh-wallet-foot b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums}
 .wallet-row-mode-btn{border:0;background:var(--surface);border-radius:50%}
 .wallet-order-handle{border:0;background:transparent}
 
@@ -1851,24 +1824,6 @@ nav.bottom .nav{font-size:var(--fs-micro)}
 .lock-title{font-size:var(--fs-title);font-weight:800}
 .lock-sub{font-size:var(--fs-caption);color:var(--muted)}
 .lock-btn{width:100%;margin-top:6px;padding:12px}
-
-/* ---- داكنة: glass + timeline on the new inner pages too ---- */
-html[data-theme="dakna"] .mh-cat-card,
-html[data-theme="dakna"] .mh-wallet-card,
-html[data-theme="dakna"] .day-group,
-html[data-theme="dakna"] .more-menu-rows,
-html[data-theme="dakna"] .c-list,
-html[data-theme="dakna"] details.fold,
-html[data-theme="dakna"] .mm-filter-chips-grid,
-html[data-theme="dakna"] .cs-opt-list,
-html[data-theme="dakna"] .qm-form-scroll,
-html[data-theme="dakna"] .qm-bottom-dock,
-html[data-theme="dakna"] .lock-card,
-html[data-theme="dakna"] .mh-donut-card{
-  backdrop-filter:blur(16px) saturate(1.3);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid var(--line);
-}
 html[data-theme="dakna"] .mm-stats-card,
 html[data-theme="dakna"] .mh-profile,
 html[data-theme="dakna"] .mh-stmt-hero{
@@ -1893,18 +1848,9 @@ html[data-theme="dakna"] .day-group .tx-wrap::before{
   background:linear-gradient(180deg,rgba(52,211,153,.55),rgba(251,191,36,.55));
 }
 html[data-theme="dakna"] .day-group .tx-row{position:relative}
-
-/* appearance-shape variants cover the new cards too */
-html[data-item-style="frameless"] :is(.mh-cat-card,.mh-wallet-card,.more-menu-rows,.mh-block,.day-group){
-  border-color:transparent;box-shadow:none;
-}
-html[data-group-frames="off"] :is(.mh-cat-card,.mh-wallet-card,.more-menu-rows,.day-group){
-  border-color:transparent;box-shadow:none;
-}
 @media (max-width:360px){
   .utb-stepper .step-label{min-width:66px}
   .utb-tab-btn{padding:0 10px}
-  .mh-wallet-bal{font-size:var(--fs-section)}
 }
 
 /* utilities extracted from static inline styles (1.3.0):
@@ -2209,14 +2155,6 @@ html[lang="en"] .xw-switch input:checked + .xw-slider::after{transform:translate
 
 /* ---- 16+17: compact, clearly labelled account/card cards ---- */
 #accountsList .listitem,#cardsList .listitem{padding:11px 14px;margin-bottom:8px}
-.mh-wallet-top{gap:10px}
-.mh-wallet-ico{width:38px;height:38px}
-.mh-wallet-balbox{display:flex;flex-direction:column;align-items:flex-end;gap:0;flex:0 0 auto}
-.mh-wallet-balbox small{font-size:var(--fs-micro);color:var(--muted);font-weight:600}
-.mh-wallet-bal{font-size:var(--fs-section);font-weight:800}
-.mh-wallet-foot{margin-top:8px;padding-top:8px;gap:10px}
-.mh-wallet-foot>div{flex:1;min-width:0}
-.mh-wallet-foot b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums}
 .mh-acc-scroll{grid-auto-columns:minmax(186px,62%)}
 .mh-acc-card{min-height:96px;padding:13px 14px;gap:4px}
 .wallet-section-card{margin-top:14px}
@@ -2289,8 +2227,6 @@ html[data-theme="dark"] nav.bottom{
 html[data-theme="dark"] .nav-add{border-radius:12px;margin-top:-18px}
 html[data-theme="dark"] .mh-amt-pill{background:transparent;padding:0}
 html[data-theme="dark"] .tx-row{min-height:54px;padding:8px var(--card-pad)}
-html[data-theme="dark"] .mh-tx-ico,html[data-theme="dark"] .tx-ico,
-html[data-theme="dark"] .mh-cat-ico,html[data-theme="dark"] .mh-wallet-ico{border-radius:8px}
 
 /* ================= داكنة: the mockup, really ================= */
 html[data-theme="dakna"]{
@@ -2505,10 +2441,6 @@ html[lang="en"] .mh-acc-bal,html[lang="en"] .mh-acc-sub{text-align:left}
 .tx-amt-col{min-width:88px;text-align:center}
 .mh-tx-ico,.tx-ico{width:38px;height:38px}
 .fab-speed-toggle{width:48px;height:48px}
-
-/* ---- 1.3.0 visual-review fixes (round 2) ---- */
-/* negative amounts: minus on the correct side */
-.mm-stat-box b,.wth-col-box b,.mh-wallet-foot b,.day-sum{direction:ltr;unicode-bidi:embed}
 .mm-stat-box.stat-selected{border-radius:0}
 /* search/filter box above the sticky strip backing */
 #mmSearchBox,#transSearchRow{position:relative;z-index:36}
@@ -2783,25 +2715,6 @@ html[data-theme="dakna"] .q-more{font-size:9px}
 #accountsList .listitem,#cardsList .listitem{
   display:block;padding:9px 12px;margin-bottom:7px;cursor:pointer;
 }
-.mh-wallet-top{display:flex;align-items:center;gap:8px;min-width:0}
-.mh-wallet-ico{width:32px;height:32px;flex:0 0 32px;font-size:var(--fs-section)}
-.mh-wallet-main{flex:1;min-width:0}
-.mh-wallet-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wallet-main small{color:var(--muted);font-size:var(--fs-micro)}
-.mh-wallet-balbox{display:flex;flex-direction:column;align-items:flex-end;gap:0;flex:0 0 auto}
-.mh-wallet-balbox small{font-size:var(--fs-micro);color:var(--muted);font-weight:600}
-.mh-wallet-bal{font-size:var(--fs-section);font-weight:800;font-variant-numeric:tabular-nums}
-.mh-wallet-foot{
-  display:flex;gap:7px;margin-top:7px;padding-top:0;border-top:0;
-}
-.mh-wallet-foot>div{
-  flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  background:var(--surface);border-radius:10px;padding:4px 9px;
-}
-.mh-wallet-foot small{font-size:var(--fs-micro);color:var(--muted);font-weight:600;white-space:nowrap}
-.mh-wallet-foot b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-card-usage{height:5px;border-radius:999px;background:var(--surface);overflow:hidden;margin-top:7px}
-.mh-card-usage i{display:block;height:100%;border-radius:999px;background:var(--xw-red)}
 .wallet-table-head{height:42px;min-height:42px}
 
 /* ---- 16: tx subtitle — account chip separated from subcategory ---- */
@@ -3081,7 +2994,6 @@ html[data-record-style="soft"] .day-head{margin-inline:4px}
 .wallet-table-head{background:transparent;border:0;box-shadow:none}
 #accountsList .listitem,#cardsList .listitem{border:0;box-shadow:none}
 #accountsList .listitem + .listitem,#cardsList .listitem + .listitem{border-top:0}
-.mh-wallet-foot>div{background:transparent;padding:4px 0;border-radius:0}
 .wallet-horiz-sep{height:2px}
 
 /* ---- 13: السجل tab in the bottom nav (6 items, still roomy) ---- */
@@ -3438,7 +3350,6 @@ html[data-theme="dakna"] .wallet-table-head{
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
 #accountsList .listitem,#cardsList .listitem{margin-bottom:8px}
-.mh-wallet-foot{border-top:1px solid var(--line)}
 .wth-cards-cols{align-items:center}
 #accountsHeadBox{align-items:center}
 
@@ -3679,28 +3590,6 @@ html[data-theme="dakna"] #accountsList .listitem,
 html[data-theme="dakna"] #cardsList .listitem{
   background:var(--panel);border:1px solid var(--line);
 }
-.mh-wallet-main small{font-size:var(--fs-micro)}
-.mh-wallet-balbox{align-items:flex-end;text-align:end}
-.mh-wallet-balbox small{font-weight:700;color:var(--muted)}
-.mh-wallet-foot{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;
-  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
-}
-.mh-wallet-foot>div{
-  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
-  background:var(--surface);border-radius:12px;padding:7px 11px;
-  min-width:0;
-}
-html[data-theme="dakna"] .mh-wallet-foot>div{background:rgba(255,255,255,.05)}
-.mh-wallet-foot small{
-  display:block;font-size:var(--fs-micro);font-weight:700;
-  color:var(--muted);white-space:nowrap;
-}
-.mh-wallet-foot b{
-  font-size:var(--fs-amount);font-weight:800;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.mh-card-usage{margin-top:10px}
 
 /* ---- 10: settings options — one aligned control column:
    dropdowns, buttons and toggles same width, same edge ---- */
@@ -3820,31 +3709,6 @@ html[data-theme="dakna"] .mh-cat-amt{
    name | month expense (cards: withdrawn) | balance/available.
    Fixed value columns so every row aligns; name truncates. ---- */
 #accountsList .listitem,#cardsList .listitem{padding:10px 14px}
-.mh-wallet-line{
-  display:flex;align-items:center;gap:10px;min-width:0;
-}
-.mh-wallet-line .mh-wallet-ico{width:34px;height:34px;flex:0 0 34px}
-.mh-wallet-line .mh-wallet-main{flex:1 1 auto;min-width:0}
-.mh-wallet-col{
-  flex:0 0 86px;width:86px;min-width:0;
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  text-align:center;
-}
-.mh-wallet-col--end{align-items:flex-end;text-align:end}
-.mh-wallet-col small{
-  font-size:var(--fs-micro);font-weight:700;color:var(--muted);
-  white-space:nowrap;
-}
-.mh-wallet-col b{
-  font-size:var(--fs-amount);font-weight:800;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.mh-wallet-col .mh-wallet-bal{font-size:var(--fs-amount)}
-.mh-card-usage{margin-top:8px}
-@media (max-width:360px){
-  .mh-wallet-col{flex-basis:76px;width:76px}
-  .mh-wallet-line{gap:7px}
-}
 
 /* ---- 6: settings dropdowns narrower, still one aligned
    column (same width, same edge) ---- */
@@ -4202,14 +4066,6 @@ html[data-mode] #statementFullModal .mm-stat-box b.red{color:#FFC4C4!important}
 .mh-hero-stats b{font-variant-numeric:tabular-nums}
 html[data-money-scale="large"]{--mh-money-extra:2px}
 html[data-money-scale="xl"]{--mh-money-extra:4px}
-html[data-money-scale="large"] .mm-stat-box b,html[data-money-scale="xl"] .mm-stat-box b,
-html[data-money-scale="large"] .mh-hero-stats b,html[data-money-scale="xl"] .mh-hero-stats b,
-html[data-money-scale="large"] .mh-wallet-col b,html[data-money-scale="xl"] .mh-wallet-col b,
-html[data-money-scale="large"] .mh-acc-bal,html[data-money-scale="xl"] .mh-acc-bal,
-html[data-money-scale="large"] .tx-amt-col,html[data-money-scale="xl"] .tx-amt-col{
-  font-size:calc(var(--fs-amount,13px) + var(--mh-money-extra))!important;
-  font-variant-numeric:tabular-nums
-}
 html[data-money-scale="large"] .mh-hero-bal b{font-size:calc(var(--fs-display,30px) + 2px)!important}
 html[data-money-scale="xl"] .mh-hero-bal b{font-size:calc(var(--fs-display,30px) + 4px)!important}
 .mh-projection{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;font-size:var(--fs-caption);color:inherit}
@@ -4719,13 +4575,7 @@ html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
 #accountsList .listitem,#cardsList .listitem{
   padding:7px 12px;margin-bottom:6px;
 }
-.mh-wallet-line{gap:8px}
-.mh-wallet-line .mh-wallet-ico{width:30px;height:30px;flex:0 0 30px}
-.mh-wallet-col{gap:0;line-height:1.25}
-.mh-wallet-main b{line-height:1.3}
-.mh-card-usage{margin-top:6px}
 @media (max-width:360px){
-  .mh-wallet-line{gap:6px}
   .wallet-table-head .wth-cards-cols{gap:6px}
 }
 
@@ -5010,16 +4860,6 @@ html[data-mode="dark"] .wallet-table-head .wth-ico{background:rgba(255,255,255,.
   margin-bottom:6px;
 }
 #accountsList .listitem:last-child,#cardsList .listitem:last-child{margin-bottom:0}
-.mh-wallet-main b{font-weight:700}
-#accountsList .mh-wallet-ico{
-  background:color-mix(in srgb,var(--mint) 18%,transparent);
-  border:1px solid color-mix(in srgb,var(--mint) 30%,transparent);
-}
-#cardsList .mh-wallet-ico{
-  background:color-mix(in srgb,var(--gold) 26%,transparent);
-  border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);
-}
-#cardsList .mh-card-usage{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
 /* appearance options still honoured on the new panels */
 html[data-item-style="frameless"] .wallet-section-card,
 html[data-group-frames="off"] .wallet-section-card{
@@ -5167,21 +5007,6 @@ html[dir="ltr"][data-theme="dakna"] .wallet-table-head{padding-inline-end:12.5px
 html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),
 html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
   border-inline-start-color:transparent;
-}
-
-/* ---- 3+6: brand marks fill their icon slot ----
-   The SVG carries its own rounded-square brand background,
-   so the slot drops its tinted circle/frame and clips to the
-   same radius. Wallet slot keeps its 30px geometry, home
-   card slot its 26px; names keep the space they had. */
-.mh-wallet-ico.mh-brand-ico,.mh-acc-card .mh-acc-ico.mh-brand-ico{
-  padding:0;overflow:hidden;border:0;background:transparent;
-  border-radius:9px;box-shadow:0 1px 3px rgba(20,50,38,.18);
-}
-html[data-mode="dark"] .mh-wallet-ico.mh-brand-ico,
-html[data-mode="dark"] .mh-acc-card .mh-acc-ico.mh-brand-ico{
-  background:transparent;border:0;
-  box-shadow:0 1px 4px rgba(0,0,0,.45);
 }
 .mh-brand-svg{display:block;width:100%;height:100%}
 
@@ -5457,9 +5282,6 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
    logo's corners are not eaten by the radius. Slot sizes
    unchanged (statement 34, wallet 30, home 26). ---- */
 .mh-brand-img{display:block;width:100%;height:100%;object-fit:contain;padding:0;background:#ffffff}
-.mh-stmt-ico,.mh-wallet-ico.mh-brand-ico,.mh-acc-card .mh-acc-ico.mh-brand-ico{
-  padding:0;overflow:hidden;border:0;border-radius:8px;
-}
 .mh-stmt-ico{background:#ffffff}
 
 /* ---- 4: statement stats inside an inner frame like the
@@ -5483,10 +5305,6 @@ html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-
 #statementFullModal .mh-stmt-stats .mm-stat-box + .mm-stat-box{
   border-inline-start:1px solid var(--strip-line);
 }
-/* 1.18.0 review fix: wallet slot border (id rule) shrank the
-   logo to 28px inside its 30px square — logo fills it now */
-#accountsList .mh-wallet-ico.mh-brand-ico,
-#cardsList .mh-wallet-ico.mh-brand-ico{border:0;padding:0;background:transparent}
 
 /* ================= 2.0.0 ================= */
 /* --- شارة حساب/بطاقة + نقطة --- */
@@ -5615,57 +5433,7 @@ html[data-theme="dakna"] .mh-kind-badge.is-card{background:rgba(233,196,106,.22)
 #wallet .wth-title{font-size:var(--fs-title);font-weight:800}
 #wallet .wallet-section-body{padding:0}
 #accountsList,#cardsList{display:flex;flex-direction:column;gap:12px}
-.mh-visa{
-  position:relative;overflow:hidden;color:#fff;border:0 !important;
-  border-radius:24px;padding:18px;min-height:138px;cursor:pointer;
-  display:flex;flex-direction:column;gap:14px;
-  background:
-    radial-gradient(circle at 12% 0%,rgba(255,255,255,.22) 0 90px,transparent 91px),
-    linear-gradient(135deg,
-      color-mix(in srgb,var(--visa-bg) 72%,#ffffff) 0%,
-      var(--visa-bg) 52%,
-      color-mix(in srgb,var(--visa-bg) 62%,#000000) 100%);
-  box-shadow:0 10px 24px rgba(0,0,0,.18);
-}
-.mh-visa.is-hidden-item{opacity:.55}
-.mh-visa-top{display:flex;align-items:center;gap:9px;min-width:0}
-.mh-visa-logo{
-  width:44px;height:44px;flex:0 0 44px;background:#fff;border-radius:12px;
-  display:grid;place-items:center;overflow:hidden;
-}
-.mh-visa-logo .mh-logo-wrap{width:44px;height:44px}
-.mh-visa-logo .mh-brand-img,.mh-visa-logo .mh-brand-svg{
-  width:44px;height:44px;border-radius:12px;object-fit:cover;display:block;
-}
-.mh-visa-name{
-  font-size:var(--fs-title);font-weight:800;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.mh-visa-chip{
-  margin-inline-start:auto;flex:0 0 auto;width:46px;height:34px;border-radius:7px;
-  background:linear-gradient(160deg,#f3d27a,#d9a514 55%,#b8860b);
-  box-shadow:inset 0 0 0 1.5px rgba(122,90,0,.45);
-  position:relative;
-}
-.mh-visa-chip::before,.mh-visa-chip::after{
-  content:"";position:absolute;inset-inline:0;height:1.5px;background:rgba(122,90,0,.5);
-}
-.mh-visa-chip::before{top:11px}.mh-visa-chip::after{bottom:11px}
-.mh-visa .wallet-order-handle,.mh-visa .wallet-row-mode-btn{
-  color:#fff;background:rgba(255,255,255,.18);border-radius:10px;
-  width:30px;height:30px;flex:0 0 30px;display:none;place-items:center;
-}
-#wallet.wallet-mode-reorder .mh-visa .wallet-order-handle,
-#wallet.wallet-mode-hide .mh-visa .wallet-row-hide-btn,
-#wallet.wallet-mode-delete .mh-visa .wallet-row-del-btn{display:grid}
-.mh-visa-nums{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.mh-visa-col{display:flex;flex-direction:column;gap:1px}
-.mh-visa-col small{font-size:var(--fs-caption);color:rgba(255,255,255,.85);font-weight:600}
-.mh-visa-col b{font-size:var(--fs-title);font-weight:800;font-variant-numeric:tabular-nums}
 .mh-visa-col--end{text-align:end;align-items:flex-end}
-.mh-visa-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
-.mh-visa-bar i{display:block;height:100%;border-radius:99px;background:#fff}
-.mh-visa-cur{color:rgba(255,255,255,.85);font-weight:700}
 
 /* --- أعلى السجل/التقارير أ --- */
 html[data-mh-top="a"][data-tab="trans"] .top,
@@ -5870,18 +5638,6 @@ html[data-theme="dakna"] .more-menu-icon{background:rgba(255,255,255,.12)}
 .mh-home-search + .mh-quick{margin-top:14px}
 html[data-theme="calm"] .mh-home-search + .mh-quick,
 html[data-theme="dark"] .mh-home-search + .mh-quick{margin-top:14px}
-/* 2.0.0 visual fixes from screenshot review */
-#wallet .mh-visa.listitem{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(255,255,255,.22) 0 90px,transparent 91px),
-    linear-gradient(135deg,
-      color-mix(in srgb,var(--visa-bg) 72%,#ffffff) 0%,
-      var(--visa-bg) 52%,
-      color-mix(in srgb,var(--visa-bg) 62%,#000000) 100%);
-  border:0;border-inline-start:0;border-radius:24px;
-  padding:18px;margin-bottom:0;align-items:stretch;min-height:138px;
-}
-html[data-theme="dakna"] #wallet .mh-visa.listitem{border:0}
 .mh-acc-name{flex:1;min-width:0}
 .mh-acc-card .mh-kind-badge{padding:2px 8px}
 .tx-main{flex:0 1 104px;min-width:0}
@@ -6105,7 +5861,6 @@ html[data-mh-top="a"] #analytics .mm-stat-box{padding:8px 2px;border-radius:16px
 #accountsNativeReorder,#cardsNativeReorder{
   display:flex;flex-direction:column;gap:14px;
 }
-#wallet .mh-visa.listitem{margin:0}
 #wallet .wallet-table-head{
   padding:16px 4px 12px;gap:10px;box-sizing:border-box;max-width:100%;
 }
@@ -6581,26 +6336,6 @@ html[data-mh-add="a"] #qmDescRow{min-height:56px}
 #wallet .wth-cards-cols{flex:1 1 auto;max-width:none;min-width:0;
   justify-content:flex-end;gap:10px}
 #wallet .wth-col-box{flex:0 1 auto;min-width:0;padding-inline:6px}
-.mh-visa{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(255,255,255,.16) 0 90px,transparent 91px),
-    linear-gradient(135deg,
-      color-mix(in srgb,var(--visa-bg) 42%,#e9edeb) 0%,
-      color-mix(in srgb,var(--visa-bg) 60%,#7e8b87) 52%,
-      color-mix(in srgb,var(--visa-bg) 46%,#3d4a46) 100%);
-  box-shadow:0 8px 20px rgba(20,32,27,.14);
-}
-.mh-visa-chip{
-  background:linear-gradient(160deg,#e3c98d,#c3a356 55%,#a8873f);
-}
-#wallet .mh-visa.listitem{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(255,255,255,.15) 0 90px,transparent 91px),
-    linear-gradient(135deg,
-      color-mix(in srgb,var(--visa-bg) 40%,#e9edeb) 0%,
-      color-mix(in srgb,var(--visa-bg) 58%,#7e8b87) 52%,
-      color-mix(in srgb,var(--visa-bg) 44%,#3d4a46) 100%);
-}
 .mh-log-s1-row{grid-template-columns:minmax(76px,1fr) minmax(112px,auto) auto;gap:6px}
 .mh-log-s1 .mh-amt-pill{font-size:var(--fs-caption);padding:5px 8px}
 html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
@@ -6608,220 +6343,32 @@ html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
 /* ================= 2.0.3: أشكال المحفظة ================= */
 #walletStyleTop:empty{display:none}
 .mh-wcur{font-size:var(--fs-micro);color:var(--muted);font-weight:700}
-.mh-wbar{height:5px;border-radius:99px;background:var(--surface);overflow:hidden}
-.mh-wbar i{display:block;height:100%;border-radius:99px;
-  background:color-mix(in srgb,var(--visa-bg) 62%,#8a9791)}
-.mh-wbar-avail i{background:color-mix(in srgb,#0f7a5f 68%,#8a9791)}
-
-/* --- القديم: صفوف قبل الفيزا --- */
-html[data-mh-wallet="old"] #wallet .wallet-table-head{
-  background:color-mix(in srgb,var(--mint) 16%,var(--panel));
-  border:1px solid color-mix(in srgb,var(--mint) 26%,var(--line));
-  border-radius:18px;padding:10px 12px;margin-bottom:10px;
-}
-html[data-mh-wallet="old"] #wallet .listitem{
-  background:color-mix(in srgb,var(--mint) 5%,var(--panel));
-  border:1px solid color-mix(in srgb,var(--mint) 18%,var(--line));
-  border-radius:18px;padding:10px 14px;margin:0;
-}
-html[data-mh-wallet="old"] #accountsNativeReorder,
-html[data-mh-wallet="old"] #cardsNativeReorder{gap:8px}
-.mh-wold-sub{display:flex;align-items:center;gap:6px;margin-top:2px}
-.mh-wold-sub:empty{display:none}
-.mh-wold-sub .mh-kind-badge{padding:0 8px;font-size:10px;line-height:1.6}
-html[data-mh-wallet="old"] .mh-wallet-line .mh-logo-wrap{width:30px;height:30px}
-html[data-mh-wallet="old"] .mh-wallet-line .mh-brand-img,
-html[data-mh-wallet="old"] .mh-wallet-line .mh-brand-svg{border-radius:8px;object-fit:cover}
-
-/* --- 2 في الصف: أبيض، الكلمة مكان الشريحة، خط صغير بسيط --- */
-html[data-mh-wallet="grid"] #accountsNativeReorder,
-html[data-mh-wallet="grid"] #cardsNativeReorder{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;
-}
-html[data-mh-wallet="grid"] #wallet .listitem.mh-wgrid-card{
-  background:var(--panel);color:var(--text);
-  border:1px solid var(--line);border-inline-start:4px solid
-    color-mix(in srgb,var(--visa-bg) 58%,#9aa7a1);
-  border-radius:16px;padding:12px;margin:0;min-height:0;
-  display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
-}
-.mh-wgrid-top{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
-.mh-wgrid-logo{width:34px;height:34px;flex:0 0 34px;border-radius:9px;overflow:hidden;background:#fff}
-.mh-wgrid-logo .mh-logo-wrap{width:34px;height:34px}
-.mh-wgrid-logo .mh-brand-img,.mh-wgrid-logo .mh-brand-svg{width:34px;height:34px;object-fit:cover;border-radius:9px}
-.mh-wgrid-name{font-size:var(--fs-body);font-weight:600;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wgrid-top .mh-kind-badge{margin-inline-start:auto;padding:1px 9px;font-size:10px}
-.mh-wgrid-nums{display:flex;justify-content:space-between;gap:8px}
-.mh-wgrid-nums span{display:flex;flex-direction:column;gap:0}
-.mh-wgrid-nums small{font-size:var(--fs-micro);color:var(--muted)}
-.mh-wgrid-nums b{font-size:var(--fs-amount);font-weight:700;font-variant-numeric:tabular-nums}
-.mh-wgrid-end{text-align:end;align-items:flex-end}
-html[data-mh-wallet="grid"] #wallet .wallet-table-head{padding-inline:4px}
 
 /* --- ملخصات تبويبات/جيوب/بسيط --- */
 .mh-wsum{border-radius:24px;padding:16px;margin:6px 0 12px}
-.mh-wsum-tabs{
-  display:flex;justify-content:space-between;gap:12px;color:#fff;
-  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
-  box-shadow:0 10px 24px rgba(6,64,47,.25);
-}
-.mh-wsum-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.mh-wsum-main>small{font-size:var(--fs-caption);color:#cdeee0;font-weight:700}
-.mh-wsum-main>b{font-size:calc(var(--fs-title)*1.5);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-.mh-wsum-main>span{font-size:var(--fs-caption);color:#cdeee0}
-.mh-wsum-minis{display:flex;gap:8px;margin-top:10px}
-.mh-wsum-minis>div{flex:1;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 10px;
-  display:flex;flex-direction:column;gap:1px;min-width:0}
-.mh-wsum-minis small{font-size:var(--fs-micro);color:#cdeee0;white-space:nowrap}
-.mh-wsum-minis b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums}
 .mh-wring{position:relative;width:84px;height:84px;flex:0 0 84px;align-self:center}
 .mh-wring svg{width:84px;height:84px;display:block}
 .mh-wring>span{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:0}
 .mh-wring b{font-size:var(--fs-section);font-weight:800}
 .mh-wring small{font-size:10px;color:#cdeee0}
-.mh-wtabs{display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-bottom:12px}
-.mh-wtab{flex:1;min-height:40px;border-radius:999px;font-size:var(--fs-body);
-  font-weight:700;color:var(--muted)}
-.mh-wtab.active{background:var(--panel);color:var(--mint2);box-shadow:var(--shadow)}
-html[data-theme="dark"] .mh-wtab.active,html[data-theme="dakna"] .mh-wtab.active{color:#6ee7b7}
 
 /* --- تبويبات: قائمة بيضاء واحدة ولوجو بحلقة --- */
-html[data-mh-wallet="tabs"] #wallet .wallet-table-head{display:none}
-html[data-mh-wallet="tabs"] #wallet .wallet-section-card{margin-top:0}
-html[data-mh-wallet="tabs"] #accountsNativeReorder,
-html[data-mh-wallet="tabs"] #cardsNativeReorder{gap:0}
-html[data-mh-wallet="tabs"] #wallet .listitem.mh-wtab-row{
-  background:var(--panel);color:var(--text);margin:0;border:0;border-radius:0;
-  border-bottom:1px solid var(--line);padding:12px 14px;min-height:0;
-  display:flex;align-items:center;gap:11px;
-}
-html[data-mh-wallet="tabs"] #walletViewAcc .listitem.mh-wtab-row:first-child{border-radius:20px 20px 0 0}
-html[data-mh-wallet="tabs"] #walletViewCard .listitem.mh-wtab-row:last-child{
-  border-radius:0 0 20px 20px;border-bottom:0}
-html[data-mh-wallet="tabs"][data-mh-wtab="acc"] #walletViewAcc .listitem.mh-wtab-row:last-child,
-html[data-mh-wallet="tabs"] #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:0}
-.mh-wtab-logo{width:46px;height:46px;flex:0 0 46px;border-radius:50%;padding:3px;
-  background:conic-gradient(color-mix(in srgb,var(--visa-bg) 70%,#8a9791)
-    calc(var(--wring)*1%),var(--surface) 0)}
-.mh-wtab-logo .mh-logo-wrap{width:40px;height:40px}
-.mh-wtab-logo .mh-brand-img,.mh-wtab-logo .mh-brand-svg{
-  width:40px;height:40px;border-radius:50%;object-fit:cover}
-.mh-wtab-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mh-wtab-name-line{display:flex;align-items:center;gap:7px;min-width:0}
-.mh-wtab-name-line b{font-size:var(--fs-body);font-weight:800;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wtab-main>small{font-size:var(--fs-caption);color:var(--muted)}
-.mh-wtab-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
-.mh-wtab-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums}
-.mh-wtab-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
-
-/* --- جيوب منقطة: إطار منقط، بلا كيرف وبلا تداخل --- */
-.mh-wpockets-title{font-size:var(--fs-title);font-weight:800;margin:8px 2px 10px}
-.mh-wsum-pockets{display:flex;gap:0;color:#fff;
-  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
-  box-shadow:0 10px 24px rgba(6,64,47,.25)}
-.mh-wsum-pockets>div{flex:1;display:flex;flex-direction:column;gap:2px;padding-inline:8px;min-width:0}
-.mh-wsum-pockets>div+div{border-inline-start:1px solid rgba(255,255,255,.35)}
-.mh-wsum-pockets small{font-size:var(--fs-caption);color:#cdeee0;font-weight:700}
-.mh-wsum-pockets b{font-size:calc(var(--fs-title)*1.25);font-weight:800;font-variant-numeric:tabular-nums}
-html[data-mh-wallet="pockets"] #wallet .wallet-table-head{display:none}
-html[data-mh-wallet="pockets"] #wallet .wallet-section-card{margin-top:0}
-html[data-mh-wallet="pockets"] #accountsNativeReorder,
-html[data-mh-wallet="pockets"] #cardsNativeReorder{gap:12px}
-html[data-mh-wallet="pockets"] #walletViewCard{margin-top:12px}
-html[data-mh-wallet="pockets"] #wallet .listitem.mh-wpocket{
-  position:relative;margin:0;min-height:0;border-radius:20px;padding:16px;
-  display:flex;flex-direction:column;gap:12px;color:var(--text);
-  background:color-mix(in srgb,var(--visa-bg) 13%,var(--panel));
-  border:1px solid color-mix(in srgb,var(--visa-bg) 24%,var(--line));
-}
-.mh-wpocket::after{content:"";position:absolute;inset:6px;border-radius:15px;
-  border:2px dashed color-mix(in srgb,var(--visa-bg) 45%,#9aa7a1);
-  pointer-events:none}
-.mh-wpocket-line{display:flex;align-items:center;gap:11px;min-width:0;position:relative;z-index:1}
-.mh-wpocket .mh-wbar{position:relative;z-index:1}
-.mh-wpocket-logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px;
-  overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-.mh-wpocket-logo .mh-logo-wrap{width:48px;height:48px}
-.mh-wpocket-logo .mh-brand-img,.mh-wpocket-logo .mh-brand-svg{
-  width:48px;height:48px;object-fit:cover;border-radius:14px}
-.mh-wpocket-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.mh-wpocket-name-line{display:flex;align-items:center;gap:7px;min-width:0}
-.mh-wpocket-name-line b{font-size:var(--fs-section);font-weight:800;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wpocket-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
-.mh-wpocket-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-wpocket-nums>b small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
-.mh-wpocket-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
-
-/* --- بسيط: صفوف بيضاء --- */
-.mh-wsum-simple{display:flex;background:var(--panel);border:1px solid var(--line);
-  box-shadow:var(--shadow)}
-.mh-wsum-simple>div{flex:1;display:flex;flex-direction:column;gap:2px;padding-inline:8px;min-width:0}
-.mh-wsum-simple>div+div{border-inline-start:1px solid var(--line)}
-.mh-wsum-simple small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
-.mh-wsum-simple b{font-size:calc(var(--fs-title)*1.15);font-weight:800;font-variant-numeric:tabular-nums}
+#wallet .wallet-table-head{display:none}
+#wallet .wallet-section-card{margin-top:0}
+#accountsNativeReorder,
+#cardsNativeReorder{gap:0}
 .mh-wsum-avail{color:var(--mint2)}
 html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{color:#6ee7b7}
 .mh-wsum-spent{color:var(--xw-red)}
-html[data-mh-wallet="simple"] #wallet .wallet-table-head{padding:12px 4px 8px}
-html[data-mh-wallet="simple"] #wallet .wth-ico,
-html[data-mh-wallet="simple"] #wallet .wth-cards-cols{display:none}
-html[data-mh-wallet="simple"] #wallet .wth-title{font-size:var(--fs-body);color:var(--muted)}
-html[data-mh-wallet="simple"] #accountsNativeReorder,
-html[data-mh-wallet="simple"] #cardsNativeReorder{gap:8px}
-html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
-  background:var(--panel);color:var(--text);margin:0;min-height:0;
-  border:1px solid var(--line);border-radius:16px;padding:11px 14px;
-  display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);
-}
-.mh-wsimple-logo{width:40px;height:40px;flex:0 0 40px;border-radius:11px;overflow:hidden;background:#fff}
-.mh-wsimple-logo .mh-logo-wrap{width:40px;height:40px}
-.mh-wsimple-logo .mh-brand-img,.mh-wsimple-logo .mh-brand-svg{
-  width:40px;height:40px;object-fit:cover;border-radius:11px}
-.mh-wsimple-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.mh-wsimple-name-line{display:flex;align-items:center;gap:7px;min-width:0}
-.mh-wsimple-name-line b{font-size:var(--fs-body);font-weight:600;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mh-wsimple-nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
-.mh-wsimple-nums>b{font-size:var(--fs-amount);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-wsimple-nums>b small{font-size:var(--fs-caption);color:var(--muted);font-weight:700}
-.mh-wsimple-spent{font-size:var(--fs-caption);color:var(--xw-red);font-weight:700;white-space:nowrap}
-
-/* أزرار الوضع في الأشكال الجديدة */
-#wallet .mh-wgrid-card .wallet-order-handle,
-#wallet .mh-wtab-row .wallet-order-handle,
-#wallet .mh-wpocket .wallet-order-handle,
-#wallet .mh-wsimple-row .wallet-order-handle{order:0}
 
 /* 2.0.3 screenshot fixes: bars full width, grid top one line,
    tabs one list, summary number at start, header no overlap */
 #wallet .wallet-table-head .wth-cards-cols{margin-inline:0}
 #wallet .wth-left{flex:0 0 auto}
-html[data-mh-wallet="grid"] #wallet .listitem.mh-wgrid-card,
-html[data-mh-wallet="pockets"] #wallet .listitem.mh-wpocket{align-items:stretch}
-.mh-wbar{flex:0 0 6px;height:6px;background:color-mix(in srgb,var(--line2) 45%,var(--panel))}
-.mh-wgrid-top{flex-wrap:nowrap}
-.mh-wgrid-logo{width:30px;height:30px;flex-basis:30px}
-.mh-wgrid-logo .mh-logo-wrap,.mh-wgrid-logo .mh-brand-img,.mh-wgrid-logo .mh-brand-svg{width:30px;height:30px}
-.mh-wgrid-name{flex:1}
-.mh-wgrid-top .mh-kind-badge{padding:1px 7px;font-size:9.5px}
-.mh-wgrid-nums>span{flex:1;min-width:0}
-.mh-wsum-main{align-items:flex-start}
-.mh-wsum-minis{align-self:stretch}
-html[data-mh-wallet="tabs"] #walletViewCard{margin-top:0}
-html[data-mh-wallet="tabs"][data-mh-wtab="all"] #wallet #walletViewAcc .listitem.mh-wtab-row:last-child,
-html[data-mh-wallet="tabs"][data-mh-wtab="all"] #wallet #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:0}
-html[data-mh-wallet="tabs"][data-mh-wtab="acc"] #wallet #walletViewAcc .listitem.mh-wtab-row:last-child{border-radius:0 0 20px 20px;border-bottom:0}
-html[data-mh-wallet="tabs"][data-mh-wtab="card"] #wallet #walletViewCard .listitem.mh-wtab-row:first-child{border-radius:20px 20px 0 0}
-html[data-mh-wallet="grid"] #accountsNativeReorder,
-html[data-mh-wallet="grid"] #cardsNativeReorder{grid-template-columns:repeat(2,minmax(0,1fr))}
-html[data-mh-wallet="tabs"] #wallet .wallet-section-card{
+#walletViewCard{margin-top:0}
+#wallet .wallet-section-card{
   border-radius:0;overflow:visible;background:transparent;box-shadow:none}
-.mh-wgrid-nums>span{align-items:flex-start}
-.mh-wgrid-nums>.mh-wgrid-end{align-items:flex-end}
 
 /* ============================================================
    Mahfazti 2.0.4 — notes 1-3 (2026-12-28)
@@ -6836,63 +6383,6 @@ html[data-mh-wallet="tabs"] #wallet .wallet-section-card{
 .tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{grid-template-columns:minmax(0,auto)}
 .tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:56px}
 .mh-tx-row.trn .mh-acc-chip-name{max-width:76px}
-
-/* ---- 2: wallet بسيط = mock B. Green summary, accounts frame and
-   cards frame with the section title INSIDE the frame, light
-   tinted rows, السحب/المتاح columns with labels. ---- */
-.mh-wsum-simple{
-  color:#fff;border:0;
-  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
-  box-shadow:0 10px 24px rgba(6,64,47,.25);
-  padding:18px 20px;
-}
-.mh-wsum-simple small{color:#cdeee0}
-.mh-wsum-simple b{color:#fff;font-size:calc(var(--fs-title)*1.3)}
-.mh-wsum-simple>div{padding-inline:0}
-.mh-wsum-simple>div+div{border-inline-start:0}
-.mh-wsum-simple-end{align-items:flex-end;text-align:end}
-html[data-mh-wallet="simple"] #wallet .wallet-section-card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:24px;box-shadow:var(--shadow);
-  padding:14px;margin-top:12px;
-}
-html[data-mh-wallet="simple"] #wallet .wallet-table-head{padding:2px 4px 12px}
-html[data-mh-wallet="simple"] #wallet .wth-title{
-  font-size:var(--fs-section);font-weight:800;color:var(--mint2);
-}
-html[data-theme="dark"][data-mh-wallet="simple"] #wallet .wth-title,
-html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .wth-title{color:#6ee7b7}
-html[data-mh-wallet="simple"] #accountsNativeReorder,
-html[data-mh-wallet="simple"] #cardsNativeReorder{gap:10px}
-html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
-  background:color-mix(in srgb,var(--visa-bg) 13%,var(--panel));
-  border:0;border-radius:20px;padding:14px;gap:12px;box-shadow:none;
-}
-html[data-theme="dark"][data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row,
-html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
-  background:color-mix(in srgb,var(--visa-bg) 22%,var(--panel));
-}
-.mh-wsimple-logo{width:46px;height:46px;flex-basis:46px;border-radius:13px}
-.mh-wsimple-logo .mh-logo-wrap{width:46px;height:46px}
-.mh-wsimple-logo .mh-brand-img,.mh-wsimple-logo .mh-brand-svg{
-  width:46px;height:46px;border-radius:13px}
-.mh-wsimple-main{gap:2px}
-.mh-wsimple-main>b{
-  font-size:var(--fs-section);font-weight:800;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.mh-wsimple-kind{font-size:var(--fs-caption);color:var(--muted);font-weight:600}
-.mh-wsimple-nums{flex-direction:row;align-items:flex-start;gap:14px}
-.mh-wsimple-col{
-  display:flex;flex-direction:column;gap:2px;min-width:58px;
-}
-.mh-wsimple-col small{
-  font-size:var(--fs-caption);color:var(--muted);font-weight:600;white-space:nowrap;
-}
-.mh-wsimple-col b{
-  font-size:var(--fs-amount);font-weight:800;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
 
 /* ---- 3: More — no اضغط للفتح, smaller icons and cards ---- */
 .more-menu-row::after{content:none;display:none}
@@ -7108,63 +6598,12 @@ html[data-mh-add="b"] .mh-add-gname{font-size:12.5px}
 #settings .more-menu-icon svg{width:23px;height:23px}
 #settings .more-menu-name{font-size:12.5px;line-height:1.3}
 
-/* ---- 4: wallet بسيط compact (mock-wallet-compact) ----
-   Section totals in each section header, tighter summary,
-   section padding, row height/logo/gaps/fonts. */
-html[data-mh-wallet="simple"] #wallet .mh-wsum-simple{padding:13px 18px}
-html[data-mh-wallet="simple"] #wallet .mh-wsum-simple b{font-size:calc(var(--fs-title)*1.12)}
-html[data-mh-wallet="simple"] #wallet .wallet-section-card{padding:11px;margin-top:10px;border-radius:22px}
-html[data-mh-wallet="simple"] #wallet .wallet-table-head{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  gap:8px;padding:1px 4px 9px;flex-wrap:nowrap;
-}
-html[data-mh-wallet="simple"] #wallet .wth-ico{display:none}
-html[data-mh-wallet="simple"] #wallet .wth-title{font-size:var(--fs-section)}
-html[data-mh-wallet="simple"] #wallet .wth-cards-cols{
-  display:flex;gap:14px;flex:0 1 auto;max-width:none;min-width:0;
-  justify-content:flex-end;
-}
-html[data-mh-wallet="simple"] #wallet .wth-col-box{
-  display:flex;flex-direction:column;gap:1px;min-width:0;
-  padding-inline:0;border-inline-start:0;
-}
-html[data-mh-wallet="simple"] #wallet .wth-col-box small{
-  font-size:var(--fs-micro);color:var(--muted);font-weight:600;white-space:nowrap;
-}
-html[data-mh-wallet="simple"] #wallet .wth-col-box b{
-  font-size:var(--fs-amount);font-weight:800;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-html[data-mh-wallet="simple"] #accountsNativeReorder,
-html[data-mh-wallet="simple"] #cardsNativeReorder{gap:7px}
-html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
-  padding:9px 12px;gap:10px;border-radius:17px;min-height:0;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo{
-  width:38px;height:38px;flex-basis:38px;border-radius:11px;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-logo-wrap,
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-img,
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-svg{
-  width:38px;height:38px;border-radius:11px;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-main{gap:1px}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-main>b{font-size:var(--fs-body)}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-kind{font-size:var(--fs-micro)}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-nums{gap:10px}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-col{min-width:52px;gap:1px}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-col small{font-size:var(--fs-micro)}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-col b{font-size:var(--fs-body)}
-
 /* 2.0.6 screenshot fixes: log column shift without crushing
    the category; S1 account column fixed; simple header totals
    frameless like the mock. */
 .tx-row{grid-template-columns:30px minmax(50px,1fr) 164px 72px;gap:5px}
 .tx-amt-col{width:72px;max-width:72px}
 .mh-log-s1-row{grid-template-columns:minmax(62px,1fr) 148px auto;gap:6px}
-html[data-mh-wallet="simple"] #wallet .wth-cards-cols{
-  background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;
-}
 .tx-row{grid-template-columns:30px minmax(50px,1fr) 168px 70px;gap:4px}
 .tx-amt-col{width:70px;max-width:70px;padding-inline:3px}
 .mh-log-s1-row{grid-template-columns:minmax(58px,1fr) 148px 82px}
@@ -7199,43 +6638,6 @@ html[data-hide-tx-icons="on"] .day-head{
 }
 .mh-log-s1-row{grid-template-columns:minmax(52px,1fr) 160px 82px;
   padding-inline-start:16px;padding-inline-end:4px}
-
-/* ---- 3: wallet بسيط — no empty space under section headers
-   (fixed 42px head height vs two-line totals), rows more
-   compact, smaller logo, distinct defined header strip. ---- */
-html[data-mh-wallet="simple"] #wallet .wallet-section-card{padding:10px}
-html[data-mh-wallet="simple"] #wallet .wallet-table-head{
-  height:auto;min-height:0;align-items:center;
-  background:color-mix(in srgb,var(--mint) 14%,var(--panel));
-  border:1px solid color-mix(in srgb,var(--mint) 26%,var(--line));
-  border-radius:15px;padding:7px 12px;margin-bottom:8px;
-}
-html[data-theme="dark"][data-mh-wallet="simple"] #wallet .wallet-table-head,
-html[data-theme="dakna"][data-mh-wallet="simple"] #wallet .wallet-table-head{
-  background:color-mix(in srgb,#6ee7b7 12%,var(--panel));
-  border-color:color-mix(in srgb,#6ee7b7 30%,var(--line));
-}
-html[data-mh-wallet="simple"] #wallet .wth-title{font-size:var(--fs-body)}
-html[data-mh-wallet="simple"] #wallet .wth-col-box{gap:0}
-html[data-mh-wallet="simple"] #wallet .wth-col-box b{font-size:var(--fs-body);line-height:1.2}
-html[data-mh-wallet="simple"] #accountsNativeReorder,
-html[data-mh-wallet="simple"] #cardsNativeReorder{gap:6px}
-html[data-mh-wallet="simple"] #wallet .listitem.mh-wsimple-row{
-  padding:7px 10px;gap:8px;border-radius:15px;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo{
-  width:32px;height:32px;flex-basis:32px;border-radius:10px;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-logo-wrap,
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-img,
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-logo .mh-brand-svg{
-  width:32px;height:32px;border-radius:10px;
-}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-main>b{font-size:13.5px;line-height:1.25}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-kind{line-height:1.2}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-nums{gap:8px}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-col{min-width:48px;gap:0}
-html[data-mh-wallet="simple"] #wallet .mh-wsimple-col b{font-size:13.5px;line-height:1.25}
 
 /* 2.0.8 screenshot fixes: home cards exactly accounts height;
    hide-icons amount pill fills its column to the edge. */
@@ -7296,8 +6698,8 @@ html[data-mh-more="b"] .more-menu-icon{width:40px;height:40px;border-radius:13px
 html[data-mh-more="b"] .more-menu-name{font-size:var(--fs-caption);line-height:1.3}
 html[data-mh-more="b"] .more-menu-row .mh-chev{display:none}
 /* 5 wallet one list (replaces tabs) */
-html[data-mh-wallet="tabs"] #wallet .wallet-table-head{display:none!important}
-html[data-mh-wallet="tabs"] #walletViewAcc .wallet-section-card{padding:4px 14px}
+#wallet .wallet-table-head{display:none!important}
+#walletViewAcc .wallet-section-card{padding:4px 14px}
 .mh-wsum-onelist{background:linear-gradient(135deg,#0a6b4f,#084c39);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px}
 .mh-wsum-ol-top{display:flex;justify-content:space-between;gap:12px}
 .mh-wsum-ol-top small{display:block;opacity:.85;font-size:var(--fs-caption)}
@@ -7332,7 +6734,7 @@ html[data-hide-tx-icons="on"] .tx-amt-col{width:72px;max-width:72px}
 .mh-log-s1-acc{margin-inline-start:-12px}
 /* 2.0.8 screenshot fixes */
 #wallet .listitem.mh-wone-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:0!important}
-html[data-mh-wallet="tabs"] #walletViewAcc .wallet-section-card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+#walletViewAcc .wallet-section-card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
 html[data-mh-more="a"] #settings .more-menu-stack{display:flex!important;flex-direction:column!important;gap:14px!important}
 html[data-mh-more="a"] #settings .more-menu-group{display:block!important}
 html[data-mh-more="a"] #settings .more-menu-rows{display:flex!important;flex-direction:column!important}
@@ -7355,7 +6757,7 @@ html[data-mh-more="a"] #settings .more-menu-rows{border-radius:18px!important}
 .mh-log-s1-acc{margin-inline-start:-8px}
 
 /* ============================================================
-   Mahfazti 2.0.9 — log shift, home one card, picker B/visa,
+   Mahfazti 2.0.10 — log shift, home one card, picker B/visa,
    More A/B compact (2026-12-29)
    ============================================================ */
 
@@ -7450,9 +6852,6 @@ html[data-mode="dark"] .mh-picker-b-col.is-acc .qm-acc-group-lbl,
 html[data-theme="dakna"] .mh-picker-b-col.is-acc .qm-acc-group-lbl{color:#6ee7b7}
 html[data-mode="dark"] .mh-picker-b-col.is-card .qm-acc-group-lbl,
 html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46a}
-.mh-picker-b-count{min-width:22px;height:22px;padding:0 6px;border-radius:999px;
-  display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);
-  font-size:11px;font-weight:800;color:var(--text-sub)}
 #quickModal .mh-picker-b-row{display:flex;align-items:center;gap:7px;width:100%;
   min-height:44px;padding:6px 7px;border-radius:12px;background:transparent;
   border:1.5px solid transparent;color:var(--text);text-align:start}
@@ -7493,9 +6892,6 @@ html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46
 .mh-visa-pick-logo-slot{margin-inline-start:auto;display:flex;align-items:center;
   justify-content:flex-end;min-width:0;height:21px}
 .mh-visa-pick-logo{max-width:60px;max-height:22px;width:auto;height:auto;object-fit:contain}
-.mh-visa-pick-logo.is-light{filter:brightness(0) invert(1)}
-.mh-visa-pick-glyph{width:30px;height:30px;margin-top:-3px}
-.mh-visa-pick-initial{font-size:17px;font-weight:900;color:#fff}
 .mh-visa-pick-mid{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;z-index:1}
 .mh-visa-pick-dots{font-size:10.5px;letter-spacing:1.5px;color:rgba(255,255,255,.92);font-weight:700}
 .mh-visa-pick-chip{flex:0 0 19px;width:19px;height:14px;border-radius:3.5px;
@@ -7541,3 +6937,91 @@ html[data-mh-more="b"] #settings .more-menu-name{
   margin:0!important;font-size:12.5px!important;font-weight:700;line-height:1.25;text-align:center}
 html[data-mh-more="b"] #settings .more-menu-danger .more-menu-row{
   flex-direction:row!important;min-height:48px!important;padding:6px 14px!important;gap:10px!important}
+
+
+/* ============================================================
+   Mahfazti 2.0.10 — font-scale respect, picker B soft shadow,
+   visa exact logos, wallet one-list only (2026-12-29)
+   ============================================================ */
+
+/* 1: home one-card font smaller + follows the chosen font size
+   (11 = smallest). Fixed px replaced by --fs-base multiples. */
+.mh-home-row-head h2{font-size:calc(var(--fs-base)*1.18)}
+.mh-home-head-total small{font-size:calc(var(--fs-base)*.82)}
+.mh-home-head-total b{font-size:calc(var(--fs-base)*1.12)}
+.mh-home-onecard .mh-acc-name{font-size:calc(var(--fs-base)*1.02)}
+.mh-acc-strip-acc small{font-size:calc(var(--fs-base)*.82)}
+.mh-acc-strip .mh-acc-bal,.mh-acc-strip .mh-acc-avail{font-size:calc(var(--fs-base)*1.12)}
+.mh-acc-strip-col small{font-size:calc(var(--fs-base)*.78)}
+
+/* 2: picker B — no counters, header one step bigger, panels
+   give a soft colour shadow like the مصروف/دخل pill instead
+   of flat tinted blocks. */
+.mh-picker-b{gap:10px}
+.mh-picker-b::after{display:none}
+.mh-picker-b-col{border-radius:18px;padding:9px 9px 7px}
+.mh-picker-b-col.is-acc{margin-inline-end:0;
+  background:color-mix(in srgb,#0f9d6e 6%,var(--panel));
+  border:1px solid color-mix(in srgb,#0f9d6e 18%,transparent);
+  box-shadow:0 8px 20px color-mix(in srgb,#0f9d6e 20%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.5)}
+.mh-picker-b-col.is-card{margin-inline-start:0;
+  background:color-mix(in srgb,#d9a514 8%,var(--panel));
+  border:1px solid color-mix(in srgb,#d9a514 24%,transparent);
+  box-shadow:0 8px 20px color-mix(in srgb,#d9a514 24%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-mode="dark"] .mh-picker-b-col.is-acc,
+html[data-theme="dakna"] .mh-picker-b-col.is-acc{
+  background:color-mix(in srgb,#34d399 8%,var(--panel));
+  box-shadow:0 8px 20px color-mix(in srgb,#34d399 16%,transparent)}
+html[data-mode="dark"] .mh-picker-b-col.is-card,
+html[data-theme="dakna"] .mh-picker-b-col.is-card{
+  background:color-mix(in srgb,#e9c46a 9%,var(--panel));
+  box-shadow:0 8px 20px color-mix(in srgb,#e9c46a 16%,transparent)}
+.mh-picker-b-head{padding:1px 3px 7px}
+#quickModal .mh-picker-b-head .qm-acc-group-lbl{font-size:calc(var(--fs-base) + 2.5px)}
+#quickModal .mh-picker-b-col.is-acc .mh-picker-b-row.selected{
+  box-shadow:0 5px 14px color-mix(in srgb,#0f9d6e 28%,transparent)}
+#quickModal .mh-picker-b-col.is-card .mh-picker-b-row.selected{
+  box-shadow:0 5px 14px color-mix(in srgb,#d9a514 32%,transparent)}
+
+/* 3: visa cards taller (mock8) so the name is never clipped;
+   exact real logo, original colours, no filter. Light cards
+   (dark real mark) get dark text. Chip under the wave, dots
+   under the chip, name at the bottom with safe padding. */
+#quickModal .mh-visa-pick{aspect-ratio:1.34;gap:1px;padding:7px 9px 8px}
+.mh-visa-pick-top{min-height:24px}
+.mh-visa-pick-logo-slot{height:24px}
+.mh-visa-pick-logo{max-width:64px;max-height:24px}
+.mh-visa-pick-mid{flex-direction:column;align-items:flex-start;gap:3px}
+.mh-visa-pick-name{font-size:calc(var(--fs-base)*1.02);line-height:1.25;padding-bottom:1px}
+#quickModal .mh-visa-pick.is-light-card{color:#17324f}
+#quickModal .mh-visa-pick.is-light-card .mh-visa-pick-wave{color:rgba(23,50,79,.75)}
+#quickModal .mh-visa-pick.is-light-card .mh-visa-pick-dots{color:rgba(23,50,79,.8)}
+#quickModal .mh-visa-pick.is-light-card .mh-visa-pick-name{color:#17324f}
+#quickModal .mh-visa-pick.is-light-card .mh-visa-pick-check{
+  background:rgba(10,107,79,.85);border-color:rgba(255,255,255,.9)}
+
+/* 4: wallet one-list only — section head hidden, list card. */
+#wallet .wallet-table-head{display:none!important}
+#walletViewAcc .wallet-section-card{background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;padding:4px 14px}
+
+/* 5: More A font smaller again + follows the chosen font size. */
+html[data-mh-more="a"] #settings .more-menu-name{font-size:var(--fs-body)!important}
+html[data-mh-more="a"] #settings .more-menu-group>h2{font-size:var(--fs-caption)}
+html[data-mh-more="a"] #settings .mh-profile-main b{font-size:var(--fs-section)}
+html[data-mh-more="a"] #settings .mh-profile-main span{font-size:var(--fs-micro)}
+
+/* 2.0.10 visa fit fix: name never squished/clipped, all 11
+   visible in the dock at 390x844. */
+.mh-visa-pick-grid{gap:6px}
+#quickModal .mh-visa-pick-lbl{font-size:calc(var(--fs-base)*1.0);margin:2px 2px 3px}
+#quickModal .mh-visa-pick{aspect-ratio:1.44;padding:6px 9px 7px;gap:0}
+.mh-visa-pick-top{min-height:20px;flex:0 0 auto}
+.mh-visa-pick-logo-slot{height:20px}
+.mh-visa-pick-logo{max-width:58px;max-height:20px}
+.mh-visa-pick-mid{gap:2px;flex:0 0 auto}
+.mh-visa-pick-chip{flex-basis:17px;width:17px;height:12px}
+.mh-visa-pick-dots{font-size:9.5px;line-height:1.1}
+.mh-visa-pick-name{flex:0 0 auto;min-height:14px;line-height:1.2}

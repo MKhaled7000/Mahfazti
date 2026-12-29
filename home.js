@@ -181,7 +181,7 @@ function mhHomeWalletSections(accCards, cardCards, totals){
     </section>`;
   }
   const t = totals || {acc:0, due:0, avail:0};
-  /* 2.0.9: ONE card, accounts row + divider + cards row,
+  /* 2.0.10: ONE card, accounts row + divider + cards row,
      totals in both headers, no عرض الكل. */
   return `<section class="mh-block mh-home-wallet mh-home-onecard">
     ${accCards ? `<div class="mh-home-row-head"><h2>${mhT('الحسابات','Accounts')}</h2>

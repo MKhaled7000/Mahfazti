@@ -1,12 +1,11 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', wallet:'visa', picker:'current', more:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', picker:'current', more:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
   top:['current','a','c'], add:['current','a','b'],
   log:['current','r1','r2','r3','s1','s2','s3'],
-  wallet:['old','visa','grid','tabs','pockets','simple'],
   picker:['current','b','visa'], more:['current','a','b']
 };
 const MH200_LABELS = {
@@ -16,8 +15,6 @@ const MH200_LABELS = {
   log:{current:'سجل: الحالي',r1:'سجل: خط زمني',r2:'سجل: المبلغ أولًا',
     r3:'سجل: كشف بنكي',s1:'سجل: أعمدة واسعة',s2:'سجل: حسب الحساب',s3:'سجل: تقويم وكروت'},
   kind:{badge:'شارة',dot:'نقطة'},
-  wallet:{old:'محفظة: القديم',visa:'محفظة: فيزا هادية',grid:'محفظة: 2 في الصف',
-    tabs:'محفظة: قائمة واحدة',pockets:'محفظة: جيوب منقطة',simple:'محفظة: بسيط'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
   more:{current:'المزيد: الحالي',a:'المزيد: أ',b:'المزيد: ب'}
 };
@@ -40,7 +37,7 @@ function mhCycleBtnHtml(key, cls){
    لأعلى السجل/التقارير في الصفحتين دول بس */
 function mhPageCycleKey(){
   const page = document.querySelector('.screen.active')?.id || 'trans';
-  return {home:'hero', trans:'log', analytics:'top', wallet:'wallet', settings:'more'}[page] || null;
+  return {home:'hero', trans:'log', analytics:'top', settings:'more'}[page] || null;
 }
 function mhSyncCycleBtns(){
   const pageKey = mhPageCycleKey();
@@ -99,7 +96,6 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-top', mh200Pref('top'));
   h.setAttribute('data-mh-add', mh200Pref('add'));
   h.setAttribute('data-mh-log', mh200Pref('log'));
-  h.setAttribute('data-mh-wallet', mh200Pref('wallet'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
   try{ mhInjectCycleBtns(); }catch(_){}
@@ -108,7 +104,7 @@ function mh200ApplyDatasets(){
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptWallet:'wallet', mhOptPicker:'picker', mhOptMore:'more' };
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptPicker:'picker', mhOptMore:'more' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
@@ -153,25 +149,34 @@ function mhAccChipHtml(name, kind, isCard, withLogo){
     ? `<i class="mh-kind-dot mh-kind-dot-inline ${isCard ? 'is-card' : 'is-acc'}" aria-label="${isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}"></i>` : '';
   return `<span class="mh-acc-chip${dot ? ' mh-acc-chip-dot' : ''}">${withLogo ? mhLogoWrap(name, kind, isCard, 'mh-logo-sm') : dot}<span class="mh-acc-chip-name" data-xw-raw>${esc(name)}</span>${mhKindBadge(isCard)}</span>`;
 }
-function mhVisaBg(name, isCard){
-  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
-  if(b && b[1]) return b[1];
-  return isCard ? '#8a6d1a' : '#0a6b4f';
-}
-/* 2.0.9: picker visa cards — saturated logo-derived colours
+/* 2.0.10: picker visa cards — saturated logo-derived colours
    (account vs card can differ for the same brand). */
 function mhPickerVisaBg(name, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   const key = b && b[5];
+  /* 2.0.10 (mock8): exact real logos, never recoloured. Brands
+     whose real mark is dark get a light card so the mark itself
+     stays untouched and readable; QNB card stays gold. */
   const over = {
-    qnb:['#0b4fc0','#c9971c'], suez:['#0f6fb8','#0a2a52'],
-    fawry:['#f58a07','#b07d10'], bdc:['#e64a19','#e64a19'],
+    qnb:['#bcd7f7','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
+    fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
     vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
     contact:['#14206e','#14206e']
   };
   if(key && over[key]) return over[key][isCard ? 1 : 0];
   if(!b) return isCard ? '#8a6d1a' : '#0a7a55';
+  if(typeof MH_VISA_LOGO_LIGHT !== 'undefined' &&
+     MH_VISA_LOGO_LIGHT.includes(key) && mhHexLum(b[1]) < 0.52)
+    return mhMixWhite(b[1], 0.80);
   return b[1];
+}
+function mhMixWhite(hex, t){
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if(!m) return hex;
+  const n = parseInt(m[1], 16);
+  const ch = v => Math.round(v + (255 - v) * t);
+  return '#' + [ch(n >> 16 & 255), ch(n >> 8 & 255), ch(n & 255)]
+    .map(v => v.toString(16).padStart(2, '0')).join('');
 }
 function mhHexLum(hex){
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
@@ -179,23 +184,15 @@ function mhHexLum(hex){
   const n = parseInt(m[1], 16);
   return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
 }
-/* Real logo, transparent version, no white frame. Dark marks
-   become a white silhouette on dark/saturated cards; on a
-   light/gold card the original colours stay. Cash and unknown
-   names keep a plain glyph drawn for the card. */
+/* 2.0.10: the exact real logo itself, transparent version,
+   original shape and colours — no silhouette filter, no drawn
+   glyph, no initial. Cash/unknown have no brand logo: empty. */
 function mhPickerVisaLogo(name, kind, isCard, bg){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   const key = b && b[5];
   const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
-  if(logo){
-    const light = typeof MH_VISA_LOGO_LIGHT !== 'undefined' &&
-      MH_VISA_LOGO_LIGHT.includes(key) && mhHexLum(bg) < 0.52;
-    return `<img class="mh-visa-pick-logo${light ? ' is-light' : ''}" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
-  }
-  if(b && b[4] === 'cash')
-    return `<svg class="mh-visa-pick-glyph" viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="6" width="18" height="8" rx="2.5" fill="#e9c46a"/><path d="M6 15a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M34 21h-7a3.5 3.5 0 0 0 0 7h7z" fill="#ffffff"/><circle cx="29.5" cy="24.5" r="1.8" fill="#0a7a55"/></svg>`;
-  const initial = esc(String(name || '?').trim().charAt(0).toUpperCase() || '?');
-  return `<span class="mh-visa-pick-initial" aria-hidden="true">${initial}</span>`;
+  if(!logo) return '';
+  return `<img class="mh-visa-pick-logo" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
 }
 
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */
