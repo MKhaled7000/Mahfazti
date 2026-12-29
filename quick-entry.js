@@ -829,7 +829,7 @@ ${o.ind}onpointerup="cancelQuickAccLongPress()"
 ${o.ind}onpointermove="moveQuickAccLongPress(event)"
 ${o.ind}onpointercancel="cancelQuickAccLongPress()"
 ${o.ind}oncontextmenu="event.preventDefault()"
-${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
+${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm')}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
 }
 const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      ', span:true};
 const QM_ACC_LIST = {field:'accountId', cls:'mm-cat-item', on:'active', fn:'selectQuickAcc', cardArg:true, ind:'        ', span:true};
@@ -843,9 +843,11 @@ function qmPickerBuild(o){
   const group = (o.group === 'cards' && cards.length) ? 'cards' : 'accounts';
   const shown = group === 'cards' ? cards : accs;
   const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small class="u-op-7">${n}</small></button>`;
+  const pickerB = split && typeof mh200Pref==='function' && mh200Pref('picker')==='b';
   return {
     group,
-    grid: (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
+    grid: pickerB ? `<div class="mh-picker-b"><div class="mh-picker-b-col"><div class="qm-acc-group-lbl">الحسابات</div>${accs.map(a=>qmAccBtn(a,{...QM_ACC_GRID,field:o.btn===undefined?'accountId':(String(o.btn).includes('QM_ACC_TO')?'toAccountId':'accountId'),cls:'mh-picker-b-row',fn:String(o.btn).includes('QM_ACC_TO')?'selectQuickToAcc':'selectQuickAcc',cardArg:!String(o.btn).includes('QM_ACC_TO')})).join('')}</div><div class="mh-picker-b-col"><div class="qm-acc-group-lbl cards">البطاقات</div>${cards.map(a=>qmAccBtn(a,{...QM_ACC_GRID,field:String(o.btn).includes('QM_ACC_TO')?'toAccountId':'accountId',cls:'mh-picker-b-row',fn:String(o.btn).includes('QM_ACC_TO')?'selectQuickToAcc':'selectQuickAcc',cardArg:!String(o.btn).includes('QM_ACC_TO')})).join('')}</div></div>`
+      : (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
       (cards.length ? `<div class="qm-acc-group-lbl cards">البطاقات</div><div class="quick-grid qm-sub-grid">${cards.map(o.btn).join('')}</div>` : ''),
     tabs: o.groupFn ? tab('accounts', 'الحسابات', accs.length) + (cards.length ? tab('cards', 'البطاقات', cards.length) : '') : '',
     list: shown.length ? shown.map(o.listBtn || o.btn).join('') : (o.empty || '')

@@ -1,12 +1,13 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', wallet:'visa' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', wallet:'visa', picker:'current', more:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
   top:['current','a','c'], add:['current','a','b'],
   log:['current','r1','r2','r3','s1','s2','s3'],
-  wallet:['old','visa','grid','tabs','pockets','simple']
+  wallet:['old','visa','grid','tabs','pockets','simple'],
+  picker:['current','b'], more:['current','a','b']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
@@ -16,7 +17,9 @@ const MH200_LABELS = {
     r3:'سجل: كشف بنكي',s1:'سجل: أعمدة واسعة',s2:'سجل: حسب الحساب',s3:'سجل: تقويم وكروت'},
   kind:{badge:'شارة',dot:'نقطة'},
   wallet:{old:'محفظة: القديم',visa:'محفظة: فيزا هادية',grid:'محفظة: 2 في الصف',
-    tabs:'محفظة: تبويبات',pockets:'محفظة: جيوب منقطة',simple:'محفظة: بسيط'}
+    tabs:'محفظة: قائمة واحدة',pockets:'محفظة: جيوب منقطة',simple:'محفظة: بسيط'},
+  picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب'},
+  more:{current:'المزيد: الحالي',a:'المزيد: أ',b:'المزيد: ب'}
 };
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
@@ -36,7 +39,7 @@ function mhCycleBtnHtml(key, cls){
    لأعلى السجل/التقارير في الصفحتين دول بس */
 function mhPageCycleKey(){
   const page = document.querySelector('.screen.active')?.id || 'trans';
-  return {home:'hero', trans:'log', analytics:'top', wallet:'wallet'}[page] || null;
+  return {home:'hero', trans:'log', analytics:'top', wallet:'wallet', settings:'more'}[page] || null;
 }
 function mhSyncCycleBtns(){
   const pageKey = mhPageCycleKey();
@@ -91,13 +94,15 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-add', mh200Pref('add'));
   h.setAttribute('data-mh-log', mh200Pref('log'));
   h.setAttribute('data-mh-wallet', mh200Pref('wallet'));
+  h.setAttribute('data-mh-picker', mh200Pref('picker'));
+  h.setAttribute('data-mh-more', mh200Pref('more'));
   try{ mhInjectCycleBtns(); }catch(_){}
   const qm = document.getElementById('quickModal');
   if(qm) qm.setAttribute('data-mh-add', mh200Pref('add'));
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptWallet:'wallet' };
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptWallet:'wallet', mhOptPicker:'picker', mhOptMore:'more' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);

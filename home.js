@@ -152,12 +152,11 @@ function mhRecentRowHtml(t, extraCls){
     }
     sub = [from, to].filter(Boolean)
       .map(s=>mhAccChipHtml(s.name, s.kind, s.isCard)).join(`<span class="mh-trn-arrow" aria-hidden="true">${mhTrnArrow()}</span>`);
-    if(!sub) sub = esc(String(t.date||''));
+    if(!sub) sub = '';
   } else {
     title = mhTxTitle(t);
     const side = mhResolveSide(t.accountId, t.accountLabel);
-    sub = (side ? mhAccChipHtml(side.name, side.kind, side.isCard) : '') +
-      `<span class="mh-tx-date">${esc(String(t.date||''))}</span>`;
+    sub = side ? mhAccChipHtml(side.name, side.kind, side.isCard) : '';
   }
   return `<button type="button" class="mh-tx-row ${extraCls||''} ${inc?'inc':trn?'trn':'exp'}" onclick="go('trans',document.querySelector('.nav[data-page=&quot;trans&quot;]')||null)">
     <span class="mh-tx-ico ${inc?'inc':trn?'trn':'exp'}">${ico}</span>

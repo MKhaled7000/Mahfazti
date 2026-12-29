@@ -7173,7 +7173,7 @@ html[data-mh-wallet="simple"] #wallet .wth-cards-cols{
 .tx-row .mh-tx-ico{width:28px;height:28px}
 
 /* ============================================================
-   Mahfazti 2.0.7 — notes 1-3 (2026-12-28)
+   Mahfazti 2.0.8 — notes 1-3 (2026-12-28)
    ============================================================ */
 
 /* ---- 1: home البطاقات cards compact, same height as الحسابات.
@@ -7237,12 +7237,12 @@ html[data-mh-wallet="simple"] #wallet .mh-wsimple-nums{gap:8px}
 html[data-mh-wallet="simple"] #wallet .mh-wsimple-col{min-width:48px;gap:0}
 html[data-mh-wallet="simple"] #wallet .mh-wsimple-col b{font-size:13.5px;line-height:1.25}
 
-/* 2.0.7 screenshot fixes: home cards exactly accounts height;
+/* 2.0.8 screenshot fixes: home cards exactly accounts height;
    hide-icons amount pill fills its column to the edge. */
 .mh-acc-card.mh-card-card{padding:11px 12px;gap:4px}
 html[data-hide-tx-icons="on"] .tx-amt-col{width:84px;max-width:84px}
 
-/* 2.0.7 log fix pass: account shift via negative start margin so
+/* 2.0.8 log fix pass: account shift via negative start margin so
    the category column only loses 6px (not 12); S1 amount stays
    inside its card, category inset, account shifted, amount end. */
 .tx-row{grid-template-columns:28px minmax(46px,1fr) 180px 70px}
@@ -7256,3 +7256,100 @@ html[data-hide-tx-icons="on"] .day-head{
 .mh-log-s1-cat{padding-inline-start:6px}
 .mh-log-s1-acc{margin-inline-start:-6px}
 .mh-log-s1-row .mh-log-amt{justify-self:end}
+
+/* ===== 2.0.8 ===== */
+/* 1 dot no white frame */
+.mh-kind-dot{border:0!important;box-shadow:none!important}
+/* 2 recent unified aligned chips, no date */
+.mh-tx-row .mh-tx-amt{width:78px;min-width:78px;max-width:78px;text-align:center;justify-content:center;flex:0 0 78px}
+.mh-tx-date{display:none!important}
+/* 3 picker current frameless tiles, selected highlighted */
+#quickModal #qmAccGrid .qg-item,#quickModal #qmToAccGrid .qg-item{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#quickModal #qmAccGrid .qg-item.selected,#quickModal #qmToAccGrid .qg-item.selected{background:color-mix(in srgb,var(--mint) 14%,var(--panel))!important;border:1.5px solid var(--mint)!important}
+/* picker B compact rows two columns */
+.mh-picker-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mh-picker-b-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+#quickModal .mh-picker-b-row{display:flex;align-items:center;gap:6px;width:100%;min-height:42px;padding:5px 7px;border-radius:12px;background:transparent;border:1.5px solid transparent;color:var(--text);text-align:start}
+#quickModal .mh-picker-b-row.selected{background:color-mix(in srgb,var(--mint) 14%,var(--panel));border-color:var(--mint)}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:var(--fs-caption)}
+#quickModal .mh-picker-b-row .mh-logo-sm{width:26px;height:26px;flex:0 0 26px}
+.mh-picker-check{color:var(--mint);font-weight:900}
+/* 4 More A grouped calm list */
+html[data-mh-more="a"] .more-menu-stack{display:flex;flex-direction:column;gap:14px}
+html[data-mh-more="a"] .more-menu-group{display:block}
+html[data-mh-more="a"] .more-menu-group>h2{display:block;font-size:var(--fs-caption);color:var(--muted);margin:0 4px 6px}
+html[data-mh-more="a"] .more-menu-rows{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+html[data-mh-more="a"] .more-menu-row{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:52px;padding:8px 12px;background:transparent;border:0;border-radius:0;text-align:start;width:100%}
+html[data-mh-more="a"] .more-menu-row+.more-menu-row{border-top:1px solid var(--line)}
+html[data-mh-more="a"] .more-menu-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:color-mix(in srgb,var(--tile-s,var(--mint)) 16%,var(--panel));color:var(--tile-s,var(--mint));display:grid;place-items:center}
+html[data-mh-more="a"] .more-menu-name{flex:1;font-size:var(--fs-body)}
+html[data-mh-more="a"] .more-menu-row .mh-chev{display:block;color:var(--muted)}
+html[data-mh-more="a"] .more-menu-danger .more-menu-row{color:var(--xw-red)}
+/* More B 3-grid */
+html[data-mh-more="b"] .more-menu-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+html[data-mh-more="b"] .more-menu-group,html[data-mh-more="b"] .more-menu-rows{display:contents}
+html[data-mh-more="b"] .more-menu-group>h2{display:none}
+html[data-mh-more="b"] .more-menu-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:96px;padding:10px 6px;border-radius:18px;background:var(--tile-a,var(--panel));border:1px solid var(--line);text-align:center}
+html[data-mh-more="b"] .more-menu-danger{grid-column:1/-1}
+html[data-mh-more="b"] .more-menu-danger .more-menu-row{flex-direction:row;min-height:56px;width:100%}
+html[data-mh-more="b"] .more-menu-icon{width:40px;height:40px;border-radius:13px;background:var(--panel);color:var(--tile-s,var(--mint));display:grid;place-items:center}
+html[data-mh-more="b"] .more-menu-name{font-size:var(--fs-caption);line-height:1.3}
+html[data-mh-more="b"] .more-menu-row .mh-chev{display:none}
+/* 5 wallet one list (replaces tabs) */
+html[data-mh-wallet="tabs"] #wallet .wallet-table-head{display:none!important}
+html[data-mh-wallet="tabs"] #walletViewAcc .wallet-section-card{padding:4px 14px}
+.mh-wsum-onelist{background:linear-gradient(135deg,#0a6b4f,#084c39);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px}
+.mh-wsum-ol-top{display:flex;justify-content:space-between;gap:12px}
+.mh-wsum-ol-top small{display:block;opacity:.85;font-size:var(--fs-caption)}
+.mh-wsum-ol-top b{font-size:26px;font-variant-numeric:tabular-nums}
+.mh-wsum-ol-end{text-align:end}.mh-wsum-debt{color:#f2d38a}
+.mh-wsum-ol-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mh-wsum-ol-box{background:rgba(255,255,255,.13);border-radius:15px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.mh-wsum-ol-box>span{display:flex;justify-content:space-between;gap:8px}
+.mh-wsum-ol-box small{opacity:.85}.mh-wsum-red{color:#ffb3b3}
+.mh-wsum-ol-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:var(--fs-caption);flex-wrap:wrap}
+.mh-wone-row{display:flex;align-items:center;gap:10px;padding:10px 2px;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+.mh-wone-row:last-child{border-bottom:0!important}
+.mh-wone-logo{width:38px;height:38px;flex:0 0 38px}
+.mh-wone-logo .mh-logo-wrap,.mh-wone-logo .mh-brand-img,.mh-wone-logo .mh-brand-svg{width:38px;height:38px;border-radius:11px}
+.mh-wone-main{flex:1;min-width:0}
+.mh-wone-name-line{display:flex;align-items:center;gap:7px;min-width:0}
+.mh-wone-name-line b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-wone-kind{font-weight:400;font-size:var(--fs-caption);white-space:nowrap}
+.mh-wone-kind.is-acc{color:#0f9d6e}.mh-wone-kind.is-card{color:#b8860b}
+.mh-wone-nums{display:flex;gap:14px;flex:0 0 auto}
+.mh-wone-col{display:flex;flex-direction:column;min-width:52px}
+.mh-wone-col small{color:var(--muted);font-size:var(--fs-micro)}
+.mh-wone-col b{font-variant-numeric:tabular-nums}
+/* 6 log chip narrower, symmetric edge distance, account left */
+.tx-row{grid-template-columns:28px minmax(40px,1fr) 174px 62px;padding-inline-start:16px;padding-inline-end:16px}
+.day-head{padding-inline-start:16px;padding-inline-end:16px}
+.tx-acc-col{margin-inline-start:-12px}
+.tx-amt-col{width:62px;max-width:62px;padding-inline:2px}
+html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{grid-template-columns:minmax(0,1fr) 92px 72px}
+html[data-hide-tx-icons="on"] .tx-amt-col{width:72px;max-width:72px}
+.mh-log-s1-row{grid-template-columns:minmax(48px,1fr) 148px 72px}
+.mh-log-s1-acc{margin-inline-start:-12px}
+/* 2.0.8 screenshot fixes */
+#wallet .listitem.mh-wone-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:0!important}
+html[data-mh-wallet="tabs"] #walletViewAcc .wallet-section-card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+html[data-mh-more="a"] #settings .more-menu-stack{display:flex!important;flex-direction:column!important;gap:14px!important}
+html[data-mh-more="a"] #settings .more-menu-group{display:block!important}
+html[data-mh-more="a"] #settings .more-menu-rows{display:flex!important;flex-direction:column!important}
+html[data-mh-more="a"] #settings .more-menu-row{display:flex!important;flex-direction:row!important;align-items:center!important;min-height:52px!important;height:auto!important;padding:8px 12px!important;background:transparent!important}
+html[data-mh-more="a"] #settings .more-menu-icon{width:38px!important;height:38px!important;flex:0 0 38px!important}
+html[data-mh-more="b"] #settings .more-menu-stack{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+html[data-mh-more="b"] #settings .more-menu-group,html[data-mh-more="b"] #settings .more-menu-rows{display:contents!important}
+html[data-mh-more="b"] #settings .more-menu-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:96px!important;height:auto!important;padding:10px 6px!important}
+html[data-mh-more="b"] #settings .more-menu-danger{grid-column:1/-1!important}
+html[data-mh-more="b"] #settings .more-menu-danger .more-menu-row{flex-direction:row!important;min-height:56px!important}
+.tx-row,.day-head{padding-inline-end:15px}
+html[data-mh-more="a"] #settings .more-menu-row{gap:10px!important;border-radius:0!important;box-shadow:none!important}
+html[data-mh-more="a"] #settings .more-menu-icon{display:grid!important;place-items:center!important;border-radius:12px!important;background:color-mix(in srgb,var(--tile-s,var(--mint)) 16%,var(--panel))!important;color:var(--tile-s,var(--mint))!important}
+html[data-mh-more="a"] #settings .more-menu-name{flex:1!important;text-align:start!important}
+html[data-mh-more="a"] #settings .more-menu-row .mh-chev{display:block!important;color:var(--muted)}
+html[data-mh-more="a"] #settings .more-menu-rows{border-radius:18px!important}
+.tx-row{grid-template-columns:28px minmax(48px,1fr) 166px 62px}
+.tx-acc-col{margin-inline-start:-8px;min-width:0}
+.tx-main{min-width:0;overflow:hidden}
+.mh-log-s1-acc{margin-inline-start:-8px}

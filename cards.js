@@ -262,34 +262,24 @@ function renderAccountsAndCards(){
   const mhWTop = document.getElementById('walletStyleTop');
   if(mhWTop){
     if(mhWStyle === 'tabs'){
-      const pct = mhWPct(mhWTotSpent, mhWTotSpent + Math.abs(mhWTotAvail));
-      const R = 34, C = 2 * Math.PI * R;
-      const tabBtn = (key, lbl) => `<button type="button" class="mh-wtab ${mhWTab===key?'active':''}"
-        onclick="mhWalletTabSet('${key}')">${lbl}</button>`;
+      const netBal = round2(accLeftSum - cardSpentSum);
       mhWTop.innerHTML = `
-      <section class="mh-wsum mh-wsum-tabs">
-        <div class="mh-wsum-main">
-          <small>${mhT('إجمالي المتاح','Total available')}</small>
-          <b dir="ltr">${maskable(fmtNum(mhWTotAvail))}</b>
-          <span>${mhT(`في ${visibleAccounts.length} حسابات و${visibleCards.length} بطاقات`,
-                      `${visibleAccounts.length} accounts · ${visibleCards.length} cards`)}</span>
-          <div class="mh-wsum-minis">
-            <div><small>${mhT('سحب الحسابات','Accounts withdrawn')}</small><b dir="ltr">${maskable(fmtNum(accSpentSum))}</b></div>
-            <div><small>${mhT('سحب البطاقات','Cards withdrawn')}</small><b dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></div>
-          </div>
+      <section class="mh-wsum mh-wsum-onelist">
+        <div class="mh-wsum-ol-top">
+          <div><small>${mhT('إجمالي الأرصدة','Total balances')}</small><b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></div>
+          <div class="mh-wsum-ol-end"><small>${mhT('إجمالي المديونات','Total debts')}</small><b class="mh-wsum-debt" dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></div>
         </div>
-        <div class="mh-wring" aria-hidden="true">
-          <svg viewBox="0 0 84 84">
-            <circle cx="42" cy="42" r="${R}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/>
-            <circle cx="42" cy="42" r="${R}" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round"
-              stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/>
-          </svg>
-          <span><b dir="ltr">${pct}%</b><small>${mhT('من الحد','of limit')}</small></span>
+        <div class="mh-wsum-ol-boxes">
+          <div class="mh-wsum-ol-box"><b>${mhT('الحسابات','Accounts')} · ${visibleAccounts.length}</b>
+            <span><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></span>
+            <span><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(accSpentSum))}</b></span></div>
+          <div class="mh-wsum-ol-box"><b>${mhT('البطاقات','Cards')} · ${visibleCards.length}</b>
+            <span><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(cardLeftSum))}</b></span>
+            <span><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></span></div>
         </div>
-      </section>
-      <div class="mh-wtabs" role="tablist">
-        ${tabBtn('all', mhT('الكل','All'))}${tabBtn('acc', mhT('حسابات','Accounts'))}${tabBtn('card', mhT('بطاقات','Cards'))}
-      </div>`;
+        <div class="mh-wsum-ol-foot"><span>${mhT('صافي الرصيد','Net balance')} <b dir="ltr">${maskable(fmtNum(netBal))}</b></span>
+          <span>${mhT('إجمالي السحب','Total withdrawn')} <b dir="ltr">${maskable(fmtNum(mhWTotSpent))}</b></span></div>
+      </section>`;
     } else if(mhWStyle === 'pockets'){
       mhWTop.innerHTML = `
       <h2 class="mh-wpockets-title">${mhT('جيوب المحفظة','Wallet pockets')}</h2>
@@ -310,10 +300,9 @@ function renderAccountsAndCards(){
   /* تبويبات: إظهار القسم المختار بس */
   const mhWAccView = document.getElementById('walletViewAcc');
   const mhWCardView = document.getElementById('walletViewCard');
-  if(mhWAccView) mhWAccView.style.display =
-    (mhWStyle === 'tabs' && mhWTab === 'card') ? 'none' : '';
+  if(mhWAccView) mhWAccView.style.display = '';
   if(mhWCardView) mhWCardView.style.display =
-    (mhWStyle === 'tabs' && mhWTab === 'acc') ? 'none' : '';
+    mhWStyle === 'tabs' ? 'none' : '';
   document.querySelectorAll('#wallet .wallet-horiz-sep').forEach(el => {
     el.style.display = ['tabs','pockets','simple'].includes(mhWStyle) ? 'none' : '';
   });
@@ -368,15 +357,14 @@ function renderAccountsAndCards(){
     </div>`;
     }
     if(mhWStyle === 'tabs'){
-      return `<div class="${base} mh-wtab-row" data-cat-name="${esc(it.id)}" style="--visa-bg:${brand};--wring:${spentPct}" onclick="${mhWOpen(it)}">
-        <span class="mh-wtab-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
-        <span class="mh-wtab-main">
-          <span class="mh-wtab-name-line"><b data-xw-raw>${esc(it.name)}</b>${mhKindBadge(it.isCard)}</span>
-          <small>${mhT(`استخدمت ${spentPct}% من الحد`, `Used ${spentPct}% of limit`)}</small>
-        </span>
-        <span class="mh-wtab-nums">
-          <b dir="ltr">${maskable(fmtNum(it.avail))}</b>
-          <small class="mh-wtab-spent">${xwTrHead('السحب')} <span dir="ltr">${maskable(fmtNum(it.spent))}</span></small>
+      const kindWord = mh200Pref('kind') === 'dot' ? ''
+        : `<small class="mh-wone-kind ${it.isCard?'is-card':'is-acc'}">${it.isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}</small>`;
+      return `<div class="${base} mh-wone-row" data-cat-name="${esc(it.id)}" onclick="${mhWOpen(it)}">
+        <span class="mh-wone-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
+        <span class="mh-wone-main"><span class="mh-wone-name-line"><b data-xw-raw>${esc(it.name)}</b>${kindWord}</span>${mhWCur(it)}</span>
+        <span class="mh-wone-nums">
+          <span class="mh-wone-col"><small>${xwTrHead('السحب')}</small><b class="red" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+          <span class="mh-wone-col"><small>${it.availLabel}</small><b class="${signCls(it.avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
         </span>
         ${mhWBtns(it)}
       </div>`;
@@ -432,8 +420,8 @@ function renderAccountsAndCards(){
 
   const accList = document.getElementById('accountsList');
   if(accList){
-    accList.innerHTML = mhWAccItems.length
-      ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
+    accList.innerHTML = (mhWStyle==='tabs' ? (mhWAccItems.length+mhWCardItems.length) : mhWAccItems.length)
+      ? `<div id="accountsNativeReorder">${(mhWStyle==='tabs'?mhWAccItems.concat(mhWCardItems):mhWAccItems).map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
         ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p></div>'
         : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
@@ -443,7 +431,8 @@ function renderAccountsAndCards(){
   }
 
   const cardList = document.getElementById('cardsList');
-  if(cardList){
+  if(cardList && mhWStyle==='tabs'){ cardList.innerHTML=''; }
+  else if(cardList){
     cardList.innerHTML = mhWCardItems.length
       ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
       : (allCards.length
