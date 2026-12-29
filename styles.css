@@ -7223,3 +7223,73 @@ html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.active{
    from the app direction */
 #quickModal .mm-type-tabs .mm-tab{direction:rtl}
 html[dir="ltr"] #quickModal .mm-type-tabs .mm-tab{direction:ltr}
+
+/* ============================================================
+   Mahfazti 2.0.16 — wallet compact one page, home strip
+   darker, log account column grouped next to category,
+   visa QNB account light again (v200.js)
+   ============================================================ */
+/* 1: wallet compact — 5 accounts + 6 cards + both green
+   one-line cards fit above the bottom nav at 390x844,
+   font 11, no scroll. Same order/labels/dividers/frames. */
+#wallet .mh-wsum-oneline{padding:7px 10px;margin-bottom:7px}
+#wallet .mh-wsum-ol-row{gap:8px}
+#wallet .mh-wsum-title-frame{padding:4px 6px;line-height:1.15;
+  font-size:calc(var(--fs-base) + 1px)}
+#wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 9px;gap:0}
+#wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.15}
+#wallet .mh-wsum-oneline .mh-wsum-inner b{font-size:15px;line-height:1.2}
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{padding:2px 12px}
+#walletCardsBlock{margin-top:8px}
+#wallet .listitem.mh-wone-row{gap:9px!important;padding:6px 2px!important}
+.mh-wone-logo{width:33px;height:33px;flex:0 0 33px}
+.mh-wone-logo .mh-logo-wrap,.mh-wone-logo .mh-brand-img,
+.mh-wone-logo .mh-brand-svg{width:33px;height:33px;border-radius:10px}
+.mh-wone-name-line{line-height:1.2}
+.mh-wone-nums{gap:12px}
+.mh-wone-col{gap:0;min-width:50px}
+.mh-wone-col small{line-height:1.15}
+.mh-wone-col b{line-height:1.2}
+
+/* 2: home balance strip darker — the white-ish strip inside
+   the home one-card account/card cards (الرصيد الحالي /
+   المستحق-المتاح), every theme. Numbers keep blue/red. */
+.mh-acc-strip{background:rgba(18,58,44,.15);
+  border-color:rgba(18,58,44,.16)}
+html[data-mode="dark"] .mh-acc-strip,
+html[data-theme="dakna"] .mh-acc-strip{background:rgba(0,0,0,.34);
+  border-color:rgba(255,255,255,.09)}
+
+/* 3: log account column closer to the category column.
+   The chip (name + حساب/بطاقة badge) is one grouped unit
+   sitting right next to the category column (6px column
+   gap) instead of name at one end and badge stretched to
+   the amount end with a wide empty middle. Category column
+   is wide enough for long names, so nothing overlaps or
+   clips. Same .tx-row in log, statement and analysis;
+   s1 mirrors it; r1/r2/r3/s2/s3 already put the account
+   on the category's start line, tightened a touch. */
+.tx-row{grid-template-columns:26px 78px minmax(0,1fr) 58px;gap:6px;
+  padding-inline-start:12px;padding-inline-end:12px}
+.tx-acc-col{margin-inline-start:0;justify-content:flex-start}
+html[data-hide-tx-icons="on"] .tx-row{
+  grid-template-columns:78px minmax(0,1fr) 68px}
+html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:0}
+.tx-acc-col .mh-acc-chip{display:inline-flex;align-items:center;
+  gap:6px;width:auto;max-width:100%;min-width:0}
+.tx-acc-col .mh-acc-chip-name{flex:0 1 auto;min-width:0;max-width:76px}
+.tx-acc-col:has(.mh-trn-arrow){flex-wrap:nowrap;gap:5px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{display:inline-flex;
+  width:auto;flex:0 1 auto;gap:4px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:52px}
+.mh-log-s1-row{grid-template-columns:78px minmax(0,1fr) 68px;gap:6px}
+.mh-log-s1-acc{margin-inline-start:0;justify-content:flex-start;
+  display:flex;align-items:center}
+.mh-log-s1-acc .mh-acc-chip{display:inline-flex;align-items:center;
+  gap:6px;flex-wrap:nowrap;max-width:100%;min-width:0}
+.mh-log-s1-acc .mh-acc-chip-name{flex:0 1 auto;min-width:0;
+  max-width:76px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+.mh-log-acc-line{margin-top:5px}
+.mh-log-s3-acc{margin-top:6px;padding-top:6px}

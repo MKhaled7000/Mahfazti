@@ -158,7 +158,7 @@ function mhPickerVisaBg(name, isCard){
      whose real mark is dark get a light card so the mark itself
      stays untouched and readable; QNB card stays gold. */
   const over = {
-    qnb:['#125fb4','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
+    qnb:['#bcd7f7','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
     fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
     vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
     contact:['#14206e','#14206e']
