@@ -7093,3 +7093,26 @@ html[data-tab="settings"] body{background-image:none!important}
 .mh-wone-logo .mh-brand-img,.mh-wone-logo .mh-brand-svg{
   border-radius:29%}
 .mh-stmt-ico{border-radius:29%;overflow:hidden}
+
+/* ============================================================
+   Mahfazti 2.0.13 — wallet two smaller inner cards (no dup),
+   Vodafone margin in wallet/home, More top space used,
+   visa QNB/Suez icon only, valU/Contact smaller
+   ============================================================ */
+/* 1: green card = title + two smaller inner cards */
+.mh-wsum-split{padding:12px 14px}
+.mh-wsum-split .mh-wsum-ol-top{justify-content:flex-start}
+.mh-wsum-two{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mh-wsum-inner{padding:7px 10px;gap:1px;border-radius:13px}
+.mh-wsum-inner small{font-size:var(--fs-micro);opacity:.85}
+.mh-wsum-inner b{font-size:17px;font-variant-numeric:tabular-nums}
+/* 2: Vodafone white circle smaller, more red margin —
+   wallet + home only (visa untouched) */
+.mh-wone-logo .mh-brand-img[data-brand="vodafone"],
+.mh-acc-ico .mh-brand-img[data-brand="vodafone"]{
+  padding:11%;background:#e60000;object-fit:contain}
+/* 4: visa icon-only QNB/Suez sit on the edge; valU/Contact smaller */
+.mh-visa-logo-qnb{max-width:22px;max-height:20px;margin-inline-end:0}
+.mh-visa-logo-suez{max-width:34px;max-height:14px;margin-inline-end:0}
+.mh-visa-logo-valu{max-width:32px;max-height:11px}
+.mh-visa-logo-contact{max-width:40px;max-height:15px}

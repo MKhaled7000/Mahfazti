@@ -16,7 +16,7 @@ function syncUnifiedHeaderForPage(pageId){
     try{ setLbl.textContent = formatYMArabic(selected()); }catch(_){}
   }
   const _hdr = document.getElementById('mainUnifiedHeader');
-  if(_hdr) _hdr.style.display = (curId === 'home') ? 'none' : '';
+  if(_hdr) _hdr.style.display = (curId === 'home' || curId === 'settings') ? 'none' : ''; /* 2.0.13: More header controls are empty — hide it so the profile uses the space */
   try{ xwPlaceThemeButtonInIconsFrame(); }catch(_){}
 }
 

@@ -816,7 +816,7 @@ function mhBrandIcon(name, kind){
     return head + '<rect width="40" height="40" rx="10" fill="' + bg + '"/>' + glyph + '</svg>';
   }
   const logo = (b[5] && typeof MH_BRAND_LOGOS !== 'undefined') ? MH_BRAND_LOGOS[b[5]] : null;
-  if(logo) return '<img class="mh-brand-img" src="' + logo + '" alt="" aria-hidden="true" draggable="false">';
+  if(logo) return '<img class="mh-brand-img" data-brand="' + (b[5]||'') + '" src="' + logo + '" alt="" aria-hidden="true" draggable="false">';
   const bg = b[1], fg = b[2], label = b[3], mark = b[4] || 'text';
   let inner = '<rect width="40" height="40" rx="10" fill="' + bg + '"/>';
   if(mark === 'vodafone'){
