@@ -7295,7 +7295,7 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:0}
 .mh-log-s3-acc{margin-top:6px;padding-top:6px}
 
 /* ============================================================
-   Mahfazti 2.0.17 — log account a bit farther from category,
+   Mahfazti 2.0.18 — log account a bit farther from category,
    wallet green numbers smaller, home strip from card colour
    with no frame
    ============================================================ */
@@ -7347,3 +7347,15 @@ html[data-theme="dakna"] .mh-acc-strip{border:0;
 .mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+12) .mh-acc-strip{background:color-mix(in srgb,var(--pa11) 94%,var(--panel))}
 .mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+13) .mh-acc-strip{background:color-mix(in srgb,var(--pa12) 94%,var(--panel))}
 .mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+14) .mh-acc-strip{background:color-mix(in srgb,var(--pa13) 94%,var(--panel))}
+
+/* ============================================================
+   Mahfazti 2.0.18 — wallet green numbers smaller again
+   ============================================================ */
+/* Mohamed: shrink the wallet green one-line card numbers
+   once more (2.0.17: 1.18x base = 12.98px at font 11).
+   Now 1.05x base = 11.55px at font 11, still tied to the
+   chosen font size. Order (السحب then المتاح), yellow title
+   frame, glass frames, dots, numbers-left, labels and the
+   compact one-page wallet unchanged. */
+#wallet .mh-wsum-oneline .mh-wsum-inner b{
+  font-size:calc(var(--fs-base)*1.05);line-height:1.2}
