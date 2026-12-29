@@ -7293,3 +7293,57 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:0}
   white-space:nowrap}
 .mh-log-acc-line{margin-top:5px}
 .mh-log-s3-acc{margin-top:6px;padding-top:6px}
+
+/* ============================================================
+   Mahfazti 2.0.17 — log account a bit farther from category,
+   wallet green numbers smaller, home strip from card colour
+   with no frame
+   ============================================================ */
+/* 1: log account column moved a bit away from the category
+   column again (2.0.16 put it too close: 6px column gap).
+   The name+badge unit now sits 20px from the category column
+   (6px grid gap + 14px), still far from the old wide empty
+   middle. Same .tx-row in log, statement and analysis; s1
+   mirrors it; stacked styles (r1/r2/r3/s3) breathe a touch
+   more under the category too. */
+.tx-acc-col{margin-inline-start:14px}
+html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:14px}
+.mh-log-s1-acc{margin-inline-start:14px}
+.mh-log-acc-line{margin-top:7px}
+.mh-log-s3-acc{margin-top:8px;padding-top:8px}
+
+/* 2: wallet green one-line card numbers smaller, and tied to
+   the chosen font size (was a fixed 15px): about 13px at
+   font 11. Order, yellow title frame, glass frames, dots,
+   numbers-left and the compact one-page wallet unchanged. */
+#wallet .mh-wsum-oneline .mh-wsum-inner b{
+  font-size:calc(var(--fs-base)*1.18);line-height:1.2}
+
+/* 3: home balance strip — darker than the old pale white,
+   but NOT darker than the card itself, and NO frame.
+   Each strip takes a deeper shade of its own card's tint
+   (94% of the card colour + 6% panel: darker than the
+   card's pale lower gradient where it sits, still lighter
+   than the card colour at the top, never grey-dark), in
+   every theme. Border removed entirely; the divider between
+   المستحق/المتاح inside the card strip stays. Numbers keep
+   their clear blue/red. */
+.mh-acc-strip{border:0;
+  background:color-mix(in srgb,var(--pa9) 94%,var(--panel))}
+html[data-mode="dark"] .mh-acc-strip,
+html[data-theme="dakna"] .mh-acc-strip{border:0;
+  background:color-mix(in srgb,var(--pa9) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+1) .mh-acc-strip{background:color-mix(in srgb,var(--pa0) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+2) .mh-acc-strip{background:color-mix(in srgb,var(--pa2) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+3) .mh-acc-strip{background:color-mix(in srgb,var(--pa4) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+4) .mh-acc-strip{background:color-mix(in srgb,var(--pa1) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+5) .mh-acc-strip{background:color-mix(in srgb,var(--pa3) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+6) .mh-acc-strip{background:color-mix(in srgb,var(--pa6) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+7) .mh-acc-strip{background:color-mix(in srgb,var(--pa9) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+8) .mh-acc-strip{background:color-mix(in srgb,var(--pa10) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+9) .mh-acc-strip{background:color-mix(in srgb,var(--pa5) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+10) .mh-acc-strip{background:color-mix(in srgb,var(--pa7) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+11) .mh-acc-strip{background:color-mix(in srgb,var(--pa8) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+12) .mh-acc-strip{background:color-mix(in srgb,var(--pa11) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+13) .mh-acc-strip{background:color-mix(in srgb,var(--pa12) 94%,var(--panel))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+14) .mh-acc-strip{background:color-mix(in srgb,var(--pa13) 94%,var(--panel))}
