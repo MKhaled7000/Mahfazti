@@ -158,7 +158,7 @@ function mhPickerVisaBg(name, isCard){
      whose real mark is dark get a light card so the mark itself
      stays untouched and readable; QNB card stays gold. */
   const over = {
-    qnb:['#bcd7f7','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
+    qnb:['#125fb4','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
     fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
     vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
     contact:['#14206e','#14206e']
@@ -193,6 +193,18 @@ function mhPickerVisaLogo(name, kind, isCard, bg){
   const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
   if(!logo) return '';
   return `<img class="mh-visa-pick-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
+}
+
+/* 2.0.15: picker الحالي — لون تنت الإطار من لون اللوجو
+   (QNB/Suez أزرق زي اللوجو، مش لون البراند البنفسجي/العنابي). */
+function mhPickerTint(name, isCard){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  const key = b && b[5];
+  const over = { qnb:'#2f6fb4', suez:'#005b96', contact:'#4a55a8',
+    cash:'#0f7a5f', fawry:'#e8a90c' };
+  if(key && over[key]) return over[key];
+  if(b) return b[1];
+  return isCard ? '#c9a227' : '#0f7a5f';
 }
 
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */

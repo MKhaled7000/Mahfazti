@@ -836,6 +836,12 @@ ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('
     const lightCard = mhHexLum(bg) > 0.75 ? ' is-light-card' : '';
     return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg}" class="mh-visa-pick${lightCard}`)}<span class="mh-visa-pick-top"><span class="mh-visa-pick-wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a8.5 8.5 0 0 1 0 12M13 3.5a12 12 0 0 1 0 17"/></svg></span>${on ? '<span class="mh-visa-pick-check" aria-hidden="true">✓</span>' : ''}<span class="mh-visa-pick-logo-slot">${mhPickerVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, bg)}</span></span><span class="mh-visa-pick-bot"><span class="mh-visa-pick-chip" aria-hidden="true"></span><span class="qm-acc-btn-name mh-visa-pick-name" data-xw-raw>${esc(a.name)}</span></span></button>`;
   }
+  /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
+     والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */
+  if(o.cls === 'qg-item'){
+    const tint = mhPickerTint(a.name, a.isCard);
+    return `${head.replace('class="qg-item', `style="--pick-tint:${tint}" class="qg-item`)}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${on?'<span class="mh-picker-frame-check" aria-hidden="true">✓</span>':''}</button>`;
+  }
   const badge = o.cls === 'mh-picker-b-row' ? '' : mhKindBadge(a.isCard);
   return `${head}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${badge}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
 }

@@ -7145,3 +7145,81 @@ html[data-tab="settings"] body{background-image:none!important}
   padding:11%;background:#e60000;object-fit:contain}
 /* 3: visa gaps bigger */
 .mh-visa-pick-grid{gap:11px}
+
+/* ============================================================
+   Mahfazti 2.0.15 — wallet order السحب then المتاح (DOM order
+   in cards.js), visa QNB account blue (v200.js), picker
+   الحالي tinted frames, type selector outline style ب
+   ============================================================ */
+/* 3: picker الحالي — كل حساب/بطاقة في إطار ملوّن خفيف من لون
+   اللوجو (مش أبيض)، الأيقونة في جهة البداية (شمال في LTR
+   ويمين في RTL) والاسم جنبها، 3 في الصف، المحدد حد أخضر و✓ */
+html[data-mh-picker="current"] #quickModal .qm-acc-grid-grouped .quick-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+  display:flex;flex-direction:row;align-items:center;gap:6px;
+  min-height:54px;padding:7px 7px;border-radius:16px;text-align:start;
+  background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 13%,var(--panel)) !important;
+  border:1.5px solid color-mix(in srgb,var(--pick-tint,#0f7a5f) 30%,var(--panel)) !important;
+  box-shadow:none !important;color:var(--text)}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected{
+  background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 16%,var(--panel)) !important;
+  border:2px solid #0a7a52 !important;padding:6.5px 6.5px;
+  box-shadow:none !important;color:var(--text)}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+  width:32px;height:32px;flex:0 0 32px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-img,
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-svg{
+  border-radius:29%}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;text-align:start;font-weight:700;
+  font-size:calc(var(--fs-caption) - .5px);line-height:1.25}
+.mh-picker-frame-check{flex:0 0 auto;color:#0a7a52;font-weight:900;
+  font-size:var(--fs-caption);line-height:1}
+html[data-mode="dark"] .mh-picker-frame-check{color:#34d399}
+html[data-mh-picker="current"] #quickModal .qm-acc-group-lbl{
+  font-size:calc(var(--fs-caption) + .5px);font-weight:800;color:var(--text-sub)}
+@media (max-height:680px){
+  html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+    width:26px;height:26px;flex-basis:26px}
+  html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,
+  html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+    min-height:44px;padding:5px 6px;gap:5px}
+}
+/* 4: محدد النوع ستايل ب إطار ملوّن — خلفية فاتحة/شفافة وحد
+   ملوّن ونقطة ملوّنة ونص ملوّن، نفس الألوان، في نماذج
+   الإضافة الحالي وأ وب */
+#quickModal .mm-type-tabs .mm-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#quickModal .mm-type-tabs .mm-tab.inc{--type-c:var(--xw-blue)}
+#quickModal .mm-type-tabs .mm-tab.exp{--type-c:var(--xw-red)}
+#quickModal .mm-type-tabs .mm-tab.trn{--type-c:var(--trn)}
+html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.inc,
+html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.inc{--type-c:#1d4ed8}
+html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.exp,
+html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.exp{--type-c:#c62828}
+html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#0b5c47}
+html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#0a6b4f}
+html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.inc,
+html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.inc{--type-c:#60a5fa}
+html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.exp,
+html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.exp{--type-c:#f87171}
+html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.trn,
+html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#34d399}
+#quickModal .mm-type-tabs .mm-tab.active,
+html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.active,
+html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.active{
+  background:color-mix(in srgb,var(--type-c) 7%,var(--panel));
+  border:1.5px solid var(--type-c);color:var(--type-c);font-weight:800;
+  box-shadow:none}
+#quickModal .mm-type-tabs .mm-tab.active::before{
+  content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;
+  background:var(--type-c)}
+/* type dot sits before the word in reading order (mock ب):
+   the tabs container is forced ltr, so set the tab direction
+   from the app direction */
+#quickModal .mm-type-tabs .mm-tab{direction:rtl}
+html[dir="ltr"] #quickModal .mm-type-tabs .mm-tab{direction:ltr}

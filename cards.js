@@ -240,15 +240,14 @@ function renderAccountsAndCards(){
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
 
-  /* 2.0.14: الكارت الأخضر سطر واحد — العنوان في كارت أصفر
-     بنفس حجم وشكل فريم المتاح والسحب، والـ3 فريمات أصغر
-     وبينهم فواصل، والعرض والأرقام جهة الشمال، من غير عدد. */
+  /* 2.0.15: ترتيب الكارت الأخضر السحب الأول وبعده المتاح
+     (نفس ترتيب صفوف القائمة) في الاتجاهين. */
   const mhWGreen = (title, availVal, spentVal) => `
       <section class="mh-wsum mh-wsum-onelist mh-wsum-split mh-wsum-oneline">
         <div class="mh-wsum-ol-row">
           <div class="mh-wsum-title-frame">${title}</div>
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-avail" aria-hidden="true"></i>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
           <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-spent" aria-hidden="true"></i>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-avail" aria-hidden="true"></i>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
         </div>
       </section>`;
   const mhWTop = document.getElementById('walletStyleTop');
