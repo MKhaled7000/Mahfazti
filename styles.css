@@ -7068,7 +7068,7 @@ html[data-mh-top="a"] #analytics .mm-stat-box b{
 #wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 6px}
 
 /* ============================================================
-   Mahfazti 2.0.22 — merged-top boxes MUCH smaller, wallet
+   Mahfazti 2.0.23 — merged-top boxes MUCH smaller, wallet
    green frames MUCH wider (2.0.21 was too timid)
    ============================================================ */
 /* 1: merged top (log + reports) — income/expenses/net boxes
@@ -7100,3 +7100,62 @@ html[data-mh-top="a"] #analytics .mm-stat-box b{
 #wallet .mh-wsum-oneline{padding:15px 4px}
 #wallet .mh-wsum-ol-row{gap:4px}
 #wallet .mh-wsum-title-frame{padding:4px}
+
+/* ============================================================
+   Mahfazti 2.0.23 — merged-top boxes in the home glass style
+   (reasonable size, clear of the frame), wallet green frames
+   narrower and taller
+   ============================================================ */
+/* 1: log + reports merged top — the three boxes (income /
+   expenses / net) take the exact home أصول/مديونيات glass
+   frame: translucent white fill, light border, 18px radius,
+   small title above, number below at inline-start, no dots.
+   Reasonable size again (~102x64 at 390px, not shrunk), with
+   clear space from the green card edges on every side — no
+   frame touching them. Month place and order (income left in
+   LTR, mirrored in RTL) unchanged; selected box a touch
+   brighter, same glass. */
+html[data-mh-top="a"] #trans .mm-stats-card,
+html[data-mh-top="a"] #analytics .mm-stats-card{padding:10px 16px 16px}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{gap:10px;padding:0}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  min-height:64px;padding:12px 14px;gap:3px;border-radius:18px;
+  align-items:flex-start;justify-content:center;text-align:start;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-mh-top="a"] #trans .mm-stat-box + .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box + .mm-stat-box{
+  border-inline-start:1px solid rgba(255,255,255,.22)}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small{
+  display:block;font-size:var(--fs-caption);color:#cdeee0 !important;
+  font-weight:600;line-height:1.2}
+html[data-mh-top="a"] #trans .mm-stat-box small::before,
+html[data-mh-top="a"] #analytics .mm-stat-box small::before{
+  content:none;display:none}
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  font-size:var(--fs-amount);font-weight:800;line-height:1.2}
+html[data-mh-top="a"] #trans .mm-stat-box.stat-selected,
+html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected{
+  margin:0;background:rgba(255,255,255,.24);
+  border-color:rgba(255,255,255,.45)}
+/* 2: wallet — the three green-card frames (yellow title,
+   السحب, المتاح) narrower (~106px instead of ~119px at 390px:
+   18px clear at the card edges, 10px between frames) and
+   taller (56px frames, 80px green card instead of 64px).
+   Label at top, number at bottom, order and small numbers
+   unchanged. */
+#wallet .mh-wsum-oneline{padding:12px 18px}
+#wallet .mh-wsum-ol-row{gap:10px}
+#wallet .mh-wsum-title-frame{min-height:56px;padding:8px 6px}
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  min-height:56px;padding:10px 12px;justify-content:space-between}
+/* keep the wallet one page after the taller green cards:
+   rows and section gaps a touch tighter */
+#wallet .mh-wsum-oneline{margin-bottom:4px}
+#walletCardsBlock{margin-top:4px}
+#wallet .listitem.mh-wone-row{padding:5px 2px!important}
