@@ -41,7 +41,7 @@ function xwPlaceThemeButtonInIconsFrame(){
   }
   if(frame){
     /* 2.0.2: أزرار تبديل الشكل جنب زر الثيم وتتنقل معاه */
-    const cyc = [document.getElementById('mhCycleMain'), document.getElementById('mhCycleTop')].filter(Boolean);
+    const cyc = [document.getElementById('mhCycleMain')].filter(Boolean);
     if(btn.parentElement !== frame || cyc.some(b=>b.parentElement !== frame)){
       frame.insertBefore(btn, frame.firstChild);
       let after = btn;

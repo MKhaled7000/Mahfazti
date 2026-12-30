@@ -1,19 +1,18 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'current', add:'current', log:'current', picker:'current', more:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', add:'current', picker:'current', more:'current', homecards:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
   top:['current','a','c'], add:['current','a','b'],
-  log:['current','r1','r2','r3','s1','s2','s3'],
-  picker:['current','b','visa'], more:['current','a','b']
+  picker:['current','b','visa'], more:['current','a','b'],
+  homecards:['current','c']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
-  top:{current:'أعلى: الحالي',a:'أعلى: أ',c:'أعلى: ج'},
+  top:{current:'أعلى: الحالي',a:'أعلى: شريط مدمج',c:'أعلى: ج'},
   add:{current:'نموذج: الحالي',a:'نموذج: أ',b:'نموذج: ب'},
-  log:{current:'سجل: الحالي',r1:'سجل: خط زمني',r2:'سجل: المبلغ أولًا',
-    r3:'سجل: كشف بنكي',s1:'سجل: أعمدة واسعة',s2:'سجل: حسب الحساب',s3:'سجل: تقويم وكروت'},
+  homecards:{current:'كروت الرئيسية: الحالي',c:'كروت الرئيسية: ميني فيزا'},
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
   more:{current:'المزيد: الحالي',a:'المزيد: أ',b:'المزيد: ب'}
@@ -37,7 +36,7 @@ function mhCycleBtnHtml(key, cls){
    لأعلى السجل/التقارير في الصفحتين دول بس */
 function mhPageCycleKey(){
   const page = document.querySelector('.screen.active')?.id || 'trans';
-  return {home:'hero', trans:'log', analytics:'top', settings:'more'}[page] || null;
+  return {home:'hero', trans:'top', analytics:'top', settings:'more'}[page] || null;
 }
 function mhSyncCycleBtns(){
   const pageKey = mhPageCycleKey();
@@ -46,10 +45,6 @@ function mhSyncCycleBtns(){
     if(b.id === 'mhCycleMain'){
       if(!pageKey){ b.style.display = 'none'; return; }
       key = pageKey; b.dataset.mhCycle = key; b.style.display = '';
-    }
-    if(b.id === 'mhCycleTop'){
-      const page = document.querySelector('.screen.active')?.id;
-      b.style.display = (page === 'trans') ? '' : 'none';
     }
     const lbl = MH200_LABELS[key][mh200Pref(key)];
     b.title = mhT('تبديل الشكل','Switch style') + ': ' + lbl;
@@ -61,14 +56,8 @@ function mhInjectCycleBtns(){
   const themeBtn = document.getElementById('btnCycleTheme');
   if(themeBtn && !document.getElementById('mhCycleMain')){
     themeBtn.insertAdjacentHTML('afterend',
-      mhCycleBtnHtml('log').replace('data-mh-cycle=', 'id="mhCycleMain" data-mh-cycle=') +
-      mhCycleBtnHtml('top').replace('data-mh-cycle=', 'id="mhCycleTop" data-mh-cycle='));
+      mhCycleBtnHtml('top').replace('data-mh-cycle=', 'id="mhCycleMain" data-mh-cycle='));
   }
-  /* كشف الحساب: جنب زر الثيم هناك يبدّل شكل السجل */
-  const stmtTheme = document.getElementById('stmtBtnCycleTheme');
-  if(stmtTheme && !document.getElementById('mhCycleStmt'))
-    stmtTheme.insertAdjacentHTML('afterend',
-      mhCycleBtnHtml('log').replace('data-mh-cycle=', 'id="mhCycleStmt" data-mh-cycle='));
   /* نموذج الإضافة: في الهيدر جنب العنوان */
   const qmHead = document.querySelector('#quickModal header.top');
   if(qmHead && !document.getElementById('mhCycleAdd')){
@@ -89,13 +78,33 @@ function mh200Pref(key){
   const v = p[key];
   return MH200_ALLOWED[key].includes(v) ? v : MH200_DEFAULTS[key];
 }
+/* 2.0.19: one-time migration — the merged two-line strip
+   becomes the log/reports top (old saved 'current'/'c' would
+   otherwise hide the chosen design); afterwards the user can
+   switch back in appearance and it sticks. The deleted log
+   style choice is dropped. */
+function mh200Migrate19(){
+  /* no once-flag: state can be replaced from IndexedDB after
+     script load, so check the flag in prefs every time */
+  try{
+    if(!state || !state.prefs) return;
+    const p = state.prefs.mh200 = Object.assign({}, state.prefs.mh200 || {});
+    let dirty = false;
+    if('log' in p){ delete p.log; dirty = true; }
+    if(!p.top19){ p.top = 'a'; p.top19 = 1; dirty = true; }
+    /* no persist here: at script load storage is not verified
+       yet and persist() errors; the in-memory prefs are saved
+       by the next natural save, and migration re-checks. */
+  }catch(_){}
+}
 function mh200ApplyDatasets(){
+  mh200Migrate19();
   const h = document.documentElement;
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
   h.setAttribute('data-mh-hero', mh200Pref('hero'));
   h.setAttribute('data-mh-top', mh200Pref('top'));
   h.setAttribute('data-mh-add', mh200Pref('add'));
-  h.setAttribute('data-mh-log', mh200Pref('log'));
+  h.setAttribute('data-mh-homecards', mh200Pref('homecards'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
   try{ mhInjectCycleBtns(); }catch(_){}
@@ -104,7 +113,7 @@ function mh200ApplyDatasets(){
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptLog:'log', mhOptPicker:'picker', mhOptMore:'more' };
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptPicker:'picker', mhOptMore:'more', mhOptHomeCards:'homecards' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
@@ -207,11 +216,42 @@ function mhPickerTint(name, isCard){
   return isCard ? '#c9a227' : '#0f7a5f';
 }
 
+/* 2.0.19: home cards design C — mini-visa saturated gradient
+   from the logo colour, white text, real logo on top.
+   Account vs card can differ (QNB account saturated blue,
+   QNB card gold, Suez saturated blue both). Light saturated
+   colours (Fawry yellow) get dark text. */
+function mhMiniVisaBg(name, isCard){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  const key = b && b[5];
+  const over = {
+    qnb:['#125fb4','#c9971c'], suez:['#0b5fa5','#0b5fa5'],
+    fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
+    vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
+    contact:['#14206e','#14206e'], cash:['#0a7a55','#0a7a55']
+  };
+  if(key && over[key]) return over[key][isCard ? 1 : 0];
+  if(!b) return isCard ? '#8a6d1a' : '#0a7a55';
+  return b[1];
+}
+function mhMiniVisaFg(bg){ return mhHexLum(bg) > 0.60 ? '#17324f' : '#ffffff'; }
+function mhMiniVisaLogo(name, kind, isCard){
+  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
+  const key = b && b[5];
+  const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
+  if(logo){
+    const darkMark = key === 'fawry' ||
+      (typeof MH_VISA_LOGO_LIGHT !== 'undefined' && MH_VISA_LOGO_LIGHT.includes(key));
+    return `<span class="mh-mv-logo-chip${darkMark ? ' mh-mv-logo-dark' : ''}"><img class="mh-mv-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false"></span>`;
+  }
+  return `<span class="mh-mv-logo-chip mh-mv-logo-generic">${mhBrandIcon(name, kind)}</span>`;
+}
+
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */
 function mhHeroTopHtml(){
   return `<div class="mh-hero-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <span class="mh-hero-tools">${mhCycleBtnHtml('hero','mh-cycle-hero')}${mhThemeBtnHtml()}</span>
+    <span class="mh-hero-tools">${mhCycleBtnHtml('hero','mh-cycle-hero')}${mhCycleBtnHtml('homecards','mh-cycle-homecards')}${mhThemeBtnHtml()}</span>
   </div>`;
 }
 function mhHeroStripHtml(cur){
@@ -518,25 +558,13 @@ function mh200RenderAddExtras(){
 }
 
 
-/* ---------- 2.0.2: أشكال السجل (الحالي + 6) ---------- */
+/* ---------- السجل: الشكل الحالي بس (2.0.19 شالت الـ6 بدائل) ---------- */
 function mhLogOpen(r){ return `onclick="openEditAnyItem('${escJs(r.it.id)}','${escJs(r.itemKind)}')"`; }
 function mhLogTitle(r){
   return `${esc(r.catLabel)}${r.instBadge ? ` <span class="tx-inst-badge" dir="ltr">${esc(r.instBadge)}</span>` : ''}`;
 }
-function mhLogSub(r){
-  const t = r.sub || r.memo;
-  return t ? `<small class="mh-log-sub" data-xw-raw>${esc(t)}</small>` : '';
-}
-function mhLogDayTotals(d){
-  return `<span class="mh-log-day-totals">
-    <span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} ${dispVal(d.dayInc,true)===0?'is-zero':''}">${maskable(fmt(d.dayInc))}</span>
-    <span class="mh-day-pill exp ${amtCls(d.dayExp,'red',true)} ${dispVal(d.dayExp,true)===0?'is-zero':''}">${maskable(fmt(d.dayExp))}</span></span>`;
-}
 function mhLogRowsHtml(rows, d){
-  const style = mh200Pref('log');
-  const dayLbl = `${d.dayName} ${Number(d.dayNum)}-${d.monNum}-${d.yrNum}`;
-  if(style === 'current'){
-    const rowsHtml = rows.map(r=>`
+  const rowsHtml = rows.map(r=>`
         <div class="tx-wrap tx-wrap-${r.txIcoCls}" ${mhLogOpen(r)}>
           <div class="tx-row${r.isCardPayRow?' tx-row-xfer':''}">
             <span class="mh-tx-ico tx-ico ${r.txIcoCls}" aria-hidden="true">${r.txIco}</span>
@@ -548,7 +576,7 @@ function mhLogRowsHtml(rows, d){
             <div class="tx-amt-col mh-amt-pill ${r.amtClass}">${r.amtTxt}</div>
           </div>
         </div>`).join('');
-    return `
+  return `
       <div class="day-group">
         <div class="day-head">
           <span class="mh-date-chip" dir="ltr">${d.formattedDayHeader}</span>
@@ -557,103 +585,6 @@ function mhLogRowsHtml(rows, d){
         </div>
         ${rowsHtml}
       </div>`;
-  }
-  if(style === 'r1'){ /* خط زمني */
-    return `<div class="mh-log mh-log-r1">
-      <div class="mh-log-r1-head"><i></i><b>${esc(dayLbl)}</b>${mhLogDayTotals(d)}</div>
-      ${rows.map(r=>`<div class="mh-log-card ${r.isTransfer?'is-trn':''}" ${mhLogOpen(r)}>
-        <div class="mh-log-card-top"><b data-xw-raw>${mhLogTitle(r)}</b>
-          <span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span></div>
-        ${mhLogSub(r)}
-        <div class="mh-log-acc-line">${r.accHtml}</div>
-      </div>`).join('')}
-    </div>`;
-  }
-  if(style === 'r2'){ /* المبلغ أولًا */
-    return `<div class="mh-log mh-log-r2">
-      <div class="mh-log-r2-head"><b>${esc(dayLbl)}</b>${mhLogDayTotals(d)}</div>
-      ${rows.map(r=>`<div class="mh-log-card mh-log-r2-card ${r.isTransfer?'is-trn':''}" ${mhLogOpen(r)}>
-        <div class="mh-log-r2-main"><b data-xw-raw>${mhLogTitle(r)}</b>${mhLogSub(r)}
-          <div class="mh-log-acc-line">${r.accHtml}</div></div>
-        <div class="mh-log-r2-amt"><span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span>
-          <small>${mhT('ج.م','EGP')}</small></div>
-      </div>`).join('')}
-    </div>`;
-  }
-  if(style === 'r3'){ /* كشف بنكي */
-    return `<div class="mh-log mh-log-r3">
-      <div class="mh-log-r3-head"><b>${esc(dayLbl)}</b><span>${mhT('المبلغ','Amount')}</span>${mhLogDayTotals(d)}</div>
-      ${rows.map(r=>`<div class="mh-log-r3-row ${r.isTransfer?'is-trn':''}" ${mhLogOpen(r)}>
-        <div class="mh-log-r3-main"><b data-xw-raw>${mhLogTitle(r)}</b>
-          <small data-xw-raw>${[r.sub||r.memo,
-            r.isTransfer && r.toSide ? `${r.fromSide.name} ${mhTrnArrow()} ${r.toSide.name}` : r.fromSide.name]
-            .filter(Boolean).map(esc).join(' · ')}</small></div>
-        <span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span>
-      </div>`).join('')}
-    </div>`;
-  }
-  if(style === 's1'){ /* أعمدة واسعة */
-    const normal = rows.filter(r=>!r.isTransfer), trns = rows.filter(r=>r.isTransfer);
-    return `<div class="mh-log mh-log-s1">
-      <div class="mh-log-s1-head"><b>${esc(dayLbl)}</b>${mhLogDayTotals(d)}</div>
-      <div class="mh-log-s1-card">${normal.map(r=>`
-        <div class="mh-log-s1-row" ${mhLogOpen(r)}>
-          <div class="mh-log-s1-cat"><b data-xw-raw>${mhLogTitle(r)}</b>${mhLogSub(r)}</div>
-          <div class="mh-log-s1-acc">${r.accHtml}</div>
-          <span class="mh-log-amt mh-amt-pill ${r.amtClass}" dir="ltr">${r.amtTxt}</span>
-        </div>`).join('')}</div>
-      ${trns.map(r=>`<div class="mh-log-s1-trn" ${mhLogOpen(r)}>
-        <b>${mhT('تحويل','Transfer')}</b><span class="mh-log-acc-line">${r.accHtml}</span>
-        <span class="mh-log-amt mh-amt-pill ${r.amtClass}" dir="ltr">${r.amtTxt}</span></div>`).join('')}
-    </div>`;
-  }
-  if(style === 's2'){ /* حسب الحساب */
-    const groups = [], byKey = {};
-    for(const r of rows){
-      if(r.isTransfer) continue;
-      const k = r.fromSide.name + '|' + (r.fromSide.isCard?'c':'a');
-      if(!byKey[k]){ byKey[k] = { side:r.fromSide, rows:[], inc:0, exp:0 }; groups.push(byKey[k]); }
-      byKey[k].rows.push(r);
-      if(r.it.type==='income') byKey[k].inc += r.baseAmt; else byKey[k].exp += r.baseAmt;
-    }
-    const trns = rows.filter(r=>r.isTransfer);
-    return `<div class="mh-log mh-log-s2">
-      <div class="mh-log-s2-head"><b>${esc(dayLbl)}</b>${mhLogDayTotals(d)}</div>
-      ${groups.map(g=>`<div class="mh-log-s2-group">
-        <div class="mh-log-s2-acc">${mhAccChipHtml(g.side.name, g.side.kind, g.side.isCard)}
-          <span class="mh-log-s2-total" dir="ltr">${g.inc?`<b class="blue">+${esc(fmt(g.inc))}</b>`:''}${g.exp?`<b class="red">−${esc(fmt(g.exp))}</b>`:''}</span></div>
-        ${g.rows.map(r=>`<div class="mh-log-s2-row" ${mhLogOpen(r)}>
-          <div><b data-xw-raw>${mhLogTitle(r)}</b>${mhLogSub(r)}</div>
-          <span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span></div>`).join('')}
-      </div>`).join('')}
-      ${trns.map(r=>`<div class="mh-log-s2-trn" ${mhLogOpen(r)}>
-        <b>${mhT('تحويل','Transfer')}</b><span class="mh-log-acc-line">${r.accHtml}</span>
-        <span class="mh-log-amt" dir="ltr">${r.amtTxt}</span></div>`).join('')}
-    </div>`;
-  }
-  /* s3 تقويم وكروت */
-  let strip = '';
-  if(d.isFirstDay){
-    const names = d.isEn ? dayNamesEn : dayNamesAr;
-    strip = `<div class="mh-log-s3-strip">${(d.allDates||[]).map(ds=>{
-      const dt = new Date(ds + 'T12:00:00');
-      return `<button type="button" class="mh-log-s3-day ${ds===d.dStr?'active':''}"
-        onclick="document.getElementById('mhLogDay-${ds}')?.scrollIntoView({behavior:'smooth',block:'start'})">
-        <small>${isNaN(dt)?'':names[dt.getDay()]}</small><b dir="ltr">${Number(ds.slice(8,10))}</b></button>`;
-    }).join('')}</div>`;
-  }
-  return `${strip}<div class="mh-log mh-log-s3" id="mhLogDay-${d.dStr}">
-    <div class="mh-log-s3-head"><b>${esc(dayLbl)}</b>${mhLogDayTotals(d)}</div>
-    ${rows.map(r=>`<div class="mh-log-card ${r.isTransfer?'is-trn':''}" ${mhLogOpen(r)}>
-      <div class="mh-log-card-top"><b data-xw-raw>${mhLogTitle(r)}</b>
-        <span class="mh-log-amt ${r.amtClass}" dir="ltr">${r.amtTxt}</span></div>
-      ${mhLogSub(r)}
-      <div class="mh-log-s3-acc">${r.accHtml}</div>
-    </div>`).join('')}
-  </div>`;
-}
-function mhLogScrollToDay(ds){
-  document.getElementById('mhLogDay-' + ds)?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* ---------- لفّ الدوال الحالية ---------- */
