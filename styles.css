@@ -8311,12 +8311,7 @@ html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-en-lon
     padding-inline-end:22px}
 }
 
-#quickModal .mm-type-tabs .mm-tab.active::before{
-  content:"✓";display:inline-flex;align-items:center;
-  justify-content:center;flex:0 0 auto;width:auto;height:auto;
-  border-radius:0;background:transparent;color:var(--type-c);
-  font-size:calc(var(--fs-base)*.95);font-weight:900;line-height:1;
-  margin-inline-end:5px}
+
 #qmAccListGroups .mm-cat-item.active::before{
   content:"✓";flex:0 0 auto;color:var(--mh-selected-frame,#0a7a52);
   font-weight:900;line-height:1;margin-inline-end:2px}
@@ -8449,12 +8444,7 @@ html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-en-lon
     padding-inline-end:22px}
 }
 
-#quickModal .mm-type-tabs .mm-tab.active::before{
-  content:"✓";display:inline-flex;align-items:center;
-  justify-content:center;flex:0 0 auto;width:auto;height:auto;
-  border-radius:0;background:transparent;color:var(--type-c);
-  font-size:calc(var(--fs-base)*.95);font-weight:900;line-height:1;
-  margin-inline-end:5px}
+
 #qmAccListGroups .mm-cat-item.active::before{
   content:"✓";flex:0 0 auto;color:var(--mh-selected-frame,#0a7a52);
   font-weight:900;line-height:1;margin-inline-end:2px}

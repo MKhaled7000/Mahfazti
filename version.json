@@ -1,20 +1,10 @@
 {
- "version": "2.0.50",
+ "version": "2.0.51",
  "releaseDate": "2026-12-30",
  "notes": [
-  "زر الرجوع بيقفل البحث خالص ويمسح الكتابة والنتائج في الرئيسية والسجل.",
-  "الفلتر بيفتح تحت الكارت الأخضر مباشرة من غير سطر فاضي ولا بطء.",
-  "منتقي ب: الصف والتبويب المختار والعناوين مش مقصوصين على 360 ولا على العروض الأوسع.",
-  "الإنجليزي: عناوين الاختصارات وعنوان الرسوم بالإنجليزي، ورسالة الرسوم فوق لوحة الأرقام مش عليها.",
-  "صف التحويل: النقطة جنب الاسم في نفس السطر والسهم قريب بين الاسمين.",
-  "منتقي فيزا رجع للشكل البسيط: كارت مسطح من غير ظل ولا شريحة ولا نقط ولا لاسلكي، والأيقونات بأبعادها الصحيحة."
+  "حذف علامة الصح من جنب دخل / مصروف / تحويل."
  ],
  "notesEn": [
-  "Back closes search completely and clears the query and results on Home and in the log.",
-  "The filter opens right under the green card with no empty gap and no lag.",
-  "Picker B selected row/tab and headings are unclipped at 360 and at wider widths.",
-  "English shortcut titles and the fees title are in English, and the fees message sits above the keypad, not over it.",
-  "Transfer rows put the dot beside the name on the same line with the arrow close between both names.",
-  "The Visa picker is back to the simple flat card: no shadow, chip, dots or contactless mark, with icons at their true aspect ratio."
+  "Removed the checkmark beside Income / Expense / Transfer."
  ]
 }
