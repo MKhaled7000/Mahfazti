@@ -228,8 +228,26 @@ function validateRestoredState(parsedDoc){
   for(let i=0;i<restored.transactions.length;i++){
     const tx=restored.transactions[i];
     if(tx.amount!==undefined && !Number.isFinite(Number(tx.amount))) throw new Error(`مبلغ غير صالح في المعاملة ${i+1}`);
-    if(tx.date!==undefined && tx.date && !/^\d{4}-\d{2}-\d{2}/.test(String(tx.date))) throw new Error(`تاريخ غير صالح في المعاملة ${i+1}`);
-
+  }
+  /* 2.0.28: a date that merely looks like YYYY-MM-DD is not enough —
+     2026-02-31 and 2026-13-01 used to restore fine and then break
+     month maths downstream. Reject any non-calendar date in the dated
+     collections before the backup can replace live state. Empty or
+     missing dates stay allowed, as before. */
+  const isCalendarDate=v=>{
+    const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v));
+    if(!m)return false;
+    const y=+m[1],mo=+m[2],d=+m[3];
+    return mo>=1&&mo<=12&&d>=1&&d<=new Date(y,mo,0).getDate();
+  };
+  const datedFields={transactions:['date'],ledger:['date'],cardOps:['date','dueDate'],cardPayments:['date'],commitments:['dueDate']};
+  for(const [key,fields] of Object.entries(datedFields)){
+    for(let i=0;i<restored[key].length;i++){
+      for(const field of fields){
+        const v=restored[key][i][field];
+        if(v!==undefined&&v!==null&&v!==''&&!isCalendarDate(v))throw new Error(`تاريخ غير صالح داخل ${key} (${i+1}): ${String(v).slice(0,10)}`);
+      }
+    }
   }
   // Backups from pre-EGP-only releases are normalized before they can replace
   // the live state. Missing historical FX fails the restore without mutation.

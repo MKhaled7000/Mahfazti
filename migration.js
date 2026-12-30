@@ -787,7 +787,7 @@ async function commitMmbakDirect(options){
        x_wallet_extra table; a Money Manager file has none of it. */
     const extrasApplied = mmbakApplyExtras(currentPending.extra, { cardMap, map });
     repairKnownLegacyFinance(state);
-    migrateOldCardPurchaseDueDates(state);
+    migrateOldCardPurchaseDueDates(state,true);
     // Exact mathematical calibration so accountBalance(a) matches Money Manager to the exact piaster!
     for(const a of newAccounts){
       const targetBal = targetBalancesByAccId.get(String(a.id)) || 0;

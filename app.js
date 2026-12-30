@@ -42,12 +42,13 @@ document.documentElement.classList.add('xwallet-boot-loading');
     const candidate=cloneWalletStateForRollback(state);
     const repairs=repairKnownLegacyFinance(candidate);
     const dueMigrated=migrateOldCardPurchaseDueDates(candidate);
-    if(repairs.total||dueMigrated){
-      await createPreRestoreSnapshot('قبل إصلاح السجلات القديمة');
+    const markerOnly=!repairs.total&&!dueMigrated&&candidate.cardDueDateMigrationV1!==state.cardDueDateMigrationV1;
+    if(repairs.total||dueMigrated||markerOnly){
+      if(!markerOnly)await createPreRestoreSnapshot('قبل إصلاح السجلات القديمة');
       const before=cloneWalletStateForRollback(state),snaps=cloneWalletStateForRollback(_autoSnapshotsMemory);
       state=candidate;syncCardInstallmentsToCommitments();
       await commitCriticalWalletState(before,snaps,'إصلاح السجلات القديمة');
-      toast(dueMigrated&&!repairs.total?'تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة ✓':'تم تصحيح السجلات المؤكدة مع حفظ نسخة استعادة ✓');
+      if(!markerOnly)toast(dueMigrated&&!repairs.total?'تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة ✓':'تم تصحيح السجلات المؤكدة مع حفظ نسخة استعادة ✓');
     }
   }catch(err){console.error('Mahfazti legacy finance repair failed:',err);showWalletBootBlock('تعذر حفظ تصحيح السجلات القديمة بأمان. لم تُحذف النسخ السابقة. أعد المحاولة بعد التأكد من التخزين.');return;}
   // write the annual-report deletion to storage at boot and clean

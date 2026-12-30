@@ -888,7 +888,7 @@ function saveFullAccountCardForm(){
     if(card.limitUnknown){ if(limit>0) delete card.limitUnknown; }
     else card.balance = round2(limit - avail - opsOut); // ممكن يبقى سالب = رصيد ليه على البطاقة
     card.terms = { ...(card.terms||{}), ...newTerms };
-    migrateOldCardPurchaseDueDates(state);
+    migrateOldCardPurchaseDueDates(state,true);
     syncCardInstallmentsToCommitments();
     closeAccountModal(); persist(); try{refreshSecondaryFeeds();}catch(_){} toast('تم حفظ تعديلات البطاقة ✓');
     return;

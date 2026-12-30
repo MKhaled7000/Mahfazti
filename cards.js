@@ -592,8 +592,13 @@ function dueDateFor(card,date){
    dueDate as the historical record, and installment schedules are
    plan terms (their months are not touched). Idempotent: a second
    run changes nothing. Returns how many due dates moved. */
-function migrateOldCardPurchaseDueDates(wallet){
+function migrateOldCardPurchaseDueDates(wallet,force){
   if(!wallet||!Array.isArray(wallet.cardOps)||!Array.isArray(wallet.cards))return 0;
+  /* 2.0.28: one-time marker. Without it every boot recomputed unpaid
+     due dates, silently overwriting any due date the user had set by
+     hand after the migration. Explicit events (card terms edit, mmbak
+     import) pass force so new/changed terms still recompute. */
+  if(!force&&Number(wallet.cardDueDateMigrationV1)>=1)return 0;
   let changed=0;
   for(const op of wallet.cardOps){
     if(!op||op.type!=='swipe'||op.deletedAt)continue;
@@ -606,6 +611,7 @@ function migrateOldCardPurchaseDueDates(wallet){
     const due=dueDateFor(card,date);
     if(due&&due!==String(op.dueDate||'').slice(0,10)){op.dueDate=due;changed++;}
   }
+  wallet.cardDueDateMigrationV1=1;
   return changed;
 }
 
