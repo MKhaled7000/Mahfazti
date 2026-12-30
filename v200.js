@@ -16,6 +16,19 @@ const MH200_LABELS = {
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
   more:{list:'المزيد: قائمة مجمعة هادية'}
 };
+/* 2.0.38: switch-style labels in English too (title/toast) */
+const MH200_LABELS_EN = {
+  hero:{a:'Hero A',b:'Hero B',c:'Hero C'},
+  top:{a:'Top: Green',c:'Top: Light'},
+  homecards:{current:'Home cards: Current',c:'Home cards: Mini Visa'},
+  kind:{badge:'Badge',dot:'Dot'},
+  picker:{current:'Account picker: Current',b:'Account picker: B',visa:'Account picker: Visa'},
+  more:{list:'More: Calm grouped list'}
+};
+function mh200Label(key, value){
+  const en = (typeof mhIsEn === 'function' && mhIsEn());
+  return (en ? MH200_LABELS_EN : MH200_LABELS)[key][value];
+}
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
   const list = MH200_ALLOWED[key]; if(!list) return;
@@ -23,12 +36,12 @@ function mhCycleStyle(key){
   if(key === 'picker' && state.prefs) state.prefs.qmAccViewMode = 'grid';
   mh200Set(key, next);
   mhSyncCycleBtns();
-  if(typeof toast === 'function') toast(MH200_LABELS[key][next]);
+  if(typeof toast === 'function') toast(mh200Label(key,next));
 }
 function mhCycleBtnHtml(key, cls){
   return `<button type="button" class="utb-ico-btn mh-cycle-btn ${cls||''}" data-mh-cycle="${key}"
-    onclick="mhCycleStyle(this.dataset.mhCycle)" title="${mhT('تبديل الشكل','Switch style')}: ${MH200_LABELS[key][mh200Pref(key)]}"
-    aria-label="${mhT('تبديل الشكل','Switch style')}: ${MH200_LABELS[key][mh200Pref(key)]}">
+    onclick="mhCycleStyle(this.dataset.mhCycle)" title="${mhT('تبديل الشكل','Switch style')}: ${mh200Label(key,mh200Pref(key))}"
+    aria-label="${mhT('تبديل الشكل','Switch style')}: ${mh200Label(key,mh200Pref(key))}">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></button>`;
 }
 /* الزر الرئيسي جنب زر الثيم يبدّل شكل الصفحة الحالية، وزر تاني
@@ -46,7 +59,7 @@ function mhSyncCycleBtns(){
       key = pageKey; b.dataset.mhCycle = key;
       b.style.display = (MH200_ALLOWED[key] && MH200_ALLOWED[key].length > 1) ? '' : 'none';
     }
-    const lbl = MH200_LABELS[key][mh200Pref(key)];
+    const lbl = mh200Label(key,mh200Pref(key));
     b.title = mhT('تبديل الشكل','Switch style') + ': ' + lbl;
     b.setAttribute('aria-label', b.title);
   });

@@ -1270,6 +1270,13 @@ const XW_EN_RUNS = {
 "تالف":"corrupted",
 "تالف. أعد تحميل التطبيق ثم حاول مرة أخرى":"corrupted. Reload the app and try again",
 "تبديل الشكل":"Switch style",
+"أعلى: أخضر":"Top: Green",
+"أعلى: فاتح":"Top: Light",
+"اختيار الحساب: الحالي":"Account picker: Current",
+"اختيار الحساب: ب":"Account picker: B",
+"اختيار الحساب: فيزا":"Account picker: Visa",
+"المزيد: قائمة مجمعة هادية":"More: Calm grouped list",
+
 "تحديث جديد: محفظتي":"New update: Mahfazti",
 "تحقق من اتصال الإنترنت ثم أعد المحاولة":"Check your internet connection and try again",
 "تحويل و":"Transfer and",
