@@ -60,6 +60,7 @@ function resolveMmbakCard(asset, name, outstandingEgp, existingCards, newCards, 
     name,
     currency: 'EGP',
     payDay: Number(asset?.[5]) || 3,
+    statementDay: Math.min(31,Math.max(1,Math.trunc(Number(asset?.[9])||1))),
     /* Money Manager models a credit card as a positive balance equal to what is still AVAILABLE (it starts at the limit,
        purchases lower it, payments raise it). So the owed amount is limit - balance, never the balance itself.
        The limit comes only from Money Manager's own limit field (ASSETS.ZDATA1 text). When the file has none it stays 0 and the
@@ -252,6 +253,7 @@ async function importMmbakFile(file){
         const grpCol = aCols.find(c=>/^(GROUP_UID|ACC_GROUP_UID|GROUP_ID)$/i.test(c));
         const isCardCol = aCols.find(c=>/^(IS_CARD|CARD_FLAG|A_UTYPE)$/i.test(c));
         const payDayCol = aCols.find(c=>/^(CARD_DAY_PAY|PAY_DAY)$/i.test(c));
+        const finDayCol = aCols.find(c=>/^(CARD_DAY_FIN|FIN_DAY|CLOSE_DAY)$/i.test(c));
         const limCol = aCols.find(c=>/^(LIMIT_MONEY|CARD_LIMIT)$/i.test(c)) || aCols.find(c=>/limit/i.test(c));
         const zdataCol = aCols.find(c=>/^ZDATA$/i.test(c));
         const zdata1Col = aCols.find(c=>/^ZDATA1$/i.test(c));
@@ -268,7 +270,7 @@ async function importMmbakFile(file){
         if(delAssetCol) whereParts.push(`COALESCE("${delAssetCol}",0)=0`);
         const whereSql = whereParts.length ? (' WHERE ' + whereParts.join(' AND ')) : '';
         const ordSql = ordCol ? ` ORDER BY COALESCE("${ordCol}",0) ASC` : '';
-        const qA = `SELECT uid,NIC_NAME,currencyUid,${balCol?`IFNULL("${balCol}",0)`:'0'},${grpCol?`"${grpCol}"`:"''"},${isCardCol?`IFNULL("${isCardCol}",0)`:'0'},${payDayCol?`IFNULL("${payDayCol}",3)`:'3'},${limCol?`IFNULL("${limCol}",0)`:'0'},${zdata1Col?`COALESCE("${zdata1Col}",'')`:"''"},${zdataCol?`COALESCE("${zdataCol}",'')`:"''"},${hideAssetCol?`COALESCE("${hideAssetCol}",0)`:'0'} FROM ASSETS${whereSql}${ordSql}`;
+        const qA = `SELECT uid,NIC_NAME,currencyUid,${balCol?`IFNULL("${balCol}",0)`:'0'},${grpCol?`"${grpCol}"`:"''"},${isCardCol?`IFNULL("${isCardCol}",0)`:'0'},${payDayCol?`IFNULL("${payDayCol}",3)`:'3'},${limCol?`IFNULL("${limCol}",0)`:'0'},${zdata1Col?`COALESCE("${zdata1Col}",'')`:"''"},${zdataCol?`COALESCE("${zdataCol}",'')`:"''"},${hideAssetCol?`COALESCE("${hideAssetCol}",0)`:'0'},${finDayCol?`IFNULL("${finDayCol}",1)`:'1'} FROM ASSETS${whereSql}${ordSql}`;
         const rawAssets = db.exec(qA)[0]?.values || [];
         /* ZDATA='2' rows with no transactions anywhere are ignored (reported, not shown as
            accounts): group headings plus empty accounts. Foreign ZDATA='3' rows that do have
@@ -304,7 +306,7 @@ async function importMmbakFile(file){
           const hasLimitSignal = parsedLim > 0 || /limit\s*=/i.test(String(r[8]||''));
           const isCardGrp = hasLimitSignal || Number(r[5]) === 1 || Number(r[5]) === 2;
           const isHiddenAsset = [1,'1','Y','YES','TRUE'].includes(typeof r[10]==='string'?r[10].trim().toUpperCase():r[10]);
-          return [r[0], String(r[1]||'').trim(), r[2], Number(r[3])||0, isCardGrp, Number(r[6])||3, parsedLim, isHiddenAsset, groupTypeById[String(r[4]??'').trim()]];
+          return [r[0], String(r[1]||'').trim(), r[2], Number(r[3])||0, isCardGrp, Number(r[6])||3, parsedLim, isHiddenAsset, groupTypeById[String(r[4]??'').trim()], Math.min(31,Math.max(1,Math.trunc(Number(r[11])||1)))];
         });
       }catch(_){
         assets = (db.exec("SELECT uid,NIC_NAME,currencyUid FROM ASSETS")[0]?.values||[]).map(r=>[r[0],r[1],r[2],0,false,3,0,false,undefined]);
@@ -514,6 +516,12 @@ function mmbakApplyExtras(extra, ctx){
     for(const rec of extra.cards){
       const card = ctx.cardMap.get(String(rec && rec.uid || ''));
       if(!card) continue;
+      /* 2.0.30: restore the card terms saved in the file (closing day
+         above all) so the card comes back as it was, not day 1. */
+      const sd = Math.trunc(Number(rec.statementDay));
+      if(sd>=1&&sd<=31) card.statementDay = sd;
+      const pd = Math.trunc(Number(rec.payDay));
+      if(pd>=1&&pd<=31) card.payDay = pd;
       const owed = Number(rec.owed);
       if(!isFinite(owed)) continue;
       const ops = typeof cardOpsOutstandingFor === 'function' ? cardOpsOutstandingFor(card.id) : 0;
@@ -787,7 +795,12 @@ async function commitMmbakDirect(options){
        x_wallet_extra table; a Money Manager file has none of it. */
     const extrasApplied = mmbakApplyExtras(currentPending.extra, { cardMap, map });
     repairKnownLegacyFinance(state);
-    migrateOldCardPurchaseDueDates(state,true);
+    /* 2.0.30: restoring our own .mmbak (extras present) brings the saved
+       due dates back exactly - no recalculation, and the marker stops the
+       next boot from recomputing them. A plain Money Manager import has
+       no saved due dates, so it still computes them from the card terms. */
+    if(currentPending.extra) state.cardDueDateMigrationV1 = 1;
+    else migrateOldCardPurchaseDueDates(state,true);
     // Exact mathematical calibration so accountBalance(a) matches Money Manager to the exact piaster!
     for(const a of newAccounts){
       const targetBal = targetBalancesByAccId.get(String(a.id)) || 0;

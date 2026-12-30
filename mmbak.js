@@ -246,6 +246,9 @@ function mmbakExtrasDocument(wallet){
       limit: round2(Number(c.limit)||0),
       limitUnknown: !!c.limitUnknown,
       payDay: Number(c.payDay)||3,
+      /* 2.0.30: the statement closing day travels too — without it a
+         restored card fell back to day 1 and due dates recomputed wrong. */
+      statementDay: Math.min(31,Math.max(1,Math.trunc(Number(c.statementDay)||1))),
       hidden: !!c.hidden,
       owed: round2((Number(c.balance)||0) + (typeof cardOpsOutstandingFor === 'function' ? cardOpsOutstandingFor(c.id, w) : 0))
     })),
@@ -314,9 +317,9 @@ async function buildMmbakDatabase(wallet){
     for(const c of cards){
       const limit = round2(Number(c.limit)||0);
       const avail = cardAvailable(c);
-      db.run('INSERT INTO ASSETS (uid,ID,NIC_NAME,currencyUid,groupUid,BALANCE,ZMONEY,IS_CARD,CARD_DAY_PAY,CARD_DAY_FIN,LIMIT_MONEY,ZDATA1,ZDATA,IS_HIDE,IS_DEL,ORDERSEQ) VALUES (?,?,?,?,?,?,?,1,?,1,?,?,\'\',?,0,?)',
+      db.run('INSERT INTO ASSETS (uid,ID,NIC_NAME,currencyUid,groupUid,BALANCE,ZMONEY,IS_CARD,CARD_DAY_PAY,CARD_DAY_FIN,LIMIT_MONEY,ZDATA1,ZDATA,IS_HIDE,IS_DEL,ORDERSEQ) VALUES (?,?,?,?,?,?,?,1,?,?,?,?,\'\',?,0,?)',
         [cardUid(c), assetOrder+1, String(c.name||''), String(c.currency||'EGP').toUpperCase(), groups.card.uid, avail, avail,
-         Number(c.payDay)||3, limit, limit>0?('Limit = '+limit):'', c.hidden?1:0, assetOrder++]);
+         Number(c.payDay)||3, Math.min(31,Math.max(1,Math.trunc(Number(c.statementDay)||1))), limit, limit>0?('Limit = '+limit):'', c.hidden?1:0, assetOrder++]);
     }
 
     db.run('INSERT INTO x_wallet_extra (id,NAME,VALUE) VALUES (1,?,?)',
