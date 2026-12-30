@@ -7022,3 +7022,47 @@ html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2),
 html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2),
 html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3),
 html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3){order:0}
+
+/* ============================================================
+   Mahfazti 2.0.21 — type pill dot removed, clear gap between
+   picker sections, merged-top boxes smaller/farther from the
+   frame edges, wallet green frames wider
+   ============================================================ */
+/* 1: selected type pill (style B outline, same colours) —
+   no coloured dot before the word */
+#quickModal .mm-type-tabs .mm-tab.active::before{
+  content:none;display:none}
+/* 2: clear space between the الحسابات and البطاقات sections
+   in the account picker (visa + current stacked sections;
+   picker B columns get a wider gap too) */
+#quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl{margin-top:16px}
+#quickModal .qm-acc-group-lbl.cards{margin-top:16px}
+.mh-picker-b{gap:16px}
+@media (max-height:680px){
+  /* short screens: current picker sections sit side by side,
+     keep their labels aligned */
+  #quickModal .qm-acc-grid-grouped>.qm-acc-group-lbl.cards{margin-top:2px}
+}
+/* 3: merged top (log + reports) — income/expenses/net boxes
+   smaller, font smaller, clear gap from the green frame
+   edges; month place, order, glass frames, dots unchanged */
+html[data-mh-top="a"] #trans .mm-stats-card,
+html[data-mh-top="a"] #analytics .mm-stats-card{padding:10px 30px 18px}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{gap:12px}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  min-height:50px;padding:6px 4px 7px}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small{
+  font-size:calc(var(--fs-base)*.88)}
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  font-size:calc(var(--fs-base)*1.32)}
+/* 4: wallet green cards — the three frames (yellow title,
+   السحب, المتاح) wider: less space at the card edges and
+   between frames; equal frames, order, 64px height, small
+   numbers and one-page wallet unchanged */
+#wallet .mh-wsum-oneline{padding:15px 6px}
+#wallet .mh-wsum-ol-row{gap:5px}
+#wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 6px}
