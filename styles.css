@@ -8395,7 +8395,7 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
   font-weight:800}
 
 /* ============================================================
-   Mahfazti 2.0.38 — Visa picker: long names never clip at the
+   Mahfazti 2.0.39 — Visa picker: long names never clip at the
    bottom; tile height adapts to the wrapped name and long
    single words break inside the tile.
    ============================================================ */
@@ -8411,3 +8411,73 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
 @media (max-height:680px){
   #quickModal .mh-visa-pick{height:auto;min-height:38px}
 }
+
+/* ============================================================
+   Mahfazti 2.0.39 — picker: a long Arabic word never breaks
+   mid-word (breaking disconnects its letters). It takes the
+   full tile width with a smaller font instead; multi-word
+   Arabic names wrap at the spaces only. Many items make the
+   picker compact so short names scroll less.
+   ============================================================ */
+#quickModal .mh-name-ar-long,#quickModal .mh-name-ar-multi{
+  overflow-wrap:normal !important;word-break:normal !important;
+  hyphens:none;letter-spacing:0}
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-top{
+  flex-direction:column-reverse;align-items:stretch;gap:2px}
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-logo-slot{
+  align-self:flex-end}
+#quickModal .mh-visa-pick-name.mh-name-ar-long{
+  width:100%;flex:0 0 auto;text-align:start;
+  font-size:calc(var(--fs-base)*.86);line-height:1.25}
+#quickModal .mh-visa-pick-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.78)}
+#quickModal .mh-visa-pick-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.68)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-long{
+  font-size:calc(var(--fs-base)*.9);line-height:1.25}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xlong,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.82)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xxlong,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.74)}
+/* many items: compact picker, less scrolling */
+#quickModal .mh-visa-pick-grid.mh-picker-dense{gap:5px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{
+  min-height:42px;padding:5px 7px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.84);line-height:1.1}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-long{
+  font-size:calc(var(--fs-base)*.82)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{
+  max-width:28px;max-height:12px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser{gap:4px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{
+  min-height:38px;padding:4px 6px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.8);line-height:1.08}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-mv-logo{
+  max-width:24px;max-height:11px}
+#quickModal .mh-visa-pick-lbl.mh-picker-dense,
+#quickModal .mh-visa-pick-lbl.mh-picker-denser{margin:1px 2px 2px}
+#quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl.mh-picker-dense,
+#quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl.mh-picker-denser{
+  margin-top:6px}
+#quickModal .quick-grid.mh-picker-dense{gap:5px}
+#quickModal .quick-grid.mh-picker-dense .qg-item{
+  min-height:38px;padding-block:4px}
+#quickModal .quick-grid.mh-picker-denser{gap:4px}
+#quickModal .quick-grid.mh-picker-denser .qg-item{
+  min-height:34px;padding-block:3px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row{
+  min-height:34px;padding-block:3px}
+#quickModal .mh-picker-b.mh-picker-denser .mh-picker-b-row{
+  min-height:30px;padding-block:2px}

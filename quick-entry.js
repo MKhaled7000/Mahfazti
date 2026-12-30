@@ -829,6 +829,19 @@ function qmPickerItems(includeCards){
   if(includeCards) state.cards.filter(c=>!c.hidden).forEach(c=>items.push({id:c.id, name:c.name, isCard:true, kind:'card'}));
   return items;
 }
+/* 2.0.39: a long Arabic word must never break mid-word —
+   breaking it disconnects its letters. Flag it so CSS gives
+   the name the full tile width and shrinks its font instead.
+   Multi-word Arabic names still wrap at the spaces. */
+function mhPickerNameCls(name){
+  const s = String(name || '').trim();
+  if(!/[\u0600-\u06FF]/.test(s)) return '';
+  const longest = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
+  if(longest > 18) return ' mh-name-ar-long mh-name-ar-xxlong';
+  if(longest > 13) return ' mh-name-ar-long mh-name-ar-xlong';
+  if(longest > 8) return ' mh-name-ar-long';
+  return s.length > 16 ? ' mh-name-ar-multi' : '';
+}
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */
 function qmAccBtn(a, o){
   const on = String(a.id) === String(qmState[o.field]);
@@ -847,16 +860,17 @@ ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('
        circle; selected = outer ring only. */
     const bg = mhMiniVisaBg(a.name, a.isCard);
     const fg = mhMiniVisaFg(bg);
-    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
+    const nCls = mhPickerNameCls(a.name);
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
   }
   /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
      والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */
   if(o.cls === 'qg-item'){
     const tint = mhPickerTint(a.name, a.isCard);
-    return `${head.replace('class="qg-item', `style="--pick-tint:${tint}" class="qg-item`)}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${on?'<span class="mh-picker-frame-check" aria-hidden="true">✓</span>':''}</button>`;
+    return `${head.replace('class="qg-item', `style="--pick-tint:${tint}" class="qg-item`)}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name${mhPickerNameCls(a.name)}" data-xw-raw>${esc(a.name)}</span>${on?'<span class="mh-picker-frame-check" aria-hidden="true">✓</span>':''}</button>`;
   }
   const badge = o.cls === 'mh-picker-b-row' ? '' : mhKindBadge(a.isCard);
-  return `${head}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name" data-xw-raw>${esc(a.name)}</span>${badge}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
+  return `${head}${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}<span class="qm-acc-btn-name${mhPickerNameCls(a.name)}" data-xw-raw>${esc(a.name)}</span>${badge}${o.cls==='mh-picker-b-row'&&on?'<span class="mh-picker-check" aria-hidden="true">✓</span>':''}</button>`;
 }
 const QM_ACC_GRID = {field:'accountId', cls:'qg-item', on:'selected', fn:'selectQuickAcc', cardArg:true, ind:'      ', span:true};
 const QM_ACC_LIST = {field:'accountId', cls:'mm-cat-item', on:'active', fn:'selectQuickAcc', cardArg:true, ind:'        ', span:true};
@@ -871,6 +885,10 @@ function qmPickerBuild(o){
   const shown = group === 'cards' ? cards : accs;
   const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small class="u-op-7">${n}</small></button>`;
   const style = (split && typeof mh200Pref === 'function') ? mh200Pref('picker') : 'current';
+  /* 2.0.39: many items -> compact tiles/rows, less scrolling.
+     The normal 11 keep their full size and stay all visible. */
+  const totalItems = accs.length + cards.length;
+  const density = !split ? '' : totalItems > 18 ? ' mh-picker-denser' : totalItems > 11 ? ' mh-picker-dense' : '';
   const isTo = String(o.btn).includes('QM_ACC_TO');
   const btnFor = cls => a => qmAccBtn(a, {...QM_ACC_GRID,
     field: isTo ? 'toAccountId' : 'accountId', cls,
@@ -881,14 +899,14 @@ function qmPickerBuild(o){
     const panel = (cls, label, items) => `<div class="mh-picker-b-col ${cls}">
       <div class="mh-picker-b-head"><span class="qm-acc-group-lbl">${label}</span></div>
       ${items.map(btnFor('mh-picker-b-row')).join('')}</div>`;
-    grid = `<div class="mh-picker-b">${panel('is-acc','الحسابات',accs)}${panel('is-card','البطاقات',cards)}</div>`;
+    grid = `<div class="mh-picker-b${density}">${panel('is-acc','الحسابات',accs)}${panel('is-card','البطاقات',cards)}</div>`;
   } else if(style === 'visa'){
     const section = (label, items) => items.length
-      ? `<div class="qm-acc-group-lbl mh-visa-pick-lbl">${label}</div><div class="mh-visa-pick-grid">${items.map(btnFor('mh-visa-pick')).join('')}</div>` : '';
+      ? `<div class="qm-acc-group-lbl mh-visa-pick-lbl${density}">${label}</div><div class="mh-visa-pick-grid${density}">${items.map(btnFor('mh-visa-pick')).join('')}</div>` : '';
     grid = section('الحسابات', accs) + section('البطاقات', cards);
   } else {
-    grid = (accs.length ? `<div class="qm-acc-group-lbl">الحسابات</div><div class="quick-grid qm-sub-grid">${accs.map(o.btn).join('')}</div>` : '') +
-      (cards.length ? `<div class="qm-acc-group-lbl cards">البطاقات</div><div class="quick-grid qm-sub-grid">${cards.map(o.btn).join('')}</div>` : '');
+    grid = (accs.length ? `<div class="qm-acc-group-lbl${density}">الحسابات</div><div class="quick-grid qm-sub-grid${density}">${accs.map(o.btn).join('')}</div>` : '') +
+      (cards.length ? `<div class="qm-acc-group-lbl cards${density}">البطاقات</div><div class="quick-grid qm-sub-grid${density}">${cards.map(o.btn).join('')}</div>` : '');
   }
   return {
     group,
