@@ -7184,3 +7184,67 @@ html[data-mh-top="a"] #analytics .mm-stat-box small,
 html[data-mh-top="a"] #trans .mm-stat-box b,
 html[data-mh-top="a"] #analytics .mm-stat-box b{
   text-align:center;align-self:center}
+
+/* ============================================================
+   Mahfazti 2.0.25 — log/reports boxes exactly like the home
+   أصول/مديونيات frames, plan + salary above the tools menu,
+   visible back button on the add-transaction screen
+   ============================================================ */
+/* 1: merged top (log + reports) — the three boxes copy the
+   home .mh-hero-mini frame exactly: same translucent glass
+   fill, 1px light border, 18px radius, 12px/16px padding,
+   no shadow, title above the number, both at inline-start
+   (not centred — supersedes the 2.0.24 centring), same
+   caption/amount font sizes and weights. Size (~102x64),
+   16px clear of the strip edges, 10px between boxes, no
+   outer frame, month place and order unchanged. The
+   selected box stays a touch brighter (functional state;
+   home frames have no selected state) and income/expenses
+   keep their blue/red number colours. */
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:0;
+  min-height:64px;padding:12px 16px;
+  text-align:start;border-radius:18px;box-shadow:none;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22)}
+html[data-mh-top="a"] #trans .mm-stat-box + .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box + .mm-stat-box{
+  border-inline-start:1px solid rgba(255,255,255,.22)}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small{
+  display:block;text-align:start;align-self:auto;
+  font-size:var(--fs-caption);font-weight:400;line-height:1.45;
+  color:#cdeee0 !important}
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  display:block;text-align:start;align-self:auto;
+  font-size:var(--fs-amount);font-weight:800;line-height:1.45;
+  font-variant-numeric:tabular-nums}
+/* 2: الخطة السنوية + حاسبة المرتب opened from أدوات مالية
+   were under that menu (child z-index 96 / plan 92 below the
+   menu's 100), so the tap looked dead. Children now sit
+   above the menu (ID+class, to beat the old #planModal
+   z-index:92 rule), plan items above the plan, the bottom nav
+   keeps its place above the plan, and centre dialogs
+   (confirm / select / date) stay above all of them. */
+#planModal.financial-tool-child,#salaryModal.financial-tool-child{z-index:110}
+#planItemsModal{z-index:111}
+body:has(#planModal.show) nav.bottom,
+body:has(#planItemsModal.show) nav.bottom{z-index:112}
+.modal.center-modal{z-index:160}
+/* 3: add/edit transaction — visible back button at the
+   inline-start of the header, same frame as the title;
+   the arrow mirrors with direction (back = towards the
+   start side). Header height and layout unchanged. */
+#quickModal .qm-back-btn{
+  background:var(--panel);border:1px solid var(--line);
+  box-shadow:var(--shadow);color:var(--text)}
+#quickModal .qm-back-btn span{display:inline-block;line-height:1}
+html[dir="rtl"] #quickModal .qm-back-btn span{transform:scaleX(-1)}
+/* net box: drop its old brighter gradient so all three
+   frames are the same glass, like the two home frames */
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3):not(.stat-selected),
+html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3):not(.stat-selected){
+  background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
