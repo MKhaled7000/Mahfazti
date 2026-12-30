@@ -200,7 +200,7 @@ function renderAccountsAndCards(){
     currency:c.currency, spent:cardTotalOutstanding(c),
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
-  /* 2.0.36: many rows (e.g. 7 accounts + 6 cards) compact so the
+  /* 2.0.37: many rows (e.g. 7 accounts + 6 cards) compact so the
      wallet still fits one page; 11 or fewer keep the usual size */
   document.getElementById('wallet')?.classList.toggle(
     'mh-wallet-many', (mhWAccItems.length + mhWCardItems.length) > 11);

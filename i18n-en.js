@@ -1353,6 +1353,8 @@ const XW_EN_RUNS = {
 "صفوف مدمجة":"Merged rows",
 "طريقة ضغط غير مدعومة داخل ملف النسخة":"Unsupported compression method inside the backup file",
 "طعام":"Food",
+"مصاريف":"Expenses",
+"دخل":"Income",
 "عادي":"Normal",
 "عداد دائري":"Circular counter",
 "عرض الكل":"View all",

@@ -82,7 +82,7 @@ function openCategoriesFromQuickEntry(){
 }
 function upsertRecurringMonthlyCommitment(txObj, createdMonths){
   if(!txObj || !qmState.recurringMonthly || txObj.type === 'transfer') return;
-  /* 2.0.36: recurring income (salary) is not a debt commitment */
+  /* 2.0.37: recurring income (salary) is not a debt commitment */
   if(txObj.type === 'income') return;
   const created = Math.max(1, Number(createdMonths) || 1);
   const duration = Number(qmState.recurringMonths || 0);
@@ -912,10 +912,12 @@ function renderQuickPickers(){
   const accItems = qmPickerItems(qmState.type === 'expense' || qmState.type === 'income' || qmState.type === 'transfer');
   /* V15.3.145: عند تعديل معاملة على حساب مخفي، يظهر الحساب نفسه فقط كمحدد حالي (لا يختفي فجأة)، دون إظهار باقي المخفي */
   qmEnsureSelected(accItems, qmState.accountId);
-  // V15.3.128: مفيش اختيار تلقائي للحساب في شاشة الإضافة — يفضل فاضي لحد ما هو يختار
+  /* 2.0.37: preselect the default (or first) account so the
+     row shows its name, never a bare dot. */
   const selAcc = qmState.accountId
     ? accItems.find(x=>x.id===qmState.accountId)
-    : (qmState.editId ? accItems[0] : null);
+    : (accItems.find(x=>String(x.id)===String(state.prefs?.defaultAccount||''))
+       || accItems.find(x=>!x.isCard) || accItems[0] || null);
   const accTextEl = document.getElementById('qmAccSelectedText');
   if(selAcc){
     qmState.accountId = selAcc.id;
@@ -966,11 +968,10 @@ function renderQuickPickers(){
   const toItems = qmPickerItems(true);
   /* V15.3.145: عند تعديل تحويل إلى حساب مخفي، يظهر الحساب نفسه فقط كمحدد حالي */
   qmEnsureSelected(toItems, qmState.toAccountId);
-  // V15.3.133: صف To فاضي بردو لحد ما يختار (مفيش اختيار تلقائي في شاشة الإضافة)
   const toTextEl = document.getElementById('qmToAccSelectedText');
   const toAcc = qmState.toAccountId
     ? toItems.find(a=>String(a.id)===String(qmState.toAccountId))
-    : (qmState.editId ? (toItems.find(a=>String(a.id)!==String(qmState.accountId)) || toItems[0]) : null);
+    : (toItems.find(a=>String(a.id)!==String(qmState.accountId)) || toItems[0] || null);
   if(toAcc){
     qmState.toAccountId = toAcc.id;
     toTextEl.textContent = toAcc.name;
@@ -990,9 +991,9 @@ function renderQuickPickers(){
     qmState.subCategory = '';
     document.getElementById('qmCatSelectedText').textContent = 'لا توجد أقسام';
   } else {
-    // V15.3.128: القسم فاضي في شاشة الإضافة لحد ما هو يختار
+    /* 2.0.37: preselect the first category so its name shows. */
     if(!qmState.category || !tree[qmState.category]){
-      if(qmState.editId) qmState.category = mainCats[0];
+      qmState.category = mainCats[0];
       qmState.subCategory = '';
     }
     updateQmCatLabel();

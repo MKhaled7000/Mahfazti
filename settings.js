@@ -1091,6 +1091,10 @@ function xwAppCatLabel(name){
   if(s === '\u0645\u0634\u062a\u0631\u064a\u0627\u062a \u0628\u0637\u0627\u0642\u0629') return 'Card purchases';
   const m = /^\u062a\u0642\u0633\u064a\u0637\s+(\d+)\s+\u0634\u0647\u0631$/.exec(s);
   if(m) return 'Installment ' + m[1] + ' months';
+  /* 2.0.37: the app's own default categories translate in
+     reports/home (طعام -> Food …); user-typed names pass. */
+  const defaults = ['طعام','مواصلات','سكن','فواتير وخدمات','صحة','تسوق','ترفيه','تعليم','أخرى','مصاريف','دخل','مرتب'];
+  if(defaults.includes(s)) return xwTr(s);
   return s;
 }
 /* 2.0.27: titles the app itself stores with an Arabic prefix

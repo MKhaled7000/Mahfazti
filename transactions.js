@@ -258,7 +258,7 @@ function openTransFilterPrompt(kind){
     const opts = [];
     state.accounts.forEach(a=>opts.push({id:a.id, name:a.name, kind:a.type, isCard:false}));
     state.cards.forEach(c=>opts.push({id:'card:'+c.id, name:c.name, kind:'card', isCard:true}));
-    /* 2.0.36: account vs card is always clear here — headings
+    /* 2.0.37: account vs card is always clear here — headings
        plus a lamp (green account / yellow card), whatever the
        badge/dot preference is */
     const optBtn = o => `
