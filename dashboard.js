@@ -130,16 +130,16 @@ function updateTopTabTitle(pageId){
 let _transSearchActive = false;
 const FAB_FILTER_SVG = '<svg class="u-va-middle" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
 const FAB_SHORTCUT_DEFS = [
-  { id:'chart', label:'◔ الرسم البياني' },
-  { id:'search', label:'🔍 بحث' },
-  { id:'filter', label:'🎛 فلتر' },
-  { id:'commitments', label:'🗓 الالتزامات' },
-  { id:'monthly', label:'📅 ملخص السنة' },
-  { id:'salary', label:'💵 حاسبة الراتب' },
-  { id:'backup', label:'💾 نسخة سريعة' },
-  { id:'swipe', label:'⇄ تاب/شهر' },
-  { id:'plan', label:'📋 الخطة' },
-  { id:'theme', label:'◐ الثيم' }
+  { id:'chart', label:'◔ الرسم البياني', en:'◔ Chart' },
+  { id:'search', label:'🔍 بحث', en:'🔍 Search' },
+  { id:'filter', label:'🎛 فلتر', en:'🎛 Filter' },
+  { id:'commitments', label:'🗓 الالتزامات', en:'🗓 Commitments' },
+  { id:'monthly', label:'📅 ملخص السنة', en:'📅 Year Summary' },
+  { id:'salary', label:'💵 حاسبة الراتب', en:'💵 Salary Calculator' },
+  { id:'backup', label:'💾 نسخة سريعة', en:'💾 Quick Backup' },
+  { id:'swipe', label:'⇄ تاب/شهر', en:'⇄ Tabs/Month' },
+  { id:'plan', label:'📋 الخطة', en:'📋 Plan' },
+  { id:'theme', label:'◐ الثيم', en:'◐ Theme' }
 ];
 function getFabShortcutsList(){
   const arr = state.prefs?.fabShortcuts;
@@ -254,7 +254,7 @@ function renderFabSpeedMenuItems(){
     const ico = d.label.split(' ')[0]; const iconsOnly = isFabIconsOnly();
     const distIdx = list.length - idx;
     const _tr = (typeof xwTrIfEn === 'function') ? xwTrIfEn : (x=>x);
-    const _lbl = _tr(d.label);
+    const _lbl = (state.prefs?.lang === 'en' && d.en) ? d.en : _tr(d.label);
     const dispHtml = (d.id === 'filter') ? (iconsOnly ? FAB_FILTER_SVG : `${FAB_FILTER_SVG} <span>${_tr('فلتر')}</span>`) : (iconsOnly ? ico : _lbl);
     return `<button type="button" style="--sd-idx:${distIdx}" class="fab-speed-item ${act?'active':''} ${iconsOnly?'icons-only':''}" onclick="runFabShortcut('${d.id}')" title="${_lbl}">${dispHtml}</button>`;
   }).join('');

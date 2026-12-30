@@ -265,7 +265,10 @@ function syncQmSaveVisibility(){
 function updateQmCalcDisplay(commitResult){
   const targetId = qmState.calcTarget || 'qmAmount';
   const titleEl = document.getElementById('qmCalcTargetTitle');
-  if(titleEl) titleEl.textContent = targetId === 'qmFee' ? 'الرسوم' : 'المبلغ';
+  const _en = state.prefs?.lang === 'en';
+  if(titleEl) titleEl.textContent = targetId === 'qmFee' ? (_en ? 'Fees' : 'الرسوم') : (_en ? 'Amount' : 'المبلغ');
+  const _feeInp = document.getElementById('qmFee');
+  if(_feeInp) _feeInp.placeholder = _en ? 'Fee' : 'رسوم';
   const prevEl = document.getElementById('qmCalcExprPreview');
   const expr = String(qmState.calcExpr || '');
   const hasOp = /[+\-×÷]/.test(expr.slice(1));
@@ -276,7 +279,7 @@ function updateQmCalcDisplay(commitResult){
     const rawNum = evaluateCalcExpression(expr, true);
     if(targetId === 'qmFee' && rawNum < 0){
       setv(targetId, '');
-      if(commitResult) toast('الرسوم لا يمكن أن تكون سالبة',{immediate:true});
+      if(commitResult) toast(state.prefs?.lang === 'en' ? 'Fees cannot be negative' : 'الرسوم لا يمكن أن تكون سالبة',{immediate:true,cls:'mh-top-toast'});
       updateQuickTransferPreview();
       syncQmSaveVisibility();
       return;
@@ -899,7 +902,7 @@ ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${blocked
     const bg = mhMiniVisaBg(a.name, a.isCard);
     const fg = mhMiniVisaFg(bg);
     const nCls = mhPickerNameCls(a.name);
-    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}${nCls.includes('mh-name-en-long') ? ' mh-visa-pick-en-long' : ''}${nCls.includes('mh-name-en-xxlong') ? ' mh-visa-pick-en-xxlong' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span><span class="mh-visa-pick-bottom" aria-hidden="true"><span class="mh-visa-chip"></span><span class="mh-visa-dots">••••</span><svg class="mh-visa-contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9.5a4 4 0 0 1 0 5"/><path d="M10 7a7.5 7.5 0 0 1 0 10"/><path d="M14 4.5a11 11 0 0 1 0 15"/></svg></span>${on?'<span class="mh-visa-pick-check" aria-hidden="true">✓</span>':''}</button>`;
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}${nCls.includes('mh-name-en-long') ? ' mh-visa-pick-en-long' : ''}${nCls.includes('mh-name-en-xxlong') ? ' mh-visa-pick-en-xxlong' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span>${on?'<span class="mh-visa-pick-check" aria-hidden="true">✓</span>':''}</button>`;
   }
   /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
      والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */
@@ -1225,7 +1228,7 @@ function saveQuickModalImpl(){
     if(!qmState.accountId) return toast('اختر الحساب أولاً');
     if(!qmState.category) return toast('اختر القسم أولاً');
   }
-  if(qmState.type === 'transfer' && (!Number.isFinite(ctx.fee) || ctx.fee < 0)) return toast('الرسوم لا يمكن أن تكون سالبة',{immediate:true});
+  if(qmState.type === 'transfer' && (!Number.isFinite(ctx.fee) || ctx.fee < 0)) return toast(state.prefs?.lang === 'en' ? 'Fees cannot be negative' : 'الرسوم لا يمكن أن تكون سالبة',{immediate:true,cls:'mh-top-toast'});
   if(qmState.type === 'transfer') return qmSaveTransfer(ctx);
   try{ ctx.snapshot = quickCurrencySnapshot(ctx.amount, getQuickSelectedCurrency(), ctx.date); }
   catch(err){ return toast(err.message); }

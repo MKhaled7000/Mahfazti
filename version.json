@@ -1,16 +1,20 @@
 {
- "version": "2.0.49",
+ "version": "2.0.50",
  "releaseDate": "2026-12-30",
  "notes": [
-  "صف التحويل في السجل وآخر العمليات: اسم المصدر والمستقبِل الاتنين ظاهرين كاملين على 360 و390 حتى لو الاتنين طوال.",
-  "حاسبة الرسوم: الناتج السالب بيترفض برسالة «الرسوم لا يمكن أن تكون سالبة» بدل ما يتصفر في صمت.",
-  "«رسوم تحويل» في السجل بتلف على سطرين على 360 بدل ما تتقص بنقط حذف.",
-  "منتقي ب على 390 مع اسم طويل بقى صفوف بعرض كامل بخط مقروء، والتبويب المختار والمحدد مش مقصوصين."
+  "زر الرجوع بيقفل البحث خالص ويمسح الكتابة والنتائج في الرئيسية والسجل.",
+  "الفلتر بيفتح تحت الكارت الأخضر مباشرة من غير سطر فاضي ولا بطء.",
+  "منتقي ب: الصف والتبويب المختار والعناوين مش مقصوصين على 360 ولا على العروض الأوسع.",
+  "الإنجليزي: عناوين الاختصارات وعنوان الرسوم بالإنجليزي، ورسالة الرسوم فوق لوحة الأرقام مش عليها.",
+  "صف التحويل: النقطة جنب الاسم في نفس السطر والسهم قريب بين الاسمين.",
+  "منتقي فيزا رجع للشكل البسيط: كارت مسطح من غير ظل ولا شريحة ولا نقط ولا لاسلكي، والأيقونات بأبعادها الصحيحة."
  ],
  "notesEn": [
-  "Transfer rows in the log and recent transactions show both source and destination names in full at 360 and 390, even when both are long.",
-  "The fees calculator rejects a negative result with a clear message instead of silently turning it into zero.",
-  "The transfer-fee subcategory wraps to two lines at 360 instead of being clipped with an ellipsis.",
-  "Picker B at 390 with a long name uses full-width rows in a readable font, with the selected tab and row unclipped."
+  "Back closes search completely and clears the query and results on Home and in the log.",
+  "The filter opens right under the green card with no empty gap and no lag.",
+  "Picker B selected row/tab and headings are unclipped at 360 and at wider widths.",
+  "English shortcut titles and the fees title are in English, and the fees message sits above the keypad, not over it.",
+  "Transfer rows put the dot beside the name on the same line with the arrow close between both names.",
+  "The Visa picker is back to the simple flat card: no shadow, chip, dots or contactless mark, with icons at their true aspect ratio."
  ]
 }

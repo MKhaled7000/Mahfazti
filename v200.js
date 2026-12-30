@@ -241,6 +241,24 @@ function mhHeroHtml(assets, debt, net, cur){
 
 /* ---------- بحث الرئيسية السريع ---------- */
 let _mhHomeSearchQ = '';
+let _mhHomeSearchArmed = false;
+function mhHomeSearchFocus(){
+  if(_mhHomeSearchArmed) return;
+  _mhHomeSearchArmed = true;
+  try{ history.pushState({xwGuard:2, xwHomeSearch:1}, ''); }catch(_){}
+}
+function mhClearHomeSearch(){
+  const had = !!(_mhHomeSearchQ.trim() ||
+    document.getElementById('mhHomeSearchInp')?.value ||
+    document.getElementById('mhHomeSearchResults')?.classList.contains('show'));
+  _mhHomeSearchQ = '';
+  _mhHomeSearchArmed = false;
+  const inp = document.getElementById('mhHomeSearchInp');
+  if(inp){ inp.value = ''; inp.blur(); }
+  const box = document.getElementById('mhHomeSearchResults');
+  if(box){ box.innerHTML = ''; box.classList.remove('show'); }
+  return had;
+}
 function mhHomeSearchHtml(){
   if(_mhHomeSearchQ.trim())
     requestAnimationFrame(()=>mhHomeSearchInput(_mhHomeSearchQ));
@@ -249,12 +267,13 @@ function mhHomeSearchHtml(){
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="mhHomeSearchInp" type="search" autocomplete="off" value="${esc(_mhHomeSearchQ)}"
         placeholder="${mhT('بحث سريع في العمليات والحسابات...','Quick search transactions and accounts...')}"
-        oninput="mhHomeSearchInput(this.value)" onkeydown="if(event.key==='Enter')mhHomeSearchGoLog()">
+        onfocus="mhHomeSearchFocus()" oninput="mhHomeSearchInput(this.value)" onkeydown="if(event.key==='Enter')mhHomeSearchGoLog()">
     </div>
     <div id="mhHomeSearchResults" class="mh-home-search-results"></div>
   </section>`;
 }
 function mhHomeSearchInput(q){
+  if(String(q || '').trim()) mhHomeSearchFocus();
   _mhHomeSearchQ = String(q || '');
   const box = document.getElementById('mhHomeSearchResults');
   if(!box) return;

@@ -95,11 +95,21 @@ function toggleSearchFilterGrid(){
   const btn = document.getElementById('btnToggleFilterHdr') || document.getElementById('btnToggleSearch');
   if(!box) return;
   const open = box.style.display === 'none';
+  if(open){
+    /* 2.0.50 (Mohamed): no empty gap under the green card —
+       stick the filter exactly under the card's real bottom
+       (the old fixed offset assumed a taller card). */
+    const card = document.querySelector('#trans .mm-stats-card');
+    if(card) box.style.top = Math.round(card.offsetHeight + 64) + 'px';
+  }
   box.style.display = open ? 'block' : 'none';
   btn?.classList.toggle('active', open || hasAnyTransAdvFilter());
   if(open){
     try{ history.pushState({xwGuard:2, xwFilter:1}, ''); }catch(_){}
     if(activeTransSubTab === 'monthly') switchTransSubTab('daily');
+    /* paint the grid first, sync the rest next frame (lag) */
+    requestAnimationFrame(()=>updateTransFilterGridUI());
+    return;
   }
   updateTransFilterGridUI();
 }
@@ -337,6 +347,10 @@ function clearTransactionsSearch(){
   transAdvFilter = { dateFrom:'', dateTo:'', accountId:'', accountLabel:'', mainCat:'', subCat:'', amountFrom:'', amountTo:'', type:'' };
   const inp = document.getElementById('actSearch');
   if(inp) inp.value = '';
+  /* 2.0.50: the visible search lives in the header row —
+     clear and blur it too, or the text survives back. */
+  document.querySelectorAll('#hdrTransControls .mh-top-search input,#trans .mh-top-search input')
+    .forEach(i=>{ i.value = ''; i.blur(); });
   state.prefs = state.prefs || {};
   state.prefs.savedSearch = '';
   persistStorageOnly().catch(err=>console.error('Mahfazti search preference save failed:',err));

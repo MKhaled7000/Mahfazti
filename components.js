@@ -186,6 +186,13 @@ window.addEventListener('popstate', function(){
     try{history.pushState({xwGuard:2},'');}catch(_){}
     return;
   }
+  /* 2.0.50 (Mohamed): back cancels the home search first —
+     query, results and focus all cleared, no page jump. */
+  if(typeof mhClearHomeSearch === 'function' && mhClearHomeSearch()){
+    toast('تم إلغاء البحث');
+    try{history.pushState({xwGuard:2},'');}catch(_){}
+    return;
+  }
   const searchRow = document.getElementById('transSearchRow');
   const searchBox = document.getElementById('mmSearchBox');
   const searchInp = document.getElementById('actSearch');
@@ -199,7 +206,7 @@ window.addEventListener('popstate', function(){
     if(searchRow) searchRow.style.display = 'none';
     if(searchBox) searchBox.style.display = 'none';
     if(searchInp) searchInp.blur();
-    document.querySelectorAll('#trans .mh-top-search input').forEach(i=>{ i.value=''; i.blur(); });
+    document.querySelectorAll('#trans .mh-top-search input,#hdrTransControls .mh-top-search input').forEach(i=>{ i.value=''; i.blur(); });
     document.getElementById('btnToggleTransSearchHdr')?.classList.remove('active');
     document.getElementById('btnToggleFilterHdr')?.classList.remove('active');
     clearTransactionsSearch();
@@ -221,7 +228,7 @@ window.addEventListener('popstate', function(){
   if((anaRow && anaRow.style.display !== 'none') || (anaInp && anaInp.value)){
     if(anaRow) anaRow.style.display = 'none';
     if(anaInp){ anaInp.value = ''; anaInp.blur(); }
-    document.querySelectorAll('#analytics .mh-top-search input').forEach(i=>{ i.value=''; i.blur(); });
+    document.querySelectorAll('#analytics .mh-top-search input,#hdrAnaControls .mh-top-search input').forEach(i=>{ i.value=''; i.blur(); });
     document.getElementById('btnToggleAnaSearchHdr')?.classList.remove('active');
     if(typeof renderReportsScreen === 'function') renderReportsScreen();
     try{history.pushState({xwGuard:2},'');}catch(_){}

@@ -8725,77 +8725,6 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 #quickModal .mh-visa-pick-name.mh-name-en-long,
 #quickModal .mh-visa-pick-name.mh-name-ar-long{width:auto!important;flex:1 1 auto;min-width:0}
 
-/* 2.0.47 rich Visa picker, matching mock-visa-rich.png */
-#quickModal .mh-visa-pick{
-  min-height:76px;padding:10px 11px 30px;border-radius:17px;
-  color:var(--visa-fg,#fff);overflow:hidden;isolation:isolate;
-  background:
-    radial-gradient(circle at 88% -18%,rgba(255,255,255,.34) 0 34px,rgba(255,255,255,.10) 35px 58px,transparent 59px),
-    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.24) 38%,rgba(255,255,255,.05) 52%,transparent 68%),
-    linear-gradient(150deg,color-mix(in srgb,var(--visa-bg) 68%,#ffffff) 0%,var(--visa-bg) 48%,color-mix(in srgb,var(--visa-bg) 68%,#000000) 100%);
-  box-shadow:0 9px 20px color-mix(in srgb,var(--visa-bg) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -12px 22px rgba(0,0,0,.16)}
-#quickModal .mh-visa-pick::before{
-  width:92px;height:92px;top:-48px;inset-inline-end:-30px;z-index:0;
-  background:transparent;border:1.5px solid color-mix(in srgb,var(--visa-fg,#fff) 38%,transparent)}
-#quickModal .mh-visa-pick-top{position:relative;z-index:2;width:100%;gap:7px}
-#quickModal .mh-visa-pick-name{color:var(--visa-fg,#fff);font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.18)}
-#quickModal .mh-visa-pick-logo-slot{position:relative;z-index:2}
-#quickModal .mh-visa-pick .mh-mv-logo-chip{
-  min-width:36px;min-height:25px;padding:3px 7px;border-radius:9px;
-  background:rgba(255,255,255,.94);box-shadow:0 2px 7px rgba(0,0,0,.18),inset 0 1px 0 #fff}
-#quickModal .mh-visa-pick .mh-mv-logo{max-width:34px;max-height:17px;object-fit:contain}
-#quickModal .mh-visa-pick .mh-mv-logo-generic{width:36px;height:25px;color:#17324f}
-#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{width:19px;height:19px}
-#quickModal .mh-visa-pick-bottom{
-  position:absolute;z-index:2;inset-inline:11px;bottom:9px;
-  display:flex;align-items:center;justify-content:space-between;
-  color:var(--visa-fg,#fff);pointer-events:none}
-#quickModal .mh-visa-chip{
-  width:27px;height:19px;flex:0 0 auto;border-radius:5px;
-  border:1px solid rgba(122,82,0,.55);
-  background:
-    linear-gradient(90deg,transparent 47%,rgba(122,82,0,.55) 48% 52%,transparent 53%),
-    linear-gradient(0deg,transparent 47%,rgba(122,82,0,.55) 48% 52%,transparent 53%),
-    linear-gradient(145deg,#ffe58a,#d9a92f 55%,#f4cf62);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 3px rgba(0,0,0,.22)}
-#quickModal .mh-visa-dots{font-size:11px;font-weight:900;letter-spacing:2.5px;line-height:1;opacity:.92}
-#quickModal .mh-visa-contactless{width:21px;height:21px;flex:0 0 auto;opacity:.94;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
-#quickModal .mh-visa-pick:has(.mh-visa-pick-check) .mh-visa-pick-bottom{padding-inline-end:23px}
-#quickModal .mh-visa-pick-check{bottom:7px;inset-inline-end:7px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:58px;padding:7px 8px 24px;border-radius:14px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-bottom{inset-inline:8px;bottom:6px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-chip{width:22px;height:15px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-contactless{width:17px;height:17px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip{min-width:30px;min-height:21px;padding:2px 5px;border-radius:7px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{max-width:27px;max-height:14px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{min-height:50px;padding:6px 7px 21px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-bottom{inset-inline:7px;bottom:5px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-chip{width:19px;height:13px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-dots{font-size:9px;letter-spacing:1.5px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-contactless{width:15px;height:15px}
-@media (max-height:760px){#quickModal .mh-visa-pick{min-height:66px}}
-@media (max-height:680px){#quickModal .mh-visa-pick{min-height:58px;padding-bottom:25px}}
-#quickModal .mh-visa-pick{min-height:72px}
-#quickModal .mh-visa-pick .mh-mv-logo-chip:not(.mh-mv-logo-dark):not(.mh-mv-logo-generic):not(.mh-mv-logo-fawry){
-  background:rgba(0,0,0,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 7px rgba(0,0,0,.14)}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:45px;padding:6px 8px 21px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-bottom{bottom:5px}
-#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{min-height:42px;padding-bottom:19px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense{gap:4px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:38px;padding:5px 7px 18px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip{min-height:18px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-bottom{bottom:4px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-chip{width:19px;height:13px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-contactless{width:15px;height:15px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:36px}
-#quickModal .mh-picker-repeat-head:has(+ .mh-visa-pick-grid.mh-picker-dense){min-height:24px;padding-block:2px}
-#quickModal .qm-acc-grid-grouped:has(.mh-visa-pick-grid.mh-picker-dense) .quick-grid-head{min-height:28px;padding-block:3px}
-#quickModal .qm-acc-grid-grouped:has(.mh-visa-pick-grid.mh-picker-dense) .quick-grid-head{min-height:40px;padding-block:5px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-long{font-size:8.5px;line-height:1.05}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-top{gap:4px}
-#quickModal .mh-visa-pick-grid.mh-picker-dense{grid-auto-rows:min-content;align-items:start}
-#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-check{width:14px;height:14px;font-size:9px;bottom:4px;inset-inline-end:4px}
-
 /* 2.0.49: picker B full-width rows on narrow screens, toast clear of title, wider transfer names */
 @media (max-width:380px){
   #quickModal .mh-picker-b{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -8876,3 +8805,134 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 .mh-tx-row.trn{gap:7px}
 .mh-tx-row.trn .mh-tx-amt{
   width:58px;min-width:58px;max-width:58px;flex:0 0 58px}
+
+/* ============================================================
+   Mahfazti 2.0.50 — back cancels search, filter gap/lag,
+   picker B headings/selected row, EN shortcuts + fees title,
+   fees toast clear of keypad, transfer dot beside the name,
+   Visa picker back to the simple 2.0.46 style (Mohamed).
+   ============================================================ */
+/* filter: flush under the green card, no empty line, cheap paint */
+#trans #mmSearchBox,#trans #transSearchRow{
+  top:calc(var(--stats-top) + 98px + env(safe-area-inset-top,0px));
+  margin-top:6px;padding:0;contain:layout paint;
+  transform:translateZ(0)}
+#trans #mmSearchBox .mm-filter-chip{box-shadow:none}
+/* fees toast above the keypad, never over it */
+.toast.mh-top-toast{
+  top:calc(env(safe-area-inset-top,0px) + 14px);bottom:auto;
+  padding:8px 16px;max-width:min(88vw,360px);
+  font-size:min(var(--fs-body),13px);line-height:1.35;
+  transform:translate(-50%,-16px)}
+.toast.mh-top-toast.show{transform:translate(-50%,0)}
+/* transfer: dot beside the name on the same line, arrow close */
+.mh-acc-chip-dot{
+  display:inline-flex;flex-wrap:nowrap !important;
+  align-items:flex-start;column-gap:5px;row-gap:0}
+.mh-acc-chip-dot .mh-kind-dot-inline{
+  flex:0 0 auto;margin-top:4px}
+.mh-acc-chip-dot .mh-acc-chip-name{
+  flex:1 1 auto !important;width:auto !important;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-dot,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip-dot{
+  flex-wrap:nowrap !important;align-items:flex-start}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{
+  flex:0 0 auto;margin-inline:1px;align-self:center}
+/* picker B: columns can shrink at any width, headings never clip */
+#quickModal .mh-picker-b{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#quickModal .mh-picker-b-col{min-width:0;overflow:visible}
+#quickModal .mh-picker-b-head{
+  min-width:0;height:auto;overflow:visible;line-height:1.35;
+  white-space:normal;overflow-wrap:normal;word-break:normal}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{
+  height:auto;overflow:visible;line-height:1.35}
+#quickModal .quick-grid-head>span:first-child{
+  flex:1 1 auto;min-width:0;overflow:visible;
+  white-space:normal;line-height:1.35}
+#quickModal .mh-picker-b-row{
+  box-sizing:border-box;min-width:0;overflow:visible}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{
+  min-width:0;overflow:visible;text-overflow:clip}
+#quickModal #qmAccListGroups .mm-cat-item{
+  min-width:0;overflow:visible;white-space:normal;line-height:1.3}
+#quickModal #qmAccListGroups .mm-cat-item span{
+  min-width:0;overflow:visible;text-overflow:clip}
+@media (max-width:380px){
+  #quickModal .mh-picker-b{grid-template-columns:minmax(0,1fr)}
+  #quickModal .mm-type-tabs .mm-tab{
+    font-size:min(var(--fs-base),12px);padding-inline:4px;
+    overflow:visible;text-overflow:clip}
+}
+/* Visa picker: simple flat card like 2.0.46 — no shadow, no
+   chip/dots/contactless/shine/circle; name top-start on every
+   card, logo top-end at its true aspect ratio. */
+#quickModal .mh-visa-pick{
+  min-height:64px;padding:10px 11px;border-radius:15px;
+  background:var(--visa-bg);background-image:none;
+  box-shadow:none;overflow:hidden}
+#quickModal .mh-visa-pick::before,
+#quickModal .mh-visa-pick::after{content:none;display:none}
+#quickModal .mh-visa-pick-name{
+  text-shadow:none;align-self:flex-start}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  min-width:0;min-height:0;padding:0;border-radius:0;
+  background:transparent !important;box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-mv-logo{
+  width:auto;height:auto;max-width:36px;max-height:22px;
+  object-fit:contain;aspect-ratio:auto;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  width:30px;height:30px;aspect-ratio:1;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{
+  width:100%;height:100%;aspect-ratio:1}
+#quickModal .mh-visa-pick-check{
+  position:absolute;bottom:7px;inset-inline-end:7px;
+  width:18px;height:18px;font-size:11px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{
+  min-height:40px;padding:6px 8px;border-radius:12px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{
+  max-width:28px;max-height:15px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{
+  min-height:36px;padding:5px 7px}
+@media (max-height:760px){
+  #quickModal .mh-visa-pick{min-height:54px}
+  #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:38px}
+}
+@media (max-height:680px){
+  #quickModal .mh-visa-pick{min-height:46px;padding:7px 9px}
+  #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:36px}
+}
+/* 2.0.50 review fixes: dot on the name's first line, wider
+   transfer column so names never clip beside the dot,
+   Visa selected ring without drop shadow, dark logos on a
+   plain white chip so the icon stays correct and visible. */
+.mh-acc-chip-dot{align-items:flex-start !important}
+.mh-acc-chip-dot .mh-kind-dot-inline{
+  align-self:flex-start;margin-top:3px;width:8px;height:8px;flex:0 0 8px}
+.tx-row:has(.mh-trn-arrow){
+  grid-template-columns:26px 52px minmax(0,1fr) 64px;gap:4px}
+@media (max-width:380px){
+  .tx-row:has(.mh-trn-arrow){
+    grid-template-columns:24px 46px minmax(0,1fr) 60px;gap:3px}
+}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mint,#0a6b4f)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{
+  background:rgba(255,255,255,.95) !important;
+  padding:2px 6px;border-radius:7px;box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  background:rgba(255,255,255,.95);border-radius:8px;
+  box-shadow:none !important;overflow:hidden}
+@media (max-height:760px){
+  #quickModal .mh-visa-pick{min-height:50px;padding:8px 10px}
+  #quickModal .mh-picker-repeat-head{min-height:30px;padding-block:3px}
+}
+@media (max-width:380px){
+  #quickModal .mh-visa-pick{padding-inline:8px}
+  #quickModal .mh-visa-pick .mh-mv-logo{max-width:27px;max-height:16px}
+  #quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{padding:2px 4px}
+  #quickModal .mh-visa-pick .mh-mv-logo-generic{width:26px;height:26px}
+  #quickModal .mh-visa-pick-name{font-size:max(10.5px,min(calc(var(--fs-base)*.92),11.5px))}
+  #quickModal .mh-visa-pick-top{gap:4px}
+}
