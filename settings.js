@@ -1046,6 +1046,8 @@ const XW_AR_TO_EN = {
 'نافذة واحدة':'Single Modal',
 'نوافذ متعددة':'Multi Modal',
 'الاختصارات السريعة':'Quick Shortcuts',
+'اختصارات الضغط المطوّل على +':'Long-press + shortcuts',
+'الاختصارات الظاهرة عند الضغط المطوّل على +:':'Shortcuts shown on long-press +:',
 'صفحة الالتزامات':'Commitments Page',
 'داكن':'Dark',
 'معدني':'Metallic',

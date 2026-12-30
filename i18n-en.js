@@ -842,6 +842,8 @@ const XW_EN_RUNS = {
 "حسب التصميم الحالي": "By current design",
 "الفواصل الطولية": "Vertical dividers",
 "الاختصارات الظاهرة داخل الزر المجمّع": "Shortcuts shown inside the grouped button",
+"اختصارات الضغط المطوّل على +": "Long-press + shortcuts",
+"الاختصارات الظاهرة عند الضغط المطوّل على +:": "Shortcuts shown on long-press +:",
 "النسخ المحلي": "Local backup",
 "استيراد ملف": "Import a file",
 "فحص": "Check",

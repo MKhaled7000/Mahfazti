@@ -1,10 +1,18 @@
 {
- "version": "2.0.51",
+ "version": "2.0.52",
  "releaseDate": "2026-12-30",
  "notes": [
-  "حذف علامة الصح من جنب دخل / مصروف / تحويل."
+  "آخر العمليات والسجل: صف التحويل من غير مسافة فاضية، الاسمين والسهم الخفيف جنب بعض والسهم في النص بينهم.",
+  "السجل: حبة إجمالي اليوم على نفس حافة حبات العمليات، وسطر تاريخ اليوم أقصر شوية.",
+  "منتقي فيزا: الأيقونات في مكانها وحجمها الصح، خلفية هادية وشريحة معدنية وعلامة لاسلكي، من غير نقط بيضاء ولا ظل.",
+  "المحفظة: خلفية القائمة أغمق درجة عشان اللوجوهات البيضاء تبان.",
+  "الإنجليزي: عنوانا اختصارات الضغط المطوّل بالإنجليزي."
  ],
  "notesEn": [
-  "Removed the checkmark beside Income / Expense / Transfer."
+  "Recent transactions and log: transfer rows have no empty gap — both names sit close with a lighter arrow centered between them.",
+  "Log: the day-total pill aligns with the item pills' edge, and the day header row is a bit shorter.",
+  "Visa picker: icons keep their correct size and place, with a subtle background, metal chip and contactless mark — no white dots, no shadow.",
+  "Wallet: the list background is one degree darker so white logos stay visible.",
+  "English: the long-press shortcut headings are now in English."
  ]
 }

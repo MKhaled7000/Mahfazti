@@ -8926,3 +8926,128 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
   #quickModal .mh-visa-pick-name{font-size:max(10.5px,min(calc(var(--fs-base)*.92),11.5px))}
   #quickModal .mh-visa-pick-top{gap:4px}
 }
+
+/* 2.0.52: home recent + log transfer packed — each name takes
+   only its content width (long names shrink and wrap at
+   spaces), so no empty gap; light arrow centered between
+   the two names, close to both. */
+.mh-tx-sub:has(.mh-trn-arrow),.tx-acc-col:has(.mh-trn-arrow){
+  justify-content:flex-start;gap:5px}
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child{
+  flex:0 1 auto !important;min-width:0 !important;max-width:100% !important}
+.mh-tx-sub .mh-trn-arrow,.tx-acc-col .mh-trn-arrow{
+  opacity:.7 !important;margin-inline:0;align-self:center}
+.mh-tx-sub .mh-trn-arrow-svg,.tx-acc-col .mh-trn-arrow-svg{
+  width:16px;height:11px}
+
+/* 2.0.52: day-total pill shares the item pills' amount column
+   geometry — same padding and 78px column in day-head and
+   tx-row (transfer rows too) — so right edges align exactly. */
+#dailyTransactionsFeed .day-head,#stmtTransactionsFeed .day-head,
+#catDetailBody .day-head,
+#dailyTransactionsFeed .tx-row,#stmtTransactionsFeed .tx-row,
+#catDetailBody .tx-row{padding-inline:12px}
+#dailyTransactionsFeed .tx-row,#stmtTransactionsFeed .tx-row,
+#catDetailBody .tx-row{
+  grid-template-columns:26px 66px minmax(0,1fr) 78px}
+#dailyTransactionsFeed .tx-row:has(.mh-trn-arrow),
+#stmtTransactionsFeed .tx-row:has(.mh-trn-arrow),
+#catDetailBody .tx-row:has(.mh-trn-arrow){
+  grid-template-columns:26px 52px minmax(0,1fr) 78px;gap:4px}
+#dailyTransactionsFeed .day-head .mh-day-pill,
+#stmtTransactionsFeed .day-head .mh-day-pill,
+#catDetailBody .day-head .mh-day-pill,
+#dailyTransactionsFeed .tx-amt-col.mh-amt-pill,
+#stmtTransactionsFeed .tx-amt-col.mh-amt-pill,
+#catDetailBody .tx-amt-col.mh-amt-pill{
+  width:78px;justify-self:stretch}
+html[data-hide-tx-icons="on"] #dailyTransactionsFeed .tx-row,
+html[data-hide-tx-icons="on"] #stmtTransactionsFeed .tx-row,
+html[data-hide-tx-icons="on"] #catDetailBody .tx-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 78px}
+@media (max-width:380px){
+  #dailyTransactionsFeed .day-head,#stmtTransactionsFeed .day-head,
+  #catDetailBody .day-head{
+    grid-template-columns:26px minmax(0,1fr) 70px 70px}
+  html[data-hide-tx-icons="on"] #dailyTransactionsFeed .day-head,
+  html[data-hide-tx-icons="on"] #stmtTransactionsFeed .day-head,
+  html[data-hide-tx-icons="on"] #catDetailBody .day-head{
+    grid-template-columns:minmax(0,1fr) 70px 70px}
+  #dailyTransactionsFeed .tx-row,#stmtTransactionsFeed .tx-row,
+  #catDetailBody .tx-row{
+    grid-template-columns:26px 54px minmax(0,1fr) 70px;gap:4px}
+  #dailyTransactionsFeed .tx-row:has(.mh-trn-arrow),
+  #stmtTransactionsFeed .tx-row:has(.mh-trn-arrow),
+  #catDetailBody .tx-row:has(.mh-trn-arrow){
+    grid-template-columns:24px 46px minmax(0,1fr) 70px;gap:3px}
+  html[data-hide-tx-icons="on"] #dailyTransactionsFeed .tx-row,
+  html[data-hide-tx-icons="on"] #stmtTransactionsFeed .tx-row,
+  html[data-hide-tx-icons="on"] #catDetailBody .tx-row{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 70px}
+  #dailyTransactionsFeed .day-head .mh-day-pill,
+  #stmtTransactionsFeed .day-head .mh-day-pill,
+  #catDetailBody .day-head .mh-day-pill,
+  #dailyTransactionsFeed .tx-amt-col.mh-amt-pill,
+  #stmtTransactionsFeed .tx-amt-col.mh-amt-pill,
+  #catDetailBody .tx-amt-col.mh-amt-pill{width:70px}
+}
+
+/* 2.0.52 Visa picker: icons keep their correct size/place
+   (name top-start, logo top-end untouched); subtle gradient
+   background + soft circle, gold metal chip and contactless
+   mark below. No white dots, no shadow, nothing complex. */
+#quickModal .mh-visa-pick{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--visa-bg) 90%,#ffffff) 0%,
+    var(--visa-bg) 55%,
+    color-mix(in srgb,var(--visa-bg) 88%,#000000) 100%);
+  box-shadow:none}
+#quickModal .mh-visa-pick::before{
+  content:"";display:block;position:absolute;pointer-events:none;
+  width:92px;height:92px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  top:-48px;inset-inline-end:-32px}
+#quickModal .mh-visa-pick::after{content:none;display:none}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mint,#0a6b4f)}
+.mh-visa-pick-bottom{
+  display:flex;align-items:center;gap:8px;
+  position:relative;z-index:1;margin-top:auto}
+.mh-visa-metal-chip{
+  position:relative;flex:0 0 auto;width:22px;height:16px;
+  border-radius:4px;border:1px solid rgba(120,85,0,.5);
+  background:linear-gradient(150deg,#f6e2a0 0%,#e3c268 45%,#c9971c 100%)}
+.mh-visa-metal-chip::before,.mh-visa-metal-chip::after{
+  content:"";position:absolute;background:rgba(120,85,0,.45)}
+.mh-visa-metal-chip::before{
+  left:0;right:0;top:50%;height:1px}
+.mh-visa-metal-chip::after{
+  top:0;bottom:0;left:50%;width:1px}
+.mh-visa-wave{
+  width:17px;height:17px;flex:0 0 auto;
+  color:var(--visa-fg,#fff);opacity:.85}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-metal-chip{
+  width:17px;height:12px;border-radius:3px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-wave{
+  width:13px;height:13px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-metal-chip{
+  width:15px;height:11px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-wave{
+  width:12px;height:12px}
+
+/* 2.0.52: log day-header row a bit shorter (date chip
+   38px -> 32px; day pill stays 30px like item pills). */
+.day-head .mh-date-chip{min-height:32px;padding-block:5px}
+
+/* 2.0.52: wallet list panel one degree darker so white
+   logos stay visible on it. */
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 88%,#000000)}
+#dailyTransactionsFeed .day-head,#stmtTransactionsFeed .day-head,
+#catDetailBody .day-head{padding-block:4px}
