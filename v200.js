@@ -154,7 +154,8 @@ function mhLogoWrap(name, kind, isCard, extraCls, noDot){
 function mhTrnArrow(){
   const ltr = (typeof xwAppDirOf === 'function') ? xwAppDirOf() === 'ltr'
     : document.documentElement.dir === 'ltr';
-  return ltr ? '\u2192' : '\u2190';
+  const d = ltr ? 'M2 7h15M12 2l5 5-5 5' : 'M18 7H3M8 2L3 7l5 5';
+  return `<svg class="mh-trn-arrow-svg" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 function mhAccChipHtml(name, kind, isCard, withLogo){
   const dot = (!withLogo && mh200Pref('kind') === 'dot')

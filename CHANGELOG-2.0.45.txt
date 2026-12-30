@@ -1,0 +1,11 @@
+محفظتي 2.0.45 — 2026-12-30
+
+- خط أسماء المنتقي الحالي مع 17 حساب وبطاقة بقى أكبر ومقروء، والمنتقي التاني (B) بيظهر كله على 390 من غير سكرول.
+- سهم التحويل بقى أكبر وأوضح، ولون إطار الاختيار بقى واحد في كل أشكال المنتقي.
+- مبالغ أقسام المصاريف في التقارير تفضل موجبة لأنها قسم مصاريف، بقرار محمد.
+
+Mahfazti 2.0.45
+
+- Current picker names with 17 accounts and cards are larger and readable, and picker B fits at 390px with no scrolling.
+- The transfer arrow is bigger and clearer, and the selected frame colour is the same in every picker style.
+- Expense category amounts in reports stay positive because they are expense categories, by Mohamed's decision.

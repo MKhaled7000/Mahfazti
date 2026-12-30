@@ -9212,7 +9212,7 @@ html[data-mode="dark"] .plan-scroll-hint{color:#6ee7b7}
   border-color:transparent !important}
 
 /* ============================================================
-   Mahfazti 2.0.44 — team errors: السويس never breaks in Visa
+   Mahfazti 2.0.45 — team errors: السويس never breaks in Visa
    at 360 with 17 items, long Arabic in current picker takes
    fewer lines, second picker style (B) fits 390 with no
    borderline scroll, log net sign before the number, transfer
@@ -9288,7 +9288,7 @@ html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-bt
 #catDetailBody .mh-trn-arrow{
   font-size:15px;font-weight:900;color:var(--mint);
   min-width:16px;text-align:center;line-height:1}
-/* 2.0.44 fix from screenshot review: dense current logo must
+/* 2.0.45 fix from screenshot review: dense current logo must
    actually shrink (specificity), B dense fits font 14 too */
 html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .mh-logo-sm{
   width:22px;height:22px;flex-basis:22px}
@@ -9299,7 +9299,7 @@ html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .mh-logo-s
 #quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long{
   font-size:min(calc(var(--fs-base)*.74),10px)}
 #quickModal .qm-acc-grid-grouped{padding-bottom:8px;scroll-padding-bottom:8px}
-/* 2.0.44: dense current (17) truly compact — cards row fits */
+/* 2.0.45: dense current (17) truly compact — cards row fits */
 html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense{gap:4px}
 html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
   min-height:44px;padding:3px 6px;gap:1px}
@@ -9325,3 +9325,80 @@ html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
 #quickModal .qm-acc-grid-grouped{padding-bottom:4px}
 html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
   height:45px;min-height:45px;max-height:45px}
+
+/* ============================================================
+   Mahfazti 2.0.45 — current picker (17) readable font, picker
+   B fits 390 with margin, one selected-frame colour in every
+   picker style, transfer arrow big and clear (never pale).
+   Reports expense-category amounts stay positive (Mohamed).
+   ============================================================ */
+:root{--mh-selected-frame:#0a7a52}
+html[data-mode="dark"],html[data-theme="dakna"]{--mh-selected-frame:#34d399}
+/* current dense (17): names back to a readable size */
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.9),11.5px);line-height:1.12}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-en-long{
+  font-size:min(calc(var(--fs-base)*.82),10.5px) !important;line-height:1.12}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-denser .qg-item .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.84),10.5px)}
+/* picker B dense: extra margin so 390 never scrolls, even f14 */
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row{
+  min-height:27px;padding-block:1px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-logo-sm{
+  width:22px;height:22px;flex-basis:22px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-col{padding-block:6px 4px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-head{padding-bottom:3px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.86),11px);line-height:1.1}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long{
+  font-size:min(calc(var(--fs-base)*.78),10px)}
+/* one selected-frame colour: current, B (accounts+cards), Visa */
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected,
+#quickModal .mh-picker-b-col.is-acc .mh-picker-b-row.selected,
+#quickModal .mh-picker-b-col.is-card .mh-picker-b-row.selected{
+  border:2px solid var(--mh-selected-frame) !important}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mh-selected-frame),
+    0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent)}
+.mh-picker-frame-check{color:var(--mh-selected-frame)}
+#quickModal .mh-picker-check,.mh-picker-b-col.is-card .mh-picker-check{
+  background:var(--mh-selected-frame)}
+/* transfer arrow: real SVG, big, saturated green, never pale */
+.mh-trn-arrow{display:inline-flex;align-items:center;justify-content:center;
+  color:#0a7a52 !important;opacity:1 !important;flex:0 0 auto}
+html[data-mode="dark"] .mh-trn-arrow,html[data-theme="dakna"] .mh-trn-arrow{
+  color:#34d399 !important}
+.mh-trn-arrow-svg{width:20px;height:14px;display:block}
+/* 2.0.45 fix from screenshot review: font floor truly readable */
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  font-size:max(11px,min(calc(var(--fs-base)*.92),11.5px))}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-en-long{
+  font-size:max(10.5px,min(calc(var(--fs-base)*.84),10.5px)) !important}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense{gap:3px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
+  height:43px;min-height:43px;max-height:43px;padding:2px 5px}
+#quickModal .mh-picker-repeat-head:has(+ .quick-grid.mh-picker-dense){
+  margin:2px -12px 2px;min-height:16px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long) .mh-logo-sm{
+  width:14px;height:14px;flex-basis:14px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long){gap:1px;padding-block:2px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  line-height:1.05}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long) .mh-logo-sm>*{
+  width:14px !important;height:14px !important}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-en-long{
+  font-size:max(10px,min(calc(var(--fs-base)*.84),10.5px)) !important;line-height:1.05}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long{
+  font-size:max(10px,min(calc(var(--fs-base)*.8),10.5px))}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long){
+  justify-content:flex-start;padding-top:3px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*{
+  width:12px !important;height:12px !important;flex-basis:12px}
