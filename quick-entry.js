@@ -852,6 +852,7 @@ function mhPickerNameCls(name){
   if(longest > 18) return ' mh-name-ar-long mh-name-ar-xxlong';
   if(longest > 13) return ' mh-name-ar-long mh-name-ar-xlong';
   if(longest > 6 || s.length > 12) return ' mh-name-ar-long'; /* 2.0.43: multi-word Arabic takes full tile width = fewer lines */
+  if(longest === 6) return ' mh-name-ar-long mh-name-ar-med'; /* 2.0.44: السويس (6) never breaks in Visa 360/17 */
   return '';
 }
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */

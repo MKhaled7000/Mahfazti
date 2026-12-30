@@ -1,0 +1,11 @@
+محفظتي 2.0.44 — 2026-12-30
+
+- اسم «السويس» مش بيتكسر في منتقي الفيزا على 360 مع 17 حساب وبطاقة، والاسم العربي الطويل في المنتقي الحالي بيظهر في سطور أقل.
+- المنتقي التاني (B) بيظهر كله على 390 من غير سكرول على الحافة، وصف البطاقات في المنتقي مش مقصوص من تحت.
+- علامة السالب في صافي السجل بقت قبل الرقم، وسهم التحويل بقى أكبر وأوضح بين الحسابين.
+
+Mahfazti 2.0.44
+
+- «السويس» never breaks in the Visa picker at 360px with 17 accounts and cards, and a long Arabic name in the current picker takes fewer lines.
+- The second picker style (B) fits at 390px with no borderline scrolling, and the picker cards row is never clipped at the bottom.
+- The log net negative sign now comes before the number, and the transfer arrow is bigger and clearer between the two accounts.
