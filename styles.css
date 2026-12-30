@@ -7066,3 +7066,37 @@ html[data-mh-top="a"] #analytics .mm-stat-box b{
 #wallet .mh-wsum-oneline{padding:15px 6px}
 #wallet .mh-wsum-ol-row{gap:5px}
 #wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 6px}
+
+/* ============================================================
+   Mahfazti 2.0.22 — merged-top boxes MUCH smaller, wallet
+   green frames MUCH wider (2.0.21 was too timid)
+   ============================================================ */
+/* 1: merged top (log + reports) — income/expenses/net boxes
+   clearly smaller (~81x42 at 390px), far from the green frame
+   edges (~49px), number ~12.5px and title ~8.6px at font 11.
+   Month place, order (income left in LTR, mirrored in RTL),
+   glass frames and title dots unchanged. */
+html[data-mh-top="a"] #trans .mm-stats-card,
+html[data-mh-top="a"] #analytics .mm-stats-card{padding:12px 48px 20px}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{gap:10px}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  min-height:42px;padding:4px 3px 5px}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small{
+  font-size:calc(var(--fs-base)*.78)}
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  font-size:calc(var(--fs-base)*1.14)}
+/* 2: wallet — the whole wallet page sits 8px closer to each
+   screen edge (side margin 16px -> 8px), so the green cards
+   AND the lists below them widen together and stay aligned
+   with each other. Inside the green card the three frames
+   (yellow title, السحب, المتاح) fill it: 4px at the edges,
+   4px between, ~119px each at 390px. Equal frames, order,
+   64px height, small numbers, one-page wallet unchanged. */
+#wallet{margin-inline:-8px}
+#wallet .mh-wsum-oneline{padding:15px 4px}
+#wallet .mh-wsum-ol-row{gap:4px}
+#wallet .mh-wsum-title-frame{padding:4px}
