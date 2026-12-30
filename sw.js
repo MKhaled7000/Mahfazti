@@ -1,43 +1,46 @@
-/* Mahfazti V2.0.25 — fast parallel update-first PWA app shell with progress reporting. */
-const CACHE_NAME = 'mahfazti-app-shell-v2.0.25';
+/* Mahfazti V2.0.26 — fast parallel update-first PWA app shell with progress reporting. */
+const CACHE_NAME = 'mahfazti-app-shell-v2.0.26';
 const UPDATE_MARKER = new URL('__mahfazti_sw_update_marker__', self.registration.scope).toString();
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=2.0.25',
-  './core.js?v=2.0.25',
-  './security.js?v=2.0.25',
-  './storage.js?v=2.0.25',
-  './backup.js?v=2.0.25',
-  './financial-engine.js?v=2.0.25',
-  './brand-logos.js?v=2.0.25',
-  './components.js?v=2.0.25',
-  './i18n-en.js?v=2.0.25',
-  './settings.js?v=2.0.25',
-  './dashboard.js?v=2.0.25',
-  './transactions.js?v=2.0.25',
-  './migration.js?v=2.0.25',
-  './mmbak.js?v=2.0.25',
-  './accounts.js?v=2.0.25',
-  './installments.js?v=2.0.25',
-  './cards.js?v=2.0.25',
-  './reports.js?v=2.0.25',
-  './payroll.js?v=2.0.25',
-  './analytics.js?v=2.0.25',
-  './quick-entry.js?v=2.0.25',
-  './sync.js?v=2.0.25',
-  './management.js?v=2.0.25',
-  './cloud-backup.js?v=2.0.25',
-  './google-drive.js?v=2.0.25',
-  './financial-tools.js?v=2.0.25',
-  './plan.js?v=2.0.25',
-  './single-currency.js?v=2.0.25',
-  './home.js?v=2.0.25',
-  './v200.js?v=2.0.25',
-  './app.js?v=2.0.25',
+  './styles.css?v=2.0.26',
+  './core.js?v=2.0.26',
+  './security.js?v=2.0.26',
+  './storage.js?v=2.0.26',
+  './backup.js?v=2.0.26',
+  './financial-engine.js?v=2.0.26',
+  './brand-logos.js?v=2.0.26',
+  './components.js?v=2.0.26',
+  './i18n-en.js?v=2.0.26',
+  './settings.js?v=2.0.26',
+  './dashboard.js?v=2.0.26',
+  './transactions.js?v=2.0.26',
+  './migration.js?v=2.0.26',
+  './mmbak.js?v=2.0.26',
+  './accounts.js?v=2.0.26',
+  './installments.js?v=2.0.26',
+  './cards.js?v=2.0.26',
+  './reports.js?v=2.0.26',
+  './payroll.js?v=2.0.26',
+  './analytics.js?v=2.0.26',
+  './quick-entry.js?v=2.0.26',
+  './sync.js?v=2.0.26',
+  './management.js?v=2.0.26',
+  './cloud-backup.js?v=2.0.26',
+  './google-drive.js?v=2.0.26',
+  './financial-tools.js?v=2.0.26',
+  './plan.js?v=2.0.26',
+  './single-currency.js?v=2.0.26',
+  './home.js?v=2.0.26',
+  './v200.js?v=2.0.26',
+  './app.js?v=2.0.26',
   './version.json',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-180.png',
   './vendor/sql-wasm.js?v=1.10.3',
   './vendor/sql-wasm.wasm.b64'
 ];
@@ -61,18 +64,29 @@ self.addEventListener('install', event => {
     let loaded = 0;
     await broadcastUpdateProgress(0, total, 'downloading');
 
+    /* 2.0.26: one missing/failed asset must not fail the whole
+       update. Each asset is cached on its own; failures are
+       skipped (the fetch handler will load them from the network
+       on demand) and the update still activates. */
     const BATCH_SIZE = 6;
+    const failedAssets = [];
     for (let i = 0; i < ASSETS.length; i += BATCH_SIZE) {
       const batch = ASSETS.slice(i, i + BATCH_SIZE);
-      await Promise.all(batch.map(async asset => {
+      const results = await Promise.allSettled(batch.map(async asset => {
         const response = await fetch(asset, { cache: 'reload' });
         if (!response || (!response.ok && response.type !== 'opaque')) {
           throw new Error(`Mahfazti update asset failed: ${asset}`);
         }
         await cache.put(asset, response);
-        loaded++;
-        await broadcastUpdateProgress(loaded, total, 'downloading');
       }));
+      results.forEach((r, k) => {
+        if (r.status === 'rejected') failedAssets.push(batch[k]);
+        loaded++;
+      });
+      await broadcastUpdateProgress(loaded, total, 'downloading');
+    }
+    if (failedAssets.length) {
+      console.warn('Mahfazti update: skipped assets', failedAssets);
     }
 
     if (hasPreviousAppShell) {

@@ -627,11 +627,15 @@ async function forceAppUpdate(){
   location.replace(u.toString());
 }
 function clearTransactionsAndCats(){
-  showAppConfirm('تصفير المعاملات والأقسام', 'هل تريد تصفير جميع المعاملات والتحويلات والأقسام لتصبح فارغة؟', ()=>{
-    state.transactions=[]; state.ledger=[];
-    state.categories=[]; state.incomeCategories=[];
-    state.categoryTree={expense:{}, income:{}};
-    persist(); toast('تم تصفير المعاملات والأقسام ✓');
+  /* 2.0.26: like every other deletion, clearing keeps an undo
+     snapshot (withUndoableDeletion) instead of deleting at once
+     with no way back. */
+  showAppConfirm('تصفير المعاملات والأقسام', 'هل تريد تصفير جميع المعاملات والتحويلات والأقسام لتصبح فارغة؟ يمكنك التراجع مباشرة بعد التصفير.', async ()=>{
+    await withUndoableDeletion('قبل تصفير المعاملات والأقسام', ()=>{
+      state.transactions=[]; state.ledger=[];
+      state.categories=[]; state.incomeCategories=[];
+      state.categoryTree={expense:{}, income:{}};
+    }, 'تم تصفير المعاملات والأقسام ✓');
   }, true);
 }
 function resetApp(){

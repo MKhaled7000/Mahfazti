@@ -145,7 +145,13 @@ let activeStatementState = null; // { kind: 'account'|'card', id, year, month, a
    (Math.round(-0.3) is -0 and (-0).toLocaleString() is "-0"), and its
    colour must be neutral: colour follows the DISPLAYED value, not the
    raw one. dispVal = the value exactly as fmtNum will show it. */
-const _dispRound=(n,dec)=>{const v=dec?Math.round((Number(n)||0)*100)/100:Math.round(Number(n)||0);return v===0?0:v;};
+/* 2.0.26: round half away from zero, symmetric for negatives
+   (Math.round alone rounds -2.5 to -2 but 2.5 to 3, so a negative
+   half-piastre used to round toward zero while a positive one
+   rounded up). The tiny epsilon only cancels binary float error
+   (1.005*100 is 100.49999...), it cannot move a real value. */
+const _dispRound=(n,dec)=>{const x=Number(n)||0;const f=dec?100:1;
+  const v=Math.sign(x)*Math.round(Math.abs(x)*f+1e-9)/f;return v===0?0:v;};
 const fmt=n=>_dispRound(n,true).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtInt=n=>_dispRound(n,false).toLocaleString('en-US');
 const dispVal=(n,dec)=>_dispRound(n,dec===undefined?!!state.prefs?.homeDecimals:dec);

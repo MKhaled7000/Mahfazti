@@ -7248,3 +7248,51 @@ html[dir="rtl"] #quickModal .qm-back-btn span{transform:scaleX(-1)}
 html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3):not(.stat-selected),
 html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3):not(.stat-selected){
   background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
+
+/* ============================================================
+   Mahfazti 2.0.26 — log amount never clipped, 360px header and
+   day-name fixes (Instinct review)
+   ============================================================ */
+/* 1: amount column 58px clipped the last digit of 4/5-digit
+   amounts with decimals (12,000.00 showed 12,000.0) at the
+   default/larger font sizes, at 390 and 360 alike. The amount
+   column is now 78px (like the home recent-transactions pill);
+   the space comes out of the flexible account column, so the
+   category column, icon and row edges stay where they were.
+   Day income/expense pills widen with it. Same .tx-row in log,
+   statement and analysis drill-down. */
+.tx-row{grid-template-columns:26px 78px minmax(0,1fr) 78px}
+.tx-amt-col{width:78px;max-width:78px;padding-inline:4px}
+html[data-hide-tx-icons="on"] .tx-row{
+  grid-template-columns:78px minmax(0,1fr) 78px}
+html[data-hide-tx-icons="on"] .tx-amt-col{width:78px;max-width:78px}
+.day-head .mh-day-pill{width:74px;max-width:100%}
+html[data-hide-tx-icons="on"] .day-head .mh-day-pill{width:74px}
+/* 2+3: narrow phones (<=380px, e.g. 360). The header needed
+   stepper 146 + four 40px round buttons + gaps, more than the
+   screen, so the filter button slid over the month stepper and
+   covered the next-month arrow. Round buttons 34px, tighter
+   gaps, shorter month label and arrows: everything fits with a
+   clear gap, at 390 nothing changes. The day header gave the
+   date chip a fixed 102px for ~111px of text, clipping the day
+   name (الجمعة showed معة); its columns are now content-sized
+   with the chip taking the free space. */
+@media (max-width:380px){
+  /* !important: the merged-top header rules carry two attribute
+     selectors and would otherwise keep the 40px buttons and
+     92px month label at this width. */
+  #mainUnifiedHeader{gap:4px !important}
+  #mainUnifiedHeader .utb-ico-btn{
+    width:34px !important;height:34px !important;
+    min-width:34px !important}
+  #mainUnifiedHeader .xw-ico-frame{gap:4px !important;padding:0}
+  #mainUnifiedHeader .ym-stepper .step-arrow{width:22px !important}
+  #mainUnifiedHeader .utb-stepper .step-label{
+    min-width:70px !important;padding:0 4px;
+    font-size:min(var(--fs-caption),12px) !important}
+  .day-head{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .day-head .mh-date-chip{grid-column:auto;max-width:none}
+  .day-head .day-inc,.day-head .day-exp{grid-column:auto}
+  html[data-hide-tx-icons="on"] .day-head{
+    grid-template-columns:minmax(0,1fr) auto auto}
+}

@@ -78,30 +78,6 @@ function reorderWalletItems(entityType,orderedIds){
   state[key]=current.map(item=>selectedIds.has(String(item.id))&&cursor<reordered.length?reordered[cursor++]:item);
   persist();toast(entityType==='account'?'تم حفظ ترتيب الحسابات ✓':'تم حفظ ترتيب البطاقات ✓');
 }
-function walletDueMode(){
-  try{return localStorage.getItem('mh_cards_due_mode')==='next'?'next':'total';}catch(e){return 'total';}
-}
-function toggleWalletDueMode(ev){
-  if(ev){ev.stopPropagation();}
-  try{localStorage.setItem('mh_cards_due_mode',walletDueMode()==='next'?'total':'next');}catch(e){}
-  renderAccountsAndCards();
-}
-function cardNextMonthDue(card,wallet=state){
-  const t=new Date();const n=new Date(t.getFullYear(),t.getMonth()+1,1);
-  const ym=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
-  let sum=0;
-  (wallet.cardOps||[]).forEach(o=>{
-    if(o.deletedAt||String(o.cardId)!==String(card.id))return;
-    if(o.type==='installment'){
-      (o.schedules||[]).forEach(sc=>{if(String(sc.month||'').slice(0,7)===ym)sum+=Math.max(0,(Number(sc.amount)||0)-(Number(sc.paid)||0));});
-      if(String(o.feeMonth||'').slice(0,7)===ym)sum+=Math.max(0,(Number(o.feeDue)||0)-(Number(o.feePaid)||0));
-    }else if(String(o.dueDate||'').slice(0,7)===ym){
-      sum+=Math.max(0,(Number(o.amount)||0)-(Number(o.paid)||0));
-    }
-  });
-  return round2(sum);
-}
-
 /* ---- Mizan Wallet: month scope (spent this month | left at month end) ---- */
 window.__xwWalletYM = window.__xwWalletYM || '';
 function xwWalletYM(){ if(!window.__xwWalletYM) window.__xwWalletYM = (typeof today==='function'?today():new Date().toISOString().slice(0,10)).slice(0,7); return window.__xwWalletYM; }
@@ -181,30 +157,16 @@ function renderAccountsAndCards(){
     if(a.hidden || a.includeInTotals === false) continue;
     accountsNet = round2(accountsNet + accountBalance(a));
   }
-  let cardsDebtSum = 0, cardsAvailSum = 0, cardsNextSum = 0;
-  for(const c of allCards){
-    if(c.hidden || c.includeInTotals === false) continue;
-    cardsDebtSum = round2(cardsDebtSum + cardTotalOutstanding(c));
-    cardsAvailSum = round2(cardsAvailSum + cardCurrentAvailable(c));
-    cardsNextSum = round2(cardsNextSum + cardNextMonthDue(c));
-  }
+  /* 2.0.26: card totals are shown in the home cards header
+     (home.js mhHomeCardTotals) and in the wallet green card
+     below; the old cardAvailTotal/cardDebtTotal/cardDueModeLabel
+     elements no longer exist in the page, so their dead writes
+     (and the sums only they used) are removed. */
   const accountsTotalEl = document.getElementById('accountsTotal');
   if(accountsTotalEl){
     accountsTotalEl.textContent = maskable(fmtSum(accountsNet));
     accountsTotalEl.className = 'wth-right-total ' + signCls(accountsNet);
   }
-  const cardAvailEl = document.getElementById('cardAvailTotal');
-  if(cardAvailEl) cardAvailEl.textContent = maskable(fmtNum(cardsAvailSum));
-  const dueMode0 = walletDueMode();
-  const cardTotalEl = document.getElementById('cardDebtTotal');
-  if(cardTotalEl){
-    const cardDueVal = dueMode0==='next'?cardsNextSum:cardsDebtSum;
-    cardTotalEl.textContent = maskable(fmtNum(cardDueVal));
-    cardTotalEl.className = dueMode0==='next' ? (amtCls(cardDueVal,'red')||'wth-total-gray') : 'wth-total-gray';
-  }
-  const dueLbl = document.getElementById('cardDueModeLabel');
-  if(dueLbl) dueLbl.textContent = dueMode0==='next' ? 'القادم' : 'الإجمالي';
-
   const xwMz = document.documentElement.dataset.theme==='mizan';
   const xwYM = xwWalletYM();
   const xwBar = document.getElementById('walletMonthBar');
@@ -227,7 +189,6 @@ function renderAccountsAndCards(){
   const mhWTotalLbl = lbl => xwTrHead(lbl);
   const xwHeadCols = (idS,idL,vS,vL,lblL)=>`<div class="wth-col-box"><small>${mhWTotalLbl('السحب')}</small><b class="wth-right-total ${amtCls(vS,'red')}" dir="ltr" id="${idS}">${maskable(fmtNum(vS))}</b></div><div class="wth-col-box wth-col-box--end"><small>${mhWTotalLbl(lblL)}</small><b class="wth-right-total ${signCls(vL)}" dir="ltr" id="${idL}">${maskable(fmtNum(vL))}</b></div>`;
   const ah=document.getElementById('accountsHeadBox'); if(ah) ah.innerHTML=xwHeadCols('accountsSpentTotal','accountsLeftTotal',accSpentSum,accLeftSum,balanceLabel);
-  const ch=document.getElementById('cardsHeadCols'); if(ch) ch.innerHTML=xwHeadCols('cardsSpentTotal','cardsLeftTotal',cardSpentSum,cardLeftSum,'المتاح');
   /* 2.0.10: المحفظة بشكل واحد بس — القائمة الواحدة. */
   const mhWAccItems = visibleAccounts.map(a => ({
     id:a.id, name:a.name, kind:a.type, isCard:false, hidden:!!a.hidden,
@@ -597,10 +558,31 @@ function deleteCardOp(opId){
     if(success)refreshSecondaryFeeds();
   },true);
 }
+/* 2.0.26: the statement closing day (يوم إغلاق الكشف) decides which
+   statement a purchase lands in. A purchase on/before the closing
+   day is in that month's statement; after it, the next month's.
+   The due date is the first payment day strictly after the
+   statement closes (same month when payDay is after the closing
+   day, otherwise the following month). Closing/payment days are
+   clamped to the month's last day, so 31 in February means the
+   28th/29th. Before this, closing day was ignored and every
+   purchase was due the next month. */
 function dueDateFor(card,date){
-  let d=new Date(date+'T12:00:00'), y=d.getFullYear(), m=d.getMonth()+1, day=card.payDay||3;
-  let due=new Date(y,m,1);
-  return dateForMonthDay(due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0'),day);
+  const d=new Date(String(date).slice(0,10)+'T12:00:00');
+  if(isNaN(d))return String(date||'').slice(0,10);
+  const closeDay=Math.min(31,Math.max(1,Math.trunc(Number(card?.statementDay)||1)));
+  const payDay=Math.min(31,Math.max(1,Math.trunc(Number(card?.payDay)||3)));
+  const ymOf=(y,m)=>{const t=new Date(y,m-1,1);
+    return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');};
+  let sy=d.getFullYear(), sm=d.getMonth()+1;
+  const closingThisMonth=dateForMonthDay(ymOf(sy,sm),closeDay);
+  if(String(date).slice(0,10)>closingThisMonth){sm++;if(sm>12){sm=1;sy++;}}
+  const closing=dateForMonthDay(ymOf(sy,sm),closeDay);
+  for(let off=0;off<3;off++){
+    const due=dateForMonthDay(ymOf(sy,sm+off),payDay);
+    if(due>closing)return due;
+  }
+  return dateForMonthDay(ymOf(sy,sm+1),payDay);
 }
 
 /* =========================================================
