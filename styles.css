@@ -7068,7 +7068,7 @@ html[data-mh-top="a"] #analytics .mm-stat-box b{
 #wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 6px}
 
 /* ============================================================
-   Mahfazti 2.0.23 — merged-top boxes MUCH smaller, wallet
+   Mahfazti 2.0.24 — merged-top boxes MUCH smaller, wallet
    green frames MUCH wider (2.0.21 was too timid)
    ============================================================ */
 /* 1: merged top (log + reports) — income/expenses/net boxes
@@ -7102,7 +7102,7 @@ html[data-mh-top="a"] #analytics .mm-stat-box b{
 #wallet .mh-wsum-title-frame{padding:4px}
 
 /* ============================================================
-   Mahfazti 2.0.23 — merged-top boxes in the home glass style
+   Mahfazti 2.0.24 — merged-top boxes in the home glass style
    (reasonable size, clear of the frame), wallet green frames
    narrower and taller
    ============================================================ */
@@ -7159,3 +7159,28 @@ html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected{
 #wallet .mh-wsum-oneline{margin-bottom:4px}
 #walletCardsBlock{margin-top:4px}
 #wallet .listitem.mh-wone-row{padding:5px 2px!important}
+
+/* ============================================================
+   Mahfazti 2.0.24 — merged-top boxes: no outer frame around
+   the three boxes, text centred
+   ============================================================ */
+/* The translucent panel behind the three boxes came from an
+   older .mm-stats rule whose extra .mm-stats-card class kept
+   winning over the merged-top transparent rule, so the boxes
+   sat inside a second useless frame. Remove that panel
+   completely (fill, border, shadow, radius, padding): the
+   three glass boxes now sit directly on the green strip.
+   Title and number centred in each box. Size, gaps, month
+   place and order unchanged. Log + reports merged top. */
+html[data-mh-top="a"] #trans .mm-stats-card .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats-card .mm-stats{
+  background:transparent !important;border:0 !important;
+  box-shadow:none !important;border-radius:0;padding:0}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  align-items:center;text-align:center}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small,
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  text-align:center;align-self:center}
