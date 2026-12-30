@@ -128,7 +128,7 @@ function upsertRecurringMonthlyCommitment(txObj, createdMonths){
    - 1.3 Clear divider line
    - 2.2 Direct Edit with Copy & Delete buttons inside modal
    ========================================================= */
-let qmState = { type:'expense', accountId:'', toAccountId:'', category:'', subCategory:'', isCard:false, cardMode:'swipe', editId:null, editKind:'tx', dock:'acc', calcTarget:'qmAmount', calcExpr:'', recurringMonthly:false, accListGroup:'accounts' };
+let qmState = { type:'expense', accountId:'', toAccountId:'', category:'', subCategory:'', isCard:false, cardMode:'swipe', editId:null, editKind:'tx', dock:'acc', calcTarget:'qmAmount', calcExpr:'', calcExprByTarget:{}, recurringMonthly:false, accListGroup:'accounts' };
 
 function formatDateDMY(iso){
   const s = String(iso || today()).slice(0, 10);
@@ -217,9 +217,9 @@ function getActiveCatTree(){
   return qmState.type === 'income' ? state.categoryTree.income : state.categoryTree.expense;
 }
 
-function evaluateCalcExpression(expr, keepNegative){
+function evaluateCalcExpressionStrict(expr){
   const source=String(expr||'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').trim();
-  if(!source || /[^0-9.+\-*\/()\s]/.test(source)) return 0;
+  if(!source || /[^0-9.+\-*\/()\s]/.test(source)) return null;
   let i=0;
   const skip=()=>{while(/\s/.test(source[i]||''))i++;};
   function primary(){
@@ -231,7 +231,42 @@ function evaluateCalcExpression(expr, keepNegative){
   function unary(){skip();if(source[i]==='+'){i++;return unary();}if(source[i]==='-'){i++;return -unary();}return primary();}
   function mulDiv(){let v=unary();while(true){skip();const op=source[i];if(op!=='*'&&op!=='/')break;i++;const r=unary();if(op==='/'&&r===0)throw new Error('division by zero');v=op==='*'?v*r:v/r;if(!Number.isFinite(v))throw new Error('overflow');}return v;}
   function addSub(){let v=mulDiv();while(true){skip();const op=source[i];if(op!=='+'&&op!=='-')break;i++;const r=mulDiv();v=op==='+'?v+r:v-r;if(!Number.isFinite(v))throw new Error('overflow');}return v;}
-  try{const result=addSub();skip();if(i!==source.length) return 0;const rounded=round2(result);return keepNegative?rounded:Math.max(0,rounded);}catch(_){return 0;}
+  try{const result=addSub();skip();if(i!==source.length) return null;return round2(result);}catch(_){return null;}
+}
+function evaluateCalcExpression(expr, keepNegative){
+  const r=evaluateCalcExpressionStrict(expr);
+  if(r===null) return 0;
+  return keepNegative?r:Math.max(0,r);
+}
+/* 2.0.54: a pending calculator expression must never be silently lost on
+   save (add or edit, amount or fees, whatever dock is open). A complete
+   expression is calculated into its field and saving proceeds; an
+   incomplete/invalid one rejects the save, keeps the expression intact
+   and reopens its calculator so it can be finished. */
+function qmCalcExprMap(){
+  if(!qmState.calcExprByTarget) qmState.calcExprByTarget={};
+  qmState.calcExprByTarget[qmState.calcTarget||'qmAmount']=String(qmState.calcExpr||'');
+  return qmState.calcExprByTarget;
+}
+function qmCommitPendingCalcForSave(){
+  const map=qmCalcExprMap();
+  const en=state.prefs?.lang==='en';
+  for(const targetId of ['qmAmount','qmFee']){
+    if(targetId==='qmFee' && qmState.type!=='transfer') continue;
+    const expr=String(map[targetId]||'');
+    if(!expr || !/[+\-×÷]/.test(expr.slice(1))) continue;
+    const result=evaluateCalcExpressionStrict(expr);
+    const reject=msg=>{qmState.calcTarget=targetId;qmState.calcExpr=expr;setQmDockMode('calc',targetId);toast(msg,{immediate:true,cls:'mh-top-toast'});return false;};
+    if(result===null) return reject(en?'Complete the calculation first; nothing was saved':'أكمل العملية الحسابية أولاً؛ لم يتم الحفظ');
+    if(result<0) return reject(targetId==='qmFee'?(en?'Fees cannot be negative':'الرسوم لا يمكن أن تكون سالبة'):(en?'The calculation result cannot be negative; nothing was saved':'ناتج العملية لا يمكن أن يكون سالباً؛ لم يتم الحفظ'));
+    if(targetId==='qmAmount' && result===0) return reject(en?'The calculation result is zero; nothing was saved':'ناتج العملية صفر؛ لم يتم الحفظ');
+    setv(targetId,result>0?String(result):'');
+    map[targetId]=result>0?String(result):'';
+    if((qmState.calcTarget||'qmAmount')===targetId) qmState.calcExpr=map[targetId];
+  }
+  updateQuickTransferPreview();
+  syncQmSaveVisibility();
+  return true;
 }
 
 function updateInstallmentPreview(){
@@ -298,6 +333,15 @@ function qmCalcPress(key){
   } else if(key === '⌫'){
     expr = expr.slice(0, -1);
   } else if(key === '='){
+    const strictNum = evaluateCalcExpressionStrict(expr);
+    if(expr && strictNum === null){
+      toast(state.prefs?.lang === 'en' ? 'Complete the calculation first' : 'أكمل العملية الحسابية أولاً',{immediate:true,cls:'mh-top-toast'});
+      return;
+    }
+    if(strictNum !== null && strictNum < 0 && (qmState.calcTarget || 'qmAmount') !== 'qmFee'){
+      toast(state.prefs?.lang === 'en' ? 'The calculation result cannot be negative' : 'ناتج العملية لا يمكن أن يكون سالباً',{immediate:true,cls:'mh-top-toast'});
+      return;
+    }
     const rawNum = evaluateCalcExpression(expr, true);
     if((qmState.calcTarget || 'qmAmount') === 'qmFee' && rawNum < 0){
       setv('qmFee', '');
@@ -328,6 +372,8 @@ function qmCalcPress(key){
     else expr += key;
   }
   qmState.calcExpr = expr;
+  if(!qmState.calcExprByTarget) qmState.calcExprByTarget = {};
+  qmState.calcExprByTarget[qmState.calcTarget || 'qmAmount'] = expr;
   updateQmCalcDisplay();
 }
 
@@ -371,16 +417,17 @@ function setQmDockMode(mode, calcFieldId){
     const tgt = calcFieldId || qmState.calcTarget || 'qmAmount';
     qmState.calcTarget = tgt;
     const curVal = val(tgt);
-    if(prevTgt !== tgt){
-      if(tgt === 'qmFee' && (!curVal || Number(curVal) <= 0)){
-        const learned = suggestSmartTransferFee();
-        qmState.calcExpr = learned > 0 ? String(learned) : '';
-      } else {
-        qmState.calcExpr = curVal && Number(curVal) > 0 ? String(curVal) : '';
-      }
-    } else if(!qmState.calcExpr){
+    if(!qmState.calcExprByTarget) qmState.calcExprByTarget = {};
+    if(prevTgt && prevTgt !== tgt) qmState.calcExprByTarget[prevTgt] = String(qmState.calcExpr || '');
+    if(qmState.calcExprByTarget[tgt] !== undefined){
+      qmState.calcExpr = qmState.calcExprByTarget[tgt];
+    } else if(tgt === 'qmFee' && (!curVal || Number(curVal) <= 0)){
+      const learned = suggestSmartTransferFee();
+      qmState.calcExpr = learned > 0 ? String(learned) : '';
+    } else {
       qmState.calcExpr = curVal && Number(curVal) > 0 ? String(curVal) : '';
     }
+    qmState.calcExprByTarget[tgt] = String(qmState.calcExpr || '');
     updateQmCalcDisplay();
   }
 
@@ -445,6 +492,8 @@ function openQuickAddModal(defaultType){
   };
   document.getElementById('qmHeaderTitle').textContent = 'إضافة معاملة';
   qmState.calcExpr = '';
+  qmState.calcExprByTarget = {};
+  qmState.calcTarget = 'qmAmount';
   setv('qmDate', today());
   syncQmDateDisplay();
   setQmTime(nowHM());syncQmDateDisplay();
@@ -527,6 +576,9 @@ function qmOpenEditForm(qm, cfg){
   qmState = qm;
   document.getElementById('qmHeaderTitle').textContent = 'تعديل معاملة';
   qmState.calcExpr = String(cfg.amount || '');
+  qmState.calcTarget = 'qmAmount';
+  qmState.calcExprByTarget = {qmAmount: String(cfg.amount || '')};
+  if(cfg.fee !== undefined && cfg.fee !== '' && Number(cfg.fee) > 0) qmState.calcExprByTarget.qmFee = String(cfg.fee);
   setv('qmDate', cfg.date || today());
   syncQmDateDisplay();
   setQmTime(cfg.time || '');
@@ -1219,7 +1271,7 @@ async function saveQuickModal(){
   finally{_qmSaveBefore=null;_qmSaving=false;if(btn)btn.disabled=false;}
 }
 function saveQuickModalImpl(){
-  if(qmState.dock === 'calc' && qmState.calcExpr && /[+\-×÷]/.test(String(qmState.calcExpr).slice(1))){ return toast('اضغط = لحساب الناتج وإدراجه في المبلغ أولاً'); }
+  if(!qmCommitPendingCalcForSave()) return false;
   const ctx = qmSaveCtx();
   if(!Number.isFinite(ctx.amount)||ctx.amount<=0)return toast('أدخل المبلغ بشكل صحيح');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(ctx.date)||dateForMonthDay(ctx.date.slice(0,7),ctx.date.slice(8))!==ctx.date)return toast('اختر تاريخاً صحيحاً');

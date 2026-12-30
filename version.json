@@ -1,16 +1,10 @@
 {
- "version": "2.0.53",
+ "version": "2.0.54",
  "releaseDate": "2026-12-30",
  "notes": [
-  "المحفظة: خلفية القائمة أغمق درجة بلون كريمي دافئ مش رمادي، عشان اللوجوهات البيضاء تبان.",
-  "السجل: إطار اليوم أقصر شوية والمسافة بين الأيام أقل.",
-  "آخر العمليات: حبة مبلغ التحويل نفس عرض وحافة باقي حبات المبالغ.",
-  "الفيزا: حجم ومكان اللوجو زي ما كان بالظبط، واتضافت الشريحة المعدنية وعلامة الواي فاي والخلفية الهادية بس."
+  "الحفظ مع عملية حسابية لسه ما اتحسبتش: العملية الكاملة بتتحسب وتتحفظ، والناقصة بتترفض برسالة واضحة والتعبير بيفضل زي ما هو من غير ما يضيع بصمت — في الإضافة والتعديل والمبلغ والرسوم."
  ],
  "notesEn": [
-  "Wallet: the list background is one degree darker in a warm creamy tone, not gray, so white logos stay visible.",
-  "Log: each day frame is a little shorter and the gap between days is smaller.",
-  "Recent transactions: the transfer amount pill matches the other amount pills in width and edge.",
-  "Visa: logo size and place are exactly as before; only the metal chip, contactless mark and subtle background were added."
+  "Saving with a pending calculation: a complete expression is calculated and saved; an incomplete one is rejected with a clear message and the expression stays intact instead of being silently lost — for add and edit, amount and fees."
  ]
 }
