@@ -256,11 +256,11 @@ function openTransFilterPrompt(kind){
   }
   if(kind === 'account'){
     const opts = [];
-    state.accounts.forEach(a=>opts.push({id:a.id, name:a.name}));
-    state.cards.forEach(c=>opts.push({id:'card:'+c.id, name:c.name}));
+    state.accounts.forEach(a=>opts.push({id:a.id, name:a.name, kind:a.type, isCard:false}));
+    state.cards.forEach(c=>opts.push({id:'card:'+c.id, name:c.name, kind:'card', isCard:true}));
     const listHtml = `<div class="cs-opt-list">` + opts.map(o=>`
       <button type="button" class="cs-opt-btn ${transAdvFilter.accountId===o.id?'selected':''}" onclick="selectTransFilterAccount('${escJs(o.id)}','${escJs(o.name)}')">
-        <span>${esc(o.name)}</span><span>${transAdvFilter.accountId===o.id?'●':'○'}</span>
+        ${mhLogoWrap(o.name, o.kind, o.isCard, 'mh-logo-sm', true)}<span class="mh-opt-name" data-xw-raw>${esc(o.name)}</span>${mhKindBadge(o.isCard)}${mhOptCheck(transAdvFilter.accountId===o.id)}
       </button>
     `).join('') + `</div>`;
     showAppCustomForm('فلترة بالحساب', listHtml, null, true);
@@ -287,7 +287,7 @@ function openTransFilterPrompt(kind){
     ];
     const listHtml = `<div class="cs-opt-list">` + opts.map(o=>`
       <button type="button" class="cs-opt-btn ${transAdvFilter.type===o.id?'selected':''}" onclick="selectTransFilterType('${o.id}')">
-        <span>${o.name}</span><span>${transAdvFilter.type===o.id?'●':'○'}</span>
+        ${mhTypeOptIcon(o.id)}<span class="mh-opt-name">${o.name}</span>${mhOptCheck(transAdvFilter.type===o.id)}
       </button>
     `).join('') + `</div>`;
     showAppCustomForm('فلترة بالنوع', listHtml, null, true);

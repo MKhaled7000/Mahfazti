@@ -101,7 +101,7 @@ function openAutoBackupFreqDialog(){
   ];
   const html = `<div class="cs-opt-list">` + opts.map(([v, lbl])=>`
     <button type="button" class="cs-opt-btn ${cur===v?'selected':''}" onclick="closeAppDialog();saveAutoDriveBackupFreq('${v}')">
-      <span>${esc(lbl)}</span><span>${cur===v?'●':'○'}</span>
+      <span class="mh-opt-name">${esc(lbl)}</span>${mhOptCheck(cur===v)}
     </button>
   `).join('') + `</div>`;
   showAppCustomForm('نوع النسخ المحلي التلقائي', html, null, true);

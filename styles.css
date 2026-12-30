@@ -7296,3 +7296,332 @@ html[data-hide-tx-icons="on"] .day-head .mh-day-pill{width:74px}
   html[data-hide-tx-icons="on"] .day-head{
     grid-template-columns:minmax(0,1fr) auto auto}
 }
+
+/* ============================================================
+   Mahfazti 2.0.31 — 13 notes: mini-Visa/picker copy, hero
+   divided strip, log top two styles same height + in-card
+   search, plain background, log rows, centred green cards,
+   wallet aligned no labels/dots, More clean grid, add form
+   same-space, filter frames/app menus, statement edit,
+   analysis word frame + no-bold detail, long-press shortcuts
+   ============================================================ */
+/* 4: one plain background everywhere (no green tint/shadow) */
+html[data-bg-gradient="gradient"] body,html[data-bg-gradient="glow"] body{
+  background-image:none}
+
+/* 1: home mini-Visa slightly smaller; Fawry chip yellow */
+html[data-mh-homecards="c"] .mh-home-onecard .mh-acc-scroll{
+  grid-auto-columns:minmax(156px,48%)}
+html[data-mh-homecards="c"] .mh-home-onecard .mh-acc-scroll .mh-mini-visa{
+  min-height:102px;padding:10px 12px;border-radius:18px}
+.mh-mv-name{font-size:calc(var(--fs-base)*1.05)}
+.mh-mv-num{font-size:calc(var(--fs-base)*1.35)}
+.mh-mv-col b{font-size:calc(var(--fs-base)*1.15)}
+.mh-mv-logo{max-width:48px;max-height:19px}
+.mh-mv-logo-fawry{background:#ffc72c !important}
+/* 1: picker Visa = home mini-Visa gradient/fg/logo chip */
+#quickModal .mh-visa-pick{
+  color:var(--visa-fg,#fff);
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--visa-bg) 72%,#ffffff) 0%,
+    var(--visa-bg) 52%,
+    color-mix(in srgb,var(--visa-bg) 74%,#000000) 100%);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+#quickModal .mh-visa-pick .mh-visa-pick-wave{color:var(--visa-fg,#fff);opacity:.92}
+#quickModal .mh-visa-pick .mh-visa-pick-name{color:var(--visa-fg,#fff)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{min-height:0;padding:2px 5px;border-radius:7px}
+#quickModal .mh-visa-pick .mh-mv-logo{max-width:44px;max-height:16px}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{width:22px;height:22px;padding:0}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{width:22px;height:22px}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mint,#0a6b4f),
+    0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent)}
+
+/* 2+6: hero current month = one divided glass strip,
+   label above amount, text centred; green-card text centred */
+.mh-hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:rgba(255,255,255,.13) !important;
+  border:1px solid rgba(255,255,255,.22);border-radius:18px;
+  padding:10px 6px;margin-top:8px}
+.mh-hero-stats>div{padding:0 6px;min-width:0;text-align:center}
+.mh-hero-stats>div + div{border-inline-start:1px solid rgba(255,255,255,.22)}
+.mh-hero-stats small{display:block;text-align:center}
+.mh-hero-stats b{display:block;text-align:center}
+.mh-hero-month-lbl{text-align:center}
+.mh-hero-mini{text-align:center}
+.mh-hero-mini small,.mh-hero-mini b{text-align:center}
+.mh-hero-b-main{justify-content:center}
+html[data-theme="dark"] .mh-hero-stats{background:rgba(255,255,255,.10) !important}
+
+/* 3: log/reports top — exactly two styles, same total height.
+   Header search/filter icons removed (inside the search bar). */
+#btnToggleTransSearchHdr,#btnHdrFilter,
+#btnToggleAnaSearchHdr,#btnToggleAnaChartHdr{display:none !important}
+html[data-tab="trans"] #mainUnifiedHeader,
+html[data-tab="analytics"] #mainUnifiedHeader{
+  height:58px;min-height:58px;box-sizing:border-box}
+html[data-mh-top="a"] #trans .mm-stats-card,
+html[data-mh-top="a"] #analytics .mm-stats-card{
+  height:136px;box-sizing:border-box;padding:6px 16px 14px;
+  display:flex;flex-direction:column}
+.mh-top-search{
+  display:flex;align-items:center;gap:8px;flex:0 0 42px;height:42px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:0 12px;margin-bottom:10px;color:#fff}
+.mh-top-search input{
+  flex:1;min-width:0;border:0;background:transparent;color:#fff;
+  font:inherit;font-size:var(--fs-body);outline:none;padding:0}
+.mh-top-search input::placeholder{color:#cdeee0}
+.mh-top-search-btn{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30)}
+.mh-top-search-btn.active{background:#fff;color:#0b5c47}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{
+  flex:0 0 64px;height:64px;padding:0;gap:10px}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  min-height:64px;height:64px;padding:8px 4px;border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:1px}
+html[data-mh-top="a"] #trans .mm-stat-box small,
+html[data-mh-top="a"] #analytics .mm-stat-box small,
+html[data-mh-top="a"] #trans .mm-stat-box b,
+html[data-mh-top="a"] #analytics .mm-stat-box b{
+  text-align:center;align-self:center}
+/* light style: same 136px card under the same 58px header */
+.mh-topc{
+  height:136px;box-sizing:border-box;margin:0 0 10px;
+  padding:8px 14px;gap:6px;border-radius:0 0 26px 26px}
+.mh-topc-search{flex:0 0 38px;height:38px;border-radius:18px;
+  border:1px solid var(--line);padding:0 12px}
+.mh-topc-search input{padding:0}
+.mh-top-search-btn.mh-top-filter-btn,.mh-topc-search .mh-top-search-btn{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.mh-topc-search .mh-top-search-btn.active{
+  background:var(--mint);border-color:var(--mint);color:#fff}
+.mh-topc-bar{flex:0 0 12px;height:12px}
+.mh-topc-legend{flex:0 0 22px;min-height:22px}
+.mh-topc-net{flex:0 0 30px;height:30px;padding:0;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+/* 12: the word itself is the clickable/selected frame */
+.mh-topc-word{padding:2px 10px;border-radius:999px;
+  border:1.5px solid transparent}
+.mh-topc-inc.is-selected .mh-topc-word{
+  border-color:#2563eb;background:color-mix(in srgb,#2563eb 12%,transparent)}
+.mh-topc-exp.is-selected .mh-topc-word{
+  border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,transparent)}
+#analytics .mm-stat-box small{
+  display:inline-block;padding:1px 10px;border-radius:999px;
+  border:1.5px solid rgba(255,255,255,.35)}
+#analytics .mm-stat-box.stat-selected small{
+  border-color:#fff;background:rgba(255,255,255,.22)}
+html[data-mh-top="c"] #analytics .mm-stat-box small{border-color:transparent}
+
+/* 5: log rows — account a bit farther, day pill = item pill,
+   no-income day pill hidden (space kept for alignment) */
+.tx-acc-col{margin-inline-start:20px}
+html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:20px}
+.day-head .mh-day-pill{
+  width:78px;height:30px;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 4px;font-size:var(--fs-caption);font-weight:600}
+.tx-amt-col.mh-amt-pill{height:30px;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center}
+.day-head .mh-day-pill.is-hidden-pill{background:transparent;visibility:hidden}
+
+/* 6+7: wallet — centred green text, no labels/dots/badges,
+   amounts centred under the green-card boxes, no header row */
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  direction:inherit;align-items:center;text-align:center;
+  justify-content:center}
+#wallet .mh-wsum-oneline .mh-wsum-inner small,
+#wallet .mh-wsum-oneline .mh-wsum-inner b{text-align:center;align-self:center}
+#wallet .mh-wsum-title-frame{text-align:center;justify-content:center}
+#wallet .listitem.mh-wone-row{
+  display:grid !important;grid-template-columns:1fr 1fr 1fr;
+  gap:10px;align-items:center;padding:5px 18px !important}
+.mh-wone-who{display:flex;align-items:center;gap:9px;min-width:0}
+.mh-wone-nums{display:contents}
+.mh-wone-col{min-width:0;text-align:center;align-items:center}
+.mh-wone-col b{text-align:center}
+#wallet .wallet-section-card{padding:2px 0}
+#wallet .wallet-order-handle,#wallet .wallet-row-mode-btn{
+  position:absolute;inset-inline-end:2px;top:50%;
+  transform:translateY(-50%);z-index:2;background:var(--panel);
+  box-shadow:var(--shadow)}
+
+/* 8: More clean grid (option A) — white cards 3/row, calm
+   green icon square, centred label, delete strip below.
+   The 2-col coloured and 3-col coloured styles are deleted
+   from the choices; the calm list stays as the alternative. */
+html[data-mh-more="grid"] #settings .mh-profile{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:4px;padding:16px 12px 12px}
+html[data-mh-more="grid"] #settings .mh-profile-logo{
+  width:56px;height:56px;flex-basis:56px;border-radius:16px}
+html[data-mh-more="grid"] #settings .mh-profile-main{
+  align-items:center;text-align:center}
+html[data-mh-more="grid"] #settings .more-menu-stack{
+  display:grid !important;grid-template-columns:repeat(3,1fr) !important;
+  gap:10px !important}
+html[data-mh-more="grid"] #settings .more-menu-group,
+html[data-mh-more="grid"] #settings .more-menu-rows{display:contents !important}
+html[data-mh-more="grid"] #settings .more-menu-group>h2{display:none !important}
+html[data-mh-more="grid"] #settings .more-menu-row{
+  display:flex !important;flex-direction:column !important;
+  align-items:center !important;justify-content:center !important;
+  gap:8px !important;min-height:104px !important;height:auto !important;
+  padding:12px 6px !important;text-align:center !important;
+  background:var(--panel) !important;border:1px solid var(--line) !important;
+  border-radius:18px !important;box-shadow:var(--shadow)}
+html[data-mh-more="grid"] #settings .more-menu-icon{
+  width:44px !important;height:44px !important;flex:0 0 44px !important;
+  border-radius:14px !important;margin:0 !important;
+  display:grid !important;place-items:center !important;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel)) !important;
+  color:var(--mint2,#0b7a52) !important}
+html[data-theme="dark"] html[data-mh-more="grid"] #settings .more-menu-icon,
+html[data-theme="dakna"] html[data-mh-more="grid"] #settings .more-menu-icon{
+  color:#6ee7b7 !important}
+html[data-mh-more="grid"] #settings .more-menu-name{
+  font-size:var(--fs-body) !important;font-weight:700;
+  text-align:center !important;line-height:1.3}
+html[data-mh-more="grid"] #settings .more-menu-row .mh-chev{display:none !important}
+html[data-mh-more="grid"] #settings .more-menu-danger{grid-column:1/-1}
+html[data-mh-more="grid"] #settings .more-menu-danger .more-menu-row{
+  flex-direction:row !important;min-height:54px !important;width:100%;
+  background:color-mix(in srgb,var(--xw-red) 8%,var(--panel)) !important;
+  border-color:color-mix(in srgb,var(--xw-red) 25%,var(--line)) !important;
+  color:var(--xw-red) !important}
+html[data-mh-more="grid"] #settings .more-menu-danger .more-menu-icon{
+  width:24px !important;height:24px !important;flex-basis:24px !important;
+  background:transparent !important;color:var(--xw-red) !important}
+html[data-mh-more="grid"] #settings .more-menu-danger .more-menu-name{
+  color:var(--xw-red) !important;flex:0 0 auto !important}
+
+/* 9: add form improved, same total height (row heights and
+   form padding unchanged; only surfaces inside the rows) */
+#quickModal .qm-form-scroll{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding-block:7px}
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  grid-template-columns:32px 60px minmax(0,1fr);gap:7px}
+#quickModal .mh-add-row-ico{
+  display:grid;place-items:center;width:34px;height:34px;
+  border-radius:11px;color:var(--mint2,#0b7a52);
+  background:color-mix(in srgb,var(--gold,#e9c46a) 18%,var(--panel))}
+html[data-theme="dark"] #quickModal .mh-add-row-ico,
+html[data-theme="dakna"] #quickModal .mh-add-row-ico{color:#6ee7b7}
+#quickModal .qm-form-scroll .c-row>label,
+#quickModal .qm-form-scroll .qm-desc-label{
+  font-size:var(--fs-body);font-weight:700;color:var(--text)}
+#quickModal .qm-form-scroll .picker-trigger,
+#quickModal .qm-form-scroll input:not([type="checkbox"]),
+#quickModal .qm-form-scroll textarea{
+  background:var(--panel2) !important;
+  border:1px solid var(--line) !important;border-radius:14px}
+#quickModal .qm-form-scroll .focused-row .picker-trigger,
+#quickModal .qm-form-scroll .focused-row input,
+#quickModal .qm-form-scroll .focused-row textarea{
+  border-color:var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 9%,var(--panel)) !important}
+#qmAccTrigger{position:relative}
+#qmAccTrigger::before{
+  content:"";width:9px;height:9px;border-radius:50%;
+  background:var(--mint);flex:0 0 9px}
+#qmAccTrigger:has(.qm-placeholder)::before{background:var(--line2)}
+#qmCatTrigger::after,#qmAccTrigger::after{
+  content:"‹";color:var(--muted);font-size:16px;line-height:1;
+  margin-inline-start:auto}
+html[dir="ltr"] #qmCatTrigger::after,html[dir="ltr"] #qmAccTrigger::after{
+  content:"›"}
+#qmAmount{font-weight:800;font-size:var(--fs-amount)}
+#qmDateTrigger{font-size:var(--fs-caption)}
+#mhAmtCur{display:inline;color:var(--muted);font-size:var(--fs-caption);
+  white-space:nowrap}
+#quickModal .qm-mid-actions .primary{
+  border-radius:16px;font-weight:800}
+
+/* 10: filters — selected item clear frame, app-style menus */
+.mm-f-card.active{
+  border:2px solid var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 12%,var(--panel)) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 25%,transparent)}
+.cs-opt-list{gap:8px;padding:2px}
+.cs-opt-btn{
+  display:flex;align-items:center;gap:10px;width:100%;
+  min-height:50px;padding:8px 12px;border-radius:16px;
+  background:var(--panel);border:1.5px solid var(--line);
+  color:var(--text);text-align:start;font-size:var(--fs-body)}
+.cs-opt-btn + .cs-opt-btn{border-top:1.5px solid var(--line)}
+.cs-opt-btn.active,.cs-opt-btn.selected{
+  border:2px solid var(--mint);color:var(--text);font-weight:700;
+  background:color-mix(in srgb,var(--mint) 10%,var(--panel));
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 22%,transparent)}
+.mh-opt-name{flex:1;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.mh-opt-ico{
+  flex:0 0 34px;width:34px;height:34px;border-radius:11px;
+  display:grid;place-items:center;font-weight:800;
+  background:color-mix(in srgb,var(--mint) 12%,var(--panel));
+  color:var(--mint2,#0b7a52)}
+.mh-opt-ico.is-inc{background:color-mix(in srgb,var(--xw-blue) 14%,var(--panel));color:var(--xw-blue)}
+.mh-opt-ico.is-exp{background:color-mix(in srgb,var(--xw-red) 14%,var(--panel));color:var(--xw-red)}
+.mh-opt-ico.is-trn{background:color-mix(in srgb,var(--mint) 14%,var(--panel));color:var(--mint2,#0b7a52)}
+.mh-opt-check{
+  flex:0 0 24px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:900;
+  border:1.5px solid var(--line2);color:transparent}
+.mh-opt-check.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.mm-cat-item.active{
+  border:2px solid var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 12%,var(--panel)) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 22%,transparent)}
+
+/* 11: statement edit button + centred statement stats */
+.mh-stmt-title-row{display:flex;align-items:center;gap:10px}
+.mh-stmt-title{flex:1;min-width:0}
+.mh-stmt-edit-btn{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  padding:6px 12px;border-radius:999px;font-weight:700;
+  font-size:var(--fs-caption);color:var(--mint2,#0b7a52);
+  background:color-mix(in srgb,var(--mint) 12%,var(--panel));
+  border:1.5px solid color-mix(in srgb,var(--mint) 45%,var(--line))}
+html[data-theme="dark"] .mh-stmt-edit-btn,
+html[data-theme="dakna"] .mh-stmt-edit-btn{color:#6ee7b7}
+#statementFullModal .mm-stat-box{text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+#statementFullModal .mm-stat-box small,
+#statementFullModal .mm-stat-box b{text-align:center;align-self:center}
+
+/* 12: no bold in the analysis detail table */
+.subcat-table th,.subcat-table td,.subcat-table b,
+.subcat-table .total-row td{font-weight:400 !important}
+.subcat-table tr.selected-sub td{
+  background:color-mix(in srgb,var(--mint) 10%,var(--panel));
+  box-shadow:inset 0 0 0 1.5px var(--mint)}
+
+/* 13: shortcuts on long-press + only; lightning button gone;
+   one-time hint above the + */
+#fabSpeedToggle{display:none !important}
+.fab-speed-wrap{
+  inset-inline-end:auto;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom,0px));
+  align-items:center}
+.mh-shortcut-hint{
+  position:fixed;z-index:120;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;max-width:92vw;
+  background:#0b3d2e;color:#fff;border-radius:999px;
+  padding:9px 8px 9px 16px;font-size:var(--fs-caption);font-weight:700;
+  white-space:nowrap}
+  box-shadow:0 10px 26px rgba(0,0,0,.30)}
+html[dir="ltr"] .mh-shortcut-hint{padding:9px 16px 9px 8px}
+.mh-shortcut-hint button{
+  width:24px;height:24px;border-radius:50%;display:grid;
+  place-items:center;background:rgba(255,255,255,.18);color:#fff}

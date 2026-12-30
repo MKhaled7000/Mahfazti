@@ -271,7 +271,7 @@ function openColourPicker(kind){
     const nm = isAccent ? (ACCENT_NAMES[k]||k) : (TABCOLOR_NAMES[k]||k);
     return `<button type="button" class="cs-opt-btn ${k===cur?'selected':''}" onclick="pickColourOption('${kind}','${k}')">
       <span class="mh-colour-opt"><span class="mh-colour-swatch" style="background:${sw}"></span><span>${esc(nm)}</span></span>
-      <span>${k===cur?'●':'○'}</span>
+      ${mhOptCheck(k===cur)}
     </button>`;
   }).join('');
   document.getElementById('customSelectModal').classList.add('show');
@@ -377,9 +377,10 @@ function applyPreferences(){
   const mode = IDENTITIES[identity].mode;
   applyThemeSelection(identity, mode, {silent:true});
   setv('prefBgMode', IDENTITIES[identity].legacy);
-  const bgG = p.bgGradient || 'gradient';
-  document.documentElement.setAttribute('data-bg-gradient', bgG);
-  setv('prefBgGradient', bgG);
+  /* 2.0.31 note 4: one plain background on every page —
+     the green tint/shadow gradient is gone for good. */
+  p.bgGradient = 'solid';
+  document.documentElement.setAttribute('data-bg-gradient', 'solid');
   const bgP = p.bgPattern || 'plain';
   document.documentElement.setAttribute('data-bg-pattern', bgP);
   setv('prefBgPattern', bgP);
@@ -950,8 +951,8 @@ function openMoveSubCatModal(fromMain, subName, mode){
 
 function previewBgGradient(v){
   state.prefs = state.prefs || {};
-  state.prefs.bgGradient = v || 'gradient';
-  document.documentElement.setAttribute('data-bg-gradient', state.prefs.bgGradient);
+  state.prefs.bgGradient = 'solid';
+  document.documentElement.setAttribute('data-bg-gradient', 'solid');
   persist();
 }
 function previewBgPattern(v){

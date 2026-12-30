@@ -207,8 +207,8 @@ function renderAccountsAndCards(){
       <section class="mh-wsum mh-wsum-onelist mh-wsum-split mh-wsum-oneline">
         <div class="mh-wsum-ol-row">
           <div class="mh-wsum-title-frame">${title}</div>
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-spent" aria-hidden="true"></i>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small><i class="mh-wsum-dot is-avail" aria-hidden="true"></i>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
         </div>
       </section>`;
   const mhWTop = document.getElementById('walletStyleTop');
@@ -228,14 +228,13 @@ function renderAccountsAndCards(){
 
   const mhWRenderItem = it => {
     const base = `listitem wallet-order-row ${it.isCard?'wallet-card-two-col ':''}${it.hidden?'is-hidden-item':''}`;
-    const kindWord = mh200Pref('kind') === 'dot' ? ''
-      : `<small class="mh-wone-kind ${it.isCard?'is-card':'is-acc'}">${it.isCard ? mhT('بطاقة','Card') : mhT('حساب','Account')}</small>`;
+    /* 2.0.31 note 7: no kind word/badge/lamp on wallet rows */
       return `<div class="${base} mh-wone-row" data-cat-name="${esc(it.id)}" onclick="${mhWOpen(it)}">
-        <span class="mh-wone-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard)}</span>
-        <span class="mh-wone-main"><span class="mh-wone-name-line"><b data-xw-raw>${esc(it.name)}</b>${kindWord}</span>${mhWCur(it)}</span>
+        <span class="mh-wone-who"><span class="mh-wone-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard,'',true)}</span>
+        <span class="mh-wone-main"><span class="mh-wone-name-line"><b data-xw-raw>${esc(it.name)}</b></span>${mhWCur(it)}</span></span>
         <span class="mh-wone-nums">
-          <span class="mh-wone-col"><small>${xwTrHead('السحب')}</small><b class="red" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
-          <span class="mh-wone-col"><small>${it.availLabel}</small><b class="${signCls(it.avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
+          <span class="mh-wone-col" aria-label="${xwTrHead('السحب')}"><b class="red" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
+          <span class="mh-wone-col" aria-label="${it.availLabel}"><b class="${signCls(it.avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
         </span>
         ${mhWBtns(it)}
       </div>`;

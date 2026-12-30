@@ -331,7 +331,7 @@ function openStmtFilterPrompt(kind){
     ];
     const listHtml = `<div class="cs-opt-list">` + opts.map(o=>`
       <button type="button" class="cs-opt-btn ${stmtAdvFilter.type===o.id?'selected':''}" onclick="stmtAdvFilter.type='${escJs(o.id)}';closeAppDialog();stmtRerender()">
-        <span>${esc(o.name)}</span><span>${stmtAdvFilter.type===o.id?'●':'○'}</span>
+        ${mhTypeOptIcon(o.id)}<span class="mh-opt-name">${esc(o.name)}</span>${mhOptCheck(stmtAdvFilter.type===o.id)}
       </button>
     `).join('') + `</div>`;
     showAppCustomForm('فلترة بالنوع', listHtml, null, true);
@@ -345,7 +345,7 @@ function openStmtFilterPrompt(kind){
     const listHtml = cats.length
       ? `<div class="cs-opt-list">` + cats.map(c=>`
           <button type="button" class="cs-opt-btn ${stmtAdvFilter.cat===c?'selected':''}" onclick="stmtAdvFilter.cat='${escJs(c)}';closeAppDialog();stmtRerender()">
-            <span>${esc(c)}</span><span>${stmtAdvFilter.cat===c?'●':'○'}</span>
+            <span class="mh-opt-ico" aria-hidden="true">${typeof mhCatIcon==='function' ? mhCatIcon(c) : ''}</span><span class="mh-opt-name">${esc(c)}</span>${mhOptCheck(stmtAdvFilter.cat===c)}
           </button>
         `).join('') + `</div>`
       : `<div class="u-p-14px u-ta-center u-c-var-muted">لا أقسام في هذا الشهر</div>`;
@@ -638,6 +638,12 @@ function renderFullStatementModalContent(){
   netEl.textContent = maskable(fmtSum(stmtNet));
   netEl.className = signCls(stmtNet);
 
+  const stmtEditBtn = document.getElementById('stmtEditBtn');
+  if(stmtEditBtn){
+    stmtEditBtn.style.display = id ? '' : 'none';
+    const lbl = document.getElementById('stmtEditBtnLbl');
+    if(lbl) lbl.textContent = isEn ? (kind === 'card' ? 'Edit card' : 'Edit account') : (kind === 'card' ? 'تعديل البطاقة' : 'تعديل الحساب');
+  }
   const stmtTitleEl = document.getElementById('stmtHeaderTitle');
   if(stmtTitleEl) stmtTitleEl.textContent = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
   const heroNameEl = document.getElementById('stmtHeroName');
@@ -920,14 +926,14 @@ async function saveFullAccountCardForm(){
 function openStatementEntitySwitcher(){
   const curKind = activeStatementState?.kind || 'account';
   const curId = String(activeStatementState?.id || '');
-  const allBtn = `<button type="button" class="cs-opt-btn ${!curId?'selected':''}" onclick="closeAppDialog();openAllAccountsStatement()"><span>🗂 كل الحسابات</span><span>${!curId?'●':'○'}</span></button>`;
+  const allBtn = `<button type="button" class="cs-opt-btn ${!curId?'selected':''}" onclick="closeAppDialog();openAllAccountsStatement()"><span class="mh-opt-name">🗂 كل الحسابات</span>${mhOptCheck(!curId)}</button>`;
   const accBtns = (state.accounts || []).filter(a=>!a.hidden).map(a => {
     const sel = (curKind === 'account' && String(a.id) === curId);
-    return `<button type="button" class="cs-opt-btn ${sel?'selected':''}" onclick="closeAppDialog();openAccountStatement('${escJs(a.id)}')"><span>🏦 ${esc(a.name)}</span><span>${sel?'●':'○'}</span></button>`;
+    return `<button type="button" class="cs-opt-btn ${sel?'selected':''}" onclick="closeAppDialog();openAccountStatement('${escJs(a.id)}')">${mhLogoWrap(a.name, a.type, false, 'mh-logo-sm', true)}<span class="mh-opt-name" data-xw-raw>${esc(a.name)}</span>${mhOptCheck(sel)}</button>`;
   }).join('');
   const cardBtns = (state.cards || []).filter(c=>!c.hidden).map(c => {
     const sel = (curKind === 'card' && String(c.id) === curId);
-    return `<button type="button" class="cs-opt-btn ${sel?'selected':''}" onclick="closeAppDialog();openCardStatement('${escJs(c.id)}')"><span>${esc(c.name)}</span><span>${sel?'●':'○'}</span></button>`;
+    return `<button type="button" class="cs-opt-btn ${sel?'selected':''}" onclick="closeAppDialog();openCardStatement('${escJs(c.id)}')">${mhLogoWrap(c.name, 'card', true, 'mh-logo-sm', true)}<span class="mh-opt-name" data-xw-raw>${esc(c.name)}</span>${mhOptCheck(sel)}</button>`;
   }).join('');
   const editBtn = curId ? `<button type="button" class="cs-opt-btn u-bdb-1px-solid-var-line2" onclick="closeAppDialog();editCurrentStatementEntity()"><span>✎ تعديل</span><span></span></button>` : '';
   const html = `<div class="cs-opt-list">${editBtn}${allBtn}${accBtns}${cardBtns}</div>`;

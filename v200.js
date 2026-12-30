@@ -1,20 +1,20 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'current', homecards:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'grid', homecards:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
-  top:['current','a','c'],
-  picker:['current','b','visa'], more:['current','a','b'],
+  top:['a','c'],
+  picker:['current','b','visa'], more:['grid','a'],
   homecards:['current','c']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
-  top:{current:'أعلى: الحالي',a:'أعلى: شريط مدمج',c:'أعلى: ج'},
+  top:{a:'أعلى: أخضر',c:'أعلى: فاتح'},
   homecards:{current:'كروت الرئيسية: الحالي',c:'كروت الرئيسية: ميني فيزا'},
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
-  more:{current:'المزيد: الحالي',a:'المزيد: أ',b:'المزيد: ب'}
+  more:{grid:'المزيد: شبكة نظيفة',a:'المزيد: قائمة هادية'}
 };
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
@@ -150,23 +150,9 @@ function mhAccChipHtml(name, kind, isCard, withLogo){
 /* 2.0.10: picker visa cards — saturated logo-derived colours
    (account vs card can differ for the same brand). */
 function mhPickerVisaBg(name, isCard){
-  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
-  const key = b && b[5];
-  /* 2.0.10 (mock8): exact real logos, never recoloured. Brands
-     whose real mark is dark get a light card so the mark itself
-     stays untouched and readable; QNB card stays gold. */
-  const over = {
-    qnb:['#bcd7f7','#c9971c'], suez:['#bcd7f7','#bcd7f7'],
-    fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
-    vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
-    contact:['#14206e','#14206e']
-  };
-  if(key && over[key]) return over[key][isCard ? 1 : 0];
-  if(!b) return isCard ? '#8a6d1a' : '#0a7a55';
-  if(typeof MH_VISA_LOGO_LIGHT !== 'undefined' &&
-     MH_VISA_LOGO_LIGHT.includes(key) && mhHexLum(b[1]) < 0.52)
-    return mhMixWhite(b[1], 0.80);
-  return b[1];
+  /* 2.0.31 note 1: the add-picker Visa copies the home
+     mini-Visa colours exactly (same function, same values). */
+  return mhMiniVisaBg(name, isCard);
 }
 function mhMixWhite(hex, t){
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
@@ -186,11 +172,8 @@ function mhHexLum(hex){
    original shape and colours — no silhouette filter, no drawn
    glyph, no initial. Cash/unknown have no brand logo: empty. */
 function mhPickerVisaLogo(name, kind, isCard, bg){
-  const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
-  const key = b && b[5];
-  const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
-  if(!logo) return '';
-  return `<img class="mh-visa-pick-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false">`;
+  /* 2.0.31 note 1: same logo chip treatment as home mini-Visa. */
+  return mhMiniVisaLogo(name, kind, isCard);
 }
 
 /* 2.0.15: picker الحالي — لون تنت الإطار من لون اللوجو
@@ -214,8 +197,8 @@ function mhMiniVisaBg(name, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   const key = b && b[5];
   const over = {
-    qnb:['#125fb4','#c9971c'], suez:['#0b5fa5','#0b5fa5'],
-    fawry:['#f5b301','#b07d10'], bdc:['#e64a19','#e64a19'],
+    qnb:['#125fb4','#c9971c'], suez:['#0a3d91','#0a3d91'],
+    fawry:['#f5b301','#f5b301'], bdc:['#e64a19','#e64a19'],
     vodafone:['#e60000','#e60000'], valu:['#ff5a00','#ff5a00'],
     contact:['#14206e','#14206e'], cash:['#0a7a55','#0a7a55']
   };
@@ -231,7 +214,8 @@ function mhMiniVisaLogo(name, kind, isCard){
   if(logo){
     const darkMark = key === 'fawry' ||
       (typeof MH_VISA_LOGO_LIGHT !== 'undefined' && MH_VISA_LOGO_LIGHT.includes(key));
-    return `<span class="mh-mv-logo-chip${darkMark ? ' mh-mv-logo-dark' : ''}"><img class="mh-mv-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false"></span>`;
+    const fawryChip = key === 'fawry' ? ' mh-mv-logo-fawry' : '';
+    return `<span class="mh-mv-logo-chip${darkMark ? ' mh-mv-logo-dark' : ''}${fawryChip}"><img class="mh-mv-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false"></span>`;
   }
   return `<span class="mh-mv-logo-chip mh-mv-logo-generic">${mhBrandIcon(name, kind)}</span>`;
 }
@@ -257,7 +241,6 @@ function mhHeroHtml(assets, debt, net, cur){
   if(style === 'b'){
     const pct = assets > 0 ? Math.max(0, Math.min(100, Math.round(net / assets * 100))) : 0;
     const R = 52, C = 2 * Math.PI * R;
-    const mx = Math.max(cur.inc, cur.exp, 1);
     return `<section class="mh-hero mh-hero-b">
       ${mhHeroTopHtml()}
       <div class="mh-hero-b-main">
@@ -270,18 +253,9 @@ function mhHeroHtml(assets, debt, net, cur){
           <span class="mh-hero-gauge-c"><small>${mhT('صافي الرصيد','Net balance')}</small>
           <b dir="ltr">${esc(mhMoney(net))}</b><small class="mh-hero-gauge-pct">${mhT('ج.م','EGP')} · <span dir="ltr">${pct}%</span> ${mhT('من الأصول','of assets')}</small></span>
         </div>
-        <div class="mh-hero-b-bars">
-          <div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
-          <small>${mhT('دخل الشهر','Month income')}</small>
-          <b class="mh-hero-b-inc" dir="ltr">${esc(mhMoney(cur.inc))}</b>
-          <span class="mh-hero-bar"><i class="is-inc" style="width:${Math.round(cur.inc/mx*100)}%"></i></span>
-          <small>${mhT('مصروفات الشهر','Month expenses')}</small>
-          <b class="mh-hero-b-exp" dir="ltr">${esc(mhMoney(cur.exp))}</b>
-          <span class="mh-hero-bar"><i class="is-exp" style="width:${Math.round(cur.exp/mx*100)}%"></i></span>
-          <span class="mh-hero-b-net">${mhT('صافي الشهر','Month net')} <b dir="ltr">${esc(mhMoney(cur.net))}</b></span>
-        </div>
       </div>
       ${proj}
+      ${mhHeroStripHtml(cur)}
       <div class="mh-hero-minis">
         <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
         <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
@@ -298,12 +272,7 @@ function mhHeroHtml(assets, debt, net, cur){
         <div><span>${mhT('أصول','Assets')}</span><b dir="ltr">${esc(mhMoney(assets))}</b></div>
         <div><span>${mhT('مديونيات','Debts')}</span><b dir="ltr">${esc(mhMoney(debt))}</b></div>
       </div>
-      <div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
-      <div class="mh-hero-caps">
-        <span>${mhT('دخل الشهر','Income')} <b class="mh-cap-inc" dir="ltr">${esc(mhMoney(cur.inc))}</b></span>
-        <span>${mhT('مصروفات','Expenses')} <b class="mh-cap-exp" dir="ltr">${esc(mhMoney(cur.exp))}</b></span>
-        <span>${mhT('الصافي','Net')} <b class="mh-cap-inc" dir="ltr">${esc(mhMoney(cur.net))}</b></span>
-      </div>
+      ${mhHeroStripHtml(cur)}
     </section>`;
   }
   /* أ (الافتراضي المعتمد) */
@@ -371,14 +340,16 @@ function mhHomeSearchGoLog(){
   go('trans', document.querySelector('.nav[data-page="trans"]'));
   const inp = document.getElementById('actSearch');
   if(inp && _mhHomeSearchQ.trim()){
-    const row = document.getElementById('transSearchRow');
-    if(row) row.style.display = '';
     inp.value = _mhHomeSearchQ.trim();
     if(typeof onTransactionsSearchInput === 'function') onTransactionsSearchInput();
+    mh200SyncTop();
   }
 }
 
-/* ---------- أعلى السجل/التقارير: تصميم ج (شريط مقارنة) ---------- */
+/* ---------- أعلى السجل/التقارير: نمطان بس (2.0.31) ----------
+   أ = الكارت الأخضر (بحث زجاجي + 3 صناديق)، ج = الفاتح
+   (بحث + شريط تقدّم). الشريط الفاتح المقسّم اتحذف،
+   وأيقونات البحث/الفلتر فوق اتشالت لأنها جوه شريط البحث. */
 function mh200ParseNum(txt){
   const n = parseFloat(String(txt || '').replace(/[^0-9.\-]/g, ''));
   return isNaN(n) ? 0 : Math.abs(n);
@@ -392,17 +363,44 @@ function mh200TopSearch(kind, val){
     if(inp){ inp.value = val; if(typeof renderReportsScreen === 'function') renderReportsScreen(); }
   }
 }
+function mhTopSearchHtml(kind, cls){
+  const isTrans = kind === 'trans';
+  const btn = isTrans
+    ? `<button type="button" class="mh-top-search-btn mh-top-filter-btn" aria-label="${mhT('فلترة','Filter')}" title="${mhT('فلترة','Filter')}" onclick="toggleFilterFromFab()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="20.5 3.5 3.5 3.5 10 12.4 10 18.4 14 20.5 14 12.4 20.5 3.5"/></svg></button>`
+    : `<button type="button" class="mh-top-search-btn mh-top-chart-btn" aria-label="${mhT('إظهار / إخفاء الرسم البياني','Toggle chart')}" title="${mhT('إظهار / إخفاء الرسم البياني','Toggle chart')}" onclick="toggleAnaChartFromHeader()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></button>`;
+  return `<div class="${cls}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" autocomplete="off" placeholder="${mhT('ابحث في العمليات...','Search transactions...')}"
+          oninput="mh200TopSearch('${kind}', this.value)">
+        ${btn}
+      </div>`;
+}
 function mh200SyncTopOne(kind){
   const sec = document.getElementById(kind === 'trans' ? 'trans' : 'analytics');
   if(!sec) return;
   const strip = sec.querySelector('.mm-stats-card');
+  if(!strip) return;
+  const srcInp = document.getElementById(kind === 'trans' ? 'actSearch' : 'anaSearchInp');
+  const q = srcInp ? srcInp.value : '';
+  /* green card: glass search bar above the three boxes,
+     same glass colour/frame/radius as the boxes below */
+  let greenSearch = strip.querySelector('.mh-top-search');
+  if(!greenSearch){
+    strip.insertAdjacentHTML('afterbegin', mhTopSearchHtml(kind, 'mh-top-search'));
+    greenSearch = strip.querySelector('.mh-top-search');
+  }
+  const gInp = greenSearch.querySelector('input');
+  if(gInp && document.activeElement !== gInp && gInp.value !== q) gInp.value = q;
+  const fBtn = greenSearch.querySelector('.mh-top-filter-btn');
+  if(fBtn && typeof hasAnyTransAdvFilter === 'function')
+    fBtn.classList.toggle('active', hasAnyTransAdvFilter() ||
+      document.getElementById('mmSearchBox')?.style.display !== 'none');
   let box = sec.querySelector('.mh-topc');
   if(mh200Pref('top') !== 'c'){
     if(box) box.remove();
-    if(strip) strip.style.display = '';
+    strip.style.display = '';
     return;
   }
-  if(!strip) return;
   const incEl = document.getElementById(kind === 'trans' ? 'incomeHero' : 'repStatsInc');
   const expEl = document.getElementById(kind === 'trans' ? 'expenseHero' : 'repStatsExp');
   const netEl = document.getElementById(kind === 'trans' ? 'remaining' : 'repStatsNet');
@@ -414,29 +412,32 @@ function mh200SyncTopOne(kind){
     box = document.createElement('div');
     box.className = 'mh-topc';
     box.innerHTML = `
-      <div class="mh-topc-search">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" autocomplete="off" placeholder="${mhT('ابحث في العمليات...','Search transactions...')}"
-          oninput="mh200TopSearch('${kind}', this.value)">
-        <button type="button" class="mh-topc-filter" aria-label="${mhT('فلترة','Filter')}"
-          onclick="${kind === 'trans' ? 'toggleFilterFromFab()' : 'toggleAnaSearchBar()'}">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="20.5 3.5 3.5 3.5 10 12.4 10 18.4 14 20.5 14 12.4 20.5 3.5"/></svg>
-        </button>
-      </div>
+      ${mhTopSearchHtml(kind, 'mh-topc-search')}
       <div class="mh-topc-bar" dir="ltr"><i class="is-exp"></i><i class="is-inc"></i></div>
       <div class="mh-topc-legend">
-        <button type="button" class="mh-topc-inc" onclick="${kind === 'trans' ? "switchTransSubTab('inc')" : "toggleAnalyticsStatTab('inc')"}"><i></i>${mhT('الدخل','Income')} <b dir="ltr"></b></button>
-        <button type="button" class="mh-topc-exp" onclick="${kind === 'trans' ? "switchTransSubTab('exp')" : "toggleAnalyticsStatTab('exp')"}"><i></i>${mhT('المصروفات','Expenses')} <b dir="ltr"></b></button>
+        <button type="button" class="mh-topc-inc" onclick="${kind === 'trans' ? "switchTransSubTab('inc')" : "toggleAnalyticsStatTab('inc')"}"><i></i><span class="mh-topc-word">${mhT('الدخل','Income')}</span> <b dir="ltr"></b></button>
+        <button type="button" class="mh-topc-exp" onclick="${kind === 'trans' ? "switchTransSubTab('exp')" : "toggleAnalyticsStatTab('exp')"}"><i></i><span class="mh-topc-word">${mhT('المصروفات','Expenses')}</span> <b dir="ltr"></b></button>
       </div>
       <div class="mh-topc-net">${mhT('الصافي','Net')} <b dir="ltr"></b> ${mhT('ج.م','EGP')}</div>`;
     strip.parentNode.insertBefore(box, strip);
   }
   strip.style.display = 'none';
+  const cInp = box.querySelector('.mh-topc-search input');
+  if(cInp && document.activeElement !== cInp && cInp.value !== q) cInp.value = q;
+  const cfBtn = box.querySelector('.mh-top-filter-btn');
+  if(cfBtn && typeof hasAnyTransAdvFilter === 'function')
+    cfBtn.classList.toggle('active', hasAnyTransAdvFilter() ||
+      document.getElementById('mmSearchBox')?.style.display !== 'none');
   box.querySelector('.mh-topc-bar .is-inc').style.width = incPct + '%';
   box.querySelector('.mh-topc-bar .is-exp').style.width = (100 - incPct) + '%';
   box.querySelector('.mh-topc-inc b').textContent = incEl ? incEl.textContent : '0';
   box.querySelector('.mh-topc-exp b').textContent = expEl ? expEl.textContent : '0';
   box.querySelector('.mh-topc-net b').textContent = netEl ? netEl.textContent : '0';
+  /* selected word gets a clear frame (note 12), mirrored
+     from the stat boxes' selected state */
+  const boxes = strip.querySelectorAll('.mm-stat-box');
+  box.querySelector('.mh-topc-inc').classList.toggle('is-selected', !!boxes[0]?.classList.contains('stat-selected'));
+  box.querySelector('.mh-topc-exp').classList.toggle('is-selected', !!boxes[1]?.classList.contains('stat-selected'));
 }
 function mh200SyncTop(){
   try{ mh200SyncTopOne('trans'); mh200SyncTopOne('analytics'); }catch(_){}
@@ -445,7 +446,12 @@ function mh200SyncTop(){
 /* ---------- نموذج الإضافة: الشكل الحالي بس (2.0.20 شالت أ/ب) ---------- */
 function mh200RenderAddExtras(){
   const btn = document.getElementById('qmBtnSavePrimary');
-  if(btn) btn.textContent = (state.prefs && state.prefs.lang === 'en') ? 'Save' : 'حفظ';
+  if(btn) btn.textContent = (state.prefs && state.prefs.lang === 'en') ? 'Save ✓' : 'حفظ ✓';
+  const en = state.prefs && state.prefs.lang === 'en';
+  const noteEl = document.getElementById('qmNote');
+  if(noteEl) noteEl.placeholder = en ? 'Optional' : 'اختيارية';
+  const descEl = document.getElementById('qmDesc');
+  if(descEl) descEl.placeholder = en ? 'Write a short description' : 'اكتب وصفًا مختصرًا';
   const qm = document.getElementById('quickModal');
   const hasQm = typeof qmState !== 'undefined' && qmState;
   /* التقسيط للمصروف بالبطاقة بس */
@@ -479,7 +485,7 @@ function mhLogRowsHtml(rows, d){
       <div class="day-group">
         <div class="day-head">
           <span class="mh-date-chip" dir="ltr">${d.formattedDayHeader}</span>
-          <span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} day-inc ${dispVal(d.dayInc,true)===0?'is-zero':''}">${maskable(fmt(d.dayInc))}</span>
+          ${dispVal(d.dayInc,true)===0 ? '<span class="mh-day-pill day-inc is-hidden-pill" aria-hidden="true"></span>' : `<span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} day-inc">${maskable(fmt(d.dayInc))}</span>`}
           <span class="mh-day-pill exp ${amtCls(d.dayExp,'red',true)} day-exp ${dispVal(d.dayExp,true)===0?'is-zero':''}">${maskable(fmt(d.dayExp))}</span>
         </div>
         ${rowsHtml}

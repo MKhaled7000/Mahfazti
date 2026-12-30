@@ -70,6 +70,16 @@ function showAppPrompt(title, placeholder, initialValue, onSubmit, multiline, in
   okBtn.style.color = '#06221e';
   document.getElementById('appDialogModal').classList.add('show'); if(typeof syncCustomSelectTriggers==='function') setTimeout(syncCustomSelectTriggers, 10);
 }
+/* 2.0.31 note 10: app-style option rows — check in a green
+   circle when selected, never a browser radio dot. */
+function mhOptCheck(sel){
+  return `<span class="mh-opt-check${sel ? ' on' : ''}" aria-hidden="true">${sel ? '✓' : ''}</span>`;
+}
+function mhTypeOptIcon(id){
+  const map = { income:['↓','is-inc'], expense:['↑','is-exp'], transfer:['⇄','is-trn'] };
+  const m = map[id] || ['•',''];
+  return `<span class="mh-opt-ico ${m[1]}" aria-hidden="true">${m[0]}</span>`;
+}
 function showAppCustomForm(title, bodyHtml, onSubmit, hideDefaultActions){
   _appDialogSubmitted = false;
   _appDialogState = { mode:'custom', onSubmit };
@@ -390,8 +400,8 @@ function openCustomSelectFor(sel){
   const opts = [...sel.options];
   document.getElementById('csModalOptions').innerHTML = opts.map((o, idx)=>`
     <button type="button" class="cs-opt-btn ${o.selected?'selected':''}" onclick="pickCustomSelectOption(${idx})">
-      <span>${esc(o.textContent)}</span>
-      <span>${o.selected?'●':'○'}</span>
+      <span class="mh-opt-name">${esc(o.textContent)}</span>
+      ${mhOptCheck(o.selected)}
     </button>
   `).join('');
   document.getElementById('customSelectModal').classList.add('show');

@@ -187,9 +187,28 @@ function isFabSpeedDialEnabled(){
 function isFabIconsOnly(){
   return !!state.prefs?.fabIconsOnly;
 }
-/* merge the shortcuts button with the add-transaction button (one button, long-press for shortcuts) */
-function isFabMergeAdd(){
-  return state.prefs?.fabMergeAdd !== false;
+/* 2.0.31 note 13: shortcuts live on the + button only —
+   tap adds, long-press opens shortcuts; no lightning button. */
+function isFabMergeAdd(){ return true; }
+function mhDismissShortcutHint(){
+  document.querySelectorAll('.mh-shortcut-hint').forEach(h=>h.remove());
+  try{
+    state.prefs = state.prefs || {};
+    if(!state.prefs.mhShortcutHintSeen){ state.prefs.mhShortcutHintSeen = 1; persist(); }
+  }catch(_){}
+}
+function mhShowShortcutHint(force){
+  try{
+    if(!force && state.prefs?.mhShortcutHintSeen) return;
+    if(document.querySelector('.mh-shortcut-hint')) return;
+    if(typeof isFabSpeedDialEnabled === 'function' && !isFabSpeedDialEnabled()) return;
+    const el = document.createElement('div');
+    el.className = 'mh-shortcut-hint';
+    el.setAttribute('role','status');
+    const en = state.prefs?.lang === 'en';
+    el.innerHTML = `<span>${en ? 'Long-press + for shortcuts' : 'اضغط مطولاً على + للاختصارات'}</span><button type="button" aria-label="${en ? 'Dismiss' : 'إغلاق'}" onclick="mhDismissShortcutHint()">✕</button>`;
+    document.body.appendChild(el);
+  }catch(_){}
 }
 function syncFabSettingsUI(){
   const chk = document.getElementById('prefFabSpeedDialChk');
@@ -296,10 +315,10 @@ function updateFabVisibility(){
   if(fab) fab.style.display = isTransDaily ? 'grid' : 'none';
   if(!isTransDaily) document.querySelectorAll('.fab-hint').forEach(h=>h.remove());
   getFabShortcutsList(); /* seeds shortcut defaults */
-  const showSpeed=grouped&&isTransDaily;
+  const showSpeed=grouped; /* 2.0.31: long-press + works on every page; toggle itself is hidden (CSS) */
   if(speedWrap){
     speedWrap.style.display=showSpeed?'flex':'none';
-    speedWrap.classList.toggle('on-fab',isTransDaily && isFabMergeAdd());
+    speedWrap.classList.toggle('on-fab',isFabMergeAdd());
     if(!showSpeed)speedWrap.classList.remove('open');
     else if(!speedWrap.classList.contains('open'))renderFabSpeedMenuItems();
   }
@@ -329,11 +348,8 @@ function updateFabVisibility(){
 function openFilterFromSearch(){
   const box = document.getElementById('mmSearchBox');
   if(!box) return;
-  const row = document.getElementById('transSearchRow');
-  if(row && row.style.display === 'none'){ row.style.display = 'flex'; _transSearchActive = true; }
+  _transSearchActive = true;
   toggleSearchFilterGrid();
-  const inp = document.getElementById('actSearch');
-  if(inp && document.activeElement !== inp){ try{ inp.focus(); }catch(_){} }
   updateFabVisibility();
 }
 function toggleFilterFromFab(){
@@ -375,19 +391,10 @@ function onSearchInputBlurAutoClose(which){
 }
 function toggleAnaSearchBar(){
   const row = document.getElementById('anaSearchRow');
-  const btn = document.getElementById('btnToggleAnaSearchHdr');
-  const inp = document.getElementById('anaSearchInp');
-  if(!row) return;
-  const opening = row.style.display === 'none';
-  row.style.display = opening ? 'flex' : 'none';
-  btn?.classList.toggle('active', opening);
-  if(opening){
-    try{ history.pushState({xwGuard:2, xwAnaSearch:1}, ''); }catch(_){}
-    setTimeout(()=>inp?.focus(), 40);
-  } else {
-    if(inp){ inp.value = ''; inp.blur(); }
-    if(typeof renderReportsScreen === 'function') renderReportsScreen();
-  }
+  if(row) row.style.display = 'none';
+  if(typeof mh200SyncTop === 'function') mh200SyncTop();
+  const inp = document.querySelector('#analytics .mh-top-search input, #analytics .mh-topc-search input');
+  setTimeout(()=>inp?.focus(), 40);
 }
 function clearAnaSearch(){
   const inp = document.getElementById('anaSearchInp');
@@ -650,11 +657,11 @@ function onPageVisibilityChanged(){
     renderFabSpeedMenuItems();
     wrap.classList.add('open');
     document.querySelectorAll('.fab-hint').forEach(h=>h.remove());
+    if(typeof mhDismissShortcutHint === 'function') mhDismissShortcutHint();
     try{ navigator.vibrate && navigator.vibrate(18); }catch(_){}
     return true;
   }
-  function bind(){
-    const fab = document.querySelector('.fab');
+  function bindOne(fab){
     if(!fab || fab.dataset.lp) return;
     fab.dataset.lp = '1';
     const clear = ()=>{ if(timer){ clearTimeout(timer); timer = null; } fab.classList.remove('fab-pressing'); };
@@ -670,6 +677,11 @@ function onPageVisibilityChanged(){
     fab.addEventListener('click', e=>{
       if(fired){ fired = false; e.stopImmediatePropagation(); e.preventDefault(); }
     }, true);
+  }
+  function bind(){
+    bindOne(document.querySelector('.nav-add'));
+    bindOne(document.querySelector('.fab'));
+    setTimeout(()=>{ if(typeof mhShowShortcutHint === 'function') mhShowShortcutHint(); }, 1200);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();

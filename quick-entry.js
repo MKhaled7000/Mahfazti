@@ -832,9 +832,11 @@ ${o.ind}oncontextmenu="event.preventDefault()"
 ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">`;
   /* 2.0.10: no kind dot anywhere in the picker, any style */
   if(o.cls === 'mh-visa-pick'){
-    const bg = mhPickerVisaBg(a.name, a.isCard);
-    const lightCard = mhHexLum(bg) > 0.75 ? ' is-light-card' : '';
-    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg}" class="mh-visa-pick${lightCard}`)}<span class="mh-visa-pick-top"><span class="mh-visa-pick-wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a8.5 8.5 0 0 1 0 12M13 3.5a12 12 0 0 1 0 17"/></svg></span>${on ? '<span class="mh-visa-pick-check" aria-hidden="true">✓</span>' : ''}<span class="mh-visa-pick-logo-slot">${mhPickerVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, bg)}</span></span><span class="mh-visa-pick-bot"><span class="mh-visa-pick-chip" aria-hidden="true"></span><span class="qm-acc-btn-name mh-visa-pick-name" data-xw-raw>${esc(a.name)}</span></span></button>`;
+    /* 2.0.31 note 1: exact home mini-Visa colours, gradient
+       (CSS) and logo chip treatment */
+    const bg = mhMiniVisaBg(a.name, a.isCard);
+    const fg = mhMiniVisaFg(bg);
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick`)}<span class="mh-visa-pick-top"><span class="mh-visa-pick-wave" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a8.5 8.5 0 0 1 0 12M13 3.5a12 12 0 0 1 0 17"/></svg></span>${on ? '<span class="mh-visa-pick-check" aria-hidden="true">✓</span>' : ''}<span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span><span class="mh-visa-pick-bot"><span class="mh-visa-pick-chip" aria-hidden="true"></span><span class="qm-acc-btn-name mh-visa-pick-name" data-xw-raw>${esc(a.name)}</span></span></button>`;
   }
   /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
      والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */
