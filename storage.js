@@ -177,7 +177,7 @@ function toast(s,options={}){
     const pending=_pendingWalletSave;pending.then(ok=>{if(ok)toast(s,{...options,immediate:true});});return;
   }
   let x=document.getElementById('toast');if(!x)return;
-  x.textContent=s;x.style.display='block';x.classList.add('show');x.style.pointerEvents=options.action?'auto':'none';
+  x.textContent=s;x.style.display='block';x.className='toast show'+(options.cls?' '+options.cls:'');x.style.pointerEvents=options.action?'auto':'none';
   if(options.action){
     const btn=document.createElement('button');btn.type='button';btn.textContent=options.label||'تراجع';btn.className='mh-toast-undo';
     btn.onclick=()=>{x.style.display='none';x.classList.remove('show');options.action();};x.append(' ',btn);

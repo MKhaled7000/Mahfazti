@@ -220,7 +220,7 @@ function mhHomeCardTotals(accs, cards){
    cards) or design C mini-visa when selected in appearance. */
 function mhHomeAccCardHtml(a){
   const b = accountBalance(a);
-  if(typeof mh200Pref === 'function' && mh200Pref('homecards') === 'c'){
+  { /* 2.0.47: mini-Visa only, current cards deleted */
     const bg = mhMiniVisaBg(a.name, false);
     return `<button type="button" class="mh-acc-card mh-mini-visa" style="--mv-bg:${bg};--mv-fg:${mhMiniVisaFg(bg)}" onclick="openAccountStatement('${escJs(a.id)}')">
       <span class="mh-mv-top"><span class="mh-mv-name" data-xw-raw>${esc(a.name)}</span>${mhMiniVisaLogo(a.name, a.type, false)}</span>
@@ -228,16 +228,11 @@ function mhHomeAccCardHtml(a){
       <b class="mh-mv-num" dir="ltr">${esc(mhMoney(b))}</b>
     </button>`;
   }
-  const _bg = mhMiniVisaBg(a.name, false);
-  return `<button type="button" class="mh-acc-card mh-home-brand" style="--mv-bg:${_bg};--mv-fg:${mhMiniVisaFg(_bg)}" onclick="openAccountStatement('${escJs(a.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(a.name,a.type,false,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span></span>
-      <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
-    </button>`;
 }
 function mhHomeCardCardHtml(c){
   const d = cardTotalOutstanding(c);
   const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
-  if(typeof mh200Pref === 'function' && mh200Pref('homecards') === 'c'){
+  { /* 2.0.47: mini-Visa only */
     const bg = mhMiniVisaBg(c.name, true);
     return `<button type="button" class="mh-acc-card mh-card-card mh-mini-visa" style="--mv-bg:${bg};--mv-fg:${mhMiniVisaFg(bg)}" onclick="openCardStatement('${escJs(c.id)}')">
       <span class="mh-mv-top"><span class="mh-mv-name" data-xw-raw>${esc(c.name)}</span>${mhMiniVisaLogo(c.name, 'card', true)}</span>
@@ -247,12 +242,6 @@ function mhHomeCardCardHtml(c){
       </span>
     </button>`;
   }
-  const _bg = mhMiniVisaBg(c.name, true);
-  return `<button type="button" class="mh-acc-card mh-card-card mh-home-brand" style="--mv-bg:${_bg};--mv-fg:${mhMiniVisaFg(_bg)}" onclick="openCardStatement('${escJs(c.id)}')">
-      <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(c.name,'card',true,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span></span>
-      <span class="mh-acc-due-line"><small>${mhT('المستحق','Outstanding')}</small><b class="${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
-      <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span>
-    </button>`;
 }
 function renderHomeScreen(){
   const wrap = document.getElementById('homeContent');
@@ -285,8 +274,6 @@ function renderHomeScreen(){
 
   wrap.innerHTML = `
   ${mhHeroHtml(assets, debt, net, cur)}
-
-  ${mhHomeSearchHtml()}
 
   <section class="mh-quick" aria-label="${mhT('إجراءات سريعة','Quick actions')}">
     <button type="button" onclick="openQuickAddModal('income')"><span class="mh-q-ico q-inc">↓</span>${mhT('إضافة دخل','Add income')}</button>
@@ -408,7 +395,7 @@ function renderHomeDakna(wrap){
   wrap.innerHTML = `
   <section class="mh-dk-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <span class="mh-hero-tools">${typeof mhCycleBtnHtml==='function'?mhCycleBtnHtml('hero','mh-cycle-hero')+mhCycleBtnHtml('homecards','mh-cycle-homecards'):''}${mhThemeBtnHtml('mh-theme-btn-dk')}<button type="button" class="mh-dk-eye" onclick="togglePrivacyMode()" aria-label="${mhT('إخفاء الأرقام','Hide amounts')}">👁</button></span>
+    <span class="mh-hero-tools"><button type="button" class="mh-dk-eye" onclick="togglePrivacyMode()" aria-label="${mhT('إخفاء الأرقام','Hide amounts')}">👁</button></span>
   </section>
   <section class="mh-dk-balance">
     <div class="mh-dk-bal-head"><span>${mhT('صافي الرصيد الحالي','Current net balance')}</span><span class="mh-dk-year" dir="ltr">${activeYear}</span></div>
@@ -417,6 +404,7 @@ function renderHomeDakna(wrap){
       <span class="mh-hero-sub"><span class="mh-hero-sub-item">${mhT('أصول','Assets')} <b dir="ltr">${esc(mhMoney(assets))}</b></span><span class="mh-hero-sub-item">${mhT('مديونيات','Debts')} <b dir="ltr">${esc(mhMoney(debt))}</b></span></span>
     </div>
     ${mhHomeProjectionHtml(net)}
+    ${mhHomeSearchHtml()}
   </section>
   <section class="mh-dk-duo">
     <div class="mh-dk-stat inc">
@@ -450,7 +438,6 @@ function renderHomeDakna(wrap){
       <small>${mhT('المتبقي','Left')} <b dir="ltr">${esc(mhMoney(round2(cur.inc-cur.exp)))}</b></small>
     </div>
   </section>
-  ${mhHomeSearchHtml()}
   ${mhQuickRow()}
   ${(()=>{const p=mhAccCardsHtml();return mhHomeWalletSections(p.acc,p.card,p.totals);})()}
   <section class="mh-block">

@@ -23,32 +23,7 @@ function syncUnifiedHeaderForPage(pageId){
 /* V15.3.251 — the theme-cycle button rides inside the visible header icon
    frame. There is one button and four header control blocks, so it moves to
    whichever block is on screen (Mohamed's approved two-frame header). */
-function xwPlaceThemeButtonInIconsFrame(){
-  const btn = document.getElementById('btnCycleTheme');
-  if(!btn) return;
-  const ids = ['hdrTransControls','hdrAnaControls','hdrWalletControls','hdrComControls','hdrSettingsControls'];
-  let frame = null;
-  for(const id of ids){
-    const box = document.getElementById(id);
-    if(box && box.style.display !== 'none'){ frame = box.querySelector('.xw-ico-frame'); if(frame) break; }
-  }
-  if(!frame){
-    for(const id of ids){
-      const box = document.getElementById(id);
-      const f = box && box.querySelector('.xw-ico-frame');
-      if(f){ frame = f; break; }
-    }
-  }
-  if(frame){
-    /* 2.0.2: أزرار تبديل الشكل جنب زر الثيم وتتنقل معاه */
-    const cyc = [document.getElementById('mhCycleMain')].filter(Boolean);
-    if(btn.parentElement !== frame || cyc.some(b=>b.parentElement !== frame)){
-      frame.insertBefore(btn, frame.firstChild);
-      let after = btn;
-      for(const b of cyc){ after.after(b); after = b; }
-    }
-  }
-}
+function xwPlaceThemeButtonInIconsFrame(){ /* 2.0.47: theme lives in quick shortcuts */ }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', xwPlaceThemeButtonInIconsFrame);
 else setTimeout(xwPlaceThemeButtonInIconsFrame, 0);
 
@@ -163,7 +138,8 @@ const FAB_SHORTCUT_DEFS = [
   { id:'salary', label:'💵 حاسبة الراتب' },
   { id:'backup', label:'💾 نسخة سريعة' },
   { id:'swipe', label:'⇄ تاب/شهر' },
-  { id:'plan', label:'📋 الخطة' }
+  { id:'plan', label:'📋 الخطة' },
+  { id:'theme', label:'◐ الثيم' }
 ];
 function getFabShortcutsList(){
   const arr = state.prefs?.fabShortcuts;
@@ -176,10 +152,14 @@ function getFabShortcutsList(){
       if(!arr.includes('plan'))arr.push('plan');
       state.prefs.fabPlanSeeded = true;
     }
+    if(!state.prefs.fabThemeSeeded){ /* 2.0.47: theme moved here */
+      if(!arr.includes('theme'))arr.push('theme');
+      state.prefs.fabThemeSeeded = true;
+    }
     const clean=arr.filter(id=>id!=='yearly');
     return !state.prefs.fabChartConfigured&&!clean.includes('chart')?[...clean,'chart']:clean;
   }
-  return ['search','filter','commitments','swipe','monthly','salary','backup','chart','plan'];
+  return ['search','filter','commitments','swipe','monthly','salary','backup','chart','plan','theme'];
 }
 function isFabSpeedDialEnabled(){
   return state.prefs?.fabSpeedDial !== false;
@@ -263,7 +243,7 @@ function renderFabSpeedMenuItems(){
   const hasAdv = (typeof hasAnyTransAdvFilter === 'function' && hasAnyTransAdvFilter());
   const isMonthly = (activeTransSubTab === 'monthly');
   const inAnalysis=document.querySelector('.screen.active')?.id==='analytics';
-  const list = FAB_SHORTCUT_DEFS.filter(d=>enabled.includes(d.id)&&(inAnalysis?['search','chart'].includes(d.id):d.id!=='chart'));
+  const list = FAB_SHORTCUT_DEFS.filter(d=>enabled.includes(d.id)&&(inAnalysis?['search','chart','theme'].includes(d.id):d.id!=='chart'));
   menu.innerHTML = list.map((d, idx)=>{
     let act = false;
     if(d.id==='chart') act=typeof activeCatDrillState!=='undefined'&&activeCatDrillState?catDrillChartOpen:mainRepChartOpen;
@@ -298,6 +278,7 @@ function runFabShortcut(id){
   else if(id === 'backup'){
     if(typeof backup === 'function') backup();
   }
+  else if(id === 'theme'){ if(typeof cycleTheme === 'function') cycleTheme(); }
 }
 function toggleMonthlySummaryView(){
   if(activeTransSubTab === 'monthly'){
@@ -402,13 +383,13 @@ function toggleAnaSearchBar(){
   const row = document.getElementById('anaSearchRow');
   if(row) row.style.display = 'none';
   if(typeof mh200SyncTop === 'function') mh200SyncTop();
-  const inp = document.querySelector('#analytics .mh-top-search input, #analytics .mh-topc-search input');
+  const inp = document.querySelector('#analytics .mh-top-search input');
   setTimeout(()=>inp?.focus(), 40);
 }
 function clearAnaSearch(){
   const inp = document.getElementById('anaSearchInp');
   if(inp) inp.value = '';
-  document.querySelectorAll('#analytics .mh-top-search input, #analytics .mh-topc-search input').forEach(i=>{ i.value=''; });
+  document.querySelectorAll('#analytics .mh-top-search input').forEach(i=>{ i.value=''; });
   const clr = document.getElementById('btnClearAnaSearch');
   if(clr) clr.style.display = 'none';
   if(typeof renderReportsScreen === 'function') renderReportsScreen();

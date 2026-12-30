@@ -1,26 +1,18 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'list', homecards:'current' };
+const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list' };
 const MH200_ALLOWED = {
-  kind:['badge','dot'], hero:['a','b','c'],
-  top:['a','c'],
-  picker:['current','b','visa'], more:['list'],
-  homecards:['current','c']
+  kind:['badge','dot'],
+  picker:['current','b','visa'], more:['list']
 };
 const MH200_LABELS = {
-  hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
-  top:{a:'أعلى: أخضر',c:'أعلى: فاتح'},
-  homecards:{current:'كروت الرئيسية: الحالي',c:'كروت الرئيسية: ميني فيزا'},
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
   more:{list:'المزيد: قائمة مجمعة هادية'}
 };
 /* 2.0.38: switch-style labels in English too (title/toast) */
 const MH200_LABELS_EN = {
-  hero:{a:'Hero A',b:'Hero B',c:'Hero C'},
-  top:{a:'Top: Green',c:'Top: Light'},
-  homecards:{current:'Home cards: Current',c:'Home cards: Mini Visa'},
   kind:{badge:'Badge',dot:'Dot'},
   picker:{current:'Account picker: Current',b:'Account picker: B',visa:'Account picker: Visa'},
   more:{list:'More: Calm grouped list'}
@@ -36,7 +28,7 @@ function mhCycleStyle(key){
   if(key === 'picker' && state.prefs) state.prefs.qmAccViewMode = 'grid';
   mh200Set(key, next);
   mhSyncCycleBtns();
-  if(typeof toast === 'function') toast(mh200Label(key,next));
+  if(typeof toast === 'function') toast(mh200Label(key,next), {cls:'mh-style-toast'});
 }
 function mhCycleBtnHtml(key, cls){
   return `<button type="button" class="utb-ico-btn mh-cycle-btn ${cls||''}" data-mh-cycle="${key}"
@@ -44,33 +36,17 @@ function mhCycleBtnHtml(key, cls){
     aria-label="${mhT('تبديل الشكل','Switch style')}: ${mh200Label(key,mh200Pref(key))}">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></button>`;
 }
-/* الزر الرئيسي جنب زر الثيم يبدّل شكل الصفحة الحالية، وزر تاني
-   لأعلى السجل/التقارير في الصفحتين دول بس */
-function mhPageCycleKey(){
-  const page = document.querySelector('.screen.active')?.id || 'trans';
-  return {home:'hero', trans:'top', analytics:'top', settings:'more'}[page] || null;
-}
 function mhSyncCycleBtns(){
-  const pageKey = mhPageCycleKey();
   document.querySelectorAll('[data-mh-cycle]').forEach(b=>{
     let key = b.dataset.mhCycle;
-    if(b.id === 'mhCycleMain'){
-      if(!pageKey){ b.style.display = 'none'; return; }
-      key = pageKey; b.dataset.mhCycle = key;
-      b.style.display = (MH200_ALLOWED[key] && MH200_ALLOWED[key].length > 1) ? '' : 'none';
-    }
     const lbl = mh200Label(key,mh200Pref(key));
     b.title = mhT('تبديل الشكل','Switch style') + ': ' + lbl;
     b.setAttribute('aria-label', b.title);
   });
 }
 function mhInjectCycleBtns(){
-  /* جنب زر الثيم في فريم أيقونات الهيدر (بيتنقل معاه بين الصفحات) */
-  const themeBtn = document.getElementById('btnCycleTheme');
-  if(themeBtn && !document.getElementById('mhCycleMain')){
-    themeBtn.insertAdjacentHTML('afterend',
-      mhCycleBtnHtml('top').replace('data-mh-cycle=', 'id="mhCycleMain" data-mh-cycle='));
-  }
+  /* 2.0.47: style-switch arrow deleted from page headers
+     (Mohamed); picker switch stays in the dock head. */
   /* اختيار الحساب/البطاقة: ⇄ جنب أيقونة القائمة في رأس الدوك */
   const accToggle = document.getElementById('qmAccViewToggleBtn');
   if(accToggle && !document.getElementById('mhCyclePicker'))
@@ -95,9 +71,7 @@ function mh200Migrate19(){
     if(!state || !state.prefs) return;
     const p = state.prefs.mh200 = Object.assign({}, state.prefs.mh200 || {});
     let dirty = false;
-    if('log' in p){ delete p.log; dirty = true; }
-    if('add' in p){ delete p.add; dirty = true; }
-    if(!p.top19){ p.top = 'a'; p.top19 = 1; dirty = true; }
+    for(const k of ['log','add','hero','top','homecards','top19']) if(k in p){ delete p[k]; dirty = true; }
     /* no persist here: at script load storage is not verified
        yet and persist() errors; the in-memory prefs are saved
        by the next natural save, and migration re-checks. */
@@ -107,16 +81,13 @@ function mh200ApplyDatasets(){
   mh200Migrate19();
   const h = document.documentElement;
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
-  h.setAttribute('data-mh-hero', mh200Pref('hero'));
-  h.setAttribute('data-mh-top', mh200Pref('top'));
-  h.setAttribute('data-mh-homecards', mh200Pref('homecards'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
   try{ mhInjectCycleBtns(); }catch(_){}
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptPicker:'picker', mhOptMore:'more', mhOptHomeCards:'homecards' };
+  const map = { mhOptKind:'kind', mhOptPicker:'picker', mhOptMore:'more' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
@@ -236,15 +207,17 @@ function mhMiniVisaLogo(name, kind, isCard){
 }
 
 /* ---------- هيرو الرئيسية أ/ب/ج ---------- */
-function mhHeroTopHtml(){
+function mhHeroTopHtml(net){
+  /* 2.0.47 correction: bigger logo at the start side, net on
+     the opposite side — never under the logo; no switch/theme */
   return `<div class="mh-hero-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <span class="mh-hero-tools">${mhCycleBtnHtml('hero','mh-cycle-hero')}${mhCycleBtnHtml('homecards','mh-cycle-homecards')}${mhThemeBtnHtml()}</span>
+    <span class="mh-hero-net"><small>${mhT('صافي الرصيد الحالي','Current net balance')}</small>
+    <span class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></span></span>
   </div>`;
 }
 function mhHeroStripHtml(cur){
-  return `<div class="mh-hero-month-lbl">${mhT('الشهر الحالي','Current month')}</div>
-  <div class="mh-hero-stats">
+  return `<div class="mh-hero-stats">
     <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
     <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
     <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(cur.net)}" dir="ltr">${esc(mhMoney(cur.net))}</b></div>
@@ -252,56 +225,17 @@ function mhHeroStripHtml(cur){
 }
 function mhHeroHtml(assets, debt, net, cur){
   ({assets, debt, net} = mhDispTotals(assets, debt, net));
-  const style = mh200Pref('hero');
   const proj = mhHomeProjectionHtml(net);
-  if(style === 'b'){
-    const pct = assets > 0 ? Math.max(0, Math.min(100, Math.round(net / assets * 100))) : 0;
-    const R = 52, C = 2 * Math.PI * R;
-    return `<section class="mh-hero mh-hero-b">
-      ${mhHeroTopHtml()}
-      <div class="mh-hero-b-main">
-        <div class="mh-hero-gauge">
-          <svg viewBox="0 0 124 124" aria-hidden="true">
-            <circle cx="62" cy="62" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
-            <circle cx="62" cy="62" r="${R}" fill="none" stroke="#e9c46a" stroke-width="13" stroke-linecap="round"
-              stroke-dasharray="${(pct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 62 62)"/>
-          </svg>
-          <span class="mh-hero-gauge-c"><small>${mhT('صافي الرصيد','Net balance')}</small>
-          <b dir="ltr">${esc(mhMoney(net))}</b><small class="mh-hero-gauge-pct">${mhT('ج.م','EGP')} · <span dir="ltr">${pct}%</span> ${mhT('من الأصول','of assets')}</small></span>
-        </div>
-      </div>
-      ${proj}
-      ${mhHeroStripHtml(cur)}
-      <div class="mh-hero-minis">
-        <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
-        <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
-      </div>
-    </section>`;
-  }
-  if(style === 'c'){
-    return `<section class="mh-hero mh-hero-c">
-      ${mhHeroTopHtml()}
-      <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
-      <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
-      ${proj}
-      <div class="mh-hero-c-rows">
-        <div><span>${mhT('أصول','Assets')}</span><b dir="ltr">${esc(mhMoney(assets))}</b></div>
-        <div><span>${mhT('مديونيات','Debts')}</span><b dir="ltr">${esc(mhMoney(debt))}</b></div>
-      </div>
-      ${mhHeroStripHtml(cur)}
-    </section>`;
-  }
-  /* أ (الافتراضي المعتمد) */
+  /* أ — الشكل الوحيد (2.0.47: ب الحلقي وج المتراكب اتحذفوا) */
   return `<section class="mh-hero mh-hero-a">
-    ${mhHeroTopHtml()}
-    <div class="mh-hero-lbl">${mhT('صافي الرصيد الحالي','Current net balance')}</div>
-    <div class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></div>
+    ${mhHeroTopHtml(net)}
     <div class="mh-hero-minis">
       <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
       <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
     </div>
     ${proj}
     ${mhHeroStripHtml(cur)}
+    ${mhHomeSearchHtml()}
   </section>`;
 }
 
@@ -408,12 +342,16 @@ function mh200SyncTopOne(kind){
   if(!strip) return;
   const srcInp = document.getElementById(kind === 'trans' ? 'actSearch' : 'anaSearchInp');
   const q = srcInp ? srcInp.value : '';
-  /* green card: glass search bar above the three boxes,
-     same glass colour/frame/radius as the boxes below */
-  let greenSearch = strip.querySelector('.mh-top-search');
+  /* 2.0.47 (Mohamed): search box lives in the month row
+     (header), same glass colour/frame as the boxes below */
+  let greenSearch = document.querySelector(
+    (kind === 'trans' ? '#hdrTransControls' : '#hdrAnaControls') + ' .mh-top-search');
   if(!greenSearch){
-    strip.insertAdjacentHTML('afterbegin', mhTopSearchHtml(kind, 'mh-top-search'));
-    greenSearch = strip.querySelector('.mh-top-search');
+    const hdr = document.getElementById(kind === 'trans' ? 'hdrTransControls' : 'hdrAnaControls');
+    const stepper = hdr && hdr.querySelector('.ym-stepper, .rep-inline-dates');
+    if(stepper) stepper.insertAdjacentHTML('afterend', mhTopSearchHtml(kind, 'mh-top-search'));
+    else strip.insertAdjacentHTML('afterbegin', mhTopSearchHtml(kind, 'mh-top-search'));
+    greenSearch = (hdr && hdr.querySelector('.mh-top-search')) || strip.querySelector('.mh-top-search');
   }
   const gInp = greenSearch.querySelector('input');
   if(gInp && document.activeElement !== gInp && gInp.value !== q) gInp.value = q;
@@ -426,52 +364,7 @@ function mh200SyncTopOne(kind){
   if(fBtn && typeof hasAnyTransAdvFilter === 'function')
     fBtn.classList.toggle('active', hasAnyTransAdvFilter() ||
       document.getElementById('mmSearchBox')?.style.display !== 'none');
-  let box = sec.querySelector('.mh-topc');
-  if(mh200Pref('top') !== 'c'){
-    if(box) box.remove();
-    strip.style.display = '';
-    return;
-  }
-  const incEl = document.getElementById(kind === 'trans' ? 'incomeHero' : 'repStatsInc');
-  const expEl = document.getElementById(kind === 'trans' ? 'expenseHero' : 'repStatsExp');
-  const netEl = document.getElementById(kind === 'trans' ? 'remaining' : 'repStatsNet');
-  const inc = mh200ParseNum(incEl && incEl.textContent);
-  const exp = mh200ParseNum(expEl && expEl.textContent);
-  const total = inc + exp;
-  const incPct = total > 0 ? Math.round(inc / total * 100) : 50;
-  if(!box){
-    box = document.createElement('div');
-    box.className = 'mh-topc';
-    box.innerHTML = `
-      ${mhTopSearchHtml(kind, 'mh-topc-search')}
-      <div class="mh-topc-bar" dir="ltr"><i class="is-exp"></i><i class="is-inc"></i></div>
-      <div class="mh-topc-legend">
-        <button type="button" class="mh-topc-inc" onclick="${kind === 'trans' ? "switchTransSubTab('inc')" : "toggleAnalyticsStatTab('inc')"}"><i></i><span class="mh-topc-word">${mhT('الدخل','Income')}</span> <b dir="ltr"></b></button>
-        <button type="button" class="mh-topc-exp" onclick="${kind === 'trans' ? "switchTransSubTab('exp')" : "toggleAnalyticsStatTab('exp')"}"><i></i><span class="mh-topc-word">${mhT('المصروفات','Expenses')}</span> <b dir="ltr"></b></button>
-      </div>
-      <div class="mh-topc-net">${mhT('الصافي','Net')} <b dir="ltr"></b> ${mhT('ج.م','EGP')}</div>`;
-    strip.parentNode.insertBefore(box, strip);
-  }
-  strip.style.display = 'none';
-  const cInp = box.querySelector('.mh-topc-search input');
-  if(cInp && document.activeElement !== cInp && cInp.value !== q) cInp.value = q;
-  if(cInp) cInp.placeholder = kind === 'trans'
-    ? mhT('ابحث في العمليات...','Search transactions...')
-    : mhT('ابحث في البنود...','Search categories...');
-  const cfBtn = box.querySelector('.mh-top-filter-btn');
-  if(cfBtn && typeof hasAnyTransAdvFilter === 'function')
-    cfBtn.classList.toggle('active', hasAnyTransAdvFilter() ||
-      document.getElementById('mmSearchBox')?.style.display !== 'none');
-  box.querySelector('.mh-topc-bar .is-inc').style.width = incPct + '%';
-  box.querySelector('.mh-topc-bar .is-exp').style.width = (100 - incPct) + '%';
-  box.querySelector('.mh-topc-inc b').textContent = incEl ? incEl.textContent : '0';
-  box.querySelector('.mh-topc-exp b').textContent = expEl ? expEl.textContent : '0';
-  box.querySelector('.mh-topc-net b').textContent = netEl ? netEl.textContent : '0';
-  /* selected word gets a clear frame (note 12), mirrored
-     from the stat boxes' selected state */
-  const boxes = strip.querySelectorAll('.mm-stat-box');
-  box.querySelector('.mh-topc-inc').classList.toggle('is-selected', !!boxes[0]?.classList.contains('stat-selected'));
-  box.querySelector('.mh-topc-exp').classList.toggle('is-selected', !!boxes[1]?.classList.contains('stat-selected'));
+  strip.style.display = '';
 }
 function mh200SyncTop(){
   try{ mh200SyncTopOne('trans'); mh200SyncTopOne('analytics'); }catch(_){}
