@@ -8823,3 +8823,180 @@ html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
   .tx-acc-col .mh-acc-chip-name{font-size:calc(var(--fs-base)*.8)}
   .tx-acc-col .mh-kind-badge{font-size:calc(var(--fs-base)*.72);padding:2px 5px}
 }
+
+/* ============================================================
+   Mahfazti 2.0.42 — team errors: English long word at 360 in
+   Visa/current never breaks mid-word, selected tab name at
+   360 never breaks letters, picker cards grid uniform (no
+   sliding widths), Visa 17 items fit with minimal/no scroll
+   at 390, fees focus frame, statement long card name, add
+   credit-card button shape, net balance 1-pound rounding.
+   ============================================================ */
+/* 1: uniform grid — no tile spans two columns (that slid the
+   widths); every tile one column, rows equal height. */
+#quickModal .quick-grid,#quickModal .mh-visa-pick-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch;grid-auto-rows:1fr}
+#quickModal .quick-grid .qg-item,
+#quickModal .mh-visa-pick-grid .mh-visa-pick{
+  grid-column:auto !important;height:100%;min-width:0}
+/* long word (EN or AR): name takes the full tile width under
+   the logo, font shrinks by tier, never breaks mid-word */
+#quickModal .qg-item:has(.mh-name-en-long),
+#quickModal .qg-item:has(.mh-name-ar-long){
+  flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  width:100%;overflow-wrap:normal !important;word-break:normal !important;hyphens:none}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{font-size:calc(var(--fs-base)*.8)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.7)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.58)}
+#quickModal .mh-visa-pick-en-long .mh-visa-pick-top,
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-top{
+  flex-direction:column-reverse;align-items:stretch;gap:2px}
+#quickModal .mh-visa-pick-en-long .mh-visa-pick-logo-slot,
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-logo-slot{align-self:flex-end}
+#quickModal .mh-visa-pick-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-ar-long{
+  width:100%;overflow-wrap:normal !important;word-break:normal !important;hyphens:none}
+#quickModal .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.8)}
+#quickModal .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.7)}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.58)}
+@media (max-width:380px){
+  #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+  #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+  #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+  #quickModal .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+  #quickModal .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+  #quickModal .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+}
+/* 2: selected tab name at 360 — bottom nav + picker list tabs
+   + type tabs: one line, letters never break/disconnect */
+nav.bottom .nav span,#quickModal .mm-cat-item span,
+#quickModal .mm-type-tabs .mm-tab{
+  white-space:nowrap;overflow:visible;text-overflow:clip;
+  overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:380px){
+  nav.bottom .nav span{font-size:calc(var(--fs-base)*.82)}
+  nav.bottom .nav{padding-inline:2px;min-width:0}
+  #quickModal .mm-cat-item span{font-size:calc(var(--fs-base)*.9)}
+}
+/* 3: Visa with many items (17) — compact enough to fit the
+   dock at 390x844 with minimal/no scroll; normal 11 unchanged */
+#quickModal .mh-visa-pick-grid.mh-picker-dense{gap:6px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{
+  min-height:42px;padding:6px 8px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.86)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{
+  max-height:18px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser{gap:5px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{
+  min-height:38px;padding:5px 7px}
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-dense),
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-denser){
+  margin:10px -12px 6px;min-height:26px}
+#quickModal .quick-grid.mh-picker-dense{gap:6px}
+#quickModal .quick-grid.mh-picker-dense .qg-item{min-height:42px}
+#quickModal .quick-grid.mh-picker-denser .qg-item{min-height:38px}
+/* 4: fees field focus — clear frame even when empty, same
+   mint focus language as the amount field (no stray orange) */
+#quickModal #qmFee{outline:none}
+#quickModal #qmFee.focused-field,
+#quickModal .c-row.focused-row #qmFee.focused-field{
+  background:color-mix(in srgb,var(--mint) 14%,var(--surface)) !important;
+  box-shadow:inset 0 0 0 1.5px var(--mint) !important;
+  border-radius:12px}
+#quickModal #qmFee::placeholder{opacity:.75}
+/* 5: statement header — long card/account name wraps in full,
+   never ellipsis, balance keeps its place */
+#statementFullModal .mh-stmt-who{flex:1 1 auto;min-width:0}
+#statementFullModal .mh-stmt-hero-main{min-width:0;flex:1 1 auto}
+#statementFullModal .mh-stmt-name{
+  display:block;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:break-word;word-break:normal;
+  line-height:1.25}
+#statementFullModal .mh-stmt-ico{flex:0 0 auto}
+/* 6: add credit-card button — same shape/size as add account */
+.xw-empty-add-btn,.mh-empty-add-acc,.mh-empty-add-card{
+  min-height:46px;border-radius:14px;padding:10px 18px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mh-wallet-add-btn{
+  min-height:48px;border-radius:14px;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+/* 2.0.42 correction (Mohamed): Visa card gradient/decor back
+   as before — only the lower section background stays plain */
+#quickModal .mh-visa-pick{
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--visa-bg) 72%,#ffffff) 0%,
+    var(--visa-bg) 52%,
+    color-mix(in srgb,var(--visa-bg) 74%,#000000) 100%);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+#quickModal .mh-visa-pick::before{
+  content:"";display:block;position:absolute;z-index:0;
+  width:82px;height:82px;border-radius:50%;
+  top:-40px;inset-inline-end:-28px;
+  background:color-mix(in srgb,var(--visa-fg,#fff) 15%,transparent);
+  pointer-events:none}
+#quickModal .mh-visa-pick::after{content:none;display:none}
+#quickModal .qm-bottom-dock,#quickModal .qm-acc-grid-grouped,
+#quickModal #qmAccListSplit,#quickModal .mm-cat-split{
+  background:var(--panel);background-image:none}
+/* 2.0.42 correction (Mohamed): type selector back to style B
+   — light cell, coloured border and text, no underline/dot */
+#quickModal .mm-type-tabs .mm-tab.active{
+  background:color-mix(in srgb,var(--type-c) 7%,var(--panel));
+  border:1.5px solid var(--type-c);color:var(--type-c);
+  font-weight:800;box-shadow:none}
+#quickModal .mm-type-tabs .mm-tab.active::after{content:none;display:none}
+#quickModal .mm-type-tabs .mm-tab.active::before{content:none;display:none}
+/* underline under the selected form row instead: date /
+   account / amount / description (green highlight replaced) */
+#quickModal #qmDateRow,#quickModal #qmAccRow,#quickModal #qmToAccRow,
+#quickModal #qmAmountRow,#quickModal #qmDescRow{position:relative}
+#quickModal #qmDateRow.focused-row::after,
+#quickModal #qmAccRow.focused-row::after,
+#quickModal #qmToAccRow.focused-row::after,
+#quickModal #qmAmountRow.focused-row::after,
+#quickModal #qmDescRow.focused-row::after{
+  content:"";position:absolute;inset-inline:16%;bottom:3px;height:3px;
+  border-radius:3px;background:var(--mint);z-index:2}
+#quickModal #qmDateRow.focused-row .picker-trigger,
+#quickModal #qmAccRow.focused-row .picker-trigger,
+#quickModal #qmToAccRow.focused-row .picker-trigger,
+#quickModal #qmAmountRow.focused-row input:not(#qmFee),
+#quickModal #qmDescRow.focused-row #qmDesc{
+  background:var(--surface) !important}
+/* extra-long single word: shrink further, still never breaks */
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxxlong,
+#quickModal .mh-visa-pick-name.mh-name-en-xxxlong{font-size:calc(var(--fs-base)*.36);letter-spacing:-.3px}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxxlong,
+#quickModal .mh-visa-pick-name.mh-name-ar-xxxlong{font-size:calc(var(--fs-base)*.4)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-long,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xxlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xxxlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xxxlong{font-size:calc(var(--fs-base)*.36);letter-spacing:-.3px}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxxlong{
+  font-size:calc(var(--fs-base)*.36) !important;letter-spacing:-.3px}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxxlong{
+  font-size:calc(var(--fs-base)*.4) !important}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:46px}
+#quickModal .mh-visa-pick{overflow:hidden}
+#quickModal #qmDateRow.focused-row,#quickModal #qmAccRow.focused-row,
+#quickModal #qmToAccRow.focused-row,#quickModal #qmAmountRow.focused-row,
+#quickModal #qmDescRow.focused-row{background:transparent !important;box-shadow:none !important}
+/* fees box is framed only while fees themselves are edited —
+   not while the amount calc is open (empty orange frame) */
+#quickModal #qmAmountRow.focused-row #qmFee:not(.focused-field){
+  box-shadow:none !important;border-color:transparent !important;
+  background:var(--surface) !important}
+/* card/installment form: focused field (incl. fees %) gets a
+   real visible frame again */
+#accountModal .c-row input:focus,#accountModal .c-row select:focus,
+#accountModal .c-row textarea:focus{
+  box-shadow:inset 0 0 0 1.5px var(--mint) !important;outline:none}

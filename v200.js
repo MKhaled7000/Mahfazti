@@ -250,6 +250,7 @@ function mhHeroStripHtml(cur){
   </div>`;
 }
 function mhHeroHtml(assets, debt, net, cur){
+  ({assets, debt, net} = mhDispTotals(assets, debt, net));
   const style = mh200Pref('hero');
   const proj = mhHomeProjectionHtml(net);
   if(style === 'b'){

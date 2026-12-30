@@ -50,8 +50,8 @@ function exitWalletToolbarMode(){
 }
 function openWalletAddChoiceModal(){
   const html = `<div class="u-fxd-column u-gap-8px" style="display:flex">
-    <button type="button" class="primary" onclick="closeAppDialog();openAddAccountFullModal()">🏦 إضافة حساب جديد</button>
-    <button type="button" class="secondary u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();openAddCardFullModal()">💳 إضافة بطاقة ائتمان</button>
+    <button type="button" class="primary mh-wallet-add-btn" onclick="closeAppDialog();openAddAccountFullModal()">🏦 إضافة حساب جديد</button>
+    <button type="button" class="secondary mh-wallet-add-btn u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();openAddCardFullModal()">💳 إضافة بطاقة ائتمان</button>
   </div>`;
   showAppCustomForm('إضافة إلى المحفظة', html, null, true);
 }

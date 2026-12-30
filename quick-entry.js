@@ -153,6 +153,9 @@ function syncQmDateDisplay(){
 }
 
 function openQmNativeDatePicker(){
+  /* 2.0.42 (Mohamed): underline marks the selected form row */
+  document.querySelectorAll('#qmUpperScroll .focused-row').forEach(r=>r.classList.remove('focused-row'));
+  document.getElementById('qmDateRow')?.classList.add('focused-row');
   const inp = document.getElementById('qmDate');
   if(!inp) return;
   /* qmDate is a hidden input: the browser date picker can never open on it, so use the app calendar */
@@ -839,11 +842,13 @@ function mhPickerNameCls(name){
     /* 2.0.41: a long English word never breaks mid-word either —
        it wraps at spaces and shrinks by tiers like Arabic. */
     const longestEn = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
-    if(longestEn > 18) return ' mh-name-en-long mh-name-en-xxlong';
-    if(longestEn > 13) return ' mh-name-en-long mh-name-en-xlong';
-    return longestEn > 10 ? ' mh-name-en-long' : '';
+    if(longestEn > 22) return ' mh-name-en-long mh-name-en-xxlong mh-name-en-xxxlong';
+    if(longestEn > 15) return ' mh-name-en-long mh-name-en-xxlong';
+    if(longestEn > 11) return ' mh-name-en-long mh-name-en-xlong';
+    return longestEn > 8 ? ' mh-name-en-long' : '';
   }
   const longest = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
+  if(longest > 24) return ' mh-name-ar-long mh-name-ar-xxlong mh-name-ar-xxxlong';
   if(longest > 18) return ' mh-name-ar-long mh-name-ar-xxlong';
   if(longest > 13) return ' mh-name-ar-long mh-name-ar-xlong';
   if(longest > 8) return ' mh-name-ar-long';
@@ -872,7 +877,7 @@ ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${blocked
     const bg = mhMiniVisaBg(a.name, a.isCard);
     const fg = mhMiniVisaFg(bg);
     const nCls = mhPickerNameCls(a.name);
-    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}${nCls.includes('mh-name-en-xxlong') ? ' mh-visa-pick-en-xxlong' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}${nCls.includes('mh-name-en-long') ? ' mh-visa-pick-en-long' : ''}${nCls.includes('mh-name-en-xxlong') ? ' mh-visa-pick-en-xxlong' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
   }
   /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
      والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */

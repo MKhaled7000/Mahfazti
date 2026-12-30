@@ -25,6 +25,15 @@ function mhHomeTotals(){
   }
   return { assets, debt, net: round2(assets - debt) };
 }
+/* 2.0.42: displayed net must equal displayed assets minus
+   displayed debts. With decimals off each figure rounds to a
+   whole pound on its own, so net rounded independently could
+   differ by 1 pound from assets-debts on screen (Nada). */
+function mhDispTotals(assets, debt, net){
+  if(state.prefs?.homeDecimals) return {assets, debt, net};
+  const dA = dispVal(assets), dD = dispVal(debt);
+  return {assets:dA, debt:dD, net:round2(dA - dD)};
+}
 function mhHomeProjectionHtml(current){
   const accounts=(state.accounts||[]).filter(a=>!a.hidden&&a.includeInTotals!==false);
   const delta=round2(accounts.reduce((sum,a)=>sum+accountProjectedBalance(a)-accountBalance(a),0));
@@ -199,8 +208,8 @@ function mhHomeWalletSections(accCards, cardCards, totals){
 }
 function mhHomeCardTotals(accs, cards){
   let acc = 0, due = 0, avail = 0;
-  for(const a of accs) acc = round2(acc + accountBalance(a));
-  for(const c of cards){
+  for(const a of accs){ if(a.includeInTotals === false) continue; acc = round2(acc + accountBalance(a)); }
+  for(const c of cards){ if(c.includeInTotals === false) continue;
     due = round2(due + cardTotalOutstanding(c));
     avail = round2(avail + ((typeof cardCurrentAvailable === 'function') ? cardCurrentAvailable(c) : 0));
   }
@@ -384,7 +393,7 @@ function mhRecentTimelineHtml(){
 }
 function renderHomeDakna(wrap){
   const en = mhIsEn();
-  const { assets, debt, net } = mhHomeTotals();
+  const { assets, debt, net } = mhDispTotals(...Object.values(mhHomeTotals()));
   const cur = totals(today().slice(0,7));
   const prev = totals(mhPrevMonthKey());
   const names = en ? monthNamesEn : monthNamesAr;
