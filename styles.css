@@ -7929,3 +7929,110 @@ html[dir="ltr"] #settings .more-menu-row .mh-chev{transform:scaleX(-1)}
 html[dir="rtl"] #qmCatTrigger::after,html[dir="rtl"] #qmAccTrigger::after{
   display:inline-block;transform:scaleX(-1)}
 #settings .more-menu-row .mh-chev{line-height:36px}
+
+/* ============================================================
+   Mahfazti 2.0.34 — add form calm B (no icon boxes, no card,
+   label beside value, dividers; amount no white frame, جنيه
+   pill inside the row; description expanded), card lamp
+   yellow / account green, wallet green amounts back to
+   visible light pink/white + label-amount gap in BOTH green
+   cards, More identity card A (gradient + gold glow +
+   transparent circles, version alone on the side)
+   ============================================================ */
+/* 1: add form calm B */
+#quickModal .qm-form-scroll{
+  background:transparent;border:0;box-shadow:none;
+  padding:2px 8px 8px}
+#quickModal .mh-add-row-ico{display:none !important}
+#quickModal .qm-form-scroll .c-row{
+  display:grid;grid-template-areas:"label value";
+  grid-template-columns:66px minmax(0,1fr);column-gap:12px;row-gap:0;
+  height:45px;min-height:45px;max-height:45px;flex:0 0 45px;
+  padding:4px 4px;border-top:0;border-bottom:1px solid var(--line);
+  align-items:center}
+#quickModal .qm-form-scroll .c-row>label{
+  grid-area:label;align-self:center;font-size:var(--fs-caption);
+  font-weight:600;color:var(--muted);line-height:1.25}
+#quickModal .qm-form-scroll .c-row>*:nth-child(3){
+  grid-area:value;align-self:center;min-width:0}
+#quickModal .qm-form-scroll .picker-trigger{
+  height:auto;min-height:30px;max-height:none;padding:0;
+  border:0 !important;background:transparent !important;
+  border-radius:0;box-shadow:none !important;font-weight:800;
+  justify-content:flex-start;gap:8px}
+#quickModal .qm-form-scroll .c-row.focused-row{
+  background:color-mix(in srgb,var(--mint) 7%,transparent);border-radius:12px}
+#quickModal .qm-form-scroll #qmAmountRow{
+  height:45px;min-height:45px;max-height:45px;flex:0 0 45px}
+#quickModal .qm-amt-inline-wrap{
+  display:flex;align-items:center;gap:8px;height:auto;
+  border:0;background:transparent;padding:0}
+html[dir="ltr"] #quickModal .qm-amt-inline-wrap{padding:0}
+#quickModal #qmAmount{
+  flex:1;min-width:0;height:30px;min-height:30px;max-height:30px;
+  border:0 !important;background:transparent !important;
+  box-shadow:none !important;padding:0;font-weight:800;
+  font-size:var(--fs-amount);text-align:start}
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  display:grid;grid-template-areas:"label" "box";
+  grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:6px;
+  height:auto;min-height:0;max-height:none;flex:0 0 auto;
+  padding:10px 4px 2px;border-top:0}
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  grid-area:label;align-self:center;font-size:var(--fs-caption);
+  font-weight:600;color:var(--muted)}
+#quickModal .qm-form-scroll #qmDesc{
+  grid-area:box;width:100%;height:60px;min-height:60px;max-height:130px;
+  border:1px solid var(--line) !important;border-radius:16px;
+  background:var(--panel2) !important;padding:10px 12px;
+  line-height:1.45;resize:none}
+/* 2: selected lamp — card yellow, account green */
+#qmAccTrigger::before{background:#0f9d6e}
+#qmAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#qmToAccTrigger{position:relative}
+#qmToAccTrigger::before{
+  content:"";width:9px;height:9px;border-radius:50%;
+  background:#0f9d6e;flex:0 0 9px}
+#qmToAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+/* 3: wallet green amounts visible again + gap in both cards */
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  justify-content:center;gap:5px;min-height:58px;padding:6px 10px;
+  align-items:center;text-align:center}
+#wallet .mh-wsum-title-frame{min-height:58px}
+#wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.1}
+#wallet .mh-wsum-oneline .mh-wsum-inner b{line-height:1.15}
+#wallet .mh-wsum-red{color:#ffb3b3}
+#wallet .mh-wsum-blue{color:#ffffff}
+/* 4: More identity card A */
+#settings .mh-profile{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:row;align-items:center;text-align:start;
+  gap:14px;margin:6px 0 14px;padding:20px 18px;border-radius:26px;color:#fff;
+  background:
+    radial-gradient(220px 150px at 8% -20%,rgba(231,185,60,.45),transparent 70%),
+    radial-gradient(260px 190px at 105% 115%,rgba(255,255,255,.14),transparent 70%),
+    linear-gradient(150deg,#0d7a5c,#075f47 55%,#064c39);
+  box-shadow:0 10px 24px rgba(6,64,47,.28);border:0}
+#settings .mh-profile::before,#settings .mh-profile::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  border:1.5px solid rgba(255,255,255,.13)}
+#settings .mh-profile::before{
+  width:190px;height:190px;bottom:-130px;inset-inline-start:16%}
+#settings .mh-profile::after{
+  width:130px;height:130px;bottom:-80px;inset-inline-end:-30px;
+  background:rgba(255,255,255,.05)}
+#settings .mh-profile-logo{
+  position:relative;z-index:1;width:64px;height:64px;flex:0 0 64px;
+  border-radius:18px;overflow:hidden}
+#settings .mh-profile-logo img{width:100%;height:100%;display:block}
+#settings .mh-profile-main{
+  position:relative;z-index:1;flex:1;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;
+  text-align:start;gap:2px}
+#settings .mh-profile-main b{font-size:calc(var(--fs-title)*1.25);color:#fff;line-height:1.2}
+#settings .mh-profile-main span{color:#cdeee0}
+#settings .mh-profile-ver{
+  position:relative;z-index:1;align-self:flex-start;margin:0;flex:0 0 auto;
+  background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:4px 14px;font-weight:700;direction:ltr}

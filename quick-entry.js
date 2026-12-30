@@ -913,11 +913,14 @@ function renderQuickPickers(){
     qmState.isCard = (qmState.type === 'expense' || qmState.type === 'income') && !!selAcc.isCard;
     accTextEl.textContent = selAcc.name;
     accTextEl.classList.remove('qm-placeholder');
+    /* 2.0.34: lamp yellow for a card, green for an account */
+    document.getElementById('qmAccTrigger')?.classList.toggle('mh-acc-is-card', !!selAcc.isCard);
     setQmCardMode(qmState.cardMode);
   } else {
     // V15.3.133: صف الحساب فاضي خالص من غير أي نص لحد ما يختار
     accTextEl.textContent = '';
     accTextEl.classList.add('qm-placeholder');
+    document.getElementById('qmAccTrigger')?.classList.remove('mh-acc-is-card');
   }
   updateQuickCurrencyLabel();
   updateQuickTransferPreview();
@@ -962,8 +965,10 @@ function renderQuickPickers(){
   if(toAcc){
     qmState.toAccountId = toAcc.id;
     toTextEl.textContent = toAcc.name;
+    document.getElementById('qmToAccTrigger')?.classList.toggle('mh-acc-is-card', !!toAcc.isCard);
   } else {
     toTextEl.textContent = '';
+    document.getElementById('qmToAccTrigger')?.classList.remove('mh-acc-is-card');
   }
   document.getElementById('qmToAccGrid').innerHTML = qmPickerBuild({items: toItems, btn: a => qmAccBtn(a, QM_ACC_TO)}).grid;
 
