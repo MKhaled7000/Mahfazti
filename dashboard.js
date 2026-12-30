@@ -399,6 +399,7 @@ function toggleAnaSearchBar(){
 function clearAnaSearch(){
   const inp = document.getElementById('anaSearchInp');
   if(inp) inp.value = '';
+  document.querySelectorAll('#analytics .mh-top-search input, #analytics .mh-topc-search input').forEach(i=>{ i.value=''; });
   const clr = document.getElementById('btnClearAnaSearch');
   if(clr) clr.style.display = 'none';
   if(typeof renderReportsScreen === 'function') renderReportsScreen();

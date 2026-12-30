@@ -1,11 +1,11 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'grid', homecards:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'list', homecards:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
   top:['a','c'],
-  picker:['current','b','visa'], more:['grid','a'],
+  picker:['current','b','visa'], more:['list'],
   homecards:['current','c']
 };
 const MH200_LABELS = {
@@ -14,7 +14,7 @@ const MH200_LABELS = {
   homecards:{current:'كروت الرئيسية: الحالي',c:'كروت الرئيسية: ميني فيزا'},
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
-  more:{grid:'المزيد: شبكة نظيفة',a:'المزيد: قائمة هادية'}
+  more:{list:'المزيد: قائمة مجمعة هادية'}
 };
 /* 2.0.2: زر سريع في كل صفحة يبدّل الشكل بالتناوب للتجربة */
 function mhCycleStyle(key){
@@ -43,7 +43,8 @@ function mhSyncCycleBtns(){
     let key = b.dataset.mhCycle;
     if(b.id === 'mhCycleMain'){
       if(!pageKey){ b.style.display = 'none'; return; }
-      key = pageKey; b.dataset.mhCycle = key; b.style.display = '';
+      key = pageKey; b.dataset.mhCycle = key;
+      b.style.display = (MH200_ALLOWED[key] && MH200_ALLOWED[key].length > 1) ? '' : 'none';
     }
     const lbl = MH200_LABELS[key][mh200Pref(key)];
     b.title = mhT('تبديل الشكل','Switch style') + ': ' + lbl;
@@ -354,8 +355,18 @@ function mh200ParseNum(txt){
   const n = parseFloat(String(txt || '').replace(/[^0-9.\-]/g, ''));
   return isNaN(n) ? 0 : Math.abs(n);
 }
+function mh200TopSearchFocus(kind){
+  /* 2.0.33: back closes the in-card search too — arm the
+     same history guard the old search row used. */
+  if(kind === 'trans' && typeof _transSearchActive !== 'undefined' && !_transSearchActive){
+    _transSearchActive = true;
+    try{ history.pushState({xwGuard:2, xwSearch:1}, ''); }catch(_){}
+    if(typeof updateFabVisibility === 'function') updateFabVisibility();
+  }
+}
 function mh200TopSearch(kind, val){
   if(kind === 'trans'){
+    if(val && typeof _transSearchActive !== 'undefined') _transSearchActive = true;
     const inp = document.getElementById('actSearch');
     if(inp){ inp.value = val; if(typeof onTransactionsSearchInput === 'function') onTransactionsSearchInput(); }
   } else {
@@ -371,7 +382,7 @@ function mhTopSearchHtml(kind, cls){
   return `<div class="${cls}">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" autocomplete="off" placeholder="${mhT('ابحث في العمليات...','Search transactions...')}"
-          oninput="mh200TopSearch('${kind}', this.value)">
+          onfocus="mh200TopSearchFocus('${kind}')" oninput="mh200TopSearch('${kind}', this.value)">
         ${btn}
       </div>`;
 }
@@ -448,10 +459,8 @@ function mh200RenderAddExtras(){
   const btn = document.getElementById('qmBtnSavePrimary');
   if(btn) btn.textContent = (state.prefs && state.prefs.lang === 'en') ? 'Save ✓' : 'حفظ ✓';
   const en = state.prefs && state.prefs.lang === 'en';
-  const noteEl = document.getElementById('qmNote');
-  if(noteEl) noteEl.placeholder = en ? 'Optional' : 'اختيارية';
   const descEl = document.getElementById('qmDesc');
-  if(descEl) descEl.placeholder = en ? 'Write a short description' : 'اكتب وصفًا مختصرًا';
+  if(descEl) descEl.placeholder = en ? 'Write a description here' : 'اكتب وصفًا هنا';
   const qm = document.getElementById('quickModal');
   const hasQm = typeof qmState !== 'undefined' && qmState;
   /* التقسيط للمصروف بالبطاقة بس */

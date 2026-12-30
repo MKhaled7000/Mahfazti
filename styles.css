@@ -7624,3 +7624,308 @@ html[data-theme="dakna"] .mh-stmt-edit-btn{color:#6ee7b7}
 .mh-shortcut-hint button{
   width:24px;height:24px;border-radius:50%;display:grid;
   place-items:center;background:rgba(255,255,255,.18);color:#fff}
+
+/* ============================================================
+   Mahfazti 2.0.33 — More B grouped calm list + green identity
+   card, picker Visa = home Visa scaled, add form B (no notes
+   field, description expanded, جنيه inside amount frame),
+   filter/search below the green log card, analysis selected
+   C filled lighter glass (both styles, no word pill), light
+   log top one card same height with taller income/expenses
+   row, wallet green small gap + row red/blue, day-total pill
+   edge/size = item amount pill, Vodafone smaller white
+   circle everywhere, statement pencil only on the right
+   ============================================================ */
+/* 1: More B — green identity card on top, grouped calm list */
+#settings .mh-profile{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:3px;margin:6px 0 16px;padding:18px 16px 16px;border-radius:26px;color:#fff;
+  background:linear-gradient(150deg,var(--hero1),var(--hero2) 60%,var(--hero3));
+  box-shadow:0 10px 24px rgba(6,64,47,.28);border:0}
+#settings .mh-profile-logo{width:56px;height:56px;flex:0 0 56px;border-radius:16px}
+#settings .mh-profile-main{flex:0 0 auto;align-items:center;text-align:center}
+#settings .mh-profile-main b{font-size:var(--fs-title);color:#fff}
+#settings .mh-profile-main span{color:#cdeee0}
+#settings .mh-profile-ver{
+  margin-top:5px;background:#fff;color:#0b5c47;border:0;
+  padding:3px 14px;font-weight:800}
+#settings .more-menu-stack{display:flex;flex-direction:column;gap:16px;padding-bottom:12px}
+#settings .more-menu-group{display:block}
+#settings .more-menu-group>h2{
+  display:block;margin:0 2px 7px;font-size:var(--fs-caption);font-weight:800;
+  color:var(--mint2,#0b7a52)}
+html[data-theme="dark"] #settings .more-menu-group>h2,
+html[data-theme="dakna"] #settings .more-menu-group>h2{color:#6ee7b7}
+#settings .more-menu-rows{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow)}
+#settings .more-menu-row{
+  display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;
+  min-height:54px;height:auto;padding:8px 14px;text-align:start;
+  background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--text)}
+#settings .more-menu-row + .more-menu-row{border-top:1px solid var(--line)}
+#settings .more-menu-icon{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;margin:0;
+  display:grid;place-items:center}
+#settings .more-menu-icon svg{width:19px;height:19px}
+#settings .more-menu-name{flex:1;min-width:0;font-size:var(--fs-body);font-weight:700;text-align:start}
+#settings .more-menu-row .mh-chev{display:block !important;color:var(--muted);font-size:16px;line-height:1}
+html[dir="ltr"] #settings .more-menu-row .mh-chev{transform:scaleX(-1)}
+/* pastel icon squares per mock B */
+#settings .more-menu-group:nth-of-type(1) .more-menu-row:nth-of-type(1) .more-menu-icon{background:#d9f2e4;color:#0b7a52}
+#settings .more-menu-group:nth-of-type(1) .more-menu-row:nth-of-type(2) .more-menu-icon{background:#fdf0d3;color:#b8860b}
+#settings .more-menu-group:nth-of-type(1) .more-menu-row:nth-of-type(3) .more-menu-icon{background:#e9e2fb;color:#6d4fc2}
+#settings .more-menu-group:nth-of-type(2) .more-menu-row:nth-of-type(1) .more-menu-icon{background:#fde3ec;color:#c2437a}
+#settings .more-menu-group:nth-of-type(2) .more-menu-row:nth-of-type(2) .more-menu-icon{background:#d9f0f2;color:#0e7c86}
+#settings .more-menu-group:nth-of-type(2) .more-menu-row:nth-of-type(3) .more-menu-icon{background:#dff2df;color:#2e7d32}
+#settings .more-menu-group:nth-of-type(3) .more-menu-row:nth-of-type(1) .more-menu-icon{background:#fdeeda;color:#c2701e}
+#settings .more-menu-group:nth-of-type(3) .more-menu-row:nth-of-type(2) .more-menu-icon{background:#e0ecfd;color:#2f6fb4}
+#settings .more-menu-danger .more-menu-rows{
+  background:color-mix(in srgb,var(--xw-red) 8%,var(--panel));
+  border-color:color-mix(in srgb,var(--xw-red) 25%,var(--line))}
+#settings .more-menu-danger .more-menu-row{
+  justify-content:center;min-height:52px;color:var(--xw-red)}
+#settings .more-menu-danger .more-menu-icon{
+  width:22px;height:22px;flex:0 0 22px;background:transparent;color:var(--xw-red)}
+#settings .more-menu-danger .more-menu-name{flex:0 0 auto;color:var(--xw-red);text-align:center}
+#settings .more-menu-danger .mh-chev{display:none !important}
+
+/* 2: picker Visa — exact home mini-Visa, scaled down */
+#quickModal .mh-visa-pick-grid{gap:8px}
+#quickModal .mh-visa-pick-lbl{margin:2px 2px 4px}
+#quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl{margin-top:10px}
+#quickModal .mh-visa-pick{
+  position:relative;overflow:hidden;isolation:isolate;
+  aspect-ratio:1.529;padding:7px 9px;gap:0;border:0;border-radius:13px;
+  justify-content:flex-start;text-align:start;color:var(--visa-fg,#fff);
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--visa-bg) 72%,#ffffff) 0%,
+    var(--visa-bg) 52%,
+    color-mix(in srgb,var(--visa-bg) 74%,#000000) 100%);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+#quickModal .mh-visa-pick::before{
+  content:"";position:absolute;z-index:0;width:82px;height:82px;border-radius:50%;
+  top:-40px;inset-inline-end:-28px;
+  background:color-mix(in srgb,var(--visa-fg,#fff) 15%,transparent);
+  pointer-events:none}
+#quickModal .mh-visa-pick::after{content:none}
+#quickModal .mh-visa-pick-top{
+  position:relative;z-index:1;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:6px;min-height:21px;width:100%}
+#quickModal .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*1.0);font-weight:800;line-height:1.2;
+  color:var(--visa-fg,#fff);padding-top:1px;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+#quickModal .mh-visa-pick-logo-slot{
+  margin-inline-start:0;height:auto;display:flex;align-items:center;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{min-height:0;padding:2px 5px;border-radius:7px}
+#quickModal .mh-visa-pick .mh-mv-logo{max-width:34px;max-height:14px}
+#quickModal .mh-visa-pick .mh-visa-logo-qnb{max-width:16px;max-height:15px}
+#quickModal .mh-visa-pick .mh-visa-logo-suez{max-width:26px;max-height:11px}
+#quickModal .mh-visa-pick .mh-visa-logo-valu{max-width:26px;max-height:9px}
+#quickModal .mh-visa-pick .mh-visa-logo-contact{max-width:32px;max-height:12px}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{width:21px;height:21px;padding:0}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{width:21px;height:21px}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mint,#0a6b4f),
+    0 7px 18px color-mix(in srgb,var(--visa-bg) 38%,transparent)}
+
+/* 3: add form B — label above value, icon at start, dividers,
+   amount frame with جنيه pill inside, description expanded.
+   Notes row is gone from the UI; its hidden field keeps the
+   old title/note value so editing never loses it. */
+#quickModal .qm-form-scroll{padding:4px 14px 10px}
+#quickModal .qm-form-scroll .c-row{
+  display:grid;grid-template-areas:"ico label" "ico value";
+  grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:0;
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;
+  padding:5px 2px;border-top:0;border-bottom:1px solid var(--line);
+  align-items:center}
+#quickModal .qm-form-scroll .c-row .mh-add-row-ico{
+  grid-area:ico;align-self:center;width:34px;height:34px;border-radius:11px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel))}
+#quickModal .qm-form-scroll .c-row>label{
+  grid-area:label;align-self:end;font-size:var(--fs-caption);
+  font-weight:600;color:var(--muted);line-height:1.25}
+#quickModal .qm-form-scroll .c-row>*:nth-child(3){grid-area:value;align-self:start;min-width:0}
+#quickModal .qm-form-scroll .picker-trigger{
+  height:22px;min-height:22px;max-height:22px;padding:0;border:0 !important;
+  background:transparent !important;border-radius:0;box-shadow:none !important;
+  font-weight:800;justify-content:flex-start}
+#quickModal .qm-form-scroll .c-row.focused-row{
+  background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:12px}
+#quickModal .qm-form-scroll .focused-row .picker-trigger{background:transparent !important}
+#qmNoteRow{display:none !important}
+#quickModal .qm-amt-inline-wrap{
+  display:flex;align-items:center;gap:8px;height:34px;
+  border:1px solid var(--line);border-radius:14px;background:var(--panel2);
+  padding:3px 6px 3px 10px}
+html[dir="ltr"] #quickModal .qm-amt-inline-wrap{padding:3px 10px 3px 6px}
+#quickModal #qmAmount{
+  flex:1;min-width:0;height:26px;min-height:26px;max-height:26px;
+  border:0 !important;background:transparent !important;box-shadow:none !important;
+  padding:0;font-weight:800;font-size:var(--fs-amount);text-align:start}
+#mhAmtCur{
+  display:inline-flex;align-items:center;margin-inline-start:auto;flex:0 0 auto;
+  background:color-mix(in srgb,var(--mint) 14%,var(--panel));
+  color:var(--mint2,#0b7a52);border-radius:999px;padding:2px 12px;
+  font-size:var(--fs-caption);font-weight:700;white-space:nowrap}
+html[data-theme="dark"] #mhAmtCur,html[data-theme="dakna"] #mhAmtCur{color:#6ee7b7}
+#quickModal .qm-lower-desc-section{
+  display:grid;grid-template-areas:"ico label" "box box";
+  grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:6px;
+  height:auto;min-height:0;max-height:none;flex:0 0 auto;
+  padding:8px 2px 2px;border-top:0}
+#quickModal .qm-lower-desc-section .mh-add-row-ico{
+  grid-area:ico;width:34px;height:34px;border-radius:11px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel))}
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  grid-area:label;align-self:center;font-size:var(--fs-caption);
+  font-weight:600;color:var(--muted)}
+#quickModal #qmDesc{
+  grid-area:box;width:100%;min-height:58px;max-height:110px;height:58px;
+  border:1px solid var(--line) !important;border-radius:16px;
+  background:var(--panel2) !important;padding:10px 12px;line-height:1.45;resize:none}
+
+/* 4: filter tabs + old search row live below the green card
+   (DOM moved), never cutting it */
+#trans #mmSearchBox{margin-top:10px}
+#trans #transSearchRow{margin-top:10px}
+
+/* 5: analysis selected = C filled lighter glass, no pill
+   around the word — green style */
+html[data-mh-top="a"] #trans .mm-stat-box.stat-selected,
+html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected{
+  margin:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.30));
+  border-color:rgba(255,255,255,.55)}
+#trans .mm-stat-box small,#analytics .mm-stat-box small,
+#analytics .mm-stat-box.stat-selected small{
+  display:block;padding:0;border:0;border-radius:0;background:transparent}
+/* light style: whole income/expenses button filled, word plain */
+.mh-topc-word{padding:0;border:0;border-radius:0;background:transparent}
+.mh-topc-inc.is-selected .mh-topc-word,
+.mh-topc-exp.is-selected .mh-topc-word{border-color:transparent;background:transparent}
+.mh-topc-legend button{
+  height:38px;box-sizing:border-box;padding:6px 12px;border-radius:14px;
+  border:1.5px solid transparent;align-items:center}
+.mh-topc-inc.is-selected{
+  background:color-mix(in srgb,#2563eb 14%,transparent);
+  border-color:color-mix(in srgb,#2563eb 45%,transparent)}
+.mh-topc-exp.is-selected{
+  background:color-mix(in srgb,#dc2626 14%,transparent);
+  border-color:color-mix(in srgb,#dc2626 45%,transparent)}
+
+/* 6: light log top — header + card one card, exactly the
+   green total height (58 + 136), taller income/expenses row,
+   selected frame inside the card, never clipped */
+html[data-mh-top="c"][data-tab="trans"] #mainUnifiedHeader,
+html[data-mh-top="c"][data-tab="analytics"] #mainUnifiedHeader{
+  height:58px;min-height:58px;box-sizing:border-box;margin-top:10px;
+  background:var(--panel);border:1px solid var(--line);border-bottom:0;
+  border-radius:26px 26px 0 0;box-shadow:none}
+.mh-topc{
+  height:136px;box-sizing:border-box;margin:0 0 10px;padding:6px 14px;gap:5px;
+  background:var(--panel);border:1px solid var(--line);border-top:0;
+  border-radius:0 0 26px 26px;box-shadow:var(--shadow);overflow:visible}
+.mh-topc-search{flex:0 0 36px;height:36px}
+.mh-topc-bar{flex:0 0 10px;height:10px}
+.mh-topc-legend{flex:0 0 38px;min-height:38px;align-items:center}
+.mh-topc-net{flex:0 0 25px;height:25px}
+
+/* 7: wallet green boxes — small label-amount gap, centred,
+   amounts the same red/blue as the rows below */
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  justify-content:center;gap:2px;min-height:56px;padding:6px 10px;
+  align-items:center;text-align:center}
+#wallet .mh-wsum-title-frame{min-height:56px}
+#wallet .mh-wsum-red{color:var(--xw-red)}
+#wallet .mh-wsum-blue{color:var(--xw-blue)}
+
+/* 8: day-total pill — same size and same end edge as the
+   item amount pill below it (78x30, 12px card padding) */
+.day-head{
+  display:grid;grid-template-columns:26px minmax(0,1fr) 78px 78px;
+  gap:6px;align-items:center;padding-inline:12px}
+.day-head .mh-date-chip{grid-column:1/3;justify-self:start;min-width:0}
+.day-head .day-inc{grid-column:3}
+.day-head .day-exp{grid-column:4}
+.day-head .mh-day-pill{
+  width:78px;height:30px;box-sizing:border-box;justify-self:stretch;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 4px;font-size:var(--fs-caption);font-weight:600}
+.tx-row{padding-inline:12px}
+.tx-amt-col.mh-amt-pill{
+  width:78px;height:30px;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center}
+html[data-hide-tx-icons="on"] .day-head{
+  grid-template-columns:minmax(0,1fr) 78px 78px}
+html[data-hide-tx-icons="on"] .day-head .mh-date-chip{grid-column:1}
+html[data-hide-tx-icons="on"] .day-head .day-inc{grid-column:2}
+html[data-hide-tx-icons="on"] .day-head .day-exp{grid-column:3}
+@media (max-width:380px){
+  .day-head{grid-template-columns:26px minmax(0,1fr) 78px 78px;gap:6px}
+  html[data-hide-tx-icons="on"] .day-head{grid-template-columns:minmax(0,1fr) 78px 78px}
+}
+
+/* 9: Vodafone smaller white circle, more red — everywhere
+   the brand icon appears (home/wallet/picker/statement/
+   search/filter menus), plus the Visa logo treatment */
+.mh-brand-img[data-brand="vodafone"]{
+  padding:11% !important;background:#e60000 !important;object-fit:contain !important}
+.mh-visa-logo-vodafone{max-width:20px;max-height:20px}
+#quickModal .mh-visa-pick .mh-visa-logo-vodafone{max-width:15px;max-height:15px}
+
+/* 10: statement edit — pencil icon only, on the right */
+.mh-stmt-title-row{display:flex;align-items:center;gap:10px}
+.mh-stmt-title{flex:1;min-width:0}
+.mh-stmt-edit-btn{
+  flex:0 0 34px;width:34px;height:34px;padding:0;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32)}
+html[dir="ltr"] .mh-stmt-edit-btn{order:2}
+
+/* 2.0.33 fixes after screenshot review */
+#qmTimeRow{display:none !important}
+#quickModal .qm-form-scroll .c-row{
+  height:40px;min-height:40px;max-height:40px;flex:0 0 40px;padding:4px 2px}
+#quickModal .qm-form-scroll .c-row .mh-add-row-ico{width:32px;height:32px}
+#quickModal .qm-form-scroll #qmAmountRow{
+  height:48px;min-height:48px;max-height:48px;flex:0 0 48px}
+#quickModal .qm-amt-inline-wrap{height:32px}
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  display:grid;grid-template-areas:"ico label" "box box";
+  grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:4px;
+  height:auto;min-height:0;max-height:none;flex:0 0 auto;padding:6px 2px 2px}
+#quickModal .qm-form-scroll #qmDesc{
+  grid-area:box;width:100%;height:46px;min-height:46px;max-height:110px}
+#quickModal .qm-acc-grid-grouped{padding:6px 12px}
+#quickModal .mh-visa-pick-grid{gap:7px}
+#quickModal .mh-visa-pick-lbl{margin:1px 2px 3px}
+#quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl{margin-top:8px}
+html[data-theme="dakna"] .day-head{margin-inline:0;padding-inline:12px}
+.mh-stmt-edit-btn{
+  color:var(--mint2,#0b7a52);
+  background:color-mix(in srgb,var(--mint) 12%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--mint) 35%,var(--line))}
+html[data-theme="dark"] .mh-stmt-edit-btn,
+html[data-theme="dakna"] .mh-stmt-edit-btn{color:#6ee7b7}
+html[data-theme="dakna"] .day-head{border-inline:1px solid transparent}
+#settings .more-menu-group{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+#settings .more-menu-name{display:flex;align-items:center;min-height:38px}
+#settings .more-menu-row .mh-chev{display:flex;align-items:center;min-height:38px;transform:scaleX(-1)}
+html[dir="ltr"] #settings .more-menu-row .mh-chev{transform:none}
+#settings .mh-profile{padding:12px 16px 12px;margin-bottom:12px;gap:2px}
+#settings .mh-profile-logo{width:44px;height:44px;flex-basis:44px;border-radius:14px}
+#settings .more-menu-stack{gap:12px}
+#settings .more-menu-row{min-height:48px;padding:5px 14px}
+#settings .more-menu-icon{width:36px;height:36px;flex-basis:36px}
+#settings .more-menu-name,#settings .more-menu-row .mh-chev{min-height:36px}
+#settings .more-menu-row .mh-chev{align-self:center;transform:scaleX(-1)}
+html[dir="ltr"] #settings .more-menu-row .mh-chev{transform:scaleX(-1)}
+#settings .more-menu-danger .more-menu-row{min-height:48px}
+html[dir="rtl"] #qmCatTrigger::after,html[dir="rtl"] #qmAccTrigger::after{
+  display:inline-block;transform:scaleX(-1)}
+#settings .more-menu-row .mh-chev{line-height:36px}

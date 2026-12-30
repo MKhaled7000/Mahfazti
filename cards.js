@@ -208,7 +208,7 @@ function renderAccountsAndCards(){
         <div class="mh-wsum-ol-row">
           <div class="mh-wsum-title-frame">${title}</div>
           <div class="mh-wsum-ol-box mh-wsum-inner"><small>${xwTrHead('السحب')}</small><b class="mh-wsum-red" dir="ltr">${maskable(fmtNum(spentVal))}</b></div>
-          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${mhT('المتاح','Available')}</small><b dir="ltr">${maskable(fmtNum(availVal))}</b></div>
+          <div class="mh-wsum-ol-box mh-wsum-inner"><small>${mhT('المتاح','Available')}</small><b class="mh-wsum-blue" dir="ltr">${maskable(fmtNum(availVal))}</b></div>
         </div>
       </section>`;
   const mhWTop = document.getElementById('walletStyleTop');

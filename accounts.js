@@ -641,8 +641,8 @@ function renderFullStatementModalContent(){
   const stmtEditBtn = document.getElementById('stmtEditBtn');
   if(stmtEditBtn){
     stmtEditBtn.style.display = id ? '' : 'none';
-    const lbl = document.getElementById('stmtEditBtnLbl');
-    if(lbl) lbl.textContent = isEn ? (kind === 'card' ? 'Edit card' : 'Edit account') : (kind === 'card' ? 'تعديل البطاقة' : 'تعديل الحساب');
+    const lbl = isEn ? (kind === 'card' ? 'Edit card' : 'Edit account') : (kind === 'card' ? 'تعديل البطاقة' : 'تعديل الحساب');
+    stmtEditBtn.title = lbl; stmtEditBtn.setAttribute('aria-label', lbl);
   }
   const stmtTitleEl = document.getElementById('stmtHeaderTitle');
   if(stmtTitleEl) stmtTitleEl.textContent = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
