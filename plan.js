@@ -127,7 +127,7 @@ function renderPlanModal(){
     return h;
   };
   const firstYm=(g.rows.find(r=>r.ym)||{}).ym;
-  let html='<div class="plan-selbar" id="planSelBar" hidden></div><div class="plan-scroll" dir="ltr"><table class="plan-sheet" dir="ltr"><thead>';
+  let html='<div class="plan-selbar" id="planSelBar" hidden></div><div class="plan-scroll-hint" hidden>↔ اسحب أفقيًا لعرض باقي الأعمدة</div><div class="plan-scroll" dir="ltr"><table class="plan-sheet" dir="ltr"><thead>';
   html+=head(firstYm?firstYm.slice(0,4):'الشهر',false)+'</thead><tbody>';
   let prevYear=firstYm?firstYm.slice(0,4):null;
   for(const r of g.rows){
@@ -147,7 +147,13 @@ function renderPlanModal(){
   wrap.innerHTML=html;
   wrap.classList.toggle('plan-collapsed',_planCollapsed);planFixRowspans(wrap);
   planBindLongPress(wrap);
-  const sc=wrap.querySelector('.plan-scroll');if(sc){sc.scrollLeft=oL;sc.scrollTop=oT;}
+  const sc=wrap.querySelector('.plan-scroll');if(sc){sc.scrollLeft=oL;sc.scrollTop=oT;
+    /* 2.0.43: visible scroll indicator when the sheet is wider
+       than the screen; fades once the far edge is reached */
+    const hint=wrap.querySelector('.plan-scroll-hint');
+    const upd=()=>{const over=sc.scrollWidth-sc.clientWidth;
+      if(hint)hint.hidden=!(over>4&&Math.abs(sc.scrollLeft)<over-4);};
+    sc.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);}
   planPaintSel();
 }
 

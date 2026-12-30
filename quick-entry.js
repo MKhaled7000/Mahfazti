@@ -321,7 +321,7 @@ function autoResizeQmDesc(){
      visible, not only the last one (row height follows in CSS). */
   ta.style.setProperty('height', 'auto', 'important');
   /* 1.10.0 note 10: +2px guard so the last line is never clipped */
-  const h = Math.max(34, ta.scrollHeight + 2); /* 2.0.41: shorter description box */
+  const h = Math.max(40, ta.scrollHeight + 2); /* 2.0.41: shorter description box */
   ta.style.setProperty('height', h + 'px', 'important');
   ta.closest('.qm-lower-desc-section')?.classList.toggle('qm-desc-grown', h > 40);
   /* 1.10.0 note 10: a grown description scrolls fully into view
@@ -845,14 +845,14 @@ function mhPickerNameCls(name){
     if(longestEn > 22) return ' mh-name-en-long mh-name-en-xxlong mh-name-en-xxxlong';
     if(longestEn > 15) return ' mh-name-en-long mh-name-en-xxlong';
     if(longestEn > 11) return ' mh-name-en-long mh-name-en-xlong';
-    return longestEn > 8 ? ' mh-name-en-long' : '';
+    return longestEn > 6 ? ' mh-name-en-long' : ''; /* 2.0.43: Platinum/Vodafone (8) shrink+stack at big fonts, never break */
   }
   const longest = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
   if(longest > 24) return ' mh-name-ar-long mh-name-ar-xxlong mh-name-ar-xxxlong';
   if(longest > 18) return ' mh-name-ar-long mh-name-ar-xxlong';
   if(longest > 13) return ' mh-name-ar-long mh-name-ar-xlong';
-  if(longest > 8) return ' mh-name-ar-long';
-  return s.length > 16 ? ' mh-name-ar-multi' : '';
+  if(longest > 6 || s.length > 12) return ' mh-name-ar-long'; /* 2.0.43: multi-word Arabic takes full tile width = fewer lines */
+  return '';
 }
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */
 function qmAccBtn(a, o){

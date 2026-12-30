@@ -2,6 +2,7 @@
    Used by xwTr() in settings.js when the app language is English. */
 const XW_EN_RUNS = {
 "حجم الأرقام المالية":"Financial amount size",
+"اسحب أفقيًا لعرض باقي الأعمدة":"Swipe sideways to see the rest of the columns",
 "صافي الرصيد الحالي":"Current net balance",
 "الرصيد المتوقع":"Projected balance",
 "رصيد نهاية الشهر":"Month-end balance",

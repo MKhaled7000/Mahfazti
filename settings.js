@@ -350,6 +350,13 @@ function xwNormalizeAppDir(v, lang){
   if(v === 'rtl' || v === 'ltr') return v;
   return lang === 'en' ? 'ltr' : 'rtl';
 }
+/* 2.0.43: language and direction move together — changing the
+   language syncs the direction select (user may still override
+   the direction afterwards before saving). */
+function mhSyncDirWithLang(lang){
+  const d=document.getElementById('prefAppDir');
+  if(d)d.value=(lang==='en'?'ltr':'rtl');
+}
 function xwAppDirOf(){
   const p = (typeof state !== 'undefined' && state.prefs) || {};
   return xwNormalizeAppDir(p.appDir, p.lang || 'ar');
@@ -507,8 +514,12 @@ function saveGeneralSettings(){
   const requestedDefaultCurrency=document.getElementById('prefDefaultCurrency')?.value||'EGP';
   try{getCurrencyRateToBase(requestedDefaultCurrency,today());}catch(err){toast(err.message);return false;}
   state.prefs = state.prefs || {};
+  const _oldLang = state.prefs.lang || 'ar';
   state.prefs.lang = document.getElementById('prefLang')?.value || 'ar';
-  state.prefs.appDir = xwNormalizeAppDir(document.getElementById('prefAppDir')?.value, state.prefs.lang);
+  /* 2.0.43: a language change carries the direction with it */
+  state.prefs.appDir = state.prefs.lang !== _oldLang
+    ? (state.prefs.lang === 'en' ? 'ltr' : 'rtl')
+    : xwNormalizeAppDir(document.getElementById('prefAppDir')?.value, state.prefs.lang);
   state.prefs.fontFamily = _pendingFontFamily || document.getElementById('prefFontFamily')?.value || 'system';
   state.prefs.fontSize = '1';
   state.prefs.fontScale = xwNormalizeFontScale(_pendingFontScale || state.prefs.fontScale); _pendingFontScale = null;
