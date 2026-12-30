@@ -676,7 +676,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       catLabel = xwAppCatLabel(catLabel);
       const txIco = (it.type==='transfer' || isCardPayRow) ? '⇄' : ((typeof mhCatIcon==='function' && mhCatIcon(it.category)) || (it.type==='income' ? '↓' : '↑')); /* 1.6.0 note 10 */
       const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
-      return { it, catLabel, instBadge, sub: it.subCategory || '',
+      return { it, catLabel, instBadge, sub: it.subCategory ? xwAppCatLabel(it.subCategory) : '',
         memo: (memoLine && !it.subCategory && !isCardPayRow) ? memoLine : '',
         accHtml, fromSide:_fromSide, toSide:_toSide, amtClass, amtPrefix,
         amtTxt: maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0))) +

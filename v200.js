@@ -344,7 +344,7 @@ function mhHomeSearchInput(q){
     const amt = Math.abs(amountForBaseCurrency(t));
     html += `<button type="button" class="mh-hs-row" onclick="mhHomeSearchGoLog()">
       <span class="mh-hs-tx"><b data-xw-raw>${esc(trn ? mhT('تحويل','Transfer') : mhTxTitle(t))}</b>
-      <small>${esc(String(t.date||''))}${t.category ? ' · ' + esc(t.category) : ''}</small></span>
+      <small>${esc(String(t.date||''))}${t.category ? ' · ' + esc(typeof xwAppCatLabel==='function' ? xwAppCatLabel(t.category) : t.category) : ''}</small></span>
       <b class="${trn ? '' : (inc ? 'blue' : 'red')}" dir="ltr">${trn ? '' : (inc ? '+' : '−')}${esc(mhMoney(amt))}</b></button>`;
   }
   box.innerHTML = html || `<p class="mh-empty mh-hs-empty">${mhT('لا نتائج مطابقة.','No matching results.')}</p>`;
@@ -415,6 +415,11 @@ function mh200SyncTopOne(kind){
   }
   const gInp = greenSearch.querySelector('input');
   if(gInp && document.activeElement !== gInp && gInp.value !== q) gInp.value = q;
+  /* 2.0.41: placeholder follows language + page, even when the
+     bar was first built in the other language */
+  if(gInp) gInp.placeholder = kind === 'trans'
+    ? mhT('ابحث في العمليات...','Search transactions...')
+    : mhT('ابحث في البنود...','Search categories...');
   const fBtn = greenSearch.querySelector('.mh-top-filter-btn');
   if(fBtn && typeof hasAnyTransAdvFilter === 'function')
     fBtn.classList.toggle('active', hasAnyTransAdvFilter() ||
@@ -448,6 +453,9 @@ function mh200SyncTopOne(kind){
   strip.style.display = 'none';
   const cInp = box.querySelector('.mh-topc-search input');
   if(cInp && document.activeElement !== cInp && cInp.value !== q) cInp.value = q;
+  if(cInp) cInp.placeholder = kind === 'trans'
+    ? mhT('ابحث في العمليات...','Search transactions...')
+    : mhT('ابحث في البنود...','Search categories...');
   const cfBtn = box.querySelector('.mh-top-filter-btn');
   if(cfBtn && typeof hasAnyTransAdvFilter === 'function')
     cfBtn.classList.toggle('active', hasAnyTransAdvFilter() ||

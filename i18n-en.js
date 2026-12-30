@@ -1192,6 +1192,8 @@ const XW_EN_RUNS = {
 "، وفيه":", and it has",
 "؛ احتفظ به في مكان آمن":"; keep it in a safe place",
 "آخر العمليات":"Recent transactions",
+"لا يمكن التحويل لنفس الحساب":"Cannot transfer to the same account",
+"مطعم":"Restaurant",
 "أ":"A",
 "أحرف ويجب تطابقها":"characters and they must match",
 "أدخل نسبة صحيحة بين":"Enter a valid percentage between",

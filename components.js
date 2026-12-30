@@ -585,6 +585,14 @@ function applyLanguageTranslations(lang){
   }
   const searchInp = document.getElementById('actSearch');
   if(searchInp) searchInp.placeholder = isEn ? 'Search' : 'ابحث';
+  /* 2.0.41: every search placeholder follows the language */
+  const ph = [['anaSearchInp','Search categories...','ابحث في البنود...'],
+    ['comSearch','Search commitments...','ابحث في الالتزامات'],
+    ['stmtSearchInp','Search','ابحث']];
+  for(const [id,en,ar] of ph){
+    const el = document.getElementById(id);
+    if(el) el.placeholder = isEn ? en : ar;
+  }
   syncCustomSelectTriggers();
 }
 

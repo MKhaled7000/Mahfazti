@@ -318,7 +318,7 @@ function autoResizeQmDesc(){
      visible, not only the last one (row height follows in CSS). */
   ta.style.setProperty('height', 'auto', 'important');
   /* 1.10.0 note 10: +2px guard so the last line is never clipped */
-  const h = Math.max(36, ta.scrollHeight + 2);
+  const h = Math.max(34, ta.scrollHeight + 2); /* 2.0.41: shorter description box */
   ta.style.setProperty('height', h + 'px', 'important');
   ta.closest('.qm-lower-desc-section')?.classList.toggle('qm-desc-grown', h > 40);
   /* 1.10.0 note 10: a grown description scrolls fully into view
@@ -836,7 +836,11 @@ function qmPickerItems(includeCards){
 function mhPickerNameCls(name){
   const s = String(name || '').trim();
   if(!/[\u0600-\u06FF]/.test(s)){
+    /* 2.0.41: a long English word never breaks mid-word either —
+       it wraps at spaces and shrinks by tiers like Arabic. */
     const longestEn = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
+    if(longestEn > 18) return ' mh-name-en-long mh-name-en-xxlong';
+    if(longestEn > 13) return ' mh-name-en-long mh-name-en-xlong';
     return longestEn > 10 ? ' mh-name-en-long' : '';
   }
   const longest = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
@@ -848,13 +852,17 @@ function mhPickerNameCls(name){
 /* V15.3.244: قالب واحد لزرار اختيار الحساب/البطاقة (الشبكة، القائمة، «إلى حساب») */
 function qmAccBtn(a, o){
   const on = String(a.id) === String(qmState[o.field]);
-  const head = `${o.lead || ''}<button type="button" class="${o.cls} ${on ? o.on : ''}"
+  /* 2.0.41: transfer from/to can never be the same account —
+     the twin side is disabled in the picker itself. */
+  const blocked = qmState.type === 'transfer' && o.blockedId != null && o.blockedId !== '' &&
+    String(a.id) === String(o.blockedId) && !on;
+  const head = `${o.lead || ''}<button type="button" class="${o.cls} ${on ? o.on : ''}${blocked ? ' mh-pick-blocked' : ''}"${blocked ? ' aria-disabled="true" title="' + (typeof xwPick === 'function' ? xwPick('لا يمكن التحويل لنفس الحساب','Cannot transfer to the same account') : 'لا يمكن التحويل لنفس الحساب') + '"' : ''}"
 ${o.ind}onpointerdown="startQuickAccLongPress(event, '${escJs(a.id)}', ${a.isCard})"
 ${o.ind}onpointerup="cancelQuickAccLongPress()"
 ${o.ind}onpointermove="moveQuickAccLongPress(event)"
 ${o.ind}onpointercancel="cancelQuickAccLongPress()"
 ${o.ind}oncontextmenu="event.preventDefault()"
-${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})">`;
+${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${blocked ? "qmSameAccToast()" : `${o.fn}('${escJs(a.id)}'${o.cardArg ? ', ' + a.isCard : ''})`}">`;
   /* 2.0.10: no kind dot anywhere in the picker, any style */
   if(o.cls === 'mh-visa-pick'){
     /* 2.0.33: exact home mini-Visa shape/background/colours/
@@ -864,7 +872,7 @@ ${o.ind}onclick="if(_qmLongPressFired){_qmLongPressFired=false;return;}${o.fn}('
     const bg = mhMiniVisaBg(a.name, a.isCard);
     const fg = mhMiniVisaFg(bg);
     const nCls = mhPickerNameCls(a.name);
-    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
+    return `${head.replace('class="mh-visa-pick', `style="--visa-bg:${bg};--visa-fg:${fg}" class="mh-visa-pick${nCls.includes('mh-name-ar-long') ? ' mh-visa-pick-ar-long' : ''}${nCls.includes('mh-name-en-xxlong') ? ' mh-visa-pick-en-xxlong' : ''}`)}<span class="mh-visa-pick-top"><span class="qm-acc-btn-name mh-visa-pick-name${nCls}" data-xw-raw>${esc(a.name)}</span><span class="mh-visa-pick-logo-slot">${mhMiniVisaLogo(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard)}</span></span></button>`;
   }
   /* 2.0.15: picker الحالي إطار ملوّن خفيف، أيقونة في جهة البداية
      والاسم جنبها، والمحدد بحد أخضر و✓ (من غير شارة حساب/بطاقة). */
@@ -895,21 +903,29 @@ function qmPickerBuild(o){
   const isTo = String(o.btn).includes('QM_ACC_TO');
   const btnFor = cls => a => qmAccBtn(a, {...QM_ACC_GRID,
     field: isTo ? 'toAccountId' : 'accountId', cls,
+    blockedId: isTo ? qmState.accountId : qmState.toAccountId,
     fn: isTo ? 'selectQuickToAcc' : 'selectQuickAcc', cardArg: !isTo});
+  /* 2.0.41 (Mohamed): no الحسابات/البطاقات section words; the
+     cards section repeats the الحساب / البطاقة header instead,
+     with a clear gap between the two sections. */
+  const repeatHead = '<div class="quick-grid-head shaded-dock-head mh-picker-repeat-head"><span>الحساب / البطاقة</span></div>';
   let grid;
   if(style === 'b'){
     /* 2.0.10 picker B: two tinted panels, centre divider, counts */
-    const panel = (cls, label, items) => `<div class="mh-picker-b-col ${cls}">
-      <div class="mh-picker-b-head"><span class="qm-acc-group-lbl">${label}</span></div>
+    const panel = (cls, items) => `<div class="mh-picker-b-col ${cls}">
       ${items.map(btnFor('mh-picker-b-row')).join('')}</div>`;
-    grid = `<div class="mh-picker-b${density}">${panel('is-acc','الحسابات',accs)}${panel('is-card','البطاقات',cards)}</div>`;
+    grid = `<div class="mh-picker-b${density}">${panel('is-acc',accs)}${panel('is-card',cards)}</div>`;
   } else if(style === 'visa'){
-    const section = (label, items) => items.length
-      ? `<div class="qm-acc-group-lbl mh-visa-pick-lbl${density}">${label}</div><div class="mh-visa-pick-grid${density}">${items.map(btnFor('mh-visa-pick')).join('')}</div>` : '';
-    grid = section('الحسابات', accs) + section('البطاقات', cards);
+    const section = (items, isCards) => items.length
+      ? `${isCards && accs.length ? repeatHead : ''}<div class="mh-visa-pick-grid${density}${isCards ? ' mh-picker-cards-grid' : ''}">${items.map(btnFor('mh-visa-pick')).join('')}</div>` : '';
+    grid = section(accs, false) + section(cards, true);
   } else {
-    grid = (accs.length ? `<div class="qm-acc-group-lbl${density}">الحسابات</div><div class="quick-grid qm-sub-grid${density}">${accs.map(o.btn).join('')}</div>` : '') +
-      (cards.length ? `<div class="qm-acc-group-lbl cards${density}">البطاقات</div><div class="quick-grid qm-sub-grid${density}">${cards.map(o.btn).join('')}</div>` : '');
+    const btnBlocked = a => qmAccBtn(a, {...QM_ACC_GRID,
+      field: isTo ? 'toAccountId' : 'accountId',
+      blockedId: isTo ? qmState.accountId : qmState.toAccountId,
+      fn: isTo ? 'selectQuickToAcc' : 'selectQuickAcc', cardArg: !isTo});
+    grid = (accs.length ? `<div class="quick-grid qm-sub-grid${density}">${accs.map(btnBlocked).join('')}</div>` : '') +
+      (cards.length ? `${accs.length ? repeatHead : ''}<div class="quick-grid qm-sub-grid mh-picker-cards-grid${density}">${cards.map(btnBlocked).join('')}</div>` : '');
   }
   return {
     group,
@@ -965,7 +981,7 @@ function renderQuickPickers(){
   const accView = qmPickerBuild({
     items: accItems,
     btn: a => qmAccBtn(a, QM_ACC_GRID),
-    listBtn: a => qmAccBtn(a, QM_ACC_LIST),
+    listBtn: a => qmAccBtn(a, {...QM_ACC_LIST, blockedId: qmState.toAccountId}),
     group: qmState.accListGroup,
     groupFn: 'selectQmAccListGroup',
     empty: QM_EMPTY.items
@@ -989,6 +1005,9 @@ function renderQuickPickers(){
   const toItems = qmPickerItems(true);
   /* V15.3.145: عند تعديل تحويل إلى حساب مخفي، يظهر الحساب نفسه فقط كمحدد حالي */
   qmEnsureSelected(toItems, qmState.toAccountId);
+  /* 2.0.41: never leave a transfer pointing at itself */
+  if(qmState.type === 'transfer' && qmState.toAccountId &&
+     String(qmState.toAccountId) === String(qmState.accountId)) qmState.toAccountId = '';
   const toTextEl = document.getElementById('qmToAccSelectedText');
   const toAcc = qmState.toAccountId
     ? toItems.find(a=>String(a.id)===String(qmState.toAccountId))
@@ -1045,7 +1064,16 @@ function renderQuickPickers(){
   syncQmSaveVisibility();
 }
 
+function qmSameAccToast(){
+  toast(typeof xwPick === 'function'
+    ? xwPick('لا يمكن التحويل لنفس الحساب — اختر حسابًا مختلفًا','Cannot transfer to the same account — pick a different one')
+    : 'لا يمكن التحويل لنفس الحساب — اختر حسابًا مختلفًا');
+}
 function selectQuickAcc(id, isCard){
+  /* 2.0.41: tapping the already-selected account keeps the form
+     and everything typed in it — no close, no dock jump. */
+  if(String(qmState.accountId) === String(id)){ renderQuickPickers(); return; }
+  if(qmState.type === 'transfer' && String(qmState.toAccountId) === String(id)){ qmSameAccToast(); return; }
   qmState.accountId = id;
   qmState.isCard = !!isCard;
   renderQuickPickers();
@@ -1056,6 +1084,8 @@ function selectQuickAcc(id, isCard){
   }
 }
 function selectQuickToAcc(id){
+  if(String(qmState.toAccountId) === String(id)){ renderQuickPickers(); return; }
+  if(qmState.type === 'transfer' && String(qmState.accountId) === String(id)){ qmSameAccToast(); return; }
   qmState.toAccountId = id;
   renderQuickPickers();
   setQmDockMode('calc','qmAmount');

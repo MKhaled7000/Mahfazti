@@ -8620,3 +8620,206 @@ html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-ar
 #wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:48px}
 #walletCardsBlock{margin-top:3px}
 .app:has(#wallet.active){padding-bottom:calc(var(--nav-h) + 30px + env(safe-area-inset-bottom,0px))}
+
+/* ============================================================
+   Mahfazti 2.0.41 — Mohamed: shorter description, taller equal
+   add rows, type underline (no filled highlight), plain solid
+   picker background (no decorative circles), no الحسابات/
+   البطاقات words (repeated الحساب / البطاقة header + clear
+   gap), full picker names with many accounts, checkmark clear
+   of name/logo, long English words never break mid-word,
+   EN LTR leftovers, consistent negative sign in amount pills,
+   Google Drive button one line, net balance spacing at 360,
+   wallet frame width = log day-card width.
+   ============================================================ */
+/* 1: add rows taller and exactly equal; description shorter */
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow{
+  height:50px;min-height:50px;max-height:50px;flex:0 0 50px}
+#quickModal .qm-form-scroll .qm-lower-desc-section{padding:6px 4px 2px}
+#quickModal .qm-form-scroll #qmDesc{
+  height:40px;min-height:40px;max-height:110px;padding:8px 12px}
+@media (max-height:760px){
+  #quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{
+    height:46px;min-height:46px;max-height:46px;flex-basis:46px}
+  #quickModal .qm-form-scroll #qmDesc{height:38px;min-height:38px}
+}
+@media (max-height:680px){
+  #quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{
+    height:42px;min-height:42px;max-height:42px;flex-basis:42px}
+  #quickModal .qm-form-scroll #qmDesc{height:36px;min-height:36px}
+}
+/* 2: type selector — underline under the selected cell only,
+   in the type colour, no filled highlight / frame */
+#quickModal .mm-type-tabs .mm-tab{position:relative}
+#quickModal .mm-type-tabs .mm-tab.active{
+  background:transparent;border-color:transparent;box-shadow:none;
+  color:var(--type-c);font-weight:800}
+#quickModal .mm-type-tabs .mm-tab.active::after{
+  content:"";position:absolute;inset-inline:16%;bottom:3px;height:3px;
+  border-radius:3px;background:var(--type-c)}
+/* 3: lower picker plain solid background, no circles */
+#quickModal .qm-bottom-dock,
+#quickModal .qm-acc-grid-grouped,
+#quickModal #qmAccListSplit,
+#quickModal .mm-cat-split{
+  background:var(--panel);background-image:none}
+#quickModal .mh-visa-pick{background:var(--visa-bg);background-image:none}
+#quickModal .mh-visa-pick::before,
+#quickModal .mh-visa-pick::after{content:none;display:none}
+/* 4: repeated header before cards + clear section gap */
+#quickModal .mh-picker-repeat-head{
+  margin:20px -12px 10px;padding-inline:12px;min-height:34px;
+  display:flex;align-items:center}
+#quickModal .mh-picker-cards-grid{margin-top:2px}
+/* 5: many accounts — full names, no ellipsis/clip, any density */
+#quickModal .quick-grid .qg-item,
+#quickModal .mh-picker-b .mh-picker-b-row{
+  height:auto;max-height:none;align-items:center}
+#quickModal .quick-grid .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b .mh-picker-b-row .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:break-word;word-break:normal;
+  line-height:1.25}
+#quickModal .quick-grid.mh-picker-dense .qg-item{min-height:44px}
+#quickModal .quick-grid.mh-picker-denser .qg-item{min-height:40px}
+/* 6: checkmark never overlaps name/logo — reserved end slot */
+#quickModal .qg-item .mh-picker-frame-check{
+  flex:0 0 18px;width:18px;margin-inline-start:auto;text-align:center}
+#quickModal .mh-picker-b-row .mh-picker-check{
+  flex:0 0 20px;margin-inline-start:auto}
+#quickModal .qg-item .mh-logo-wrap,
+#quickModal .mh-picker-b-row .mh-logo-wrap{flex:0 0 auto}
+/* 7: long English word — wrap at spaces, shrink by tiers,
+   never break mid-word (same rule as Arabic) */
+#quickModal .qm-acc-btn-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-en-long{
+  overflow-wrap:normal !important;word-break:normal !important;
+  hyphens:none;letter-spacing:0}
+#quickModal .qm-acc-btn-name.mh-name-en-long{font-size:calc(var(--fs-base)*.86)}
+#quickModal .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.76)}
+#quickModal .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.84)}
+#quickModal .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.62)}
+#quickModal .quick-grid .qg-item:has(.mh-name-en-xxlong){grid-column:span 2}
+#quickModal .mh-visa-pick-grid .mh-visa-pick-en-xxlong{grid-column:span 2}
+/* blocked twin side in a transfer */
+#quickModal .mh-pick-blocked{opacity:.38;filter:grayscale(.6)}
+/* 8: EN LTR leftovers — headings, search, dots/lamps, amounts */
+html[dir="ltr"] .mh-block-head,
+html[dir="ltr"] .mh-home-row-head,
+html[dir="ltr"] .mh-legend-row,
+html[dir="ltr"] .mh-tx-row,
+html[dir="ltr"] .mh-home-search-bar,
+html[dir="ltr"] .mh-top-search,
+html[dir="ltr"] .mh-topc-search{direction:ltr;text-align:left}
+html[dir="ltr"] .mh-block-head h2,
+html[dir="ltr"] .mh-tx-main,
+html[dir="ltr"] .mh-legend-cat{text-align:left}
+html[dir="ltr"] .mh-view-all{margin-inline-start:auto}
+html[dir="ltr"] .mh-home-search-bar input,
+html[dir="ltr"] .mh-top-search input,
+html[dir="ltr"] .mh-topc-search input{text-align:left}
+html[dir="ltr"] .mh-acc-chip,
+html[dir="ltr"] .mh-filter-lamp,
+html[dir="ltr"] .mh-legend-dot{flex:0 0 auto}
+html[dir="ltr"] #quickModal .picker-trigger{direction:ltr}
+/* account chip name: no mid-word break in the log either */
+.tx-acc-col .mh-acc-chip-name,.mh-tx-sub .mh-acc-chip-name{
+  overflow-wrap:break-word;word-break:normal;hyphens:none}
+/* 9: negative sign consistent in amount pills (sign first,
+   same format RTL and LTR) */
+.mh-amt-pill,.mh-day-pill,.mh-tx-amt{
+  direction:ltr;unicode-bidi:isolate;text-align:center;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 10: Google Drive button text stays on one line at 390 */
+#settingsSubModal .c-row-btns .aligned-ctrl-btn{
+  white-space:nowrap;overflow:visible;text-overflow:clip;
+  font-size:calc(var(--fs-base)*.92);padding-inline:6px}
+/* 11: net balance spacing at 360 — no crowding/clip */
+@media (max-width:380px){
+  .mh-hero{padding-inline:16px}
+  .mh-hero-bal{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .mh-hero-bal b{font-size:clamp(24px,8.4vw,32px);white-space:nowrap}
+  .mh-hero-minis{gap:8px}
+  .mh-hero-mini{min-width:0;padding-inline:6px}
+  .mh-hero-mini b{white-space:nowrap}
+  .mh-hero-stats>div{padding:0 3px;min-width:0}
+  .mh-hero-stats b{white-space:nowrap}
+  .mh-dk-balance{margin-inline:12px;padding:16px 14px}
+}
+/* 12: wallet frame/card outer width = log day-card width
+   (measured: wallet was 8px wider on each side) */
+#wallet{margin-inline:8px}
+/* 13: log/recent transfer row — compact around the arrow,
+   no extra space before it, RTL and LTR */
+.tx-acc-col:has(.mh-trn-arrow),
+.mh-tx-sub:has(.mh-trn-arrow){
+  display:flex;align-items:center;justify-content:flex-start;
+  flex-wrap:nowrap;gap:3px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip{
+  flex:0 1 auto;width:auto;min-width:0;gap:4px}
+.tx-acc-col .mh-trn-arrow,.mh-tx-sub .mh-trn-arrow{
+  flex:0 0 auto;margin:0;padding:0;line-height:1}
+/* 2.0.41 fix from screenshot review: current-picker name rule
+   outranks the generic one; wallet margin was -8 (full bleed) */
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;word-break:normal;line-height:1.25}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  overflow-wrap:normal;word-break:normal}
+#wallet{margin-inline:0}
+/* 2.0.41 fix: extra-long English word gets the full tile width */
+#quickModal .quick-grid .qg-item:has(.mh-name-en-xxlong){
+  flex-direction:column;align-items:flex-start;height:auto}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{
+  width:100%;font-size:calc(var(--fs-base)*.58)}
+#quickModal .mh-visa-pick-en-xxlong .mh-visa-pick-top{
+  flex-direction:column-reverse;align-items:stretch;gap:2px}
+#quickModal .mh-visa-pick-en-xxlong .mh-visa-pick-logo-slot{align-self:flex-end}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{
+  width:100%;font-size:calc(var(--fs-base)*.56)}
+/* 2.0.41 fix: short English names (Vodafone/Cash) must not
+   break mid-word at 360 either — smaller logo/name/check */
+#quickModal .qm-acc-btn-name{overflow-wrap:normal;word-break:normal}
+@media (max-width:380px){
+  html[data-mh-picker="current"] #quickModal .qg-item{gap:5px;padding:6px}
+  html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+    width:26px;height:26px;flex-basis:26px}
+  html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+    font-size:calc(var(--fs-base)*.8)}
+  #quickModal .qg-item .mh-picker-frame-check{flex-basis:14px;width:14px}
+}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-xxlong),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-xxlong){
+  flex-direction:column;align-items:flex-start;height:auto}
+/* 2.0.41 fix: selected current tile name fits beside logo+check;
+   B rows keep logo beside the (shrunk) long name */
+html[data-mh-picker="current"] #quickModal .qg-item{gap:5px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+  width:28px;height:28px;flex-basis:28px}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  font-size:calc(var(--fs-base)*.86)}
+#quickModal .qg-item .mh-picker-frame-check{flex-basis:14px;width:14px}
+#quickModal .mh-picker-b-row{flex-wrap:nowrap}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 auto;min-width:0}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-en-xxlong{
+  font-size:calc(var(--fs-base)*.5)}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-en-xlong{
+  font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-picker-b-row:has(.mh-name-en-xxlong){flex-wrap:wrap}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-en-xxlong{
+  flex:1 1 100%;font-size:calc(var(--fs-base)*.56)}
+/* 2.0.41 fix: log account name never breaks mid-word at 360 */
+.tx-acc-col .mh-acc-chip-name,.mh-tx-sub .mh-acc-chip-name{
+  white-space:nowrap;overflow:visible;text-overflow:clip}
+@media (max-width:380px){
+  .tx-acc-col .mh-acc-chip{gap:3px}
+  .tx-acc-col .mh-acc-chip-name{font-size:calc(var(--fs-base)*.8)}
+  .tx-acc-col .mh-kind-badge{font-size:calc(var(--fs-base)*.72);padding:2px 5px}
+}

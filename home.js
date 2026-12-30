@@ -166,7 +166,11 @@ function mhRecentRowHtml(t, extraCls){
   </button>`;
 }
 function mhTxTitle(t){
-  return xwAppTitleLabel(String(t.title || t.note || t.category || mhT('معاملة','Transaction')).trim());
+  const raw = String(t.title || t.note || t.category || mhT('معاملة','Transaction')).trim();
+  /* 2.0.41: a title that is just the (default) category name
+     translates in English like the category itself. */
+  const asCat = (typeof xwAppCatLabel === 'function') ? xwAppCatLabel(raw) : raw;
+  return asCat !== raw ? asCat : xwAppTitleLabel(raw);
 }
 
 /* 2.0.6 note 1: home wallet split — الحسابات card and البطاقات
@@ -286,13 +290,13 @@ function renderHomeScreen(){
 
   <section class="mh-block mh-donut-block">
     <div class="mh-block-head"><h2>${mhT('مصروفات هذا الشهر','This month\'s expenses')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('analytics',document.querySelector('.nav[data-page=&quot;analytics&quot;]'))">${mhT('التقارير','Reports')} ‹</button></div>
+      <button type="button" class="mh-view-all" onclick="go('analytics',document.querySelector('.nav[data-page=&quot;analytics&quot;]'))">${mhT('التقارير','Reports')} ${mhIsEn() ? '›' : '‹'}</button></div>
     <div class="mh-donut-wrap">${mhDonutSvg(donut)}<div class="mh-legend">${legend}</div></div>
   </section>
 
   <section class="mh-block">
     <div class="mh-block-head"><h2>${mhT('آخر العمليات','Recent transactions')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
+      <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ${mhIsEn() ? '›' : '‹'}</button></div>
     <div class="mh-tx-list">${recentHtml}</div>
   </section>`;
 }
@@ -442,7 +446,7 @@ function renderHomeDakna(wrap){
   ${(()=>{const p=mhAccCardsHtml();return mhHomeWalletSections(p.acc,p.card,p.totals);})()}
   <section class="mh-block">
     <div class="mh-block-head"><h2>${mhT('المعاملات','Transactions')}</h2>
-      <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ‹</button></div>
+      <button type="button" class="mh-view-all" onclick="go('trans',null)">${mhT('عرض الكل','View all')} ${mhIsEn() ? '›' : '‹'}</button></div>
     <div class="mh-tx-list mh-timeline">${mhRecentTimelineHtml()}</div>
   </section>`;
   requestAnimationFrame(()=>{
