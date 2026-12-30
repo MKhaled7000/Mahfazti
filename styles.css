@@ -9167,3 +9167,7 @@ html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
 .mh-visa-logo-fawry{aspect-ratio:1;object-fit:contain}
 #quickModal .mh-visa-pick .mh-visa-logo-fawry{width:21px;height:21px;flex:0 0 21px}
 .mh-mini-visa .mh-visa-logo-fawry{width:19px;height:19px;flex:0 0 19px}
+/* 2.0.57: Vodafone logo up a bit on home and in the picker */
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone),
+.mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(3px,-6px)}
