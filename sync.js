@@ -111,7 +111,7 @@ async function saveAutoDriveBackupFreq(freq){
   state.prefs = state.prefs || {};
   state.prefs.autoDriveFreq = freq || 'off';
   if(freq !== 'off'){
-    try{ await createAutomaticLocalSnapshot(); }
+    try{ await createAutomaticLocalSnapshot('تفعيل النسخ التلقائي'); }
     catch(_){ toast('تعذر إنشاء النسخة المحلية؛ تحقق من تشغيل التطبيق عبر اتصال آمن HTTPS'); return; }
   }
   persist();
@@ -120,23 +120,49 @@ async function saveAutoDriveBackupFreq(freq){
   toast(freq === 'off' ? 'تم إيقاف النسخ التلقائي' : 'تم تفعيل النسخ التلقائي وحفظ نسخة فورية ✓');
 }
 
-async function createAutomaticLocalSnapshot(){
+/* 2.0.59: every automatic backup is its own entry with its time
+   and its source/reason. Several can exist on the same day and a
+   new one never overwrites an earlier same-day backup (it used to
+   replace the day's entry, so only the last backup of the day
+   survived and none of them showed a time or a reason). The list
+   keeps the newest 10 entries in total, same cap as restore
+   points, so creating one kind no longer prunes the other to 5. */
+const MH_AUTO_SNAP_KEEP = 10;
+function mhSnapshotWhen(s){
+  /* Entries saved before 2.0.59 have no time/source; recover the
+     time from the backup document's own createdAt when possible. */
+  let at = s && (s.createdAt || '');
+  if(!at && s && typeof s.payload === 'string'){
+    const m = s.payload.match(/"createdAt"\s*:\s*"([^"]+)"/);
+    if(m) at = m[1];
+  }
+  const dt = at ? new Date(at) : null;
+  const time = (s && s.time) || (dt && !isNaN(dt)
+    ? dt.toLocaleTimeString(state.prefs?.lang === 'en' ? 'en-GB' : 'ar-EG',
+        { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : '');
+  return { date: (s && s.date) || '', time,
+           source: String((s && s.source) || 'نسخ تلقائي') };
+}
+async function createAutomaticLocalSnapshot(source){
   _autoSnapshotsMemory = Array.isArray(_autoSnapshotsMemory) ? _autoSnapshotsMemory : [];
   const previousSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory);
   const previousBackupDate=state.prefs?.lastDriveBackup;
   const dStr = today();
   // Never fall back to an unverified plaintext snapshot when hashing or backup creation fails.
   const backupDocument = await createBackupDocument(state);
-  const existingIdx = _autoSnapshotsMemory.findIndex(s => s.date === dStr);
+  const now = new Date();
   const entry = {
     id: uid('snap'),
     date: dStr,
+    time: now.toLocaleTimeString('ar-EG'),
+    createdAt: now.toISOString(),
+    source: String(source || 'نسخ تلقائي مجدول'),
     txCount: (state.transactions||[]).length,
     payload: backupDocument
   };
-  if(existingIdx !== -1) _autoSnapshotsMemory[existingIdx] = entry;
-  else _autoSnapshotsMemory.unshift(entry);
-  _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, 5);
+  _autoSnapshotsMemory.unshift(entry);
+  _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, MH_AUTO_SNAP_KEEP);
   state.prefs.lastDriveBackup = dStr;
   try{ localStorage.setItem('mh_last_auto_snap', dStr); }catch(_){}
   try{await persistAutoSnapshotStore();}
@@ -160,12 +186,17 @@ function openAutoSnapshotsDialog(){
     toast('لا توجد نسخ تلقائية محفوظة بعد. فعّل النسخ التلقائي أولاً.');
     return;
   }
-  const html = `<div class="cs-opt-list">` + snaps.map((s, idx)=>`
-    <div class="u-ai-center u-jc-space-between u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-9px-12px u-fs-var-fs-caption" style="display:flex">
-      <span class="bidi-ar">📅 نسخة <bdi>${esc(formatDateDMY(s.date))}</bdi> (<bdi>${s.txCount||0}</bdi> معاملة)</span>
+  const html = `<div class="cs-opt-list">` + snaps.map((s, idx)=>{
+    const w = mhSnapshotWhen(s);
+    return `
+    <div class="mh-snap-row">
+      <span class="mh-snap-meta bidi-ar">
+        <span class="mh-snap-when">📅 <bdi>${esc(formatDateDMY(w.date))}</bdi>${w.time ? ` · <bdi>${esc(w.time)}</bdi>` : ''}</span>
+        <span class="mh-snap-source" title="${esc(w.source)}">${esc(w.source)} · <bdi>${s.txCount||0}</bdi> معاملة</span>
+      </span>
       <button type="button" class="smallbtn u-bdc-var-mint u-c-var-mint" onclick="closeAppDialog();restoreFromAutoSnapshot(${idx})">استعادة</button>
-    </div>
-  `).join('') + `</div>`;
+    </div>`;
+  }).join('') + `</div>`;
   showAppCustomForm('النسخ التلقائية المحفوظة', html, null, true);
 }
 
@@ -178,13 +209,14 @@ async function createPreRestoreSnapshot(source){
     id: uid('pre-restore'),
     date: today(),
     time: now.toLocaleTimeString('ar-EG'),
+    createdAt: now.toISOString(),
     source: String(source || 'استعادة'),
     txCount: (state.transactions || []).length,
     payload
   };
   const previousSnapshots=_autoSnapshotsMemory.filter(x=>String(x.id)!==String(entry.id));
   _autoSnapshotsMemory.unshift(entry);
-  _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, 10);
+  _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, MH_AUTO_SNAP_KEEP);
   try{await persistAutoSnapshotStore();}
   catch(err){_autoSnapshotsMemory=previousSnapshots;throw err;}
   return entry;
@@ -284,7 +316,8 @@ function preserveDeviceSecurityAndDrivePrefs(oldPrefs, newState){
 function restoreFromAutoSnapshot(idx){
   const snapshot=(_autoSnapshotsMemory||[])[idx];
   if(!snapshot || !snapshot.payload) return;
-  showAppConfirm('استعادة نسخة تلقائية',`هل تريد استعادة النسخة المحفوظة بتاريخ ${formatDateDMY(snapshot.date)}؟`,async()=>{
+  const _w = mhSnapshotWhen(snapshot);
+  showAppConfirm('استعادة نسخة تلقائية',`هل تريد استعادة النسخة المحفوظة بتاريخ ${formatDateDMY(_w.date)}${_w.time ? ' الساعة ' + _w.time : ''} (${_w.source})؟`,async()=>{
     let previousState=null;
     try{
       if(typeof flushLiveDatabaseWrites==='function') await flushLiveDatabaseWrites();
@@ -398,7 +431,7 @@ async function checkScheduledDriveBackupOnBoot(){
     else if(freq === 'monthly' && diffDays >= 30) due = true;
   }
   if(due && (state.transactions?.length || state.accounts?.length)){
-    await createAutomaticLocalSnapshot();
+    await createAutomaticLocalSnapshot('نسخ تلقائي مجدول');
     try{ localStorage.setItem('mh_last_auto_snap', todayStr); }catch(_){}
     await persistCurrentStateStore();
     renderAutoSnapshotsList();

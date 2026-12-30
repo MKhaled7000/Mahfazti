@@ -428,6 +428,7 @@ function mhLogRowsHtml(rows, d){
             <div class="tx-acc-col">${r.accHtml}</div>
             <div class="tx-amt-col mh-amt-pill ${r.amtClass}">${r.amtTxt}</div>
           </div>
+          ${r.desc ? `<div class="tx-desc" title="${esc(r.desc)}">${esc(r.desc)}</div>` : ''}
         </div>`).join('');
   return `
       <div class="day-group">

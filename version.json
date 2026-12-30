@@ -1,10 +1,12 @@
 {
- "version": "2.0.58",
+ "version": "2.0.59",
  "releaseDate": "2026-12-30",
  "notes": [
-  "الخلفية الصفرا للوجو فوري بقت مربعة 1:1 في الرئيسية وفي منتقي الفيزا، من غير ما تتمط."
+  "الوصف بقى بيظهر في سطر المعاملة في السجل، تحت القسم، حتى لو فيه قسم فرعي.",
+  "كل نسخة تلقائية بقت باين وقتها وسببها، وينفع أكتر من نسخة في نفس اليوم من غير ما الجديدة تمسح اللي قبلها."
  ],
  "notesEn": [
-  "The Fawry logo's yellow background is now a square 1:1 on Home and in the Visa picker, with no stretching."
+  "The description now shows in the log row, under the category, even when there is a sub-category.",
+  "Every automatic backup now shows its time and reason, and several can exist on the same day without a new one overwriting an earlier one."
  ]
 }

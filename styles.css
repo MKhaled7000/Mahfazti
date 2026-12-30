@@ -9183,3 +9183,19 @@ html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
   aspect-ratio:1;flex:0 0 21px;padding:0}
 #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry{
   width:14px;height:14px;min-width:14px;min-height:14px;flex:0 0 14px}
+
+/* 2.0.59: description line in log rows — full-width line under the
+   row (the category column is only 66px and cut it to two words),
+   one line with ellipsis, full text in title */
+.tx-desc{color:var(--text-sub,var(--muted));font-size:var(--fs-micro);line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+  padding:0 12px 6px;padding-inline-start:44px;margin-top:-3px}
+html[data-hide-tx-icons="on"] .tx-desc{padding-inline-start:12px}
+/* 2.0.59: automatic-backup rows show date + time + source/reason */
+.mh-snap-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);
+  padding:9px 12px;font-size:var(--fs-caption)}
+.mh-snap-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mh-snap-when{font-weight:700}
+.mh-snap-source{color:var(--text-sub,var(--muted));font-size:var(--fs-micro);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -319,6 +319,14 @@ async function cleanStoredSnapshots(snapshots){
       // Local snapshots are plain backup documents. Rebuild their integrity field
       // after dropping retired fields; never retain a checksum for altered content.
       const doc=await parseBackupDocument(entry.payload);
+      /* 2.0.59: rebuilding the payload stamps a new createdAt, so
+         backfill time/source on pre-2.0.59 entries from the original
+         document first or their real backup time is lost for good. */
+      if(!entry.time && doc.createdAt){
+        const dt=new Date(doc.createdAt);
+        if(!isNaN(dt)){ entry.createdAt=doc.createdAt; entry.time=dt.toLocaleTimeString('ar-EG'); }
+      }
+      if(!entry.source) entry.source='نسخ تلقائي';
       entry.payload=await createBackupDocument(cleanWalletCopy(doc.state));
     }
     cleaned.push(entry);
