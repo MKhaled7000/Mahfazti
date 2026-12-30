@@ -9044,10 +9044,74 @@ html[data-hide-tx-icons="on"] #catDetailBody .tx-row{
    38px -> 32px; day pill stays 30px like item pills). */
 .day-head .mh-date-chip{min-height:32px;padding-block:5px}
 
-/* 2.0.52: wallet list panel one degree darker so white
-   logos stay visible on it. */
+/* 2.0.53: wallet list panel one degree darker in a warm
+   creamy tone, not gray, so white logos stay visible.
+   Mixing the panel toward the theme surface keeps the
+   cream hue in the calm theme instead of desaturating
+   it toward gray the way mixing with black did. */
 #walletViewAcc .wallet-section-card,
 #walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 38%,var(--surface2))}
+/* Dark identities keep the previous darker panel: their
+   surface colour is lighter than the panel, so mixing
+   toward it would lighten the list instead. */
+html[data-theme="dark"] #walletViewAcc .wallet-section-card,
+html[data-theme="dark"] #walletCardsBlock .wallet-section-card,
+html[data-theme="dakna"] #walletViewAcc .wallet-section-card,
+html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
   background:color-mix(in srgb,var(--panel) 88%,#000000)}
 #dailyTransactionsFeed .day-head,#stmtTransactionsFeed .day-head,
 #catDetailBody .day-head{padding-block:4px}
+
+/* 2.0.53: log day frame a little shorter and the gap
+   between days smaller (12px -> 8px). */
+#dailyTransactionsFeed,#stmtTransactionsFeed{
+  padding-top:8px;gap:8px}
+#catDetailBody{gap:8px}
+#dailyTransactionsFeed .tx-row,#stmtTransactionsFeed .tx-row,
+#catDetailBody .tx-row{min-height:48px;padding-block:5px}
+#dailyTransactionsFeed .day-head,#stmtTransactionsFeed .day-head,
+#catDetailBody .day-head{padding-block:3px}
+
+/* 2.0.53: home recent transfer amount pill same width
+   (78px) and right edge as the other amount pills. */
+.mh-tx-row.trn .mh-tx-amt{
+  width:78px;min-width:78px;max-width:78px;flex:0 0 78px}
+
+/* 2.0.53: Visa logo size/place exactly as 2.0.46; only the
+   metal chip, contactless mark and subtle background were
+   added (2.0.52). Picker logo max 34x14 with the original
+   per-brand caps and white capsule for dark marks. */
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  min-height:0;padding:2px 5px;border-radius:7px;
+  background:transparent;box-shadow:none;align-self:auto;
+  margin-inline-start:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{
+  background:rgba(255,255,255,.95);padding:2px 5px;
+  border-radius:7px;box-shadow:0 2px 7px rgba(0,0,0,.16)}
+#quickModal .mh-visa-pick .mh-mv-logo-fawry{
+  background:#ffc72c !important}
+#quickModal .mh-visa-pick .mh-mv-logo{
+  max-width:34px;max-height:14px}
+#quickModal .mh-visa-pick .mh-visa-logo-qnb{max-width:16px;max-height:15px}
+#quickModal .mh-visa-pick .mh-visa-logo-suez{max-width:26px;max-height:11px}
+#quickModal .mh-visa-pick .mh-visa-logo-valu{max-width:26px;max-height:9px}
+#quickModal .mh-visa-pick .mh-visa-logo-contact{max-width:32px;max-height:12px}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  width:21px;height:21px;padding:0;overflow:hidden;
+  background:rgba(255,255,255,.95);border-radius:7px;
+  box-shadow:0 2px 7px rgba(0,0,0,.16);align-self:auto;
+  margin-inline-start:0}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{
+  width:21px;height:21px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{
+  max-width:40px;max-height:13px}
+.mh-mv-logo{max-width:48px;max-height:19px}
+.mh-mv-logo-chip{align-self:auto;margin-inline-start:0}
+.mh-mv-logo-dark{background:rgba(255,255,255,.95);
+  border-radius:9px;padding:3px 7px;
+  box-shadow:0 2px 7px rgba(0,0,0,.16)}
+.mh-mv-logo-generic{width:30px;height:30px;padding:0;
+  overflow:hidden;background:rgba(255,255,255,.95);
+  border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.16)}
+.mh-mv-logo-generic .mh-brand-svg{width:30px;height:30px}
