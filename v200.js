@@ -196,9 +196,13 @@ function mhMiniVisaFg(bg){ return mhHexLum(bg) > 0.60 ? '#17324f' : '#ffffff'; }
 function mhMiniVisaLogo(name, kind, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   const key = b && b[5];
-  const logo = (key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null;
+  /* 2.0.55: Fawry uses its full original logo — white ball on
+     yellow — not the transparent arrow on a white capsule. */
+  const logo = key === 'fawry'
+    ? (typeof MH_BRAND_LOGOS !== 'undefined' ? MH_BRAND_LOGOS.fawry : null)
+    : ((key && typeof MH_BRAND_LOGOS_T !== 'undefined') ? MH_BRAND_LOGOS_T[key] : null);
   if(logo){
-    const darkMark = key === 'fawry' ||
+    const darkMark = key !== 'fawry' &&
       (typeof MH_VISA_LOGO_LIGHT !== 'undefined' && MH_VISA_LOGO_LIGHT.includes(key));
     const fawryChip = key === 'fawry' ? ' mh-mv-logo-fawry' : '';
     return `<span class="mh-mv-logo-chip${darkMark ? ' mh-mv-logo-dark' : ''}${fawryChip}"><img class="mh-mv-logo mh-visa-logo-${key}" src="${logo}" alt="" aria-hidden="true" draggable="false"></span>`;

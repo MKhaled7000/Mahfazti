@@ -9115,3 +9115,33 @@ html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
   overflow:hidden;background:rgba(255,255,255,.95);
   border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.16)}
 .mh-mv-logo-generic .mh-brand-svg{width:30px;height:30px}
+
+/* 2.0.55: Visa logos exactly like the old (2.0.46) screenshot —
+   every logo on the same top line. The slot was centring the
+   chip vertically in a taller box, so Vodafone/Contact sat
+   lower than the rest; the slot is now a fixed-height top line
+   with the chip pinned to its top. Fawry is its full original
+   logo (white ball on yellow) as a square icon, no capsule. */
+#quickModal .mh-visa-pick-top{align-items:flex-start !important}
+#quickModal .mh-visa-pick-logo-slot{
+  height:21px;align-self:flex-start;align-items:flex-start}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  align-self:flex-start;margin-top:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry{
+  padding:0;background:transparent !important;border-radius:7px;
+  overflow:hidden;box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-visa-logo-fawry{
+  width:21px;height:21px;max-width:21px;max-height:21px;
+  display:block;border-radius:7px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-logo-fawry{
+  width:14px;height:14px;max-width:14px;max-height:14px}
+.mh-mv-logo-chip.mh-mv-logo-fawry{
+  padding:0;background:transparent;border-radius:8px;
+  overflow:hidden;box-shadow:none}
+.mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
+  width:19px;height:19px;max-width:19px;max-height:19px;
+  display:block;border-radius:8px}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
+  width:21px;height:21px;max-width:21px;max-height:21px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
+  width:14px;height:14px;max-width:14px;max-height:14px}

@@ -1,10 +1,10 @@
 {
- "version": "2.0.54",
+ "version": "2.0.55",
  "releaseDate": "2026-12-30",
  "notes": [
-  "الحفظ مع عملية حسابية لسه ما اتحسبتش: العملية الكاملة بتتحسب وتتحفظ، والناقصة بتترفض برسالة واضحة والتعبير بيفضل زي ما هو من غير ما يضيع بصمت — في الإضافة والتعديل والمبلغ والرسوم."
+  "لوجوهات الفيزا زي الشكل القديم بالظبط: كل اللوجوهات على نفس الخط العلوي من غير ما بعضها ينزل لتحت، ولوجو فوري كرة بيضا على خلفية صفرا زي الأصل."
  ],
  "notesEn": [
-  "Saving with a pending calculation: a complete expression is calculated and saved; an incomplete one is rejected with a clear message and the expression stays intact instead of being silently lost — for add and edit, amount and fees."
+  "Visa logos exactly like the old design: every logo sits on the same top line with none dropping lower, and the Fawry logo is a white ball on yellow like the original."
  ]
 }
