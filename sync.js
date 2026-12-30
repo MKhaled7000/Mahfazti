@@ -292,7 +292,12 @@ function restoreFromAutoSnapshot(idx){
       const parsedDoc=await parseBackupDocument(snapshot.payload);
       const restored=validateRestoredState(parsedDoc);
       repairKnownLegacyFinance(restored);
-      migrateOldCardPurchaseDueDates(restored);
+      /* 2.0.29: a restore must bring back the saved due dates exactly.
+         Migrating here recomputed them, so the pre-edit snapshot never
+         actually restored the old dates. Setting the marker (without
+         touching any date) also stops boot from recomputing them on
+         the next open; a card-terms edit or .mmbak import still can. */
+      restored.cardDueDateMigrationV1=1;
       await createPreRestoreSnapshot('قبل استعادة نسخة محلية');
       const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
       const oldPrefs=JSON.parse(JSON.stringify(state.prefs||{}));
@@ -438,7 +443,10 @@ async function applyImportedBackupState(parsedDoc,source,encrypted){
   const previousState=cloneWalletStateForRollback(state);
   const restored=validateRestoredState(parsedDoc);
   repairKnownLegacyFinance(restored);
-  migrateOldCardPurchaseDueDates(restored);
+  /* 2.0.29: same exact-restore rule as the local snapshot path above —
+     keep the backup's due dates as saved and mark the migration done
+     so boot does not recompute them afterwards. */
+  restored.cardDueDateMigrationV1=1;
   await createPreRestoreSnapshot('قبل الاستيراد من '+source);
   const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
   try{

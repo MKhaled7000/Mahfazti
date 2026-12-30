@@ -1064,7 +1064,11 @@ function xwTr(s){
        into one run and the lookup fails, leaving the sentence Arabic.
        Translate the parts outside the quotes; keep the quoted name. */
     if(r.includes('«')){
-      return r.split(/(«[^»]*»)/).map(part => {
+      /* 2.0.29: when the quoted name ends the string («حذف «أحمد»») the
+         run stops at the last Arabic letter, before the closing », so
+         the quote is unclosed inside the run. Match that tail too, or
+         the whole title stayed Arabic in English mode. */
+      return r.split(/(«[^»]*»|«[^»]*$)/).map(part => {
         if(part.startsWith('«')) return part;
         const pk = part.trim();
         if(!pk) return part;

@@ -605,7 +605,12 @@ function migrateOldCardPurchaseDueDates(wallet,force){
     if(!((Number(op.amount)||0)-(Number(op.paid)||0)>0.005))continue;
     const date=String(op.date||'').slice(0,10);
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
-    if(dateForMonthDay(date.slice(0,7),date.slice(8,10))!==date)continue;
+    /* 2.0.29: validate the calendar day directly. dateForMonthDay throws
+       on a month outside 1-12, so one corrupt unpaid purchase (e.g.
+       2026-13-05) in the saved wallet blocked boot on every open.
+       Skip the bad record instead; its stored dueDate is left as-is. */
+    const yy=+date.slice(0,4),mm=+date.slice(5,7),dd=+date.slice(8,10);
+    if(mm<1||mm>12||dd<1||dd>new Date(yy,mm,0).getDate())continue;
     const card=wallet.cards.find(c=>String(c.id)===String(op.cardId));
     if(!card)continue;
     const due=dueDateFor(card,date);

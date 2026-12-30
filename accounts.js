@@ -833,7 +833,7 @@ function renderFullAccountCardForm(preserveName){
   syncCustomSelectTriggers();
 }
 
-function saveFullAccountCardForm(){
+async function saveFullAccountCardForm(){
   const isCard = (_fpAccState.entityKind === 'card');
   const isEdit = (_fpAccState.mode === 'edit');
   const name = val('fpEntName').trim();
@@ -882,6 +882,13 @@ function saveFullAccountCardForm(){
   if(isEdit && _fpAccState.origKind === 'card'){
     const card = state.cards.find(c=>String(c.id)===String(_fpAccState.id));
     if(!card) return;
+    /* 2.0.29: changing the closing/payment day recomputes unpaid due
+       dates below. Save a restore point first (like boot/import do);
+       if it cannot be saved, abort before touching anything. */
+    if((Number(card.statementDay)||1)!==statementDay||(Number(card.payDay)||3)!==payDay){
+      try{await createPreRestoreSnapshot('قبل تعديل شروط البطاقة');}
+      catch(err){toast('تعذر حفظ نسخة استعادة قبل تعديل البطاقة؛ لم يتم التعديل');return;}
+    }
     card.name = name; card.limit = limit; card.payDay = payDay; card.statementDay = statementDay;
     card.includeInTotals = includeInTotals; card.hidden = hidden;
     const opsOut = cardOpsOutstandingFor(card.id);
