@@ -1,0 +1,9 @@
+محفظتي 2.0.46 — 2026-12-30
+- اسم الحساب الطويل في السجل ما بيتكسرش من نص الكلمة على 360.
+- تركيز خانة الرسوم أخضر دايمًا مش أحمر.
+- علامة الصح بعيدة عن الاسم الطويل في المنتقي الحالي على 360، ورجعت للتبويب المختار.
+
+Mahfazti 2.0.46
+- Long log account names never break mid-word at 360px.
+- Fees focus is always green, never red.
+- Checkmark spacing for long names in the current picker at 360px, and the selected tab checkmark is restored.
