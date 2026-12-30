@@ -1,10 +1,10 @@
 {
- "version": "2.0.57",
+ "version": "2.0.58",
  "releaseDate": "2026-12-30",
  "notes": [
-  "لوجو فودافون طلع فوق شوية في الرئيسية وفي منتقي الفيزا."
+  "الخلفية الصفرا للوجو فوري بقت مربعة 1:1 في الرئيسية وفي منتقي الفيزا، من غير ما تتمط."
  ],
  "notesEn": [
-  "The Vodafone logo moved up a little on Home and in the Visa picker."
+  "The Fawry logo's yellow background is now a square 1:1 on Home and in the Visa picker, with no stretching."
  ]
 }

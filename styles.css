@@ -9171,3 +9171,15 @@ html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
 #quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone),
 .mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
   transform:translate(3px,-6px)}
+/* 2.0.58: Fawry yellow background square 1:1 on home and in
+   the picker. The chip kept the shared min-height:28px at
+   19px wide, so its yellow background stretched vertically
+   around the square ball; the chip itself is now square. */
+.mh-mini-visa .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:19px;height:19px;min-width:19px;min-height:19px;
+  aspect-ratio:1;flex:0 0 19px;padding:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:21px;height:21px;min-width:21px;min-height:21px;
+  aspect-ratio:1;flex:0 0 21px;padding:0}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:14px;height:14px;min-width:14px;min-height:14px;flex:0 0 14px}
