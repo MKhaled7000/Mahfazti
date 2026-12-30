@@ -99,7 +99,7 @@ async function exportBackupToGoogleDrive(silentAuto,options={}){
     if(savedMetadata.name!==name||!savedMetadata.parents?.includes(folder.id))throw new Error('لم يؤكد Google اسم النسخة ومجلدها. لم نسجل نجاح الحفظ');
     state.prefs.lastDriveBackup=today();state.prefs.lastBackupDate=today();state.prefs.lastDriveBackupAt=new Date().toISOString();
     await persist();refreshCloudBackupUI();
-    if(!silentAuto)toast((encrypted?'تم رفع النسخة المشفرة والتحقق من محتواها':'تم رفع النسخة والتحقق من محتواها')+' على Google Drive ✓',{immediate:true});
+    if(!silentAuto)toast(xwPick((encrypted?'تم رفع النسخة المشفرة والتحقق من محتواها':'تم رفع النسخة والتحقق من محتواها')+' على Google Drive ✓',encrypted?'Encrypted backup uploaded and verified on Google Drive ✓':'Backup uploaded and verified on Google Drive ✓'),{immediate:true});
     return {success:true,verified:true,provider:'google-drive-api',fileId:uploaded.id};
   }catch(err){if(!silentAuto)toast(err.message||'تعذر الرفع؛ لم نؤكد حفظ نسخة جديدة');return {success:false,reason:'upload-failed',error:err};}
   finally{_googleDriveBusy=false;}
@@ -127,7 +127,7 @@ async function restoreGoogleDriveBackup(){
     files.sort((a,b)=>String(b.modifiedTime||'').localeCompare(String(a.modifiedTime||'')));
     _googleRestoreFiles=files;
     if(!files.length)throw new Error('لا توجد نسخ لهذا التطبيق في الحساب المختار. يمكنك استيراد ملف قديم من جهازك');
-    const html='<p class="hint">اختر نسخة. تُحفظ نقطة استعادة محلية قبل استبدال بياناتك. لن تُحذف النسخ القديمة.</p><div class="cloud-restore-list">'+files.map((file,index)=>'<button type="button" class="secondary cloud-restore-item" onclick="chooseGoogleRestoreFile('+index+')"><b dir="ltr">'+esc(file.name)+'</b><small>'+esc(new Date(file.modifiedTime).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}))+(file.kind==='encrypted'?esc(' · مشفرة بكلمة مرور'):'')+'</small></button>').join('')+'</div>';
+    const html='<p class="hint">اختر نسخة. تُحفظ نقطة استعادة محلية قبل استبدال بياناتك. لن تُحذف النسخ القديمة.</p><div class="cloud-restore-list">'+files.map((file,index)=>'<button type="button" class="secondary cloud-restore-item" onclick="chooseGoogleRestoreFile('+index+')"><b dir="ltr">'+esc(file.name)+'</b><small>'+esc(new Date(file.modifiedTime).toLocaleString(xwPick('ar-EG','en-GB'),{dateStyle:'medium',timeStyle:'short'}))+(file.kind==='encrypted'?esc(' · مشفرة بكلمة مرور'):'')+'</small></button>').join('')+'</div>';
     showAppCustomForm('استرجاع نسخة سحابية',html,null,true);
   }catch(error){toast(error.message||'تعذر عرض النسخ؛ لم تتغير بياناتك');}
   finally{_googleDriveBusy=false;}
@@ -141,7 +141,7 @@ function refreshCloudBackupUI(){
   const account=document.getElementById('cloudBackupAccount');
   if(account)account.textContent='Google Drive · '+(_googleDriveSession?.accountLabel||(googleDriveToken()?'متصل لهذه الجلسة':'غير متصل'));
   const last=document.getElementById('cloudBackupLast');
-  if(last){const at=state.prefs?.lastDriveBackupAt;last.textContent=at?'آخر نسخة ناجحة: '+new Date(at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):state.prefs?.lastDriveBackup?'تاريخ نسخة سابقة: '+formatDateDMY(state.prefs.lastDriveBackup)+' (الوقت والتحقق غير مسجلين)':'آخر نسخة ناجحة: لم تُحفظ نسخة بعد';}
+  if(last){const at=state.prefs?.lastDriveBackupAt;last.textContent=at?'آخر نسخة ناجحة: '+new Date(at).toLocaleString(xwPick('ar-EG','en-GB'),{dateStyle:'medium',timeStyle:'short'}):state.prefs?.lastDriveBackup?'تاريخ نسخة سابقة: '+formatDateDMY(state.prefs.lastDriveBackup)+' (الوقت والتحقق غير مسجلين)':'آخر نسخة ناجحة: لم تُحفظ نسخة بعد';}
 }
 async function readGoogleBackupFolder(id){
   const result=await googleDriveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?fields=id,name,mimeType,trashed,capabilities(canAddChildren)');
@@ -165,7 +165,7 @@ async function chooseGoogleBackupFolder(){
   await loadGoogleFolderPicker();
   return new Promise((resolve,reject)=>{
     const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMode(google.picker.DocsViewMode.LIST);
-    const picker=new google.picker.PickerBuilder().setAppId(XW_GOOGLE_PROJECT_NUMBER).setOAuthToken(googleDriveToken()).setOrigin(location.origin).setLocale('ar').setTitle('اختر مجلد Mahfazti Backups الموجود').addView(view).setCallback(async data=>{
+    const picker=new google.picker.PickerBuilder().setAppId(XW_GOOGLE_PROJECT_NUMBER).setOAuthToken(googleDriveToken()).setOrigin(location.origin).setLocale(xwPick('ar','en')).setTitle(xwTrIfEn('اختر مجلد Mahfazti Backups الموجود')).addView(view).setCallback(async data=>{
       if(data.action===google.picker.Action.CANCEL){picker.dispose();resolve(null);return;}
       if(data.action!==google.picker.Action.PICKED)return;
       picker.dispose();

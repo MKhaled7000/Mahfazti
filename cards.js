@@ -360,7 +360,7 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
     </details>
   `;
 
-  showAppCustomForm('تعديل البطاقة: ' + card.name, formHtml, ()=>{
+  showAppCustomForm('تعديل البطاقة — ' + card.name, formHtml, ()=>{
     const nm = val('edCardName').trim();
     const lim = num('edCardLimit');
     const av = num('edCardAvail');
@@ -585,6 +585,30 @@ function dueDateFor(card,date){
   return dateForMonthDay(ymOf(sy,sm+1),payDay);
 }
 
+/* 2.0.27: purchases recorded before 2.0.26 stored a dueDate that
+   ignored the statement closing day. Recompute it for purchases
+   that still owe money, so their due month matches the statement
+   they actually land in. Fully paid purchases keep their stored
+   dueDate as the historical record, and installment schedules are
+   plan terms (their months are not touched). Idempotent: a second
+   run changes nothing. Returns how many due dates moved. */
+function migrateOldCardPurchaseDueDates(wallet){
+  if(!wallet||!Array.isArray(wallet.cardOps)||!Array.isArray(wallet.cards))return 0;
+  let changed=0;
+  for(const op of wallet.cardOps){
+    if(!op||op.type!=='swipe'||op.deletedAt)continue;
+    if(!((Number(op.amount)||0)-(Number(op.paid)||0)>0.005))continue;
+    const date=String(op.date||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+    if(dateForMonthDay(date.slice(0,7),date.slice(8,10))!==date)continue;
+    const card=wallet.cards.find(c=>String(c.id)===String(op.cardId));
+    if(!card)continue;
+    const due=dueDateFor(card,date);
+    if(due&&due!==String(op.dueDate||'').slice(0,10)){op.dueDate=due;changed++;}
+  }
+  return changed;
+}
+
 /* =========================================================
    #6: COMMITMENTS PAGE (الالتزامات)
    - 6.1 & 6.2 جميع المستحقات: Add Amount column (المبلغ) & change "التزامات شهرية" to "شهري"
@@ -674,14 +698,14 @@ function getUnifiedMonthlyDues(m){
         const amt = round2(Number(op.feeDue)||0);
         const paid = round2(Number(op.feePaid)||0);
         const rem = round2(Math.max(0, amt - paid));
-        addDueItem({uid:op.id+':fee',kind:'card_fee',opId:op.id,categoryType:'رسوم '+cName,title:`رسوم: ${op.title}`,sub:`تقسيط ${op.months} شهر`,amount:amt,paid,remaining:rem},amt,currency,`${m}-01`);
+        addDueItem({uid:op.id+':fee',kind:'card_fee',opId:op.id,categoryType:xwPick('رسوم '+cName,'Fee · '+cName),title:`رسوم: ${op.title}`,sub:`تقسيط ${op.months} شهر`,amount:amt,paid,remaining:rem},amt,currency,`${m}-01`);
       }
       (op.schedules||[]).forEach((sc,idx)=>{
         if(sc.month === m){
           const amt = round2(Number(sc.amount)||0);
           const paid = round2(Number(sc.paid)||0);
           const rem = round2(Math.max(0, amt - paid));
-          addDueItem({uid:`${op.id}:inst:${m}`,kind:'card_inst',opId:op.id,month:m,categoryType:'قسط '+cName,title:op.title,sub:`قسط ${idx+1} من ${op.months}`,amount:amt,paid,remaining:rem},amt,currency,`${m}-01`);
+          addDueItem({uid:`${op.id}:inst:${m}`,kind:'card_inst',opId:op.id,month:m,categoryType:xwPick('قسط '+cName,'Installment · '+cName),title:op.title,sub:`قسط ${idx+1} من ${op.months}`,amount:amt,paid,remaining:rem},amt,currency,`${m}-01`);
         }
       });
     }
@@ -868,7 +892,7 @@ function openEditCommitmentModal(id){
       <div class="c-row"><label>ملاحظة</label><input id="edComNote" value="${esc(c.note||'')}"></div>
     </div>
   `;
-  showAppCustomForm('تعديل: ' + c.title, formHtml, ()=>{
+  showAppCustomForm('تعديل — ' + c.title, formHtml, ()=>{
     const title = val('edComTitle').trim();
     const amount = num('edComAmount');
     const nextCurrency='EGP';
@@ -955,7 +979,7 @@ function renderPlanScreen(){
       const actCall=`openMonthlyDueActionsModal('${escJs(it.kind)}','${escJs(it.uid)}','${escJs(it.opId||'')}','${m}',${left},'${escJs(it.title)}')`;
       const amount=value=>`${maskable(fmtNum(value))} ${esc(it.currency||'EGP')}`;
       return `<details class="commitment-entry">
-        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${dispVal(left)>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
+        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(xwAppTitleLabel(it.title))}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${dispVal(left)>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
         <div class="commitment-expanded"><span class="commitment-description">${esc(it.categoryType)}</span>
         <span class="commitment-amounts" dir="ltr"><span><small>المبلغ</small><b>${amount(it.amount)}</b></span><span class="${amtCls(it.paid,'mint')}"><small>المسدد</small><b>${amount(it.paid)}</b></span><span class="${remainingClass}"><small>المتبقي</small><b>${amount(left)}</b></span></span>
         <button type="button" class="smallbtn commitment-open-actions" onclick="${actCall}">السداد والإجراءات</button></div>

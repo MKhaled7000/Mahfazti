@@ -274,6 +274,7 @@ function restoreFromAutoSnapshot(idx){
       const parsedDoc=await parseBackupDocument(snapshot.payload);
       const restored=validateRestoredState(parsedDoc);
       repairKnownLegacyFinance(restored);
+      migrateOldCardPurchaseDueDates(restored);
       await createPreRestoreSnapshot('قبل استعادة نسخة محلية');
       const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
       const oldPrefs=JSON.parse(JSON.stringify(state.prefs||{}));
@@ -311,7 +312,7 @@ async function quickShareBackupToDrive(){
       if(!navigator.canShare || navigator.canShare({files: [shareFile]})){
         await navigator.share({
           title: fileName,
-          text: 'نسخة محفظتي .mmbak — اختر Google Drive للحفظ',
+          text: xwTrIfEn('نسخة محفظتي .mmbak — اختر Google Drive للحفظ'),
           files: [shareFile]
         });
         state.prefs.lastBackupDate = today();
@@ -419,6 +420,7 @@ async function applyImportedBackupState(parsedDoc,source,encrypted){
   const previousState=cloneWalletStateForRollback(state);
   const restored=validateRestoredState(parsedDoc);
   repairKnownLegacyFinance(restored);
+  migrateOldCardPurchaseDueDates(restored);
   await createPreRestoreSnapshot('قبل الاستيراد من '+source);
   const rollbackSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory||[]);
   try{
@@ -439,7 +441,7 @@ async function applyImportedBackupState(parsedDoc,source,encrypted){
   try{applyPreferences();renderAll();if(typeof renderManagementHub==='function')renderManagementHub();}
   catch(renderError){console.warn('Backup restore committed; view refresh deferred',renderError);}
   const integrityText=parsedDoc.integrity==='verified'?'تم التحقق من بصمة SHA-256 للنسخة':(parsedDoc.integrity==='authenticated'?'تم التحقق من تشفير ومصادقة النسخة':'تم استيراد نسخة قديمة غير مزودة ببصمة تحقق');
-  toast(`${integrityText}${encrypted?' وفك تشفيرها':''} من ${source}؛ تم التحقق من الحفظ محلياً ✓`);
+  toast(xwPick(`${integrityText}${encrypted?' وفك تشفيرها':''} من ${source}؛ تم التحقق من الحفظ محلياً ✓`,`Backup verified${encrypted?' and decrypted':''} from ${source}; saved locally ✓`));
   return true;
 }
 function restoreBackupText(rawText, source){
@@ -495,7 +497,8 @@ function updateNotesList(notes){
   return String(notes||'تحسينات جديدة في التطبيق').split(/\n|\+/).map(s=>s.trim()).filter(Boolean);
 }
 function renderUpdateNotesHtml(notes){
-  return updateNotesList(notes).map(s=>`<div class="u-m-4px-0 u-ub-isolate" dir="rtl">• ${esc(s.replace(/^•\s*/,''))}</div>`).join('');
+  const dir = (state?.prefs?.lang === 'en') ? 'ltr' : 'rtl';
+  return updateNotesList(notes).map(s=>`<div class="u-m-4px-0 u-ub-isolate" dir="${dir}">• ${esc(s.replace(/^•\s*/,''))}</div>`).join('');
 }
 function showUpdateCardModal(ver, notes){
   const m = document.getElementById('updateAvailableModal');
@@ -512,7 +515,8 @@ function checkForUpdate(silent){
   if(!silent && box) box.innerHTML = '<div class="hint u-m-0">جاري البحث عن تحديثات…</div>';
   fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
     const rem = String(v.version||v.appVersion||'').trim();
-    const notes = (v.notes === undefined || v.notes === null) ? 'تحسينات عامة في الأداء والاستقرار' : v.notes;
+    const notes = (state?.prefs?.lang === 'en' && Array.isArray(v.notesEn) && v.notesEn.length) ? v.notesEn
+      : (v.notes === undefined || v.notes === null) ? 'تحسينات عامة في الأداء والاستقرار' : v.notes;
     const notesHtml = renderUpdateNotesHtml(notes);
     if(!rem || rem === APP_VERSION){
       try{ sessionStorage.removeItem('mh_upd_dismissed'); }catch(_){}

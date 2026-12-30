@@ -1441,4 +1441,9 @@ const XW_EN_RUNS = {
 "مكررة، منها":"duplicates, of which",
 "مفيش جدول مربوط بيها، فهي بتتعرض كتحويل من الحساب إلى البطاقة":"no schedule is linked to it, so it shows as a transfer from the account to the card",
 "قبل تصفير المعاملات والأقسام":"Before clearing transactions and categories",
+/* 2.0.27: old card purchase due-date migration. */
+"قبل إصلاح السجلات القديمة":"Before repairing old records",
+"تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة":"Old card purchase due dates updated, with a restore point saved",
+"وسجلاته والأثر المعروض على بقية المحفظة؟":"and its records and the effect shown on the rest of the wallet?",
+"داكنة":"Dakna (dark)",
 };

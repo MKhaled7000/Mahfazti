@@ -227,7 +227,7 @@ function cycleTheme(){
   }catch(_){}
   try{ if(typeof renderActiveScreenOnly==='function') renderActiveScreenOnly(); }catch(_){}
   try{ if(typeof renderReportsScreen==='function' && document.getElementById('analytics')?.classList.contains('active')) renderReportsScreen(); }catch(_){}
-  if(typeof toast==='function') toast('الثيم: ' + IDENTITY_NAMES[next]);
+  if(typeof toast==='function') toast(xwPick('الثيم: ' + IDENTITY_NAMES[next], 'Theme: ' + xwTr(IDENTITY_NAMES[next])));
 }
 function selectAccentKey(key){
   _pendingAccentAuto = false;
@@ -1055,9 +1055,24 @@ function xwTr(s){
   if(typeof s !== 'string' || !XW_AR_RE.test(s)) return s;
   const t = s.trim();
   if(XW_AR_TO_EN[t]) return s.replace(t, XW_AR_TO_EN[t]);
+  const lookup = k => (typeof XW_EN_RUNS !== 'undefined' && XW_EN_RUNS[k]) || XW_AR_TO_EN[k] || '';
   const out = s.replace(XW_AR_RUN_RE, r => {
     const k = r.trim();
-    return (typeof XW_EN_RUNS !== 'undefined' && XW_EN_RUNS[k]) || XW_AR_TO_EN[k] || r;
+    const hit = lookup(k);
+    if(hit) return hit;
+    /* 2.0.27: an Arabic user name inside «…» merges the whole sentence
+       into one run and the lookup fails, leaving the sentence Arabic.
+       Translate the parts outside the quotes; keep the quoted name. */
+    if(r.includes('«')){
+      return r.split(/(«[^»]*»)/).map(part => {
+        if(part.startsWith('«')) return part;
+        const pk = part.trim();
+        if(!pk) return part;
+        const ph = lookup(pk);
+        return ph ? part.replace(pk, ph) : part;
+      }).join('');
+    }
+    return r;
   });
   return out === s ? s : out.replace(/؟/g, '?').replace(/،/g, ',').replace(/؛/g, ';');
 }
@@ -1072,6 +1087,29 @@ function xwAppCatLabel(name){
   const m = /^\u062a\u0642\u0633\u064a\u0637\s+(\d+)\s+\u0634\u0647\u0631$/.exec(s);
   if(m) return 'Installment ' + m[1] + ' months';
   return s;
+}
+/* 2.0.27: titles the app itself stores with an Arabic prefix
+   (card purchase / fee / payment …) are shown raw, so translate the
+   known prefix at display time in English; the user's own words
+   after it pass through untouched. */
+function xwAppTitleLabel(title){
+  const s = String(title ?? '');
+  if((state?.prefs?.lang) !== 'en') return s;
+  const prefixes = [
+    ['سداد رسوم بطاقة (', 'Card fee payment ('],
+    ['شراء بالبطاقة - ', 'Card purchase - '],
+    ['رسوم تقسيط - ', 'Installment fee - '],
+    ['سحب من البطاقة - ', 'Card withdrawal - '],
+    ['رسوم تحويل - ', 'Transfer fee - '],
+    ['سداد بطاقة (', 'Card payment ('],
+    ['رسوم: ', 'Fee: '],
+    ['سحب إلى ', 'Withdrawal to '],
+    ['سداد من ', 'Payment from '],
+    ['سداد ', 'Payment: '],
+  ];
+  for(const [ar,en] of prefixes) if(s.startsWith(ar)) return en + s.slice(ar.length);
+  const exact = {'شراء بالبطاقة':'Card purchase','سحب من البطاقة':'Card withdrawal','رسوم تحويل':'Transfer fee','سداد بطاقة':'Card payment'};
+  return exact[s] || s;
 }
 const _xwTextOrig = new WeakMap();
 const _xwAttrOrig = new WeakMap();

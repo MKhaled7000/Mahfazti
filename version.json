@@ -1,12 +1,1 @@
-{
-  "version": "2.0.26",
-  "releaseDate": "2026-12-30",
-  "notes": [
-    "السجل: مبلغ المعاملة بقى باين كامل من غير قص آخر رقم، حتى المبالغ الخمس أرقام بالكسور، وعلى الشاشات الضيقة (360) زر الفلترة ما بقاش يغطي سهم الشهر التالي واسم اليوم بقى باين كامل.",
-    "تصفير المعاملات والأقسام بقى ليه تراجع زي باقي الحذف، بدل ما يتمسح على طول من غير رجوع.",
-    "استحقاق البطاقة بقى يحسب يوم إغلاق الكشف: المشتريات بعد يوم القفل بتستحق بعدها بشهر زيادة عن اللي قبله أو في نفس يومه.",
-    "الوضع الإنجليزي: اترجمت رسائل الحذف والتأكيدات وباقي النصوص اللي كانت بتفضل عربي.",
-    "تقريب الأرقام بقى متماثل للسالب والموجب، والتطبيق بيفتح باتجاه عربي من أول لحظة من غير وميض، وأيقونات التثبيت بقت PNG كمان، وملف ناقص في التحديث ما بقاش يوقف التحديث كله.",
-    "البيانات والترحيل والنسخ الاحتياطي زي ما هي."
-  ]
-}
+{"notes":["مشتريات البطاقات القديمة اللي لسه عليها مبلغ مستحق بقى استحقاقها يتحسب بيوم إغلاق الكشف زي المشتريات الجديدة، بدل التاريخ القديم اللي كان متسجل من غير حساب يوم القفل. التحديث بيحصل مرة واحدة عند الفتح مع حفظ نسخة استعادة قبل التعديل، والمشتريات المسددة بالكامل وأقساط التقسيط زي ما هي.","الوضع الإنجليزي: تأكيدات الحذف اللي فيها اسم عربي بين «» بقت بتترجم ويفضل الاسم زي ما هو، وعناوين التطبيق المخزنة زي «شراء بالبطاقة -» بقت بتظهر بالإنجليزي في الرئيسية والسجل والالتزامات، وملاحظات التحديث نفسها بقت بالإنجليزي.","البيانات والنسخ الاحتياطي زي ما هي، والمحفظة صفحة واحدة من غير سكرول."],"notesEn":["Old card purchases that still owe money now get their due date recalculated from the statement closing day, like new purchases, instead of the old stored date that ignored the closing day. This runs once on open with a restore point saved first; fully paid purchases and installment schedules are unchanged.","English mode: delete confirmations containing an Arabic name in «…» now translate while keeping the name, stored app titles like “Card purchase -” now show in English on Home, Records and Commitments, and update notes themselves are now in English.","Data and backups are unchanged, and the Wallet still fits one page with no scrolling."],"releaseDate":"2026-12-30","version":"2.0.27"}

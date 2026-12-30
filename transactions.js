@@ -635,7 +635,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         const pm = cleanMemo.match(/سداد(?:\s+قسط)?\s+بطاقة\s*\(([^)]+)\)/);
         if(pm && pm[1]) cleanMemo = pm[1].trim();
       }
-      const memoLine = isDupTitle ? '' : cleanMemo;
+      const memoLine = isDupTitle ? '' : xwAppTitleLabel(cleanMemo);
       const itemKind = it._kind || 'tx';
       const itemCurrency=String(it.currency||state.accounts.find(a=>String(a.id)===String(it.accountId))?.currency||'EGP').toUpperCase();
 

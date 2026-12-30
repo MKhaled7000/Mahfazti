@@ -527,7 +527,7 @@ function renderPlanItems(){
   });
 }
 function planItemAddMain(kind){kind=kind||_piKind;
-  showAppPrompt('بند رئيسي جديد في '+(kind==='inc'?'الدخل':'الصرف'),'اسم البند الرئيسي','',v=>{const n=String(v||'').trim();if(n)planAddCol(kind,null,null,n);});
+  showAppPrompt(xwPick('بند رئيسي جديد في '+(kind==='inc'?'الدخل':'الصرف'),kind==='inc'?'New main item in Income':'New main item in Spending'),'اسم البند الرئيسي','',v=>{const n=String(v||'').trim();if(n)planAddCol(kind,null,null,n);});
 }
 function planItemAddSub(mainId){
   const m=planGrid().cols.find(c=>c.id===mainId);if(!m)return;

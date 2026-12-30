@@ -166,7 +166,7 @@ function mhRecentRowHtml(t, extraCls){
   </button>`;
 }
 function mhTxTitle(t){
-  return String(t.title || t.note || t.category || mhT('معاملة','Transaction')).trim();
+  return xwAppTitleLabel(String(t.title || t.note || t.category || mhT('معاملة','Transaction')).trim());
 }
 
 /* 2.0.6 note 1: home wallet split — الحسابات card and البطاقات
@@ -257,9 +257,9 @@ function renderHomeScreen(){
 
   const donut = mhDonutData(curKey);
   const legend = donut.rows.length
-    ? donut.rows.map((r,i)=>`<button type="button" class="mh-legend-row" onclick="mhHomeDonutTap(${i})" aria-label="${esc(r.cat)} ${r.pct}%">
+    ? donut.rows.map((r,i)=>`<button type="button" class="mh-legend-row" onclick="mhHomeDonutTap(${i})" aria-label="${esc(xwAppCatLabel(r.cat))} ${r.pct}%">
         <span class="mh-legend-ico" style="color:${MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]}">${(typeof mhCatIcon==='function' && mhCatIcon(r.cat)) || '<span class="mh-legend-dot" style="background:'+MH_DONUT_COLORS[i%MH_DONUT_COLORS.length]+'"></span>'}</span>
-        <span class="mh-legend-cat" data-xw-raw>${esc(r.cat)}</span>
+        <span class="mh-legend-cat" data-xw-raw>${esc(xwAppCatLabel(r.cat))}</span>
         <b class="mh-legend-pct" dir="ltr">${r.pct}%</b></button>`).join('')
     : `<p class="mh-empty">${mhT('لا مصروفات مسجلة هذا الشهر بعد.','No expenses recorded this month yet.')}</p>`;
 
