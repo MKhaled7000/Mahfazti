@@ -8200,3 +8200,170 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
   padding-inline:14px !important}
 .mh-shortcut-hint{width:max-content}
 .mh-shortcut-hint span{flex:1 1 auto}
+
+/* ============================================================
+   Mahfazti 2.0.36 — More group titles EN (components.js
+   pairs), regular + everywhere, add-form selected names
+   visible + lamps, large wallet (13 rows) one page
+   ============================================================ */
+/* add form: selected account/category name always visible,
+   wraps instead of clipping; lamp yellow card / green account */
+#quickModal #qmAccTrigger,#quickModal #qmCatTrigger,
+#quickModal #qmToAccTrigger{min-width:0}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText{
+  flex:1 1 auto;min-width:0;color:var(--text);opacity:1;
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere;line-height:1.25}
+#quickModal #qmAccTrigger::before{background:#0f9d6e}
+#quickModal #qmAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#quickModal #qmToAccTrigger::before{background:#0f9d6e}
+#quickModal #qmToAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+/* large wallet: compact only when rows > 11 (class from cards.js) */
+#wallet.mh-wallet-many .mh-wsum-oneline{padding:8px 14px;margin-bottom:5px}
+#wallet.mh-wallet-many .mh-wsum-title-frame{min-height:46px}
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+  min-height:46px;padding:4px 8px;gap:2px}
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:2px !important}
+#wallet.mh-wallet-many .mh-wone-logo{width:28px;height:28px;flex-basis:28px}
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{
+  width:28px;height:28px;border-radius:8px}
+#wallet.mh-wallet-many .wallet-section-card{padding-block:0}
+/* 2.0.36 screenshot fix: many-rows compact was too strong at
+   844 (big empty gap) and not enough at 700 */
+#wallet.mh-wallet-many .mh-wsum-oneline{padding:10px 14px}
+#wallet.mh-wallet-many .mh-wsum-title-frame{min-height:52px}
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{min-height:52px}
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:4px !important}
+#wallet.mh-wallet-many .mh-wone-logo{width:32px;height:32px;flex-basis:32px}
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:32px;height:32px}
+@media (max-height:760px){
+  #wallet.mh-wallet-many .mh-wsum-oneline{padding:5px 12px;margin-bottom:4px}
+  #wallet.mh-wallet-many .mh-wsum-title-frame{min-height:38px}
+  #wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+    min-height:38px;padding:2px 7px;gap:0}
+  #wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:1px !important}
+  #wallet.mh-wallet-many .mh-wone-logo{width:24px;height:24px;flex-basis:24px}
+  #wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{
+    width:24px;height:24px;border-radius:7px}
+}
+/* Mohamed: card rows were too compact — rows back to NORMAL
+   height, accounts and cards exactly equal; a large wallet
+   may scroll instead of squeezing rows. Only the green cards
+   stay slightly compact when there are many rows. */
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:5px !important}
+#wallet.mh-wallet-many .mh-wone-logo{width:33px;height:33px;flex-basis:33px}
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:33px;height:33px}
+@media (max-height:760px){
+  #wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:2px !important}
+  #wallet.mh-wallet-many .mh-wone-logo{width:27px;height:27px;flex-basis:27px}
+  #wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:27px;height:27px}
+}
+@media (max-height:680px){
+  #wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:1px !important}
+  #wallet.mh-wallet-many .mh-wone-logo{width:24px;height:24px;flex-basis:24px}
+  #wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:24px;height:24px}
+}
+/* equal row heights incl. last row (was 1px shorter: no divider) */
+#wallet .mh-wone-row:last-child{border-bottom:1px solid transparent !important}
+/* Mohamed: description box BESIDE the word الوصف (not below),
+   saving vertical space; Visa picker cards all visible with
+   no scroll on his phone; selected account name + lamp clear */
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  display:grid;grid-template-areas:"label box";
+  grid-template-columns:66px minmax(0,1fr);column-gap:12px;row-gap:0;
+  align-items:center;padding:8px 4px 4px}
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  grid-area:label;align-self:center;padding-top:0}
+#quickModal .qm-form-scroll #qmDesc{
+  grid-area:box;height:52px;min-height:52px;max-height:110px}
+#quickModal .mh-visa-pick{
+  height:clamp(50px,8.4dvh,72px);aspect-ratio:auto;min-height:0}
+#quickModal .mh-visa-pick-grid{gap:7px}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText{
+  display:block;color:var(--text) !important;font-weight:800}
+#quickModal #qmAccTrigger::before,#quickModal #qmToAccTrigger::before{
+  width:10px;height:10px;flex:0 0 10px;opacity:1}
+#quickModal #qmAccTrigger:has(#qmAccSelectedText:not(:empty))::before,
+#quickModal #qmToAccTrigger:has(#qmToAccSelectedText:not(:empty))::before{
+  background:#0f9d6e}
+#quickModal #qmAccTrigger.mh-acc-is-card:has(#qmAccSelectedText:not(:empty))::before,
+#quickModal #qmToAccTrigger.mh-acc-is-card:has(#qmToAccSelectedText:not(:empty))::before{
+  background:#e7b93c}
+/* Mohamed: form values same colour/weight as labels, not bold */
+#quickModal .qm-form-scroll .c-row>label,
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  color:var(--muted);font-weight:500}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText,
+#quickModal #qmDateDisplay,#quickModal #qmDateWd,
+#quickModal #qmTimeDisplayM,#quickModal #qmAmount,
+#quickModal #qmDesc{
+  color:var(--muted) !important;font-weight:500 !important}
+#quickModal .qm-form-scroll .picker-trigger{font-weight:500}
+/* picker cards shorter so all 11 fit shorter phones too */
+#quickModal .mh-visa-pick{height:clamp(44px,7.4dvh,66px)}
+/* filter panel sticks BELOW the summary card while scrolling
+   the log — tabs never slide under/over its labels */
+.mh-topc{position:sticky;top:calc(var(--stats-top) + env(safe-area-inset-top,0px));z-index:35}
+#trans #mmSearchBox,#trans #transSearchRow{
+  position:sticky;z-index:34;background:var(--bg);
+  top:calc(var(--stats-top) + 136px + 10px + env(safe-area-inset-top,0px));
+  margin-top:4px;padding:6px 0}
+/* account filter list: headings + lamps */
+.mh-filter-group-lbl{
+  font-size:var(--fs-caption);font-weight:700;color:var(--muted);
+  padding:8px 4px 2px}
+.mh-filter-lamp{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.mh-filter-lamp.is-acc{background:#0f9d6e}
+.mh-filter-lamp.is-card{background:#e7b93c}
+/* picker fit on shorter phones */
+#quickModal .mh-visa-pick{height:clamp(40px,6.6dvh,62px)}
+@media (max-height:760px){
+  #quickModal .qm-form-scroll .c-row{
+    height:40px;min-height:40px;max-height:40px;flex-basis:40px}
+  #quickModal .qm-form-scroll #qmDesc{height:44px;min-height:44px}
+}
+/* short screens: Visa picker keeps full-width 3-col grid
+   (old side-by-side rule squeezed the cards horizontally) */
+@media (max-height:680px){
+  #quickModal .qm-acc-grid-grouped:has(.mh-visa-pick-grid){
+    display:block !important}
+  #quickModal .mh-visa-pick-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+@media (max-height:680px){
+  #quickModal .mh-visa-pick{height:40px}
+  #quickModal .qm-form-scroll .c-row{
+    height:38px;min-height:38px;max-height:38px;flex-basis:38px}
+  #quickModal .qm-form-scroll #qmDesc{height:40px;min-height:40px}
+}
+/* picker names never clipped: smaller, may wrap */
+#quickModal .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.88);white-space:normal;
+  overflow:visible;text-overflow:clip;line-height:1.12;
+  overflow-wrap:anywhere}
+@media (max-height:680px){
+  #quickModal .mh-visa-pick{height:38px;padding:5px 7px}
+  #quickModal .mh-visa-pick .mh-mv-logo{max-width:28px;max-height:12px}
+  #quickModal .qm-mid-actions{margin-top:4px}
+  #quickModal .qm-mid-actions .primary{min-height:40px;padding:8px}
+}
+@media (max-height:680px){
+  #quickModal .mh-visa-pick-grid{gap:5px}
+  #quickModal .mh-visa-pick-lbl{margin:0 2px 2px}
+  #quickModal .mh-visa-pick-grid + .mh-visa-pick-lbl{margin-top:5px}
+}

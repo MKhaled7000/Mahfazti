@@ -177,7 +177,7 @@ function mhHomeWalletSections(accCards, cardCards, totals){
     return `<section class="mh-block mh-home-wallet">
       <div class="mh-block-head"><h2>${mhT('الحسابات','Accounts')}</h2></div>
       <p class="mh-empty">${mhT('لا حسابات بعد.','No accounts yet.')}
-       <button type="button" class="primary mh-empty-add" onclick="openAddAccountFullModal()">${mhT('＋ إضافة حساب','＋ Add account')}</button></p>
+       <button type="button" class="primary mh-empty-add" onclick="openAddAccountFullModal()">${mhT('+ إضافة حساب','+ Add account')}</button></p>
     </section>`;
   }
   const t = totals || {acc:0, due:0, avail:0};

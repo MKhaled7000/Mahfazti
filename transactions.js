@@ -258,11 +258,18 @@ function openTransFilterPrompt(kind){
     const opts = [];
     state.accounts.forEach(a=>opts.push({id:a.id, name:a.name, kind:a.type, isCard:false}));
     state.cards.forEach(c=>opts.push({id:'card:'+c.id, name:c.name, kind:'card', isCard:true}));
-    const listHtml = `<div class="cs-opt-list">` + opts.map(o=>`
+    /* 2.0.36: account vs card is always clear here — headings
+       plus a lamp (green account / yellow card), whatever the
+       badge/dot preference is */
+    const optBtn = o => `
       <button type="button" class="cs-opt-btn ${transAdvFilter.accountId===o.id?'selected':''}" onclick="selectTransFilterAccount('${escJs(o.id)}','${escJs(o.name)}')">
-        ${mhLogoWrap(o.name, o.kind, o.isCard, 'mh-logo-sm', true)}<span class="mh-opt-name" data-xw-raw>${esc(o.name)}</span>${mhKindBadge(o.isCard)}${mhOptCheck(transAdvFilter.accountId===o.id)}
-      </button>
-    `).join('') + `</div>`;
+        <i class="mh-filter-lamp ${o.isCard?'is-card':'is-acc'}" aria-label="${o.isCard?mhT('بطاقة','Card'):mhT('حساب','Account')}"></i>${mhLogoWrap(o.name, o.kind, o.isCard, 'mh-logo-sm', true)}<span class="mh-opt-name" data-xw-raw>${esc(o.name)}</span>${mhOptCheck(transAdvFilter.accountId===o.id)}
+      </button>`;
+    const accOpts = opts.filter(o=>!o.isCard), cardOpts = opts.filter(o=>o.isCard);
+    const listHtml = `<div class="cs-opt-list">`
+      + (accOpts.length ? `<div class="mh-filter-group-lbl">${mhT('الحسابات','Accounts')}</div>` + accOpts.map(optBtn).join('') : '')
+      + (cardOpts.length ? `<div class="mh-filter-group-lbl">${mhT('البطاقات','Cards')}</div>` + cardOpts.map(optBtn).join('') : '')
+      + `</div>`;
     showAppCustomForm('فلترة بالحساب', listHtml, null, true);
     return;
   }
@@ -874,7 +881,7 @@ function renderTransactionsScreen(){
     remEl.className = signCls(t.net);
   }
 
-  const emptyMsg = isEn ? 'No transactions in this period.<br>Tap <b>＋</b> to add one.' : `لا توجد معاملات مطابقة في ${formatYMArabic(m)}.`;
+  const emptyMsg = isEn ? 'No transactions in this period.<br>Tap <b>+</b> to add one.' : `لا توجد معاملات مطابقة في ${formatYMArabic(m)}.`;
   feed.innerHTML = buildDailyGroupedFeedHtml(combined, emptyMsg);
   alignTransactionAmountColumns(feed);
 }

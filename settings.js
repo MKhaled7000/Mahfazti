@@ -865,7 +865,7 @@ function renderSettingsCategories(){
   const tree = isInc ? state.categoryTree.income : state.categoryTree.expense;
   const entries = Object.entries(tree||{});
   if(!entries.length){
-    container.innerHTML = '<div class="empty">لا توجد أقسام مسجلة. اضغط على علامة ＋ بالأعلى للإضافة.</div>';
+    container.innerHTML = '<div class="empty">لا توجد أقسام مسجلة. اضغط على علامة + بالأعلى للإضافة.</div>';
     return;
   }
   container.innerHTML = entries.map(([mc, subs])=>{
@@ -884,7 +884,7 @@ function renderSettingsCategories(){
             </div>
           `).join('')}
         </div>
-        <button type="button" class="smallbtn u-w-100 u-mt-2px u-bdc-var-mint u-c-var-mint" onclick="addSubCategoryInSettings('${escJs(mc)}')">＋ إضافة قسم فرعي</button>
+        <button type="button" class="smallbtn u-w-100 u-mt-2px u-bdc-var-mint u-c-var-mint" onclick="addSubCategoryInSettings('${escJs(mc)}')">+ إضافة قسم فرعي</button>
       </div>
     ` : '';
     return `

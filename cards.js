@@ -200,6 +200,10 @@ function renderAccountsAndCards(){
     currency:c.currency, spent:cardTotalOutstanding(c),
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
+  /* 2.0.36: many rows (e.g. 7 accounts + 6 cards) compact so the
+     wallet still fits one page; 11 or fewer keep the usual size */
+  document.getElementById('wallet')?.classList.toggle(
+    'mh-wallet-many', (mhWAccItems.length + mhWCardItems.length) > 11);
 
   /* 2.0.15: ترتيب الكارت الأخضر السحب الأول وبعده المتاح
      (نفس ترتيب صفوف القائمة) في الاتجاهين. */
@@ -245,8 +249,8 @@ function renderAccountsAndCards(){
     accList.innerHTML = mhWAccItems.length
       ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
-        ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>'
-        : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
+        ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">+ إضافة حساب</button></div>'
+        : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">+ إضافة حساب</button></div>');
     if(typeof initDragReorderContainer === 'function' && mhWAccItems.length){
       initDragReorderContainer(document.getElementById('accountsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('account', ids));
     }
@@ -259,7 +263,7 @@ function renderAccountsAndCards(){
       `<div class="wallet-section-card mh-wcards-card"><div class="wallet-section-body">` +
       (mhWCardItems.length
         ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
-        : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-card" onclick="openAddCardFullModal()" aria-label="إضافة بطاقة">＋ إضافة بطاقة</button></div>') +
+        : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-card" onclick="openAddCardFullModal()" aria-label="إضافة بطاقة">+ إضافة بطاقة</button></div>') +
       `</div></div>`;
     if(typeof initDragReorderContainer === 'function' && mhWCardItems.length){
       initDragReorderContainer(document.getElementById('cardsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('card', ids));
@@ -679,7 +683,7 @@ function getUnifiedMonthlyDues(m){
     },amt,c.currency||'EGP',c.dueDate||`${m}-01`);
   }
 
-  const monthlyList = (state.commitments||[]).filter(c => (c.freq||'monthly') === 'monthly' && !c.cardOpId && commitmentDue(c, m));
+  const monthlyList = (state.commitments||[]).filter(c => (c.freq||'monthly') === 'monthly' && !c.cardOpId && c.txType !== 'income' && commitmentDue(c, m));
   for(const c of monthlyList){
     const amt = round2(Number(c.amount)||0);
     const paid = round2((state.commitmentPayments||[]).filter(p=>p.commitmentId===c.id && p.month===m).reduce((s,p)=>s+(Number(p.amount)||0),0));

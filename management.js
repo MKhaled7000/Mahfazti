@@ -161,7 +161,7 @@ function xwDueReminderItems(){
   const tomorrow = localDateISO(new Date(Date.now() + 86400000));
   const horizon = localDateISO(new Date(Date.now() + 86400000));
   for(const c of (state.commitments||[])){
-    if(c.cardOpId) continue;
+    if(c.cardOpId || c.txType === 'income') continue;
     let dueDate = '';
     if(c.freq === 'once'){
       dueDate = String(c.dueDate || (c.start ? c.start + '-01' : '')).slice(0, 10);

@@ -80,8 +80,15 @@ function openCategoriesFromQuickEntry(){
     openCategoriesManagerModal();
   }
 }
-function upsertRecurringMonthlyCommitment(txObj){
+function upsertRecurringMonthlyCommitment(txObj, createdMonths){
   if(!txObj || !qmState.recurringMonthly || txObj.type === 'transfer') return;
+  /* 2.0.36: recurring income (salary) is not a debt commitment */
+  if(txObj.type === 'income') return;
+  const created = Math.max(1, Number(createdMonths) || 1);
+  const duration = Number(qmState.recurringMonths || 0);
+  /* transactions already created for every month of the
+     duration: a commitment on top would double-count them */
+  if(duration > 0 && created >= duration) return;
   state.commitments = Array.isArray(state.commitments) ? state.commitments : [];
   const startYM = String(txObj.date || today()).slice(0, 7);
   const dayNum = Number(String(txObj.date || today()).slice(8, 10)) || 1;
@@ -97,7 +104,9 @@ function upsertRecurringMonthlyCommitment(txObj){
     freq: 'monthly',
     amount: round2(Number(txObj.amount) || 0),
     currency: 'EGP',
-    start: startYM,
+    /* starts after the months already recorded as transactions,
+       never the same month (that double-counted the purchase) */
+    start: addMonthsYM(startYM, created),
     durationMonths: Number(qmState.recurringMonths||0) || undefined,
     end: Number(qmState.recurringMonths||0) > 0 ? addMonthsYM(startYM, Number(qmState.recurringMonths) - 1) : '',
     day: dayNum,
@@ -892,7 +901,7 @@ function qmPickerBuild(o){
 const QM_EMPTY = {
   accs: '<div class="empty">لا توجد حسابات</div>',
   items: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">لا توجد عناصر</div>',
-  mainCats: '<div class="empty u-p-14px-4px u-fs-var-fs-micro">اضغط «＋ رئيسي» للإضافة</div>',
+  mainCats: '<div class="empty u-p-14px-4px u-fs-var-fs-micro">اضغط «+ رئيسي» للإضافة</div>',
   dash: '<div class="empty u-p-14px-4px u-fs-var-fs-micro">—</div>',
   pickMain: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">اختر القسم الرئيسي</div>',
   noSubs: '<div class="empty u-p-14px-6px u-fs-var-fs-micro">بدون أقسام فرعية</div>'
@@ -965,9 +974,11 @@ function renderQuickPickers(){
   if(toAcc){
     qmState.toAccountId = toAcc.id;
     toTextEl.textContent = toAcc.name;
+    toTextEl.classList.remove('qm-placeholder');
     document.getElementById('qmToAccTrigger')?.classList.toggle('mh-acc-is-card', !!toAcc.isCard);
   } else {
     toTextEl.textContent = '';
+    toTextEl.classList.add('qm-placeholder');
     document.getElementById('qmToAccTrigger')?.classList.remove('mh-acc-is-card');
   }
   document.getElementById('qmToAccGrid').innerHTML = qmPickerBuild({items: toItems, btn: a => qmAccBtn(a, QM_ACC_TO)}).grid;
@@ -1304,7 +1315,7 @@ function qmSaveRegular(ctx){
     state.transactions.push(rowTx);
     if(rIdx === 0) firstCreatedTx = rowTx;
   }
-  if(qmState.recurringMonthly && firstCreatedTx) upsertRecurringMonthlyCommitment(firstCreatedTx);
+  if(qmState.recurringMonthly && firstCreatedTx) upsertRecurringMonthlyCommitment(firstCreatedTx, repTot);
   return qmSaveEnd('تم الحفظ ✓');
 }
 

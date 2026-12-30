@@ -510,14 +510,14 @@ function renderPlanItems(){
   box.classList.toggle('cats-mode-reorder',_piMode==='reorder');
   box.classList.toggle('cats-mode-delete',_piMode==='delete');
   const mains=planMains(_piKind);
-  if(!mains.length){box.innerHTML='<div class="empty">لا توجد بنود. اضغط على علامة ＋ بالأعلى للإضافة.</div>';return;}
+  if(!mains.length){box.innerHTML='<div class="empty">لا توجد بنود. اضغط على علامة + بالأعلى للإضافة.</div>';return;}
   box.innerHTML=mains.map(m=>{
     const subs=planSubs(m.id);
     const open=_piOpen===m.id;
     const preview=subs.length?subs.slice(0,5).map(x=>esc(x.name)).join('، ')+(subs.length>5?'…':''):'لا توجد بنود فرعية';
     const subsHtml=open?`<div class="cat-mgr-subs"><div class="sub-drag-list" data-parent="${m.id}">`
       +subs.map(c=>`<div class="cat-mgr-sub-row u-mb-4px" data-cat-name="${c.id}"><div class="u-ai-center u-minw-0 u-fx-1" style="display:flex"><span class="cat-drag-handle sub-drag-handle cat-mode-reorder-el" title="اسحب لإعادة الترتيب">☰</span><span class="u-ov-hidden u-to-ellipsis u-ws-nowrap">${esc(c.name)}</span></div><button type="button" class="icon-act-btn" title="تعديل" aria-label="تعديل" onclick="planRenameCol('${escJs(c.id)}')">✎</button><button type="button" class="icon-act-btn cat-mode-del-el" title="حذف" aria-label="حذف" onclick="planItemDelete('${escJs(c.id)}')">🗑</button></div>`).join('')
-      +`</div><button type="button" class="smallbtn u-w-100 u-mt-2px u-bdc-var-mint u-c-var-mint" onclick="planItemAddSub('${escJs(m.id)}')">＋ إضافة بند فرعي تحت «${esc(m.name)}»</button></div>`:'';
+      +`</div><button type="button" class="smallbtn u-w-100 u-mt-2px u-bdc-var-mint u-c-var-mint" onclick="planItemAddSub('${escJs(m.id)}')">+ إضافة بند فرعي تحت «${esc(m.name)}»</button></div>`:'';
     return `<div class="cat-mgr-row" data-cat-name="${esc(m.id)}"><div class="cat-mgr-main"><div class="cat-mgr-main-title cat-clean-title" onclick="planItemToggle('${escJs(m.id)}')"><b>${esc(m.name)}</b><span class="cat-mgr-count-badge">${subs.length}</span></div><div class="cat-mgr-icons"><button type="button" class="icon-act-btn" title="تعديل" aria-label="تعديل" onclick="planRenameCol('${escJs(m.id)}')">✎</button><span class="cat-drag-handle main-drag-handle cat-mode-reorder-el" title="اسحب لإعادة الترتيب">☰</span><button type="button" class="icon-act-btn cat-mode-del-el" title="حذف" aria-label="حذف" onclick="planItemDelete('${escJs(m.id)}')">🗑</button></div></div>${subsHtml}</div>`;
   }).join('');
   initDragReorderContainer(box,'.cat-mgr-row','.main-drag-handle',order=>planItemsReorder(_piKind,'',order));
