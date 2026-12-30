@@ -690,6 +690,7 @@ const XW_EN_RUNS = {
 "تم تفعيل التكرار الشهري (مفتوح": "Monthly repeat turned on (open",
 "التزام شهري": "Monthly commitment",
 "الرسوم": "Fees",
+"الرسوم لا يمكن أن تكون سالبة": "Fees cannot be negative",
 "تم إدراج الناتج": "Result inserted",
 "تم عكس اتجاه التحويل": "Transfer direction reversed",
 "حركة سداد مرتبطة بجدول": "Payment entry linked to a schedule",

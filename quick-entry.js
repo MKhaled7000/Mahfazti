@@ -1204,6 +1204,7 @@ function saveQuickModalImpl(){
     if(!qmState.accountId) return toast('اختر الحساب أولاً');
     if(!qmState.category) return toast('اختر القسم أولاً');
   }
+  if(qmState.type === 'transfer' && (!Number.isFinite(ctx.fee) || ctx.fee < 0)) return toast('الرسوم لا يمكن أن تكون سالبة');
   if(qmState.type === 'transfer') return qmSaveTransfer(ctx);
   try{ ctx.snapshot = quickCurrencySnapshot(ctx.amount, getQuickSelectedCurrency(), ctx.date); }
   catch(err){ return toast(err.message); }

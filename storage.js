@@ -183,7 +183,7 @@ function toast(s,options={}){
     btn.onclick=()=>{x.style.display='none';x.classList.remove('show');options.action();};x.append(' ',btn);
   }
   if(_toastTimer)clearTimeout(_toastTimer);
-  _toastTimer=setTimeout(()=>{x.style.display='none';x.classList.remove('show');},options.action?10000:2900);
+  _toastTimer=setTimeout(()=>{x.style.display='none';x.classList.remove('show');},options.action?10000:(options.cls==='mh-style-toast'?1700:2900));
 }
 
 function formatYMArabic(ym){

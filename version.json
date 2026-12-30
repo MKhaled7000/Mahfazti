@@ -1,18 +1,16 @@
 {
- "version": "2.0.47",
+ "version": "2.0.48",
  "releaseDate": "2026-12-30",
  "notes": [
-  "البحث بقى في سطر الشهر في السجل والتقارير، وداخل الكارت الأخضر في الرئيسية، وزر الثيم اتنقل للاختصارات السريعة.",
-  "اتحذفت الأشكال المرفوضة من جذورها: الفاتح لأعلى السجل، الهيرو الحلقي والمتراكب، وكروت الرئيسية الحالية؛ الرئيسية ميني فيزا بس، والهيرو أصول ومديونيات جنب بعض، اللوجو أكبر والصافي في الناحية التانية، ومن غير «الشهر الحالي» ولا أزرار تبديل شكل.",
-  "سهم التحويل قرب من الحسابين وخلية التاريخ أطول رأسيًا، وعناوين المنتقي «الحسابات» ثم «البطاقات» واسم الفيزا في نفس المكان في كل الكروت.",
-  "علامة الصح ظاهرة في منتقي الفيزا وب، وخط الاسم الطويل أوضح في السجل والمنتقي الحالي، وخط المبلغ أخضر زي الرسوم، وتنبيه تبديل الشكل فوق ومش بيغطي كارت.",
-  "منتقي الفيزا بقى غني زي التصور: تدرج ولمعة ودايرة، شريحة ذهبية ونقط وعلامة كونتاكتليس، واللوجو في كبسولة والاسم في نفس المكان، تحت «الحسابات» ثم «البطاقات»."
+  "منتقي ب على الشاشات الضيقة بقى صفوف بعرض كامل: الاسم الطويل سطرين بس بخط مقروء، وعلامة الصح واللوجو من غير تداخل ولا قص.",
+  "رسوم التحويل السالبة بتترفض برسالة واضحة «الرسوم لا يمكن أن تكون سالبة» بدل ما تتحول لصفر في صمت.",
+  "تنبيه تبديل الشكل بقى تحت وصغير وبيختفي بسرعة، مش بيغطي عنوان الشاشة.",
+  "عمود اسم التحويل في السجل بقى أوسع والخط أكبر، والطرفين ظاهرين كاملين على 360."
  ],
  "notesEn": [
-  "Search sits in the month row in log and reports and inside the green hero card on home; the theme button moved to quick shortcuts.",
-  "Rejected styles were deleted from their roots: the light log top, ring and stacked heroes, and current home cards. Home is mini-Visa only, hero assets and debts sit side by side, the logo is bigger, net is on the opposite side, with no current-month label or style-switch buttons.",
-  "The transfer arrow sits close to both accounts, the log date cell is taller, picker headers read Accounts then Cards, and the Visa name sits in the same place on every card.",
-  "The checkmark shows in the Visa and B pickers, long names are more readable in the log and current picker, the amount underline is green like the fees field, and the style toast sits at the top without covering a card.",
-  "The Visa picker is now rich like the mockup: gradient, shine and circle, gold chip, dots and contactless mark, logo in a capsule and the name in the same place, under Accounts then Cards."
+  "Picker B on narrow screens is now full-width rows: long names take two lines in a readable font, with check and logo clear of the name and no clipping.",
+  "Negative transfer fees are rejected with a clear message instead of silently becoming zero.",
+  "The style-switch toast is now small at the bottom and disappears quickly, clear of the screen title.",
+  "The transfer name column in the log is wider with a larger font, both sides fully visible at 360."
  ]
 }

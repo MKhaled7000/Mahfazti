@@ -8795,3 +8795,27 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-top{gap:4px}
 #quickModal .mh-visa-pick-grid.mh-picker-dense{grid-auto-rows:min-content;align-items:start}
 #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-check{width:14px;height:14px;font-size:9px;bottom:4px;inset-inline-end:4px}
+
+/* 2.0.48: picker B full-width rows on narrow screens, toast clear of title, wider transfer names */
+@media (max-width:380px){
+  #quickModal .mh-picker-b{grid-template-columns:minmax(0,1fr);gap:10px}
+  #quickModal .mh-picker-b-col{width:100%;min-width:0}
+  #quickModal .mh-picker-b-row{flex-wrap:nowrap;min-height:44px;height:auto;max-height:none;gap:8px}
+  #quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;font-size:max(11px,min(calc(var(--fs-base)*.95),12px));line-height:1.25}
+  #quickModal .mh-picker-b-row .mh-picker-check{flex:0 0 20px;margin-inline-start:2px}
+  #quickModal .mh-picker-b-row .mh-logo-wrap,#quickModal .mh-picker-b-row .mh-logo-sm{flex:0 0 auto}
+  .tx-row{grid-template-columns:24px 46px minmax(0,1fr) 64px;gap:3px}
+}
+.toast.mh-style-toast{top:auto;bottom:calc(var(--nav-h,64px) + 18px);padding:7px 14px;max-width:min(86vw,360px);font-size:min(var(--fs-body),12.5px);line-height:1.3;transform:translate(-50%,16px)}
+.toast.mh-style-toast.show{transform:translate(-50%,0)}
+.tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){gap:3px;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:first-child,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:first-child{flex:1 1 auto;min-width:0;max-width:none}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{flex:0 1 auto;min-width:0;max-width:42%}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip-name{font-size:max(10.5px,min(calc(var(--fs-base)*.88),11.5px));line-height:1.2;white-space:normal;overflow-wrap:normal;word-break:normal}
+@media (max-width:380px){
+  #quickModal .mh-picker-b .mh-picker-b-row{min-height:40px !important}
+  #quickModal .mh-picker-b .mh-picker-b-row .qm-acc-btn-name{font-size:max(11px,min(calc(var(--fs-base)*.95),12px)) !important;line-height:1.25 !important}
+  .tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip-name{font-size:max(10.5px,min(calc(var(--fs-base)*.88),11.5px)) !important}
+}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{flex:0 0 auto;max-width:none}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{flex:0 0 auto}
