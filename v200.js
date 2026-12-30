@@ -196,7 +196,7 @@ function mhMiniVisaFg(bg){ return mhHexLum(bg) > 0.60 ? '#17324f' : '#ffffff'; }
 function mhMiniVisaLogo(name, kind, isCard){
   const b = (typeof mhBrandMatch === 'function') ? mhBrandMatch(name) : null;
   const key = b && b[5];
-  /* 2.0.55: Fawry uses its full original logo — white ball on
+  /* 2.0.56: Fawry uses its full original logo — white ball on
      yellow — not the transparent arrow on a white capsule. */
   const logo = key === 'fawry'
     ? (typeof MH_BRAND_LOGOS !== 'undefined' ? MH_BRAND_LOGOS.fawry : null)

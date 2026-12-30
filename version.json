@@ -1,10 +1,18 @@
 {
- "version": "2.0.55",
+ "version": "2.0.56",
  "releaseDate": "2026-12-30",
  "notes": [
-  "لوجوهات الفيزا زي الشكل القديم بالظبط: كل اللوجوهات على نفس الخط العلوي من غير ما بعضها ينزل لتحت، ولوجو فوري كرة بيضا على خلفية صفرا زي الأصل."
+  "في تعديل العملية، المبلغ القديم بيظهر متعلّم في لوحة الأرقام: كتابة رقم جديد تبدّله على طول، وC تمسحه، وعلامة حساب تكمل عليه.",
+  "أرقام السحب والمتاح في المحفظة في نص العمود تحت صندوق العنوان بالظبط.",
+  "لوجوهات الفيزا طلعت فوق ويمين حتة صغيرة، وكلها على نفس الخط.",
+  "لوجو السويس بقى أصغر في الرئيسية وفي منتقي الفيزا.",
+  "لوجو فوري مربع 1:1 من غير مط."
  ],
  "notesEn": [
-  "Visa logos exactly like the old design: every logo sits on the same top line with none dropping lower, and the Fawry logo is a white ball on yellow like the original."
+  "When editing a transaction, the old amount opens selected on the keypad: typing a new digit replaces it, C clears it, and an operator continues from it.",
+  "Wallet withdrawal and available amounts sit centered in their column under the header box.",
+  "Visa logos moved up and right a little, all on the same top line.",
+  "The Suez logo is smaller on Home and in the Visa picker.",
+  "The Fawry logo is square 1:1, never stretched."
  ]
 }

@@ -309,6 +309,8 @@ function updateQmCalcDisplay(commitResult){
   const hasOp = /[+\-×÷]/.test(expr.slice(1));
   if(prevEl){
     prevEl.textContent = expr || '0';
+    /* 2.0.56: in edit, the old amount opens selected on the keypad */
+    prevEl.classList.toggle('qm-calc-selected', !!qmState.calcSelected && !!expr);
   }
   if(commitResult || !hasOp){
     const rawNum = evaluateCalcExpression(expr, true);
@@ -328,6 +330,22 @@ function updateQmCalcDisplay(commitResult){
 
 function qmCalcPress(key){
   let expr = String(qmState.calcExpr || '');
+  /* 2.0.56: old amount selected in edit — a digit (or .) replaces it
+     instead of appending, C/backspace clear it, an operator keeps it
+     as the base of the calculation. */
+  if(qmState.calcSelected && expr){
+    qmState.calcSelected = false;
+    if(/^[0-9]$/.test(key) || key === '00') expr = key === '00' ? '0' : key;
+    else if(key === '.') expr = '0.';
+    else if(key === 'C' || key === '⌫') expr = '';
+    else if(['+','-','×','÷'].includes(key)) expr += key;
+    else if(key === '='){ updateQmCalcDisplay(true); return; }
+    qmState.calcExpr = expr;
+    if(!qmState.calcExprByTarget) qmState.calcExprByTarget = {};
+    qmState.calcExprByTarget[qmState.calcTarget || 'qmAmount'] = expr;
+    updateQmCalcDisplay();
+    return;
+  }
   if(key === 'C'){
     expr = '';
   } else if(key === '⌫'){
@@ -428,6 +446,7 @@ function setQmDockMode(mode, calcFieldId){
       qmState.calcExpr = curVal && Number(curVal) > 0 ? String(curVal) : '';
     }
     qmState.calcExprByTarget[tgt] = String(qmState.calcExpr || '');
+    qmState.calcSelected = !!(qmState.editId && /^\d+(\.\d+)?$/.test(String(qmState.calcExpr || '')));
     updateQmCalcDisplay();
   }
 

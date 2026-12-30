@@ -9145,3 +9145,25 @@ html[data-theme="dakna"] #walletCardsBlock .wallet-section-card{
   width:21px;height:21px;max-width:21px;max-height:21px}
 #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
   width:14px;height:14px;max-width:14px;max-height:14px}
+
+/* 2.0.56: old amount selected on the edit keypad */
+#qmCalcExprPreview.qm-calc-selected{
+  background:color-mix(in srgb,var(--mint) 28%,transparent);
+  border-radius:8px;padding:1px 8px}
+
+/* 2.0.56: wallet row amounts centered under the header boxes —
+   same three equal columns and inline padding as the green header */
+#wallet .listitem.mh-wone-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  gap:10px;padding-inline:17px !important}
+#wallet .mh-wone-col{display:flex;justify-content:center;text-align:center}
+/* 2.0.56: Visa logos up and right a bit */
+#quickModal .mh-visa-pick .mh-mv-logo-chip,
+.mh-mini-visa .mh-mv-logo-chip{transform:translate(3px,-3px)}
+/* 2.0.56: Suez logo smaller on home and in the picker */
+.mh-mini-visa .mh-visa-logo-suez{max-width:26px;max-height:11px}
+#quickModal .mh-visa-pick .mh-visa-logo-suez{max-width:20px;max-height:9px}
+/* 2.0.56: Fawry logo square 1:1, never stretched */
+.mh-visa-logo-fawry{aspect-ratio:1;object-fit:contain}
+#quickModal .mh-visa-pick .mh-visa-logo-fawry{width:21px;height:21px;flex:0 0 21px}
+.mh-mini-visa .mh-visa-logo-fawry{width:19px;height:19px;flex:0 0 19px}
