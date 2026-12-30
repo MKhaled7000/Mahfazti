@@ -8395,7 +8395,7 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
   font-weight:800}
 
 /* ============================================================
-   Mahfazti 2.0.39 — Visa picker: long names never clip at the
+   Mahfazti 2.0.40 — Visa picker: long names never clip at the
    bottom; tile height adapts to the wrapped name and long
    single words break inside the tile.
    ============================================================ */
@@ -8413,7 +8413,7 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
 }
 
 /* ============================================================
-   Mahfazti 2.0.39 — picker: a long Arabic word never breaks
+   Mahfazti 2.0.40 — picker: a long Arabic word never breaks
    mid-word (breaking disconnects its letters). It takes the
    full tile width with a smaller font instead; multi-word
    Arabic names wrap at the spaces only. Many items make the
@@ -8481,3 +8481,142 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
   min-height:34px;padding-block:3px}
 #quickModal .mh-picker-b.mh-picker-denser .mh-picker-b-row{
   min-height:30px;padding-block:2px}
+
+/* ============================================================
+   Mahfazti 2.0.40 — picker names in every view: list rows
+   grow with long names (no overlap, no ellipsis), non-Visa
+   grid/B names show in full when there are few items, a long
+   English word wraps inside its tile/row at 360px, and the
+   add-form date row fits 360px without clipping.
+   ============================================================ */
+/* list view: row height adapts to the wrapped name */
+#quickModal #qmAccListItems .mm-cat-item{
+  height:auto;min-height:46px;max-height:none;
+  align-items:center;padding-block:7px}
+#quickModal #qmAccListItems .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.3;text-align:start}
+#quickModal #qmAccListItems .mh-logo-wrap,
+#quickModal #qmAccListItems .mh-kind-badge,
+#quickModal #qmAccListItems .mh-picker-check{flex:0 0 auto}
+/* non-Visa grid + B panels, few items: full name, no ellipsis,
+   tile/row height adapts */
+#quickModal .quick-grid:not(.mh-picker-dense):not(.mh-picker-denser) .qg-item,
+#quickModal .mh-picker-b:not(.mh-picker-dense):not(.mh-picker-denser) .mh-picker-b-row{
+  height:auto;max-height:none;align-items:center}
+#quickModal .quick-grid:not(.mh-picker-dense):not(.mh-picker-denser) .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b:not(.mh-picker-dense):not(.mh-picker-denser) .mh-picker-b-row .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.3}
+#quickModal .qg-item .mh-picker-frame-check,
+#quickModal .mh-picker-b-row .mh-picker-check{flex:0 0 auto}
+/* long English word wraps in every picker view (Arabic long
+   words keep their connected-letters rule above) */
+#quickModal .qm-acc-btn-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:anywhere;word-break:break-word}
+/* date row at 360px: everything visible, nothing clipped */
+@media (max-width:380px){
+  #quickModal #qmDateRow{grid-template-columns:minmax(44px,16%) minmax(0,1fr);column-gap:6px}
+  #quickModal #qmDateTrigger{display:flex;align-items:center;gap:4px;
+    min-width:0;white-space:nowrap;overflow:visible}
+  #quickModal #qmDateWd,#quickModal #qmDateDisplay,#quickModal #qmTimeDisplayM{
+    font-size:calc(var(--fs-base)*.92);white-space:nowrap;flex:0 1 auto;min-width:0}
+  #quickModal .qm-dt-sep{flex:0 0 auto}
+  #quickModal #qmRecurWrap{flex:0 0 auto;margin-inline-start:auto}
+}
+/* 2.0.40 fix from screenshot review: rows/tiles must not
+   shrink below their wrapped name; a long Arabic word gets
+   the full row/tile width (badge/check wraps below it) with
+   a smaller font, in list, B and current-grid views. */
+#quickModal #qmAccListItems .mm-cat-item,
+#quickModal .mh-picker-b-row,
+#quickModal .qg-item{flex:0 0 auto}
+#quickModal #qmAccListItems .mm-cat-item{flex-wrap:wrap;row-gap:3px}
+#quickModal #qmAccListItems .qm-acc-btn-name{flex:1 1 calc(100% - 46px)}
+#quickModal .mh-picker-b-row{flex-wrap:wrap;row-gap:3px}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 calc(100% - 42px)}
+#quickModal .qg-item:has(.mh-name-ar-long){flex-direction:column;align-items:flex-start}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{width:100%}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  font-size:calc(var(--fs-base)*.8)}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.72)}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.64)}
+/* 2.0.40: current-grid long Arabic tile stacks logo over the
+   full-width name; English names break only when the word
+   itself does not fit (Vodafone stays on one line). */
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-ar-long){
+  flex-direction:column;align-items:flex-start;height:auto}
+#quickModal .qm-acc-btn-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:break-word;word-break:normal}
+#quickModal .mh-visa-pick-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:anywhere;word-break:break-word}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{font-size:calc(var(--fs-base)*.68)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong{font-size:calc(var(--fs-base)*.6)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong{font-size:calc(var(--fs-base)*.52)}
+/* long Arabic word tile spans two grid columns instead of
+   shrinking to unreadable */
+#quickModal .quick-grid .qg-item:has(.mh-name-ar-long){grid-column:span 2}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{font-size:calc(var(--fs-base)*.84)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong{font-size:calc(var(--fs-base)*.76)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong{font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-visa-pick-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:break-word;word-break:normal}
+/* only a genuinely long English word may break mid-word */
+#quickModal .qm-acc-btn-name.mh-name-en-long{
+  overflow-wrap:anywhere;word-break:break-word}
+#quickModal .mh-visa-pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#quickModal .mh-visa-pick{min-width:0}
+#quickModal .mh-visa-pick-grid .mh-visa-pick-ar-long{grid-column:span 2}
+#quickModal #qmAccListItems .qm-acc-btn-name{flex:1 1 auto}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 auto}
+
+/* Mohamed: picker icons must keep their aspect ratio (never
+   stretched horizontally); Visa tiles a bit taller. */
+#quickModal .mh-logo-wrap{flex:0 0 auto;aspect-ratio:1;align-self:center}
+#quickModal .mh-logo-wrap .mh-brand-img,
+#quickModal .mh-logo-wrap .mh-brand-svg{
+  width:100%;height:100%;object-fit:contain;aspect-ratio:1}
+#quickModal .mh-visa-pick-logo-slot{flex:0 0 auto;align-self:flex-start}
+#quickModal .mh-visa-pick .mh-mv-logo{
+  width:auto;height:auto;object-fit:contain;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{aspect-ratio:1;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{
+  width:100%;height:100%;aspect-ratio:1}
+#quickModal .mh-visa-pick{min-height:64px}
+@media (max-height:760px){#quickModal .mh-visa-pick{min-height:50px}}
+@media (max-height:680px){#quickModal .mh-visa-pick{min-height:44px}}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:46px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{min-height:42px}
+
+/* Mohamed: wallet rows a bit taller, accounts = cards */
+#wallet .listitem.mh-wone-row{padding-block:8px !important;min-height:50px}
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:7px !important;min-height:48px}
+@media (max-height:843px){
+  #wallet .listitem.mh-wone-row{padding-block:6px !important;min-height:44px}}
+@media (max-height:760px){
+  #wallet .listitem.mh-wone-row{padding-block:5px !important;min-height:40px}
+  #wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:4px !important;min-height:38px}}
+@media (max-height:680px){
+  #wallet .listitem.mh-wone-row{padding-block:3px !important;min-height:34px}
+  #wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:2px !important;min-height:32px}}
+/* taller rows paid for by slimmer green cards: 11 rows stay
+   on one page above the nav */
+#wallet .listitem.mh-wone-row{padding-block:7px !important;min-height:48px}
+#wallet .mh-wsum-oneline{padding-block:8px;margin-bottom:3px}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:52px}
+#walletCardsBlock{margin-top:5px}
+#wallet .mh-wsum-oneline{padding-block:7px}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:48px}
+#walletCardsBlock{margin-top:3px}
+.app:has(#wallet.active){padding-bottom:calc(var(--nav-h) + 30px + env(safe-area-inset-bottom,0px))}

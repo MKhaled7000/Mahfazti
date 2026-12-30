@@ -829,13 +829,16 @@ function qmPickerItems(includeCards){
   if(includeCards) state.cards.filter(c=>!c.hidden).forEach(c=>items.push({id:c.id, name:c.name, isCard:true, kind:'card'}));
   return items;
 }
-/* 2.0.39: a long Arabic word must never break mid-word —
+/* 2.0.40: a long Arabic word must never break mid-word —
    breaking it disconnects its letters. Flag it so CSS gives
    the name the full tile width and shrinks its font instead.
    Multi-word Arabic names still wrap at the spaces. */
 function mhPickerNameCls(name){
   const s = String(name || '').trim();
-  if(!/[\u0600-\u06FF]/.test(s)) return '';
+  if(!/[\u0600-\u06FF]/.test(s)){
+    const longestEn = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
+    return longestEn > 10 ? ' mh-name-en-long' : '';
+  }
   const longest = s.split(/\s+/).reduce((m,w)=>Math.max(m,[...w].length),0);
   if(longest > 18) return ' mh-name-ar-long mh-name-ar-xxlong';
   if(longest > 13) return ' mh-name-ar-long mh-name-ar-xlong';
@@ -885,7 +888,7 @@ function qmPickerBuild(o){
   const shown = group === 'cards' ? cards : accs;
   const tab = (key, label, n) => `<button type="button" class="mm-cat-item ${group===key?'active':''}" onclick="${o.groupFn}('${key}')"><span>${label}</span><small class="u-op-7">${n}</small></button>`;
   const style = (split && typeof mh200Pref === 'function') ? mh200Pref('picker') : 'current';
-  /* 2.0.39: many items -> compact tiles/rows, less scrolling.
+  /* 2.0.40: many items -> compact tiles/rows, less scrolling.
      The normal 11 keep their full size and stay all visible. */
   const totalItems = accs.length + cards.length;
   const density = !split ? '' : totalItems > 18 ? ' mh-picker-denser' : totalItems > 11 ? ' mh-picker-dense' : '';
