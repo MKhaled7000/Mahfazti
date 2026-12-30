@@ -1082,10 +1082,8 @@ body:has(#planModal.show) nav.bottom,body:has(#planItemsModal.show) nav.bottom{z
 .plan-t.inc{color:var(--xw-blue)} .plan-t.exp{color:var(--xw-red)}
 .plan-t.pos{color:var(--xw-blue)} .plan-t.neg{color:var(--xw-red)}
 .plan-sheet .plain{color:var(--text-sub)}
-.plan-collapsed .plan-c,.plan-collapsed th.plan-main:not(.tot),
-.plan-collapsed th.plan-sub,.plan-collapsed tr.plan-r2{display:none}
-.plan-collapsed .plan-sheet thead th.tot,.plan-collapsed .plan-sheet thead th.diff,
-.plan-collapsed .plan-sheet thead th.plan-corner{height:66px}
+.plan-collapsed .plan-c,.plan-collapsed th.plan-main:not(.tot),.plan-collapsed th.plan-sub,.plan-collapsed tr.plan-r2{display:none}
+.plan-collapsed .plan-sheet thead th.tot,.plan-collapsed .plan-sheet thead th.diff,.plan-collapsed .plan-sheet thead th.plan-corner{height:66px}
 #planCollapseBtn.on{color:var(--mint)}
 .plan-addrow{
   width:100%;min-height:44px;border:1.5px dashed var(--line2);border-radius:var(--r);
@@ -1242,12 +1240,7 @@ html[data-theme="dakna"] body{
     var(--bg);
   background-attachment:fixed;
 }
-html[data-theme="dakna"] .panel,
-html[data-theme="dakna"] .wallet-section-card,
-html[data-theme="dakna"] .mm-stats-card,
-html[data-theme="dakna"] .more-menu-group,
-html[data-theme="dakna"] .mh-block,
-html[data-theme="dakna"] .mh-acc-card{
+html[data-theme="dakna"] .panel,html[data-theme="dakna"] .wallet-section-card,html[data-theme="dakna"] .mm-stats-card,html[data-theme="dakna"] .more-menu-group,html[data-theme="dakna"] .mh-block,html[data-theme="dakna"] .mh-acc-card{
   backdrop-filter:blur(16px) saturate(1.3);
   -webkit-backdrop-filter:blur(16px) saturate(1.3);
   border:1px solid var(--line);
@@ -1484,8 +1477,7 @@ details.fold{overflow:hidden}
 .mh-tx-main b{font-size:var(--fs-body)}
 .mh-tx-main small{font-size:var(--fs-caption)}
 /* rows inside a card: dividers only, never a second frame */
-details.fold .c-list,.panel .c-list,.panel .panel,details.fold .panel,
-.mh-block .c-list,.qm-form-scroll .c-list{
+details.fold .c-list,.panel .c-list,.panel .panel,details.fold .panel,.mh-block .c-list,.qm-form-scroll .c-list{
   background:transparent;border:0;border-radius:0;box-shadow:none;
 }
 .cat-mgr-subs{background:transparent;padding:4px var(--card-pad)}
@@ -1824,23 +1816,16 @@ nav.bottom .nav{font-size:var(--fs-micro)}
 .lock-title{font-size:var(--fs-title);font-weight:800}
 .lock-sub{font-size:var(--fs-caption);color:var(--muted)}
 .lock-btn{width:100%;margin-top:6px;padding:12px}
-html[data-theme="dakna"] .mm-stats-card,
-html[data-theme="dakna"] .mh-profile,
-html[data-theme="dakna"] .mh-stmt-hero{
+html[data-theme="dakna"] .mm-stats-card,html[data-theme="dakna"] .mh-profile,html[data-theme="dakna"] .mh-stmt-hero{
   background:linear-gradient(155deg,#0b3d2e,#06231b 60%,#04150f);
   border:1px solid rgba(110,231,183,.35);
 }
 html[data-theme="dakna"] #statementFullModal .mm-stats-card{
   background:var(--panel);border:1px solid var(--line);
 }
-html[data-theme="dakna"] .mh-tx-ico.inc,
-html[data-theme="dakna"] .tx-ico.inc,
-html[data-theme="dakna"] .tx-ico.trn,
-html[data-theme="dakna"] .mh-row-ico{color:#6ee7b7}
-html[data-theme="dakna"] .mh-tx-ico.exp,
-html[data-theme="dakna"] .tx-ico.exp{color:#fbbf24;background:rgba(251,191,36,.16)}
-html[data-theme="dakna"] .mh-pct-pill,
-html[data-theme="dakna"] .mm-f-val{color:#6ee7b7}
+html[data-theme="dakna"] .mh-tx-ico.inc,html[data-theme="dakna"] .tx-ico.inc,html[data-theme="dakna"] .tx-ico.trn,html[data-theme="dakna"] .mh-row-ico{color:#6ee7b7}
+html[data-theme="dakna"] .mh-tx-ico.exp,html[data-theme="dakna"] .tx-ico.exp{color:#fbbf24;background:rgba(251,191,36,.16)}
+html[data-theme="dakna"] .mh-pct-pill,html[data-theme="dakna"] .mm-f-val{color:#6ee7b7}
 html[data-theme="dakna"] .day-group .tx-wrap{position:relative}
 html[data-theme="dakna"] .day-group .tx-wrap::before{
   content:"";position:absolute;top:0;bottom:0;width:2px;
@@ -2197,8 +2182,7 @@ html[data-theme="calm"] nav.bottom{
   left:0;right:0;bottom:0;border-radius:20px 20px 0 0;
   padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
 }
-html[data-theme="calm"] .mh-block,html[data-theme="calm"] .panel,
-html[data-theme="calm"] .day-group{border-radius:18px}
+html[data-theme="calm"] .mh-block,html[data-theme="calm"] .panel,html[data-theme="calm"] .day-group{border-radius:18px}
 /* دارك (dark): compact technical — small radii, flat hero panel, attached
    square nav, plain amounts (no pills), dense rows */
 html[data-theme="dark"]{--card-r:10px;--r:8px}
@@ -2773,8 +2757,7 @@ html[data-theme="dakna"] .q-more{font-size:9px}
   grid-template-columns:minmax(64px,26%) minmax(0,1fr);
 }
 .qm-form-scroll .c-row + .c-row{border-top:0}
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:36px;min-height:36px;max-height:36px;
   border:0 !important;border-bottom:0 !important;box-shadow:none !important;
   background:var(--surface);border-radius:12px;padding:0 10px;
@@ -2785,8 +2768,7 @@ html[data-theme="dakna"] .q-more{font-size:9px}
 }
 .qm-form-scroll textarea{padding:8px 10px;line-height:1.35;resize:none}
 .qm-form-scroll .c-row.focused-row,.qm-form-scroll .c-row.focused-field{box-shadow:none}
-.qm-form-scroll .c-row.focused-row .picker-trigger,
-.qm-form-scroll .c-row.focused-field input{
+.qm-form-scroll .c-row.focused-row .picker-trigger,.qm-form-scroll .c-row.focused-field input{
   background:color-mix(in srgb,var(--mint) 14%,var(--surface));
 }
 .qm-desc-textarea{background:var(--surface) !important}
@@ -2837,10 +2819,7 @@ html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
 .mh-donut-ring{width:132px;height:132px}
 .mh-donut-center{width:78px;height:78px}
 .mh-donut-card{padding:10px}
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input:not([type="checkbox"]),
-.qm-form-scroll textarea,
-.qm-form-scroll select{background:var(--surface)!important}
+.qm-form-scroll .picker-trigger,.qm-form-scroll input:not([type="checkbox"]),.qm-form-scroll textarea,.qm-form-scroll select{background:var(--surface)!important}
 .qm-form-scroll .picker-trigger.qm-focus{background:color-mix(in srgb,var(--accent) 22%,var(--surface))!important}
 .mm-cat-item{background:var(--surface);margin-bottom:4px}
 .mm-cat-item.active{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
@@ -2974,8 +2953,7 @@ html[data-theme="dark"] .mh-hero-stats b.red{color:#fca5a5}
 html[data-theme="dakna"] .day-head{
   margin-inline-start:38px;padding:7px var(--card-pad);
 }
-html[data-record-style="framed"] .day-head,
-html[data-record-style="soft"] .day-head{margin-inline:4px}
+html[data-record-style="framed"] .day-head,html[data-record-style="soft"] .day-head{margin-inline:4px}
 
 /* ---- 10+11: report-item page — same gap under the strip and
    same row sizes as the other pages ---- */
@@ -3018,8 +2996,7 @@ nav.bottom .nav svg{width:20px;height:20px}
 html[data-theme="dakna"] #settingsSubModal .c-row{
   background:var(--panel);border:1px solid var(--line);
 }
-#settingsSubModal .custom-sel-trigger,
-#settingsSubModal .c-row select{
+#settingsSubModal .custom-sel-trigger,#settingsSubModal .c-row select{
   width:fit-content;max-width:100%;justify-self:end;
   border-radius:12px;background:var(--surface);
 }
@@ -3048,25 +3025,15 @@ html[data-theme="dakna"] #settingsSubModal .c-row{
    and picker selection get the coloured frame (like the
    account grid), swap lives inside the إلى حساب frame with
    no frame of its own, description grows with its lines. */
-#quickModal .qm-form-scroll .picker-trigger,
-#quickModal .qm-form-scroll input:not([type="checkbox"]),
-#quickModal .qm-form-scroll textarea,
-#quickModal .qm-form-scroll select{border-radius:14px}
-#quickModal .qg-item,#quickModal .mm-cat-item,
-#quickModal .calc-key,#quickModal .imm-opt,
-#quickModal .qm-recur-btn,#quickModal .inline-inst-toggle{border-radius:14px}
-.qm-form-scroll .focused-row .picker-trigger,
-.qm-form-scroll .focused-row input,
-.qm-form-scroll .focused-row textarea{
+#quickModal .qm-form-scroll .picker-trigger,#quickModal .qm-form-scroll input:not([type="checkbox"]),#quickModal .qm-form-scroll textarea,#quickModal .qm-form-scroll select{border-radius:14px}
+#quickModal .qg-item,#quickModal .mm-cat-item,#quickModal .calc-key,#quickModal .imm-opt,#quickModal .qm-recur-btn,#quickModal .inline-inst-toggle{border-radius:14px}
+.qm-form-scroll .focused-row .picker-trigger,.qm-form-scroll .focused-row input,.qm-form-scroll .focused-row textarea{
   box-shadow:inset 0 0 0 2px var(--mint) !important;
   background:color-mix(in srgb,var(--mint) 9%,var(--surface)) !important;
 }
-.qm-form-scroll .focused-row>label,
-.qm-form-scroll .focused-row .qm-desc-label{color:var(--mint2);font-weight:800}
-html[data-theme="dakna"] .qm-form-scroll .focused-row>label,
-html[data-theme="dakna"] .qm-form-scroll .focused-row .qm-desc-label{color:#6ee7b7}
-#quickModal .qg-item.selected,
-#quickModal .mm-cat-item.active{
+.qm-form-scroll .focused-row>label,.qm-form-scroll .focused-row .qm-desc-label{color:var(--mint2);font-weight:800}
+html[data-theme="dakna"] .qm-form-scroll .focused-row>label,html[data-theme="dakna"] .qm-form-scroll .focused-row .qm-desc-label{color:#6ee7b7}
+#quickModal .qg-item.selected,#quickModal .mm-cat-item.active{
   box-shadow:inset 0 0 0 2px var(--mint);
   background:color-mix(in srgb,var(--mint) 10%,var(--surface));
   color:var(--text);font-weight:700;
@@ -3230,8 +3197,7 @@ html[data-theme="dakna"] nav.bottom .nav.active::before{
 #mainUnifiedHeader{grid-template-columns:auto 1fr}
 #mainUnifiedHeader .utb-left{display:none}
 #mainUnifiedHeader .xw-ico-frame{justify-self:start}
-#mainUnifiedHeader .ym-stepper,
-#mainUnifiedHeader .rep-inline-dates{justify-self:end}
+#mainUnifiedHeader .ym-stepper,#mainUnifiedHeader .rep-inline-dates{justify-self:end}
 .utb-tab-btn{
   background:transparent;border:0;box-shadow:none;
   padding-inline:2px;border-radius:0;
@@ -3296,10 +3262,7 @@ html[data-theme="dakna"] .mh-cat-item-ico{color:#6ee7b7}
 .tx-ico svg,.mh-tx-ico svg{width:19px;height:19px}
 
 /* ---- 11: quick actions separated from hero (no overlap) ---- */
-.mh-quick,
-html[data-theme="calm"] .mh-quick,
-html[data-theme="dark"] .mh-quick,
-html[data-theme="dakna"] .mh-quick{margin-top:12px}
+.mh-quick,html[data-theme="calm"] .mh-quick,html[data-theme="dark"] .mh-quick,html[data-theme="dakna"] .mh-quick{margin-top:12px}
 
 /* ---- 12: month-picker year pill fits the number ---- */
 .ym-year-bar .ym-year-btn{
@@ -3322,8 +3285,7 @@ html[data-theme="dakna"] .mh-quick{margin-top:12px}
 
 /* ---- 14: active filter icon clearly distinguished ---- */
 #btnHdrFilter,#btnToggleFilterHdr,#stmtSearchFilterBtn{position:relative}
-#btnHdrFilter.active,#btnToggleFilterHdr.active,#stmtSearchFilterBtn.active,
-.fab-filter.active{
+#btnHdrFilter.active,#btnToggleFilterHdr.active,#stmtSearchFilterBtn.active,.fab-filter.active{
   background:var(--mint);color:#fff;
   box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 45%,transparent),0 6px 16px rgba(6,40,30,.28);
 }
@@ -3332,14 +3294,12 @@ html[data-theme="dakna"] .mh-quick{margin-top:12px}
   width:7px;height:7px;border-radius:50%;
   background:#f5b04c;box-shadow:0 0 0 2px var(--panel);
 }
-html[data-theme="dakna"] #btnHdrFilter.active,
-html[data-theme="dakna"] #btnToggleFilterHdr.active{color:#04241a}
+html[data-theme="dakna"] #btnHdrFilter.active,html[data-theme="dakna"] #btnToggleFilterHdr.active{color:#04241a}
 
 /* ---- 16: wallet organised; section headers WITH frame ---- */
 .wallet-section-card{margin-top:12px}
 .wallet-horiz-sep{display:none}
-.wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:58px;height:auto;padding:10px 14px;margin-bottom:10px;
   background:var(--panel);border:1px solid var(--line);
@@ -3406,13 +3366,7 @@ html[data-theme="dark"] .nav-add{background:linear-gradient(150deg,#2f6dab,#1632
 .mh-bars-cap b{color:var(--text)}
 
 /* ---- 21: glowing timeline dots (and their line) deleted ---- */
-html[data-theme="dakna"] .mh-timeline::before,
-html[data-theme="dakna"] .mh-tl-row::after,
-html[data-theme="dakna"] .mh-timeline .mh-tl-row::after,
-html[data-theme="dakna"] .tx-wrap::before,
-html[data-theme="dakna"] .tx-wrap::after,
-html[data-theme="dakna"] .mh-tx-row::before,
-html[data-theme="dakna"] .mh-tx-row::after{content:none !important;display:none !important}
+html[data-theme="dakna"] .mh-timeline::before,html[data-theme="dakna"] .mh-tl-row::after,html[data-theme="dakna"] .mh-timeline .mh-tl-row::after,html[data-theme="dakna"] .tx-wrap::before,html[data-theme="dakna"] .tx-wrap::after,html[data-theme="dakna"] .mh-tx-row::before,html[data-theme="dakna"] .mh-tx-row::after{content:none !important;display:none !important}
 html[data-theme="dakna"] .mh-tl-row{padding-inline-start:2px}
 html[data-theme="dakna"] .mh-tx-row{padding-inline-start:2px}
 html[data-theme="dakna"] .tx-row{margin-inline-start:0}
@@ -3472,8 +3426,7 @@ html[data-theme="dakna"] .day-head{margin-inline-start:0}
 
 /* ---- 4: delete/duplicate icons bigger and clearer ---- */
 .qm-mid-actions{gap:8px}
-.qm-mid-actions #qmBtnCopyExisting,
-.qm-mid-actions #qmBtnDeleteExisting{
+.qm-mid-actions #qmBtnCopyExisting,.qm-mid-actions #qmBtnDeleteExisting{
   flex:0 0 58px;width:58px;min-height:46px;height:46px;
   display:inline-flex;align-items:center;justify-content:center;
   border-radius:14px;
@@ -3499,8 +3452,7 @@ html[data-theme="dakna"] .day-head{margin-inline-start:0}
 #analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{
   box-shadow:0 3px 10px rgba(6,40,30,.18);
 }
-html[data-theme="dark"] .mh-cat-amt,
-html[data-theme="dakna"] .mh-cat-amt{
+html[data-theme="dark"] .mh-cat-amt,html[data-theme="dakna"] .mh-cat-amt{
   box-shadow:0 3px 10px rgba(0,0,0,.5);
 }
 
@@ -3511,8 +3463,7 @@ html[data-theme="dakna"] .mh-cat-amt{
    (#083b2a), rising to 6.36/6.14 at the dark end (#03241a);
    white net 12.6+. Selected box darkens instead of whitening
    so its amount keeps the same contrast. ---- */
-html[data-theme="sadeem"] .mm-stats-card,
-html[data-theme="calm"] .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card{
   background:linear-gradient(150deg,#083b2a,#052e21 60%,#03241a);
 }
 html[data-theme="dark"] .mm-stats-card{
@@ -3557,8 +3508,7 @@ html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff7070}
 /* ---- 9: wallet simplified — tinted header band clearly
    distinct from white item cards; each number labelled
    directly over its value, nothing unexplained ---- */
-.wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   background:linear-gradient(150deg,
     color-mix(in srgb,var(--mint) 22%,var(--panel)),
     color-mix(in srgb,var(--mint) 12%,var(--panel)));
@@ -3586,8 +3536,7 @@ html[data-theme="dark"] .wallet-table-head .wth-title{color:var(--mint2)}
   border-radius:var(--card-r);box-shadow:var(--shadow);
   padding:12px 14px;margin-bottom:10px;
 }
-html[data-theme="dakna"] #accountsList .listitem,
-html[data-theme="dakna"] #cardsList .listitem{
+html[data-theme="dakna"] #accountsList .listitem,html[data-theme="dakna"] #cardsList .listitem{
   background:var(--panel);border:1px solid var(--line);
 }
 
@@ -3596,11 +3545,7 @@ html[data-theme="dakna"] #cardsList .listitem{
 #settingsSubModal .c-row{
   grid-template-columns:minmax(0,1fr) 178px;gap:10px;
 }
-#settingsSubModal .c-row .custom-sel-trigger,
-#settingsSubModal .c-row select,
-#settingsSubModal .c-row .aligned-ctrl-btn,
-#settingsSubModal .c-row input[type="text"],
-#settingsSubModal .c-row input[type="number"]{
+#settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"]{
   width:178px;max-width:178px;justify-self:end;
 }
 #settingsSubModal .c-row .xw-switch{justify-self:end}
@@ -3610,24 +3555,16 @@ html[data-theme="dakna"] #cardsList .listitem{
 #settingsSubModal .c-row-btns>*{flex:1 1 0;min-width:0}
 @media (max-width:360px){
   #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 158px}
-  #settingsSubModal .c-row .custom-sel-trigger,
-  #settingsSubModal .c-row select,
-  #settingsSubModal .c-row .aligned-ctrl-btn,
-  #settingsSubModal .c-row input[type="text"],
-  #settingsSubModal .c-row input[type="number"],
-  #settingsSubModal .c-row-btns{width:158px;max-width:158px}
+  #settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"],#settingsSubModal .c-row-btns{width:158px;max-width:158px}
 }
 /* 1.7.0 review fix: wallet header band green-tinted in the
    green themes (matches the summary strip), whatever accent */
-html[data-theme="sadeem"] .wallet-table-head,
-html[data-theme="calm"] .wallet-table-head{
+html[data-theme="sadeem"] .wallet-table-head,html[data-theme="calm"] .wallet-table-head{
   background:linear-gradient(150deg,#e2f2e9,#d2eadd);
   border-color:#a8d0ba;
 }
-html[data-theme="sadeem"] .wallet-table-head .wth-ico,
-html[data-theme="calm"] .wallet-table-head .wth-ico{background:#0b7a52;color:#fff}
-html[data-theme="sadeem"] .wallet-table-head .wth-title,
-html[data-theme="calm"] .wallet-table-head .wth-title{color:#0b5c47}
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,html[data-theme="calm"] .wallet-table-head .wth-ico{background:#0b7a52;color:#fff}
+html[data-theme="sadeem"] .wallet-table-head .wth-title,html[data-theme="calm"] .wallet-table-head .wth-title{color:#0b5c47}
 /* 1.7.0 review fix: selected strip box darkens (specificity) */
 .mm-stats .mm-stat-box.stat-selected{
   background:rgba(0,0,0,.30);
@@ -3651,8 +3588,7 @@ html[data-theme="calm"] .wallet-table-head .wth-title{color:#0b5c47}
    lightest strip end rising to 6.28/6.41 at the dark end
    (bold amounts; the pale pair was #bfdbfe/#fecaca). Selected
    box lightens again instead of the 1.7.0 dark overlay. ---- */
-html[data-theme="sadeem"] .mm-stats-card,
-html[data-theme="calm"] .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card{
   background:linear-gradient(150deg,#0a6b4f,#06402f);
 }
 html[data-theme="dark"] .mm-stats-card{
@@ -3665,8 +3601,7 @@ html[data-theme="dark"] .mm-stat-box b.blue{color:#8fd0ff}
 html[data-theme="dark"] .mm-stat-box b.red{color:#ffa8a8}
 html[data-theme="dakna"] .mm-stat-box b.blue{color:#7cc4ff}
 html[data-theme="dakna"] .mm-stat-box b.red{color:#ffa0a0}
-.mm-stats .mm-stat-box.stat-selected,
-.mm-stat-box.stat-selected{
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected{
   background:rgba(255,255,255,.14);
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);
 }
@@ -3685,10 +3620,7 @@ html[data-theme="dakna"] .mh-hero-stats b.red{color:#ffa0a0}
 
 /* ---- 2: report amount capsule = log capsule exactly:
    tinted pill, no shadow, no border/edges ---- */
-.mh-cat-amt,
-#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt,
-html[data-theme="dark"] .mh-cat-amt,
-html[data-theme="dakna"] .mh-cat-amt{
+.mh-cat-amt,#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt,html[data-theme="dark"] .mh-cat-amt,html[data-theme="dakna"] .mh-cat-amt{
   border:0;box-shadow:none;
   padding:5px 10px;border-radius:999px;
   font-size:var(--fs-amount);font-weight:800;
@@ -3715,22 +3647,13 @@ html[data-theme="dakna"] .mh-cat-amt{
 #settingsSubModal .c-row{
   grid-template-columns:minmax(0,1fr) 150px;gap:10px;
 }
-#settingsSubModal .c-row .custom-sel-trigger,
-#settingsSubModal .c-row select,
-#settingsSubModal .c-row .aligned-ctrl-btn,
-#settingsSubModal .c-row input[type="text"],
-#settingsSubModal .c-row input[type="number"]{
+#settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"]{
   width:150px;max-width:150px;justify-self:end;
 }
 #settingsSubModal .c-row-btns{width:150px;justify-self:end}
 @media (max-width:360px){
   #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 136px}
-  #settingsSubModal .c-row .custom-sel-trigger,
-  #settingsSubModal .c-row select,
-  #settingsSubModal .c-row .aligned-ctrl-btn,
-  #settingsSubModal .c-row input[type="text"],
-  #settingsSubModal .c-row input[type="number"],
-  #settingsSubModal .c-row-btns{width:136px;max-width:136px}
+  #settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"],#settingsSubModal .c-row-btns{width:136px;max-width:136px}
 }
 
 /* ---- 7: picker sheet narrower, clear of the screen edges ---- */
@@ -3745,21 +3668,11 @@ html[data-theme="dakna"] .mh-cat-amt{
 #repChartPanel{height:318px;min-height:318px;max-height:318px}
 #repLegendChips{height:98px;min-height:98px;max-height:98px}
 #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 156px}
-#settingsSubModal .c-row .custom-sel-trigger,
-#settingsSubModal .c-row select,
-#settingsSubModal .c-row .aligned-ctrl-btn,
-#settingsSubModal .c-row input[type="text"],
-#settingsSubModal .c-row input[type="number"],
-#settingsSubModal .c-row-btns{width:156px;max-width:156px}
+#settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"],#settingsSubModal .c-row-btns{width:156px;max-width:156px}
 #settingsSubModal .custom-sel-trigger{padding-inline:12px;gap:8px}
 @media (max-width:360px){
   #settingsSubModal .c-row{grid-template-columns:minmax(0,1fr) 142px}
-  #settingsSubModal .c-row .custom-sel-trigger,
-  #settingsSubModal .c-row select,
-  #settingsSubModal .c-row .aligned-ctrl-btn,
-  #settingsSubModal .c-row input[type="text"],
-  #settingsSubModal .c-row input[type="number"],
-  #settingsSubModal .c-row-btns{width:142px;max-width:142px}
+  #settingsSubModal .c-row .custom-sel-trigger,#settingsSubModal .c-row select,#settingsSubModal .c-row .aligned-ctrl-btn,#settingsSubModal .c-row input[type="text"],#settingsSubModal .c-row input[type="number"],#settingsSubModal .c-row-btns{width:142px;max-width:142px}
 }
 
 /* ============================================================
@@ -3797,8 +3710,7 @@ nav.bottom .nav.active::before{
 
 /* ---- 3: report amount number not bold (list capsule and
    the report-item table amounts) ---- */
-.mh-cat-amt,
-#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{font-weight:400}
+.mh-cat-amt,#analytics:has(#repStatBoxInc.stat-selected) .mh-cat-amt{font-weight:400}
 .subcat-table td.num b{font-weight:400}
 
 /* ---- 4: strip amounts red/blue like the transactions — clear
@@ -3809,14 +3721,10 @@ nav.bottom .nav.active::before{
    the pale 1.8.0 pair was #7cc4ff/#ffa0a0). ---- */
 .mm-stat-box b.blue,.mh-hero-stats b.blue{color:#35c4ff}
 .mm-stat-box b.red,.mh-hero-stats b.red{color:#ff6e6e}
-html[data-theme="dark"] .mm-stat-box b.blue,
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#35c4ff}
-html[data-theme="dark"] .mm-stat-box b.red,
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6e6e}
-html[data-theme="dakna"] .mm-stat-box b.blue,
-html[data-theme="dakna"] .mh-hero-stats b.blue{color:#35c4ff}
-html[data-theme="dakna"] .mm-stat-box b.red,
-html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="dark"] .mm-stat-box b.blue,html[data-theme="dark"] .mh-hero-stats b.blue{color:#35c4ff}
+html[data-theme="dark"] .mm-stat-box b.red,html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="dakna"] .mm-stat-box b.blue,html[data-theme="dakna"] .mh-hero-stats b.blue{color:#35c4ff}
+html[data-theme="dakna"] .mm-stat-box b.red,html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff6e6e}
 
 /* ---- 5: wallet header columns = item columns (same order,
    widths, gap and edge padding), so header totals sit exactly
@@ -3840,8 +3748,7 @@ html[data-theme="dakna"] .mh-hero-stats b.red{color:#ff6e6e}
    plain rows separated by hairlines inside the one sheet;
    the selected row is a soft tint + coloured text + ●. ---- */
 #customSelectModal .sheet{padding-bottom:10px}
-.cs-opt-list,
-html[data-theme="dakna"] .cs-opt-list{
+.cs-opt-list,html[data-theme="dakna"] .cs-opt-list{
   gap:0;overflow-y:auto;background:transparent;
   border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
 }
@@ -3904,8 +3811,7 @@ html[data-theme="dakna"] .cs-opt-list{
   border-radius:var(--card-r);
 }
 #statementFullModal .mm-stats-card{height:var(--stats-h)}
-html[data-theme="sadeem"] #statementFullModal .mm-stats-card,
-html[data-theme="calm"] #statementFullModal .mm-stats-card{
+html[data-theme="sadeem"] #statementFullModal .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#0a6b4f,#06402f);
 }
 html[data-theme="dark"] #statementFullModal .mm-stats-card{
@@ -3923,20 +3829,15 @@ html[data-theme="dakna"] #statementFullModal .mm-stats-card{
 }
 html[data-theme="dakna"] .mm-stats{background:rgba(255,255,255,.05)}
 .mm-stat-box{padding:2px 6px;border-radius:12px}
-.mm-stat-box + .mm-stat-box,
-.mm-stats .mm-stat-box + .mm-stat-box{
+.mm-stat-box + .mm-stat-box,.mm-stats .mm-stat-box + .mm-stat-box{
   border-inline-start:1px solid rgba(255,255,255,.22);
 }
 .mm-stat-box small,#statementFullModal .mm-stat-box small{
   color:#eafff5;font-weight:700;
 }
 .mm-stat-box b,#statementFullModal .mm-stat-box b{color:#ffffff}
-.mm-stat-box b.blue,#statementFullModal .mm-stat-box b.blue,
-html[data-mode="dark"] #statementFullModal .mm-stat-box b.blue,
-html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#35c4ff}
-.mm-stat-box b.red,#statementFullModal .mm-stat-box b.red,
-html[data-mode="dark"] #statementFullModal .mm-stat-box b.red,
-html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#ff6e6e}
+.mm-stat-box b.blue,#statementFullModal .mm-stat-box b.blue,html[data-mode="dark"] #statementFullModal .mm-stat-box b.blue,html[data-theme="dakna"] #statementFullModal .mm-stat-box b.blue{color:#35c4ff}
+.mm-stat-box b.red,#statementFullModal .mm-stat-box b.red,html[data-mode="dark"] #statementFullModal .mm-stat-box b.red,html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#ff6e6e}
 #commitments .mm-stat-box b{color:#fde68a}
 /* selection stays unmistakable inside the translucent panel */
 .mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected{
@@ -3958,28 +3859,24 @@ html[data-theme="dakna"] #statementFullModal .mm-stat-box b.red{color:#ff6e6e}
 }
 
 /* ---- 6: hide the frame behind the account-type chip ---- */
-html[data-hide-acc-kind-frame="on"] .mh-acc-kind,
-html[data-hide-acc-kind-frame="on"] .mh-acc-card:nth-child(even) .mh-acc-kind{
+html[data-hide-acc-kind-frame="on"] .mh-acc-kind,html[data-hide-acc-kind-frame="on"] .mh-acc-card:nth-child(even) .mh-acc-kind{
   background:transparent;padding-inline:0;opacity:.85;
 }
 
 /* ---- 7: hide transaction icons in the log (same feed rows in
    statement/report-item collapse the icon column too) ---- */
 html[data-hide-tx-icons="on"] .tx-ico{display:none}
-html[data-hide-tx-icons="on"] .tx-row,
-html[data-hide-tx-icons="on"] .day-head{
+html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{
   grid-template-columns:minmax(0,1fr) 104px 92px;
 }
 html[data-hide-tx-icons="on"] .mh-date-chip{grid-column:1/2}
 html[data-hide-tx-icons="on"] .day-inc{grid-column:2}
 html[data-hide-tx-icons="on"] .day-exp{grid-column:3}
 html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-row{margin-inline-start:0}
-html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::before,
-html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::after{content:none}
+html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::before,html[data-hide-tx-icons="on"][data-theme="dakna"] .tx-wrap::after{content:none}
 html[data-hide-tx-icons="on"][data-theme="dakna"] .day-head{margin-inline-start:0}
 @media (max-width:400px){
-  html[data-hide-tx-icons="on"] .tx-row,
-  html[data-hide-tx-icons="on"] .day-head{
+  html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{
     grid-template-columns:minmax(0,1fr) 92px 84px;
   }
 }
@@ -4049,20 +3946,15 @@ html[data-theme="dakna"] .mm-stats-card{border-color:rgba(110,231,183,.3)}
 
 /* 1.11.0 — contrast-safe amount summaries, optional independent money typography,
    transparent selection outline, compact projections and installment calculation. */
-html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,
-html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero,
-html[data-theme="sadeem"] #statementFullModal .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero,html[data-theme="sadeem"] #statementFullModal .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#07563f,#06402f);
 }
 .mm-stats,.mh-hero-stats{background:rgba(255,255,255,.035)!important}
-.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stat-box.stat-selected{
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stat-box.stat-selected{
   background:rgba(0,0,0,.13)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.78)!important
 }
-.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,
-html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#9CE2FF!important}
-.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,
-html[data-mode] #statementFullModal .mm-stat-box b.red{color:#FFC4C4!important}
+.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#9CE2FF!important}
+.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,html[data-mode] #statementFullModal .mm-stat-box b.red{color:#FFC4C4!important}
 .mh-hero-stats b{font-variant-numeric:tabular-nums}
 html[data-money-scale="large"]{--mh-money-extra:2px}
 html[data-money-scale="xl"]{--mh-money-extra:4px}
@@ -4107,9 +3999,7 @@ html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero{
     radial-gradient(circle at 80% 30%,rgba(233,196,106,.35) 0 22px,transparent 23px),
     linear-gradient(155deg,#0e8a64 0%,#0a6b4f 45%,#06402f 100%);
 }
-html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,
-html[data-theme="sadeem"] #statementFullModal .mm-stats-card,
-html[data-theme="calm"] #statementFullModal .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,html[data-theme="sadeem"] #statementFullModal .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#0a6b4f,#06402f);
 }
 .mm-stats,.mh-hero-stats{background:rgba(255,255,255,.12)!important}
@@ -4123,15 +4013,12 @@ html[data-theme="dakna"] .mm-stats{background:rgba(255,255,255,.05)!important}
   border:1px solid rgba(255,255,255,.24);
   padding:4px 6px;
 }
-.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stat-box.stat-selected{
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stat-box.stat-selected{
   background:rgba(255,255,255,.24)!important;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)!important;
 }
-.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,
-html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#35c4ff!important}
-.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,
-html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff6e6e!important}
+.mm-stats-card .mm-stat-box b.blue,.mh-hero .mh-hero-stats b.blue,html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#35c4ff!important}
+.mm-stats-card .mm-stat-box b.red,.mh-hero .mh-hero-stats b.red,html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff6e6e!important}
 html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff!important}
 html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070!important}
 html[data-theme="dakna"] .mh-hero-stats b.blue{color:#45a5ff!important}
@@ -4185,8 +4072,7 @@ html[data-hide-acc-kind-frame="on"] .tx-acc-chip{
    the two totals, columns still x-aligned with the items.
    Panel padding is compensated by pulling the panel out by
    the same amount, so column centres do not move. ---- */
-.wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   background:linear-gradient(150deg,#0a6b4f,#06402f);
   border:1px solid rgba(255,255,255,.14);
   color:#fff;
@@ -4258,8 +4144,7 @@ html[data-theme="dakna"] .more-menu-group{background:var(--panel);border-color:v
 
 /* ---- 15: category icons coloured — soft tinted circle
    behind the coloured glyph in management + picker ---- */
-.cat-mgr-main-title .mh-cat-item-ico,
-#quickModal .mh-cat-item-ico{
+.cat-mgr-main-title .mh-cat-item-ico,#quickModal .mh-cat-item-ico{
   display:inline-grid;place-items:center;
   width:34px;height:34px;flex:0 0 34px;border-radius:50%;
   background:var(--surface);
@@ -4267,25 +4152,19 @@ html[data-theme="dakna"] .more-menu-group{background:var(--panel);border-color:v
 
 /* 1.12.0 review fixes (from screenshots) */
 /* quick + blocks align with hero edge in sadeem full-bleed */
-html[data-theme="sadeem"] .mh-quick,
-html[data-theme="sadeem"] .mh-block{margin-inline:0}
+html[data-theme="sadeem"] .mh-quick,html[data-theme="sadeem"] .mh-block{margin-inline:0}
 /* strip: inner translucent panel like home, outer card has
    no border/shadow of its own (no extra frame) */
 .mm-stats-card{padding:6px;border:0;box-shadow:none}
 .mm-stats{border-radius:calc(var(--card-r) - 6px)}
 /* wallet header green strip in every theme (beat the older
    theme-specific light-band rules) */
-html[data-theme="sadeem"] .wallet-table-head,
-html[data-theme="calm"] .wallet-table-head{
+html[data-theme="sadeem"] .wallet-table-head,html[data-theme="calm"] .wallet-table-head{
   background:linear-gradient(150deg,#0a6b4f,#06402f);
   border:1px solid rgba(255,255,255,.14);color:#fff;
 }
-html[data-theme="sadeem"] .wallet-table-head .wth-title,
-html[data-theme="calm"] .wallet-table-head .wth-title,
-html[data-theme="dark"] .wallet-table-head .wth-title,
-html[data-theme="dakna"] .wallet-table-head .wth-title{color:#fff}
-html[data-theme="sadeem"] .wallet-table-head .wth-ico,
-html[data-theme="calm"] .wallet-table-head .wth-ico{
+html[data-theme="sadeem"] .wallet-table-head .wth-title,html[data-theme="calm"] .wallet-table-head .wth-title,html[data-theme="dark"] .wallet-table-head .wth-title,html[data-theme="dakna"] .wallet-table-head .wth-title{color:#fff}
+html[data-theme="sadeem"] .wallet-table-head .wth-ico,html[data-theme="calm"] .wallet-table-head .wth-ico{
   background:rgba(255,255,255,.16);color:#fff;
 }
 /* More: rows sit directly in the group card, no inner frame */
@@ -4356,8 +4235,7 @@ html[data-theme="calm"] .mh-quick,html[data-theme="calm"] .mh-block{margin-inlin
 }
 .cat-mgr-sub-row>div{gap:7px}
 .cat-mgr-main-title{font-weight:800}
-.mh-cat-main b,.tx-main>b,.mh-legend-cat,.mh-legend-chip,
-#qmCatSelectedText{font-weight:800}
+.mh-cat-main b,.tx-main>b,.mh-legend-cat,.mh-legend-chip,#qmCatSelectedText{font-weight:800}
 .subcat-table td:first-child{font-weight:800}
 
 /* ---- 7: no extra green frame around the translucent
@@ -4376,8 +4254,7 @@ html[data-theme="dakna"] .mm-stats{border-color:rgba(110,231,183,.35)}
    and a soft shadow, inset from the cell edges so the
    dividers never clash with it (the dividers touching the
    selected cell fade out). ---- */
-.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stat-box.stat-selected{
+.mm-stats .mm-stat-box.stat-selected,.mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stat-box.stat-selected{
   margin:2px 3px;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.13))!important;
   box-shadow:
@@ -4394,18 +4271,12 @@ html[data-theme="dakna"] .mm-stat-box.stat-selected{
    log filter, category management. The white frame keeps
    a hairline border + soft shadow so it reads on white
    cards and in the dark themes. ---- */
-.mh-cat-ico,.mh-tx-ico,.tx-ico,.mh-cat-item-ico,
-.mh-legend-ico,.mh-legend-chip-ico{
+.mh-cat-ico,.mh-tx-ico,.tx-ico,.mh-cat-item-ico,.mh-legend-ico,.mh-legend-chip-ico{
   background:#ffffff!important;
   border:1px solid rgba(20,60,45,.10);
   box-shadow:0 2px 6px rgba(20,50,38,.10);
 }
-html[data-theme="dark"] .mh-cat-ico,html[data-theme="dark"] .mh-tx-ico,
-html[data-theme="dark"] .tx-ico,html[data-theme="dark"] .mh-cat-item-ico,
-html[data-theme="dark"] .mh-legend-ico,html[data-theme="dark"] .mh-legend-chip-ico,
-html[data-theme="dakna"] .mh-cat-ico,html[data-theme="dakna"] .mh-tx-ico,
-html[data-theme="dakna"] .tx-ico,html[data-theme="dakna"] .mh-cat-item-ico,
-html[data-theme="dakna"] .mh-legend-ico,html[data-theme="dakna"] .mh-legend-chip-ico{
+html[data-theme="dark"] .mh-cat-ico,html[data-theme="dark"] .mh-tx-ico,html[data-theme="dark"] .tx-ico,html[data-theme="dark"] .mh-cat-item-ico,html[data-theme="dark"] .mh-legend-ico,html[data-theme="dark"] .mh-legend-chip-ico,html[data-theme="dakna"] .mh-cat-ico,html[data-theme="dakna"] .mh-tx-ico,html[data-theme="dakna"] .tx-ico,html[data-theme="dakna"] .mh-cat-item-ico,html[data-theme="dakna"] .mh-legend-ico,html[data-theme="dakna"] .mh-legend-chip-ico{
   border-color:rgba(255,255,255,.28);
   box-shadow:0 2px 8px rgba(0,0,0,.45);
 }
@@ -4432,24 +4303,15 @@ html[data-theme="dakna"] .tx-ico.trn,html[data-theme="dakna"] .mh-tx-ico.trn{col
    are light panel cards with green accents (icon, title,
    faint green totals panel); column geometry unchanged,
    so header totals still sit over the item columns. ---- */
-.wallet-table-head,
-html[data-theme="sadeem"] .wallet-table-head,
-html[data-theme="calm"] .wallet-table-head,
-html[data-theme="dark"] .wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="sadeem"] .wallet-table-head,html[data-theme="calm"] .wallet-table-head,html[data-theme="dark"] .wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   background:var(--panel);
   border:1px solid var(--line);
   color:var(--text);
   box-shadow:var(--shadow);
 }
-.wallet-table-head .wth-title,
-html[data-theme="sadeem"] .wallet-table-head .wth-title,
-html[data-theme="calm"] .wallet-table-head .wth-title,
-html[data-theme="dark"] .wallet-table-head .wth-title{color:var(--mint2)}
+.wallet-table-head .wth-title,html[data-theme="sadeem"] .wallet-table-head .wth-title,html[data-theme="calm"] .wallet-table-head .wth-title,html[data-theme="dark"] .wallet-table-head .wth-title{color:var(--mint2)}
 html[data-theme="dakna"] .wallet-table-head .wth-title{color:#6ee7b7}
-.wallet-table-head .wth-ico,
-html[data-theme="sadeem"] .wallet-table-head .wth-ico,
-html[data-theme="calm"] .wallet-table-head .wth-ico{
+.wallet-table-head .wth-ico,html[data-theme="sadeem"] .wallet-table-head .wth-ico,html[data-theme="calm"] .wallet-table-head .wth-ico{
   background:color-mix(in srgb,var(--mint) 14%,transparent);
   color:var(--mint2);
 }
@@ -4529,13 +4391,7 @@ html[data-theme="dark"] .mm-stats{
    calm surface in every theme (dark themes keep their own
    panel, just no dark gradient card and no alternation).
    Balance stays clear blue/red on the light card. ---- */
-.mh-acc-card,.mh-acc-card:nth-child(even),.mh-card-card,
-html[data-theme="dark"] .mh-acc-card,
-html[data-theme="dark"] .mh-acc-card:nth-child(even),
-html[data-theme="dark"] .mh-card-card,
-html[data-theme="dakna"] .mh-acc-card,
-html[data-theme="dakna"] .mh-acc-card:nth-child(even),
-html[data-theme="dakna"] .mh-card-card{
+.mh-acc-card,.mh-acc-card:nth-child(even),.mh-card-card,html[data-theme="dark"] .mh-acc-card,html[data-theme="dark"] .mh-acc-card:nth-child(even),html[data-theme="dark"] .mh-card-card,html[data-theme="dakna"] .mh-acc-card,html[data-theme="dakna"] .mh-acc-card:nth-child(even),html[data-theme="dakna"] .mh-card-card{
   background:linear-gradient(150deg,
     color-mix(in srgb,var(--mint) 7%,var(--panel)),
     var(--panel2));
@@ -4544,8 +4400,7 @@ html[data-theme="dakna"] .mh-card-card{
   box-shadow:var(--shadow);
 }
 .mh-acc-card .mh-acc-name{color:var(--text)}
-.mh-acc-card .mh-acc-kind,
-.mh-acc-card:nth-child(even) .mh-acc-kind{
+.mh-acc-card .mh-acc-kind,.mh-acc-card:nth-child(even) .mh-acc-kind{
   background:var(--surface);color:var(--text-sub);opacity:1;
 }
 html[data-hide-acc-kind-frame="on"] .mh-acc-card .mh-acc-kind{
@@ -4554,10 +4409,8 @@ html[data-hide-acc-kind-frame="on"] .mh-acc-card .mh-acc-kind{
 .mh-acc-card .mh-acc-balrow small{color:var(--muted);opacity:1}
 .mh-acc-card .mh-acc-sub{color:var(--muted);opacity:1}
 .mh-acc-card .mh-acc-bal{color:var(--text)}
-.mh-acc-card .mh-acc-bal.blue,
-.mh-acc-card:nth-child(even) .mh-acc-bal.blue{color:var(--xw-blue)}
-.mh-acc-card .mh-acc-bal.red,
-.mh-acc-card:nth-child(even) .mh-acc-bal.red{color:var(--xw-red)}
+.mh-acc-card .mh-acc-bal.blue,.mh-acc-card:nth-child(even) .mh-acc-bal.blue{color:var(--xw-blue)}
+.mh-acc-card .mh-acc-bal.red,.mh-acc-card:nth-child(even) .mh-acc-bal.red{color:var(--xw-red)}
 html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.blue{color:#6ee7b7}
 html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
 
@@ -4586,22 +4439,17 @@ html[data-theme="dakna"] .mh-acc-card .mh-acc-bal.red{color:#f5b04c}
    and the dividers stay exactly as approved; amounts a
    touch brighter so red/blue stay clear on the calmer
    strip. Home hero gradient and its amounts untouched. ---- */
-html[data-theme="sadeem"] .mm-stats-card,
-html[data-theme="sadeem"] #statementFullModal .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="sadeem"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#33685c,#254f45);
 }
-html[data-theme="calm"] .mm-stats-card,
-html[data-theme="calm"] #statementFullModal .mm-stats-card{
+html[data-theme="calm"] .mm-stats-card,html[data-theme="calm"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#3a6b57,#2a5041);
 }
-html[data-theme="dark"] .mm-stats-card,
-html[data-theme="dark"] #statementFullModal .mm-stats-card{
+html[data-theme="dark"] .mm-stats-card,html[data-theme="dark"] #statementFullModal .mm-stats-card{
   background:linear-gradient(150deg,#2e4c6a,#1e3449);
 }
-.mm-stats-card .mm-stat-box b.blue,
-html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#45ccff!important}
-.mm-stats-card .mm-stat-box b.red,
-html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
+.mm-stats-card .mm-stat-box b.blue,html[data-mode] #statementFullModal .mm-stat-box b.blue{color:#45ccff!important}
+.mm-stats-card .mm-stat-box b.red,html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
 
 /* ============================================================
    Mahfazti 1.15.1 — Mohamed's 5 notes on 1.14.0.
@@ -4618,11 +4466,11 @@ html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
    ============================================================ */
 
 /* ---- 1: home account/card cards — light varied tints ----
-   Palette = the existing --pa*/--ps* day-tile tokens, which
-   already have a light set and a muted dark set, so every
+   Palette = the existing --pa*/--ps* day-tile tokens,which
+   already have a light set and a muted dark set,so every
    theme gets varied cards that are neither white nor the old
    dark-green gradient. Cards cycle through 14 tints in scroll
-   order, accounts and cards alike (home + dakna home share
+   order,accounts and cards alike (home + dakna home share
    .mh-acc-scroll). */
 .mh-block .mh-acc-scroll .mh-acc-card{
   color:var(--text);
@@ -4650,8 +4498,7 @@ html[data-mode] #statementFullModal .mm-stat-box b.red{color:#ff7d7d!important}
   border:1px solid rgba(20,60,45,.08);font-size:15px;
 }
 html[data-mode="dark"] .mh-acc-card .mh-acc-ico{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14)}
-.mh-acc-card .mh-acc-kind,
-.mh-acc-card:nth-child(even) .mh-acc-kind{
+.mh-acc-card .mh-acc-kind,.mh-acc-card:nth-child(even) .mh-acc-kind{
   background:rgba(255,255,255,.55);color:var(--text-sub);opacity:1;
 }
 html[data-mode="dark"] .mh-acc-card .mh-acc-kind{background:rgba(255,255,255,.10);color:var(--text-sub)}
@@ -4661,10 +4508,8 @@ html[data-hide-acc-kind-frame="on"] .mh-acc-card .mh-acc-kind{background:transpa
 .mh-acc-card .mh-acc-bal{color:var(--text)}
 html[data-mode="light"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue{color:#1d4ed8}
 html[data-mode="light"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red{color:#dc2626}
-html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue,
-html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue{color:#4db8ff}
-html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red,
-html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red{color:#ff6b6b}
+html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue,html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.blue{color:#4db8ff}
+html[data-mode="dark"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red,html[data-theme="dakna"] .mh-acc-scroll .mh-acc-card .mh-acc-bal.red{color:#ff6b6b}
 
 /* ---- 3: summary strip — much calmer light colour fitting
    the page cards. Outer card = soft tint of the page, inner
@@ -4694,10 +4539,7 @@ html[data-theme="dakna"]{
   --strip-line:rgba(110,231,183,.28);
   --strip-label:#a9cbbd; --strip-ink:#eef7f2;
 }
-html[data-theme="sadeem"] .mm-stats-card,
-html[data-theme="calm"] .mm-stats-card,
-html[data-theme="dark"] .mm-stats-card,
-html[data-theme="dakna"] .mm-stats-card{
+html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,html[data-theme="dark"] .mm-stats-card,html[data-theme="dakna"] .mm-stats-card{
   background:var(--strip-bg);
   border:1px solid var(--strip-line);
   box-shadow:var(--shadow);
@@ -4716,9 +4558,7 @@ html[data-mode="dark"] .mm-stats-card .mm-stat-box b.red{color:#ff6b6b !importan
 html[data-mode="light"] #commitments .mm-stat-box b{color:#b45309}
 html[data-mode="dark"] #commitments .mm-stat-box b{color:#fbbf24}
 /* selected cell on the calm strip: lifted pale pill, mint ring */
-.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
-.mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,.mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
   margin:2px 3px;border-radius:14px;
   background:rgba(255,255,255,.85) !important;
   box-shadow:inset 0 0 0 1.5px var(--mint),0 3px 8px rgba(20,50,38,.16) !important;
@@ -4747,10 +4587,7 @@ html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected{
 #statementFullModal .mh-stmt-bal b{color:var(--strip-ink)}
 #statementFullModal .mh-stmt-bal small{color:var(--mint2)}
 html[data-mode="dark"] #statementFullModal .mh-stmt-bal small{color:#6ee7b7}
-html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
-html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
-html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,
-html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats{
+html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats,html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats{
   position:static;height:56px;margin-top:10px;padding:0;
   background:transparent;border:0;box-shadow:none;
 }
@@ -4794,8 +4631,7 @@ html[data-theme="calm"] #cardsSectionCard{
   --wsec-head:linear-gradient(150deg,#ecd29a,#dfbc72);
   --wsec-line:rgba(161,98,7,.38);
 }
-html[data-theme="dark"] #accountsSectionCard,
-html[data-theme="dakna"] #accountsSectionCard{
+html[data-theme="dark"] #accountsSectionCard,html[data-theme="dakna"] #accountsSectionCard{
   --wsec-accent:#34d399; --wsec-title:#8fd8b8;
   --wsec-panel:linear-gradient(160deg,#20362b,#1a2b22);
   --wsec-head:linear-gradient(150deg,#2b4c3b,#223d30);
@@ -4803,8 +4639,7 @@ html[data-theme="dakna"] #accountsSectionCard{
   --wsec-line:rgba(110,231,183,.26);
   --wsec-cols:rgba(0,0,0,.20);
 }
-html[data-theme="dark"] #cardsSectionCard,
-html[data-theme="dakna"] #cardsSectionCard{
+html[data-theme="dark"] #cardsSectionCard,html[data-theme="dakna"] #cardsSectionCard{
   --wsec-accent:#e6c15a; --wsec-title:#f0cd7a;
   --wsec-panel:linear-gradient(160deg,#352c1c,#2b2417);
   --wsec-head:linear-gradient(150deg,#4d3f21,#3e331c);
@@ -4822,27 +4657,15 @@ html[data-theme="dakna"] #cardsSectionCard{--wsec-panel:linear-gradient(160deg,r
 }
 #walletViewAcc .wallet-section-card{margin-top:6px}
 .wallet-horiz-sep{height:4px}
-.wallet-table-head,
-html[data-theme="sadeem"] .wallet-table-head,
-html[data-theme="calm"] .wallet-table-head,
-html[data-theme="dark"] .wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="sadeem"] .wallet-table-head,html[data-theme="calm"] .wallet-table-head,html[data-theme="dark"] .wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   background:var(--wsec-head);
   border:1px solid var(--wsec-line);
   border-inline-start:4px solid var(--wsec-accent);
   border-radius:16px;color:var(--text);
   box-shadow:none;margin-bottom:7px;
 }
-.wallet-table-head .wth-title,
-html[data-theme="sadeem"] .wallet-table-head .wth-title,
-html[data-theme="calm"] .wallet-table-head .wth-title,
-html[data-theme="dark"] .wallet-table-head .wth-title,
-html[data-theme="dakna"] .wallet-table-head .wth-title{color:var(--wsec-title);font-weight:800}
-.wallet-table-head .wth-ico,
-html[data-theme="sadeem"] .wallet-table-head .wth-ico,
-html[data-theme="calm"] .wallet-table-head .wth-ico,
-html[data-theme="dark"] .wallet-table-head .wth-ico,
-html[data-theme="dakna"] .wallet-table-head .wth-ico{
+.wallet-table-head .wth-title,html[data-theme="sadeem"] .wallet-table-head .wth-title,html[data-theme="calm"] .wallet-table-head .wth-title,html[data-theme="dark"] .wallet-table-head .wth-title,html[data-theme="dakna"] .wallet-table-head .wth-title{color:var(--wsec-title);font-weight:800}
+.wallet-table-head .wth-ico,html[data-theme="sadeem"] .wallet-table-head .wth-ico,html[data-theme="calm"] .wallet-table-head .wth-ico,html[data-theme="dark"] .wallet-table-head .wth-ico,html[data-theme="dakna"] .wallet-table-head .wth-ico{
   background:rgba(255,255,255,.62);color:var(--wsec-title);
   border:1px solid var(--wsec-line);
 }
@@ -4861,12 +4684,10 @@ html[data-mode="dark"] .wallet-table-head .wth-ico{background:rgba(255,255,255,.
 }
 #accountsList .listitem:last-child,#cardsList .listitem:last-child{margin-bottom:0}
 /* appearance options still honoured on the new panels */
-html[data-item-style="frameless"] .wallet-section-card,
-html[data-group-frames="off"] .wallet-section-card{
+html[data-item-style="frameless"] .wallet-section-card,html[data-group-frames="off"] .wallet-section-card{
   background:transparent;border-color:transparent;box-shadow:none;
 }
-html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),
-html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
+html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
   border-color:transparent;box-shadow:none;
 }
 
@@ -4884,8 +4705,7 @@ html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
 .qm-form-scroll .qm-lower-desc-section{
   height:auto;min-height:50px;max-height:none;flex:0 0 auto;padding-block:6px;
 }
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:40px;min-height:40px;max-height:40px;
 }
 .qm-form-scroll .qm-desc-textarea{max-height:none}
@@ -4921,8 +4741,7 @@ html[data-mode="dark"] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{col
   height:47px;min-height:47px;max-height:47px;flex:0 0 47px;
 }
 .qm-form-scroll .qm-lower-desc-section{height:auto;max-height:none;flex:0 0 auto}
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:38px;min-height:38px;max-height:38px;
 }
 .qm-form-scroll .qm-desc-textarea{max-height:none}
@@ -4961,8 +4780,7 @@ html[dir="ltr"][data-theme="dakna"] .wallet-table-head{padding-inline-end:12.5px
   height:auto;min-height:46px;max-height:none;flex:0 0 auto;
   overflow:visible;padding-block:5px;
 }
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:36px;min-height:36px;max-height:36px;
 }
 .qm-form-scroll .qm-desc-textarea{max-height:none;min-height:36px;overflow:visible}
@@ -5004,8 +4822,7 @@ html[dir="ltr"][data-theme="dakna"] .wallet-table-head{padding-inline-end:12.5px
   border-inline-start:1px solid var(--wsec-line);
   padding-inline-start:15px;
 }
-html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),
-html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
+html[data-item-style="frameless"] :is(#accountsList .listitem,#cardsList .listitem),html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
   border-inline-start-color:transparent;
 }
 .mh-brand-svg{display:block;width:100%;height:100%}
@@ -5022,11 +4839,7 @@ html[data-group-frames="off"] :is(#accountsList .listitem,#cardsList .listitem){
    it is not a visible frame). Home hero unchanged.
    Statement: the merged header is the one frame there, so
    its inner strip stays frameless inside it. */
-.mm-stats-card,
-html[data-theme="sadeem"] .mm-stats-card,
-html[data-theme="calm"] .mm-stats-card,
-html[data-theme="dark"] .mm-stats-card,
-html[data-theme="dakna"] .mm-stats-card{
+.mm-stats-card,html[data-theme="sadeem"] .mm-stats-card,html[data-theme="calm"] .mm-stats-card,html[data-theme="dark"] .mm-stats-card,html[data-theme="dakna"] .mm-stats-card{
   background:transparent;border:0;box-shadow:none;padding:0;
 }
 .mm-stats-card .mm-stats{
@@ -5038,15 +4851,10 @@ html[data-theme="dakna"] .mm-stats-card{
 }
 /* dark themes: beat the old translucent-white inner-panel rules
    so the single frame carries the calm strip gradient there too */
-html[data-theme="dark"] .mm-stats-card .mm-stats,
-html[data-theme="dakna"] .mm-stats-card .mm-stats{
+html[data-theme="dark"] .mm-stats-card .mm-stats,html[data-theme="dakna"] .mm-stats-card .mm-stats{
   background:var(--strip-bg) !important;
 }
-#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
+#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
   background:transparent !important;border:0;box-shadow:none;
   padding:0 2px;
 }
@@ -5060,9 +4868,7 @@ html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-
    same grid column and height, selected or not, so moving
    the selection shifts nothing. */
 .mm-stats-card .mm-stat-box{padding:7px 6px}
-.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
-.mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,.mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
   margin:0 3px;padding:7px 6px;border-radius:14px;
 }
 #commitments .mm-stats{grid-template-columns:1fr}
@@ -5070,11 +4876,11 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
 
 /* ---- 6: home expense category rows — light varied colours ----
    Same --pa*/--ps* pastel family and gradient as the home
-   account cards (1.15.0 note 1), cycling per row, so each
+   account cards (1.15.0 note 1),cycling per row,so each
    category row reads as its own light card in every theme
    that shows the donut block (فاتح/كريمي/دارك; داكنة home
-   has no category rows). Text stays --text, the percentage
-   --text-sub, both readable on the light tints (muted dark
+   has no category rows). Text stays --text,the percentage
+   --text-sub,both readable on the light tints (muted dark
    tints in دارك). The white icon frame stays. */
 .mh-donut-block .mh-legend{gap:6px}
 .mh-donut-block .mh-legend-row{
@@ -5109,11 +4915,7 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
    sides, inline-start padding grows by the 3px difference
    so header title/totals stay exactly where they were,
    aligned over the row columns. All themes. ---- */
-.wallet-table-head,
-html[data-theme="sadeem"] .wallet-table-head,
-html[data-theme="calm"] .wallet-table-head,
-html[data-theme="dark"] .wallet-table-head,
-html[data-theme="dakna"] .wallet-table-head{
+.wallet-table-head,html[data-theme="sadeem"] .wallet-table-head,html[data-theme="calm"] .wallet-table-head,html[data-theme="dark"] .wallet-table-head,html[data-theme="dakna"] .wallet-table-head{
   border-inline-start:1px solid var(--wsec-line);
   padding-inline-start:17px;
 }
@@ -5161,17 +4963,14 @@ html[data-mode="dark"] .mh-stmt-ico{box-shadow:0 1px 4px rgba(0,0,0,.45)}
    still readable on the darker tint. Geometry (taller pill
    from 1.16.0) untouched; dark themes go darker too instead
    of translucent white. */
-.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
-.mm-stats-card .mm-stat-box.stat-selected{
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,.mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(11,92,71,.17) !important;
   box-shadow:inset 0 0 0 1.5px var(--mint),0 3px 8px rgba(20,50,38,.14) !important;
 }
 html[data-theme="calm"] .mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(122,95,40,.20) !important;
 }
-html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(0,0,0,.32) !important;
   box-shadow:inset 0 0 0 1.5px rgba(110,231,183,.75),0 3px 8px rgba(0,0,0,.35) !important;
 }
@@ -5227,8 +5026,7 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
 #qmDockCat .mh-cat-item-ico svg{width:16px;height:16px}
 /* 1.17.1 review fix: dark themes' icon-frame rule outranked
    the frameless legend icon above */
-html[data-theme="dark"] .mh-donut-block .mh-legend-ico,
-html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
+html[data-theme="dark"] .mh-donut-block .mh-legend-ico,html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
   background:transparent !important;border:0;box-shadow:none;
 }
 
@@ -5257,8 +5055,7 @@ html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
    still reads at a glance. No mint ring, no dark shadow.
    Same .mm-stats-card strip on log / reports / report-item /
    commitments, all themes; geometry untouched. ---- */
-.mm-stats-card .mm-stats .mm-stat-box.stat-selected,
-.mm-stats-card .mm-stat-box.stat-selected{
+.mm-stats-card .mm-stats .mm-stat-box.stat-selected,.mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(11,92,71,.20) !important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.85) !important;
   border-inline-start-color:transparent;
@@ -5266,9 +5063,7 @@ html[data-theme="dakna"] .mh-donut-block .mh-legend-ico{
 html[data-theme="calm"] .mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(122,95,40,.24) !important;
 }
-html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,
-html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
+html[data-mode="dark"] .mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dark"] .mm-stats-card .mm-stat-box.stat-selected,html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(0,0,0,.38) !important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.38) !important;
 }
@@ -5291,11 +5086,7 @@ html[data-theme="dakna"] .mm-stats-card .mm-stat-box.stat-selected{
    soft strip line, same family as the home hero inner strip
    and the log/reports inner panel; labels/amounts keep
    their strip colours. Height unchanged. ---- */
-#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,
-html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
+#statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="sadeem"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="calm"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="dark"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats,html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{
   background:var(--strip-panel) !important;
   border:1px solid var(--strip-line);
   border-radius:16px;
@@ -5315,10 +5106,8 @@ html[data-theme="dakna"] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-
 }
 .mh-kind-badge.is-acc{background:#d7f0e4;color:#0b5c47}
 .mh-kind-badge.is-card{background:#f7e3ae;color:#7a5a00}
-html[data-theme="dark"] .mh-kind-badge.is-acc,
-html[data-theme="dakna"] .mh-kind-badge.is-acc{background:rgba(52,211,153,.22);color:#6ee7b7}
-html[data-theme="dark"] .mh-kind-badge.is-card,
-html[data-theme="dakna"] .mh-kind-badge.is-card{background:rgba(233,196,106,.22);color:#e9c46a}
+html[data-theme="dark"] .mh-kind-badge.is-acc,html[data-theme="dakna"] .mh-kind-badge.is-acc{background:rgba(52,211,153,.22);color:#6ee7b7}
+html[data-theme="dark"] .mh-kind-badge.is-card,html[data-theme="dakna"] .mh-kind-badge.is-card{background:rgba(233,196,106,.22);color:#e9c46a}
 .mh-logo-wrap{position:relative;display:inline-flex;flex:0 0 auto;line-height:0}
 .mh-logo-wrap .mh-brand-img,.mh-logo-wrap .mh-brand-svg{width:100%;height:100%}
 .mh-logo-sm{width:26px;height:26px}
@@ -5436,43 +5225,31 @@ html[data-theme="dakna"] .mh-kind-badge.is-card{background:rgba(233,196,106,.22)
 .mh-visa-col--end{text-align:end;align-items:flex-end}
 
 /* --- أعلى السجل/التقارير أ --- */
-html[data-mh-top="a"][data-tab="trans"] .top,
-html[data-mh-top="a"][data-tab="analytics"] .top{
+html[data-mh-top="a"][data-tab="trans"] .top,html[data-mh-top="a"][data-tab="analytics"] .top{
   background:linear-gradient(155deg,#0e8a64,#06402f);color:#fff;
   border-bottom:0;border-radius:0 0 24px 24px;
 }
-html[data-mh-top="a"][data-tab="trans"] .top .utb-tab-btn,
-html[data-mh-top="a"][data-tab="analytics"] .top .utb-tab-btn{color:#fff}
-html[data-mh-top="a"][data-tab="trans"] .top .utb-ico-btn,
-html[data-mh-top="a"][data-tab="analytics"] .top .utb-ico-btn{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-tab-btn,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-tab-btn{color:#fff}
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-ico-btn,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn{
   background:rgba(255,255,255,.16);color:#fff;border-radius:50%;
 }
-html[data-mh-top="a"][data-tab="trans"] .top .ym-stepper,
-html[data-mh-top="a"][data-tab="analytics"] .top .ym-stepper{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper{
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;
 }
-html[data-mh-top="a"][data-tab="trans"] .top .step-label,
-html[data-mh-top="a"][data-tab="analytics"] .top .step-label{color:#fff}
-html[data-mh-top="a"][data-tab="trans"] .top .step-arrow,
-html[data-mh-top="a"][data-tab="analytics"] .top .step-arrow{color:#cdeee0}
-html[data-mh-top="a"] #trans .mm-stats-card,
-html[data-mh-top="a"] #analytics .mm-stats-card{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-label,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-label{color:#fff}
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-arrow,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-arrow{color:#cdeee0}
+html[data-mh-top="a"] #trans .mm-stats-card,html[data-mh-top="a"] #analytics .mm-stats-card{
   background:linear-gradient(155deg,#0e8a64,#06402f);border:0;color:#fff;
   border-radius:24px;padding:14px;
 }
-html[data-mh-top="a"] #trans .mm-stats,
-html[data-mh-top="a"] #analytics .mm-stats{
+html[data-mh-top="a"] #trans .mm-stats,html[data-mh-top="a"] #analytics .mm-stats{
   background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
   border-radius:18px;padding:10px 6px;
 }
-html[data-mh-top="a"] #trans .mm-stat-box small,
-html[data-mh-top="a"] #analytics .mm-stat-box small{color:#cdeee0}
-html[data-mh-top="a"] #trans .mm-stat-box b,
-html[data-mh-top="a"] #analytics .mm-stat-box b{color:#fff}
-html[data-mh-top="a"] #trans .mm-stat-box b.blue,
-html[data-mh-top="a"] #analytics .mm-stat-box b.blue{color:#7cc4ff}
-html[data-mh-top="a"] #trans .mm-stat-box b.red,
-html[data-mh-top="a"] #analytics .mm-stat-box b.red{color:#ff9d9d}
+html[data-mh-top="a"] #trans .mm-stat-box small,html[data-mh-top="a"] #analytics .mm-stat-box small{color:#cdeee0}
+html[data-mh-top="a"] #trans .mm-stat-box b,html[data-mh-top="a"] #analytics .mm-stat-box b{color:#fff}
+html[data-mh-top="a"] #trans .mm-stat-box b.blue,html[data-mh-top="a"] #analytics .mm-stat-box b.blue{color:#7cc4ff}
+html[data-mh-top="a"] #trans .mm-stat-box b.red,html[data-mh-top="a"] #analytics .mm-stat-box b.red{color:#ff9d9d}
 
 /* --- أعلى السجل/التقارير ج --- */
 .mh-topc{
@@ -5525,71 +5302,36 @@ html[data-theme="dakna"] .mh-topc-net{color:#6ee7b7}
   text-overflow:ellipsis;white-space:nowrap;text-align:start}
 
 /* --- نموذج الإضافة أ --- */
-html[data-mh-add="a"] #qmUpperScroll{background:transparent;border:0;box-shadow:none;gap:10px;overflow:visible}
-html[data-mh-add="a"] #qmUpperScroll .c-row,
-html[data-mh-add="a"] #qmDescRow{
-  background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  box-shadow:var(--shadow);padding-inline:14px;
-}
-html[data-mh-add="a"] #qmUpperScroll .c-row + .c-row{border-top:1px solid var(--line)}
-html[data-mh-add="a"] #qmAmountRow{
-  order:-5;background:linear-gradient(155deg,#0e8a64,#06402f);color:#fff;
-  border:0;border-radius:24px 24px 0 0;flex-direction:column;align-items:center;
-  gap:2px;padding:18px 14px 6px;box-shadow:none;
-}
-html[data-mh-add="a"] #qmAmountRow label{color:#cdeee0}
-html[data-mh-add="a"] #qmAmount{
-  background:transparent;border:0;color:#fff;text-align:center;
-  font-size:var(--fs-display);font-weight:800;
-}
-html[data-mh-add="a"] #mhQuickAmts{
-  order:-4;background:linear-gradient(180deg,#075c43,#06402f);
-  border-radius:0 0 24px 24px;padding:6px 14px 18px;
-  display:flex;justify-content:center;gap:8px;
-}
-.mh-quick-amts button{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
-  color:#fff;border-radius:999px;padding:7px 18px;font-weight:800;
-  font-variant-numeric:tabular-nums;
-}
-html[data-mh-add="a"] #qmCatRow{order:-3}
-html[data-mh-add="a"] #qmDateRow{order:-2}
-html[data-mh-add="a"] #mhAddChips{order:-1}
-html[data-mh-add="a"] #qmDescRow{order:1;min-height:56px}
-html[data-mh-add="a"] #qmNoteRow{order:2}
-.mh-add-chips-lbl{font-size:var(--fs-caption);font-weight:800;color:var(--muted);margin:2px 2px 8px}
-.mh-add-chips-row{
-  display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;
-  scrollbar-width:none;
-}
-.mh-add-chips-row::-webkit-scrollbar{display:none}
-.mh-add-chip{
-  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
-  background:var(--panel);border:2px solid var(--line);border-radius:16px;
-  padding:8px 12px;color:var(--text);
-}
-.mh-add-chip.selected{border-color:#0f9d6e;background:color-mix(in srgb,var(--mint) 12%,var(--panel))}
-.mh-add-chip-name{font-weight:800;white-space:nowrap}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* --- نموذج الإضافة ب --- */
-html[data-mh-add="b"] #qmUpperScroll{background:transparent;border:0;box-shadow:none;gap:10px;overflow:visible}
-html[data-mh-add="b"] #mhAddGrid{order:-2}
-html[data-mh-add="b"] #qmUpperScroll .c-row,
-html[data-mh-add="b"] #qmDescRow{
-  background:var(--panel);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);padding-inline:14px;
-}
-html[data-mh-add="b"] #qmDescRow{min-height:56px}
-.mh-add-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
-.mh-add-gcard{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  background:var(--panel);border:2px solid var(--line);border-radius:20px;
-  padding:14px 6px;color:var(--text);box-shadow:var(--shadow);
-}
-.mh-add-gcard.selected{border-color:#0f9d6e;background:color-mix(in srgb,var(--mint) 10%,var(--panel))}
-.mh-add-gname{font-weight:800;max-width:100%;overflow:hidden;
-  text-overflow:ellipsis;white-space:nowrap}
-html[data-mh-add="b"] .mm-type-tabs .mm-tab{border-radius:16px}
+
+
+
+
+
+
+
+
+
 
 /* --- المزيد ب: شبكة ملونة --- */
 #settings .mh-profile{
@@ -5610,8 +5352,7 @@ html[data-mh-add="b"] .mm-type-tabs .mm-tab{border-radius:16px}
   width:52px;height:52px;flex-basis:52px;border-radius:16px;
   background:rgba(255,255,255,.75);color:var(--tile-s,var(--mint));
 }
-html[data-theme="dark"] .more-menu-icon,
-html[data-theme="dakna"] .more-menu-icon{background:rgba(255,255,255,.12)}
+html[data-theme="dark"] .more-menu-icon,html[data-theme="dakna"] .more-menu-icon{background:rgba(255,255,255,.12)}
 .more-menu-icon svg{width:26px;height:26px}
 .more-menu-name{font-size:var(--fs-section);font-weight:800}
 .more-menu-row::after{
@@ -5636,8 +5377,7 @@ html[data-theme="dakna"] .more-menu-icon{background:rgba(255,255,255,.12)}
 #settings .mh-profile{background:transparent;box-shadow:none;color:var(--text)}
 #settings .mh-profile-main span{color:var(--muted)}
 .mh-home-search + .mh-quick{margin-top:14px}
-html[data-theme="calm"] .mh-home-search + .mh-quick,
-html[data-theme="dark"] .mh-home-search + .mh-quick{margin-top:14px}
+html[data-theme="calm"] .mh-home-search + .mh-quick,html[data-theme="dark"] .mh-home-search + .mh-quick{margin-top:14px}
 .mh-acc-name{flex:1;min-width:0}
 .mh-acc-card .mh-kind-badge{padding:2px 8px}
 .tx-main{flex:0 1 104px;min-width:0}
@@ -5648,17 +5388,13 @@ html[data-theme="dark"] .mh-home-search + .mh-quick{margin-top:14px}
 .mh-hero-gauge-c{padding:0 20px}
 .mh-hero-gauge-pct{font-size:10px;line-height:1.5}
 .mh-hero-c{overflow:visible;margin-top:24px}
-html[data-mh-top="a"] #trans .mm-stats-card,
-html[data-mh-top="a"] #analytics .mm-stats-card{height:auto;padding:12px}
-html[data-mh-top="a"] #trans .mm-stats,
-html[data-mh-top="a"] #analytics .mm-stats{
+html[data-mh-top="a"] #trans .mm-stats-card,html[data-mh-top="a"] #analytics .mm-stats-card{height:auto;padding:12px}
+html[data-mh-top="a"] #trans .mm-stats,html[data-mh-top="a"] #analytics .mm-stats{
   background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
   border-radius:18px;height:auto;padding:8px 4px;
 }
-html[data-mh-top="a"] #trans .mm-stat-box,
-html[data-mh-top="a"] #analytics .mm-stat-box{background:transparent}
-html[data-mh-top="a"][data-tab="trans"] .top .utb-ico-btn,
-html[data-mh-top="a"][data-tab="analytics"] .top .utb-ico-btn{
+html[data-mh-top="a"] #trans .mm-stat-box,html[data-mh-top="a"] #analytics .mm-stat-box{background:transparent}
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-ico-btn,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn{
   background:rgba(255,255,255,.16) !important;color:#fff !important;
 }
 #quickModal .qg-item{
@@ -5666,56 +5402,39 @@ html[data-mh-top="a"][data-tab="analytics"] .top .utb-ico-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   padding:10px 6px;
 }
-html[data-mh-add="a"] #qmUpperScroll #qmAmountRow{
-  height:auto;min-height:118px;max-height:none;flex:0 0 auto;
-  background:linear-gradient(155deg,#0e8a64,#06402f);color:#fff;border:0;
-  border-radius:24px 24px 0 0;flex-direction:column;align-items:center;
-  justify-content:center;gap:2px;padding:16px 14px 4px;box-shadow:none;
-}
-html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap{width:100%;justify-content:center}
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{
-  height:auto;min-height:0;max-height:none;background:transparent !important;
-  border:0;box-shadow:none !important;color:#fff;text-align:center;
-  font-size:var(--fs-display);font-weight:800;padding:0;
-}
-html[data-mh-add="a"] #qmAmount::placeholder{color:rgba(255,255,255,.75)}
-html[data-mh-add="a"] #mhQuickAmts{margin-top:-9px}
+
+
+
+
+
 #settings .more-menu-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #settings .more-menu-row{
   grid-column:auto;flex-direction:column;align-items:flex-start;
   justify-content:flex-start;min-height:128px;border-top:0;
 }
-#settings .more-menu-group:has(>.more-menu-rows>.more-menu-row:nth-child(2):last-child) .more-menu-row,
-#settings .more-menu-group:not(.more-menu-danger):has(>.more-menu-rows>.more-menu-row:only-child) .more-menu-row{grid-column:auto}
+#settings .more-menu-group:has(>.more-menu-rows>.more-menu-row:nth-child(2):last-child) .more-menu-row,#settings .more-menu-group:not(.more-menu-danger):has(>.more-menu-rows>.more-menu-row:only-child) .more-menu-row{grid-column:auto}
 #settings .more-menu-danger .more-menu-row{grid-column:1 / -1;min-height:104px}
 #settings .more-menu-row .mh-chev{display:none !important}
 /* 2.0.0 final visual fixes */
-html[data-mh-top="a"] #trans .mm-stats-card .mm-stats,
-html[data-mh-top="a"] #analytics .mm-stats-card .mm-stats{
+html[data-mh-top="a"] #trans .mm-stats-card .mm-stats,html[data-mh-top="a"] #analytics .mm-stats-card .mm-stats{
   background:rgba(255,255,255,.13) !important;
   border:1px solid rgba(255,255,255,.25);box-shadow:none;
 }
-html[data-mh-top="a"] #trans .mm-stat-box small,
-html[data-mh-top="a"] #analytics .mm-stat-box small{color:#cdeee0 !important}
-html[data-mh-top="a"] #trans .mm-stat-box b,
-html[data-mh-top="a"] #analytics .mm-stat-box b{color:#fff !important}
-html[data-mh-top="a"] #trans .mm-stat-box b.blue,
-html[data-mh-top="a"] #analytics .mm-stat-box b.blue{color:#7cc4ff !important}
-html[data-mh-top="a"] #trans .mm-stat-box b.red,
-html[data-mh-top="a"] #analytics .mm-stat-box b.red{color:#ff9d9d !important}
-html[data-mh-top="a"][data-tab="trans"] .top .utb-right,
-html[data-mh-top="a"][data-tab="analytics"] .top .utb-right{
+html[data-mh-top="a"] #trans .mm-stat-box small,html[data-mh-top="a"] #analytics .mm-stat-box small{color:#cdeee0 !important}
+html[data-mh-top="a"] #trans .mm-stat-box b,html[data-mh-top="a"] #analytics .mm-stat-box b{color:#fff !important}
+html[data-mh-top="a"] #trans .mm-stat-box b.blue,html[data-mh-top="a"] #analytics .mm-stat-box b.blue{color:#7cc4ff !important}
+html[data-mh-top="a"] #trans .mm-stat-box b.red,html[data-mh-top="a"] #analytics .mm-stat-box b.red{color:#ff9d9d !important}
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-right,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-right{
   background:transparent !important;box-shadow:none !important;border:0 !important;
 }
-html[data-mh-top="a"][data-tab="trans"] .top .utb-ico-btn,
-html[data-mh-top="a"][data-tab="analytics"] .top .utb-ico-btn{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-ico-btn,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn{
   background:rgba(255,255,255,.18) !important;color:#fff !important;border:0 !important;
 }
 .tx-acc-col .mh-acc-chip{flex:0 0 auto}
 .mh-acc-card .mh-acc-ico .mh-logo-wrap{width:34px;height:34px}
 .mh-acc-card .mh-kind-badge{padding:2px 7px}
 .mh-acc-name{font-size:var(--fs-body)}
-html[data-mh-add="a"] #qmAmountRow label{align-self:center;color:#cdeee0}
+
 .tx-acc-col .mh-acc-chip{width:max-content;max-width:100%}
 .tx-acc-col .mh-acc-chip-name{flex:0 0 auto;width:auto;max-width:80px}
 .mh-acc-card .mh-acc-ico{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}
@@ -5731,8 +5450,7 @@ html[data-mh-add="a"] #qmAmountRow label{align-self:center;color:#cdeee0}
 .mh-acc-card .mh-acc-ico .mh-logo-wrap{width:28px;height:28px}
 .mh-acc-card .mh-kind-badge{padding:1px 6px;font-size:10px}
 .mh-acc-name{font-size:12.5px}
-html[data-mh-top="a"][data-tab="trans"] .top .xw-ico-frame,
-html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .xw-ico-frame,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .xw-ico-frame{
   background:transparent !important;box-shadow:none !important;border:0 !important;
 }
 @media (max-width:400px){
@@ -5779,8 +5497,7 @@ html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
   width:36px;height:36px;flex:0 0 36px;background:#ffffff;
   border:1px solid var(--line);border-radius:10px;overflow:hidden;
 }
-.tx-acc-col .mh-logo-sm .mh-brand-img,
-.tx-acc-col .mh-logo-sm .mh-brand-svg{
+.tx-acc-col .mh-logo-sm .mh-brand-img,.tx-acc-col .mh-logo-sm .mh-brand-svg{
   width:100%;height:100%;object-fit:contain;border-radius:9px;padding:2px;
   box-sizing:border-box;background:#ffffff;
 }
@@ -5807,8 +5524,7 @@ html[data-mh-top="a"][data-tab="analytics"] .top .xw-ico-frame{
   width:30px;height:30px;flex:0 0 30px;background:#ffffff;
   border:1px solid var(--line);border-radius:9px;overflow:hidden;
 }
-.mh-tx-sub .mh-logo-sm .mh-brand-img,
-.mh-tx-sub .mh-logo-sm .mh-brand-svg{
+.mh-tx-sub .mh-logo-sm .mh-brand-img,.mh-tx-sub .mh-logo-sm .mh-brand-svg{
   width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box;
   background:#ffffff;border-radius:8px;
 }
@@ -5830,7 +5546,7 @@ html[data-mode="dark"] .mh-topc-exp{color:#e2aca0}
   color:#0b5c47;background:#d7f0e4;
   box-shadow:inset 0 0 0 2px #0f9d6e;
 }
-html[data-mh-top="a"][data-tab="analytics"] .top #btnToggleAnaChartHdr.active{
+html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader #btnToggleAnaChartHdr.active{
   background:#ffffff !important;color:#0b5c47 !important;
   box-shadow:0 2px 10px rgba(0,0,0,.22);
 }
@@ -5841,21 +5557,16 @@ html[data-mode="dark"] #btnToggleAnaChartHdr.active{
 
 /* ---- 6: top أ selected cell = filled lighter, white label,
    NO white dot ---- */
-html[data-mh-top="a"] #trans .mm-stats-card .mm-stat-box.stat-selected,
-html[data-mh-top="a"] #analytics .mm-stats-card .mm-stat-box.stat-selected{
+html[data-mh-top="a"] #trans .mm-stats-card .mm-stat-box.stat-selected,html[data-mh-top="a"] #analytics .mm-stats-card .mm-stat-box.stat-selected{
   background:rgba(255,255,255,.30) !important;
   box-shadow:none !important;border-radius:16px;
 }
-html[data-mh-top="a"] .mm-stat-box.stat-selected::after,
-html[data-mh-top="a"] .mm-stat-box.stat-selected::before{content:none !important;display:none !important}
-html[data-mh-top="a"] #trans .mm-stat-box.stat-selected small,
-html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected small{
+html[data-mh-top="a"] .mm-stat-box.stat-selected::after,html[data-mh-top="a"] .mm-stat-box.stat-selected::before{content:none !important;display:none !important}
+html[data-mh-top="a"] #trans .mm-stat-box.stat-selected small,html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected small{
   color:#ffffff !important;font-weight:800;
 }
-html[data-mh-top="a"] #trans .mm-stats,
-html[data-mh-top="a"] #analytics .mm-stats{padding:6px}
-html[data-mh-top="a"] #trans .mm-stat-box,
-html[data-mh-top="a"] #analytics .mm-stat-box{padding:8px 2px;border-radius:16px}
+html[data-mh-top="a"] #trans .mm-stats,html[data-mh-top="a"] #analytics .mm-stats{padding:6px}
+html[data-mh-top="a"] #trans .mm-stat-box,html[data-mh-top="a"] #analytics .mm-stat-box{padding:8px 2px;border-radius:16px}
 
 /* ---- 7+8: wallet spacing, header not clipped, 3-dots menu ---- */
 #accountsNativeReorder,#cardsNativeReorder{
@@ -5889,8 +5600,7 @@ header.top{overflow:visible}
   background:rgba(255,255,255,.82);
   display:grid;place-items:center;
 }
-html[data-theme="dark"] #settings .more-menu-icon,
-html[data-theme="dakna"] #settings .more-menu-icon{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] #settings .more-menu-icon,html[data-theme="dakna"] #settings .more-menu-icon{background:rgba(255,255,255,.14)}
 #settings .more-menu-icon svg{width:27px;height:27px}
 #settings .more-menu-name{margin-top:auto;font-size:16px;font-weight:800;line-height:1.3}
 #settings .more-menu-row::after{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -5915,180 +5625,83 @@ html[data-theme="dakna"] .mh-appearance-group{color:#6ee7b7}
 /* ---- 12: add form أ / ب like the mocks ---- */
 .mh-add-row-ico{display:none}
 #mhAmtCur{display:none}
-#mhAddDetailsLbl{display:none}
+
 
 /* shared أ/ب: account row replaced by chips/grid (installment
    row stays reachable when a card is selected) */
-html[data-mh-add="a"] #qmAccRow,
-html[data-mh-add="a"] #qmToAccRow,
-html[data-mh-add="b"] #qmAccRow,
-html[data-mh-add="b"] #qmToAccRow{display:none !important}
-html[data-mh-add="a"] #quickModal.mh-card-selected #qmAccRow,
-html[data-mh-add="b"] #quickModal.mh-card-selected #qmAccRow{
-  display:flex !important;align-items:center;justify-content:space-between;
-}
-html[data-mh-add="a"] #qmTimeRow,html[data-mh-add="b"] #qmTimeRow{display:none !important}
+
+
+
 
 /* أ tabs: pill container, tinted selected */
-html[data-mh-add="a"] #quickModal .mm-type-tabs{
-  background:var(--surface);border-radius:999px;padding:5px;gap:4px;
-}
-html[data-mh-add="a"] #quickModal .mm-tab{
-  border-radius:999px;background:transparent;border:0;box-shadow:none;
-  color:var(--muted);font-weight:700;min-height:42px;
-}
-html[data-mh-add="a"] #quickModal .mm-tab.active.exp{background:#fbe3e3;color:#c62828}
-html[data-mh-add="a"] #quickModal .mm-tab.active.inc{background:#e1ecfb;color:#1d4ed8}
-html[data-mh-add="a"] #quickModal .mm-tab.active.trn{background:#d7f0e4;color:#0b5c47}
+
+
+
+
+
 
 /* أ amount card: label, big centred amount + gold ج.م, quick row */
-html[data-mh-add="a"] #qmUpperScroll{gap:12px;padding:2px}
-html[data-mh-add="a"] #qmUpperScroll #qmAmountRow{
-  order:-5;min-height:0;height:auto;max-height:none;
-  background:linear-gradient(160deg,#0e8a64,#06402f);color:#fff;border:0;
-  border-radius:26px 26px 0 0;padding:20px 16px 8px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  box-shadow:none;overflow:visible;
-}
-html[data-mh-add="a"] #qmAmountRow label{
-  color:#cdeee0;font-size:13px;font-weight:600;align-self:center;
-}
-html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap{
-  display:flex;align-items:baseline;justify-content:center;gap:8px;width:100%;
-}
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{
-  width:auto;max-width:210px;flex:0 1 auto;height:auto;min-height:0;max-height:none;
-  background:transparent !important;border:0;box-shadow:none !important;
-  color:#ffffff;text-align:center;font-size:46px;font-weight:800;
-  line-height:1.15;padding:0;font-variant-numeric:tabular-nums;
-}
-html[data-mh-add="a"] #qmAmount::placeholder{color:rgba(255,255,255,.85)}
-html[data-mh-add="a"] #mhAmtCur{
-  display:inline;color:#e9c46a;font-size:17px;font-weight:800;
-}
-html[data-mh-add="a"] #qmFee{
-  background:rgba(255,255,255,.16) !important;color:#fff;border-radius:999px;
-}
-html[data-mh-add="a"] #mhQuickAmts{
-  order:-4;margin-top:-12px;background:linear-gradient(180deg,#075c43,#06402f);
-  border-radius:0 0 26px 26px;padding:10px 16px 20px;
-  display:flex;justify-content:center;gap:8px;
-}
-html[data-mh-add="a"] .mh-quick-amts button{padding:8px 20px}
+
+
+
+
+
+
+
+
+
+
 
 /* أ rows: value + label under it + icon, chevron at the far side */
-html[data-mh-add="a"] #qmUpperScroll .c-row,
-html[data-mh-add="a"] #qmDescRow{
-  position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  justify-content:center;gap:1px;height:auto;min-height:66px;max-height:none;
-  background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  box-shadow:var(--shadow);padding:12px 52px 12px 38px;overflow:visible;
-}
-html[data-mh-add="a"] #qmCatRow{order:-3}
-html[data-mh-add="a"] #qmDateRow{order:-2}
-html[data-mh-add="a"] #mhAddChips{order:-1}
-html[data-mh-add="a"] #qmDescRow{order:1}
-html[data-mh-add="a"] #qmNoteRow{order:2}
-html[data-mh-add="a"] .mh-add-row-ico{
-  display:grid;place-items:center;position:absolute;inset-inline-start:14px;
-  top:50%;transform:translateY(-50%);color:#5b7f9e;
-}
-html[data-mh-add="a"] #qmCatRow::after,
-html[data-mh-add="a"] #qmDateRow::after{
-  content:"‹";position:absolute;inset-inline-end:16px;top:50%;
-  transform:translateY(-50%);color:var(--muted);font-size:20px;font-weight:700;
-}
-html[data-mh-add="a"] #qmUpperScroll .c-row label,
-html[data-mh-add="a"] #qmDescRow label{
-  order:2;font-size:12px;color:var(--muted);font-weight:600;padding:0;
-}
-html[data-mh-add="a"] #qmUpperScroll .picker-trigger,
-html[data-mh-add="a"] #qmUpperScroll textarea{
-  order:1;height:auto;min-height:0;max-height:none;background:transparent !important;
-  border:0;box-shadow:none !important;padding:0;font-size:16px;font-weight:800;
-  color:var(--text);width:100%;
-}
-html[data-mh-add="a"] #qmUpperScroll .picker-trigger b{
-  font-size:16px;font-weight:800;color:var(--text);
-}
-html[data-mh-add="a"] #qmDateTrigger{gap:6px}
-html[data-mh-add="a"] #qmRecurWrap{position:absolute;inset-inline-end:36px;top:50%;transform:translateY(-50%)}
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* أ chips */
-html[data-mh-add="a"] .mh-add-chips-row{padding:2px 2px 8px;gap:10px}
-html[data-mh-add="a"] .mh-add-chip{
-  border-radius:16px;padding:10px 12px;gap:8px;border-width:2px;
-  box-shadow:var(--shadow);
-}
-html[data-mh-add="a"] .mh-add-chip .mh-logo-sm{
-  width:36px;height:36px;flex:0 0 36px;border-radius:10px;overflow:hidden;
-  background:#fff;
-}
-html[data-mh-add="a"] .mh-add-chip.selected{
-  border-color:#0f9d6e;background:color-mix(in srgb,var(--mint) 10%,var(--panel));
-}
+
+
+
+
 /* أ save */
-html[data-mh-add="a"] #qmBtnSavePrimary{
-  background:linear-gradient(160deg,#0e9d6e,#0a6b4f);color:#fff;border:0;
-  border-radius:18px;min-height:56px;font-size:17px;font-weight:800;width:100%;
-}
+
 
 /* ب tabs: separate cards, filled selected */
-html[data-mh-add="b"] #quickModal .mm-type-tabs{gap:10px;background:transparent}
-html[data-mh-add="b"] #quickModal .mm-tab{
-  background:var(--panel);border:1px solid var(--line);border-radius:16px;
-  color:var(--text);font-weight:800;min-height:50px;box-shadow:var(--shadow);
-}
-html[data-mh-add="b"] #quickModal .mm-tab.active.exp{background:#c62828;color:#fff;border-color:#c62828}
-html[data-mh-add="b"] #quickModal .mm-tab.active.inc{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-html[data-mh-add="b"] #quickModal .mm-tab.active.trn{background:#0a6b4f;color:#fff;border-color:#0a6b4f}
+
+
+
+
+
 /* ب grid then details card */
-html[data-mh-add="b"] #qmUpperScroll{gap:0;padding:2px}
-html[data-mh-add="b"] #mhAddGrid{order:-3;margin-bottom:6px}
-html[data-mh-add="b"] #mhAddDetailsLbl{
-  display:block;order:-2;font-size:14px;font-weight:800;color:var(--muted);
-  margin:10px 2px 8px;
-}
-html[data-mh-add="b"] .mh-add-grid{gap:10px}
-html[data-mh-add="b"] .mh-add-gcard{border-radius:20px;padding:16px 6px;gap:7px}
-html[data-mh-add="b"] #qmAmountRow{order:-1}
-html[data-mh-add="b"] #qmCatRow{order:0}
-html[data-mh-add="b"] #qmDateRow{order:1}
-html[data-mh-add="b"] #qmDescRow{order:2}
-html[data-mh-add="b"] #qmNoteRow{order:3}
-html[data-mh-add="b"] #qmUpperScroll .c-row,
-html[data-mh-add="b"] #qmDescRow{
-  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
-  gap:12px;height:auto;min-height:58px;max-height:none;
-  background:var(--panel);border:1px solid var(--line);border-top:0;
-  border-radius:0;box-shadow:none;padding:10px 16px;overflow:visible;
-}
-html[data-mh-add="b"] #qmAmountRow{border-top:1px solid var(--line);border-radius:22px 22px 0 0}
-html[data-mh-add="b"] #qmNoteRow{border-radius:0 0 22px 22px;margin-bottom:4px}
-html[data-mh-add="b"] #qmUpperScroll .c-row label,
-html[data-mh-add="b"] #qmDescRow label{
-  font-size:13.5px;color:var(--muted);font-weight:600;flex:0 0 auto;padding:0;
-}
-html[data-mh-add="b"] #qmUpperScroll .picker-trigger,
-html[data-mh-add="b"] #qmUpperScroll textarea{
-  height:auto;min-height:0;max-height:none;background:transparent !important;
-  border:0;box-shadow:none !important;padding:0;text-align:end;
-  font-size:15.5px;font-weight:800;color:var(--text);flex:1;min-width:0;
-}
-html[data-mh-add="b"] #qmUpperScroll .picker-trigger{justify-content:flex-end}
-html[data-mh-add="b"] #qmUpperScroll .picker-trigger b{font-size:15.5px;font-weight:800}
-html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{
-  display:flex;align-items:baseline;gap:6px;flex:0 1 auto;
-}
-html[data-mh-add="b"] #qmUpperScroll #qmAmount{
-  width:130px;height:auto;min-height:0;max-height:none;background:transparent !important;
-  border:0;box-shadow:none !important;text-align:end;padding:0;
-  font-size:21px;font-weight:800;color:#c62828;font-variant-numeric:tabular-nums;
-}
-html[data-mh-add="b"] #mhAmtCur{display:inline;color:#c62828;font-size:16px;font-weight:800}
-html[data-mh-add="b"] #qmBtnSavePrimary{
-  background:linear-gradient(160deg,#c9a227,#9a7b14);color:#fff;border:0;
-  border-radius:18px;min-height:56px;font-size:17px;font-weight:800;width:100%;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* 2.0.1 review fixes */
 .wt-overflow-menu{inset-inline-start:0;inset-inline-end:auto}
@@ -6097,103 +5710,74 @@ html[data-mh-add="b"] #qmBtnSavePrimary{
 #wallet .wth-col-box{flex:1 1 0;min-width:0;padding-inline:8px}
 .tx-row{grid-template-columns:30px minmax(54px,1fr) 158px 76px}
 .tx-main small{font-size:11px}
-html[data-mh-add="a"] #qmUpperScroll .c-row{display:flex !important}
-html[data-mh-add="a"] #qmAccRow,html[data-mh-add="a"] #qmToAccRow{display:none !important}
-html[data-mh-add="a"] #quickModal.mh-card-selected #qmAccRow{display:flex !important}
-html[data-mh-add="a"] #qmAmountRow label{
-  order:0;color:#cdeee0 !important;font-size:13px;margin-bottom:2px;
-}
-html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap{order:1}
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:132px;max-width:132px}
-html[data-mh-add="a"] #qmDateTrigger{padding-inline-end:46px;justify-content:flex-start}
-html[data-mh-add="a"] #qmRecurWrap{inset-inline-end:34px}
-html[data-mh-add="a"] .qm-recur-btn{height:32px;min-width:32px;padding:0 7px}
-html[data-mh-add="a"] #qmUpperScroll #qmAmountRow label{order:0}
-html[data-mh-add="a"] #qmUpperScroll #qmAmountRow .qm-amt-inline-wrap{order:1}
-html[data-mh-add="a"] #qmUpperScroll #qmTimeRow,
-html[data-mh-add="b"] #qmUpperScroll #qmTimeRow{display:none !important}
-html[data-mh-add="a"] #qmRecurWrap{inset-inline-end:0}
-html[data-mh-add="b"] #mhAddDetailsLbl{display:block !important}
-html[data-mh-add="a"] #qmUpperScroll #qmAccRow,
-html[data-mh-add="b"] #qmUpperScroll #qmAccRow{
-  background:transparent;box-shadow:none;border:0;min-height:44px;padding:0 4px;
-}
-html[data-mh-add="a"] #qmAccRow label,html[data-mh-add="a"] #qmAccTrigger,
-html[data-mh-add="b"] #qmAccRow label,html[data-mh-add="b"] #qmAccTrigger{display:none !important}
-html[data-mh-add="a"] #qmAccRow .qm-acc-inline-wrap,
-html[data-mh-add="b"] #qmAccRow .qm-acc-inline-wrap{width:100%;justify-content:flex-end}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ---- 2.0.1 add أ/ب mock fix: no empty account rows, compact
    installment only with a card, description+notes above save ---- */
 /* account/to rows are replaced by chips (أ) / grid (ب); the account
    row only carries the installment chip for a card expense */
-html[data-mh-add="a"] #qmUpperScroll #qmAccRow,
-html[data-mh-add="a"] #qmUpperScroll #qmToAccRow,
-html[data-mh-add="b"] #qmUpperScroll #qmAccRow,
-html[data-mh-add="b"] #qmUpperScroll #qmToAccRow{display:none !important}
-html[data-mh-add="a"] #quickModal.mh-card-selected #qmUpperScroll #qmAccRow,
-html[data-mh-add="b"] #quickModal.mh-card-selected #qmUpperScroll #qmAccRow{
-  display:flex !important;flex-direction:row;align-items:center;justify-content:flex-start;
-  background:transparent;border:0;box-shadow:none;min-height:0;
-  height:36px;flex:0 0 36px;padding:0 4px;margin:-2px 0;overflow:visible;
-}
-html[data-mh-add="a"] #qmAccRow label,html[data-mh-add="a"] #qmAccTrigger,
-html[data-mh-add="b"] #qmAccRow label,html[data-mh-add="b"] #qmAccTrigger{display:none !important}
-html[data-mh-add="a"] #qmAccRow .qm-acc-inline-wrap,
-html[data-mh-add="b"] #qmAccRow .qm-acc-inline-wrap{
-  width:auto;justify-content:flex-start;
-}
-html[data-mh-add="a"] #qmCardModeWrap,html[data-mh-add="b"] #qmCardModeWrap{
-  position:relative;top:auto;inset-inline-end:auto;transform:none;
-}
-html[data-mh-add="a"] #qmCardModeWrap .inline-inst-toggle,
-html[data-mh-add="b"] #qmCardModeWrap .inline-inst-toggle{
-  height:32px;min-height:32px;padding:0 16px;border-radius:999px;
-}
+
+
+
+
+
+
 /* transfer has no category row in أ/ب (chips/grid carry from/to) */
-html[data-mh-add="a"] #quickModal.mh-transfer #qmUpperScroll #qmCatRow,
-html[data-mh-add="b"] #quickModal.mh-transfer #qmUpperScroll #qmCatRow{display:none !important}
-html[data-mh-add="b"] #qmUpperScroll #qmCatRow{display:flex !important}
+
+
 
 /* أ at mock A proportions, description+notes above save, no dead gap */
-html[data-mh-add="a"] #quickModal .mm-tab{min-height:48px}
-html[data-mh-add="a"] #qmUpperScroll{gap:12px}
-html[data-mh-add="a"] #qmUpperScroll #qmAmountRow{padding:20px 16px 6px}
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{font-size:46px}
-html[data-mh-add="a"] #mhQuickAmts{padding:10px 16px 18px}
-html[data-mh-add="a"] .mh-quick-amts button{padding:9px 20px}
-html[data-mh-add="a"] #qmUpperScroll .c-row,
-html[data-mh-add="a"] #qmDescRow{min-height:66px;padding:12px 52px 12px 38px}
-html[data-mh-add="a"] #qmAccRow{order:0}
-html[data-mh-add="a"] .mh-add-chips-row{padding:2px 2px 4px}
-html[data-mh-add="a"] .mh-add-chip{padding:10px 12px}
-html[data-mh-add="a"] .mh-add-chip .mh-logo-sm{width:36px;height:36px;flex:0 0 36px}
+
+
+
+
+
+
+
+
+
+
+
 /* amount then ج.م, like both mocks */
-html[data-mh-add="a"] #qmAmountRow .qm-amt-inline-wrap,
-html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{direction:ltr}
+
 /* mock A notes row: placeholder only, no label under it */
-html[data-mh-add="a"] #qmNoteRow label{display:none !important}
-html[data-mh-add="a"] #qmNoteRow{min-height:58px}
+
+
 
 /* ب compact grid + details so description+notes sit above save
    even with 9 accounts/cards (mock B had 6) */
-html[data-mh-add="b"] #quickModal .mm-tab{min-height:44px}
-html[data-mh-add="b"] #mhAddGrid{order:-4;margin-bottom:2px}
-html[data-mh-add="b"] #qmAccRow{order:-3}
-html[data-mh-add="b"] .mh-add-chips-lbl{margin:4px 2px 6px}
-html[data-mh-add="b"] .mh-add-grid{gap:8px}
-html[data-mh-add="b"] .mh-add-gcard{border-radius:18px;padding:9px 6px;gap:3px}
-html[data-mh-add="b"] .mh-add-gcard .mh-logo-lg{width:36px;height:36px}
-html[data-mh-add="b"] .mh-add-gname{font-size:13.5px;line-height:1.3}
-html[data-mh-add="b"] .mh-add-gcard .mh-kind-badge{padding:1px 9px;line-height:1.55}
-html[data-mh-add="b"] #mhAddDetailsLbl{margin:8px 2px 6px}
-html[data-mh-add="b"] #qmUpperScroll .c-row,
-html[data-mh-add="b"] #qmDescRow{min-height:50px;padding:8px 16px}
-html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{width:auto;flex:0 0 auto}
-html[data-mh-add="b"] #qmUpperScroll #qmAmount{text-align:left}
-html[data-mh-add="b"] #qmAmountRow .qm-amt-inline-wrap{margin-inline-end:auto}
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:112px;max-width:112px}
-html[data-mh-add="b"] #qmUpperScroll #qmAmount{width:96px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ================= 2.0.3: أشكال السجل + زر تبديل الشكل ================= */
 .mh-cycle-btn{color:var(--mint2)}
@@ -6204,7 +5788,7 @@ html[data-theme="dark"] .mh-cycle-btn,html[data-theme="dakna"] .mh-cycle-btn{col
   background:rgba(255,255,255,.16);color:#fff;display:inline-flex;
   align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;
 }
-.mh-cycle-add-frame{margin-inline-start:auto}
+
 
 
 
@@ -6279,21 +5863,16 @@ html[data-theme="dark"] .mh-cycle-btn,html[data-theme="dakna"] .mh-cycle-btn{col
 
 
 /* 2.0.3: نموذج الإضافة أ — خط على مقياس التطبيق */
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{font-size:calc(var(--fs-title) * 1.45);width:150px;max-width:150px}
-html[data-mh-add="a"] #mhAmtCur{font-size:var(--fs-section)}
-html[data-mh-add="a"] #qmAmountRow label{font-size:var(--fs-caption)}
-html[data-mh-add="a"] .mh-quick-amts button{font-size:var(--fs-caption);padding:6px 16px}
-html[data-mh-add="a"] #qmUpperScroll .c-row label,
-html[data-mh-add="a"] #qmDescRow label{font-size:var(--fs-body)}
-html[data-mh-add="a"] #qmUpperScroll .picker-trigger b,
-html[data-mh-add="a"] #qmUpperScroll input,
-html[data-mh-add="a"] #qmDesc,
-html[data-mh-add="a"] #qmNote{font-size:var(--fs-body)}
-html[data-mh-add="a"] .mh-add-chip-name{font-size:var(--fs-body)}
-html[data-mh-add="a"] #quickModal .mm-tab{font-size:var(--fs-body);min-height:44px}
-html[data-mh-add="a"] #qmBtnSavePrimary{font-size:var(--fs-section)}
-html[data-mh-add="a"] #qmUpperScroll .c-row,
-html[data-mh-add="a"] #qmDescRow{min-height:56px}
+
+
+
+
+
+
+
+
+
+
 
 /* 2.0.3 fixes: S1 name wrap, wallet header side clip, calm visa */
 
@@ -6310,7 +5889,7 @@ html[data-mh-add="a"] #qmDescRow{min-height:56px}
 #wallet .wth-col-box{flex:0 1 auto;min-width:0;padding-inline:6px}
 
 
-html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
+
 
 /* ================= 2.0.3: أشكال المحفظة ================= */
 #walletStyleTop:empty{display:none}
@@ -6328,8 +5907,7 @@ html[data-mh-add="a"] #qmUpperScroll #qmAmount{width:96px;max-width:96px}
 /* --- تبويبات: قائمة بيضاء واحدة ولوجو بحلقة --- */
 #wallet .wallet-table-head{display:none}
 #wallet .wallet-section-card{margin-top:0}
-#accountsNativeReorder,
-#cardsNativeReorder{gap:0}
+#accountsNativeReorder,#cardsNativeReorder{gap:0}
 .mh-wsum-avail{color:var(--mint2)}
 html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{color:#6ee7b7}
 .mh-wsum-spent{color:var(--xw-red)}
@@ -6376,31 +5954,16 @@ html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{c
    get the same treatment. Top strip on the log page too. */
 #trans .mm-stat-box b{font-size:var(--fs-caption);font-weight:600}
 #trans .mm-stat-box small{font-size:var(--fs-micro);font-weight:500}
-#dailyTransactionsFeed .tx-main>b,
-#stmtTransactionsFeed .tx-main>b,
-#catDetailBody .tx-main>b{
+#dailyTransactionsFeed .tx-main>b,#stmtTransactionsFeed .tx-main>b,#catDetailBody .tx-main>b{
   font-size:calc(var(--fs-body) - .5px);font-weight:500;
 }
-#dailyTransactionsFeed .tx-sub,
-#stmtTransactionsFeed .tx-sub,
-#catDetailBody .tx-sub{font-size:var(--fs-micro);font-weight:400}
-#dailyTransactionsFeed .mh-acc-chip-name,
-#stmtTransactionsFeed .mh-acc-chip-name,
-#catDetailBody .mh-acc-chip-name{font-size:var(--fs-caption);font-weight:500}
-#dailyTransactionsFeed .mh-kind-badge,
-#stmtTransactionsFeed .mh-kind-badge,
-#catDetailBody .mh-kind-badge{font-weight:500}
-#dailyTransactionsFeed .tx-amt-col,
-#stmtTransactionsFeed .tx-amt-col,
-#catDetailBody .tx-amt-col{
+#dailyTransactionsFeed .tx-sub,#stmtTransactionsFeed .tx-sub,#catDetailBody .tx-sub{font-size:var(--fs-micro);font-weight:400}
+#dailyTransactionsFeed .mh-acc-chip-name,#stmtTransactionsFeed .mh-acc-chip-name,#catDetailBody .mh-acc-chip-name{font-size:var(--fs-caption);font-weight:500}
+#dailyTransactionsFeed .mh-kind-badge,#stmtTransactionsFeed .mh-kind-badge,#catDetailBody .mh-kind-badge{font-weight:500}
+#dailyTransactionsFeed .tx-amt-col,#stmtTransactionsFeed .tx-amt-col,#catDetailBody .tx-amt-col{
   font-size:var(--fs-caption);font-weight:600;
 }
-#dailyTransactionsFeed .mh-day-pill,
-#stmtTransactionsFeed .mh-day-pill,
-#catDetailBody .mh-day-pill,
-#dailyTransactionsFeed .mh-date-chip,
-#stmtTransactionsFeed .mh-date-chip,
-#catDetailBody .mh-date-chip{font-size:var(--fs-micro);font-weight:600}
+#dailyTransactionsFeed .mh-day-pill,#stmtTransactionsFeed .mh-day-pill,#catDetailBody .mh-day-pill,#dailyTransactionsFeed .mh-date-chip,#stmtTransactionsFeed .mh-date-chip,#catDetailBody .mh-date-chip{font-size:var(--fs-micro);font-weight:600}
 
 #dailyTransactionsFeed .tx-inst-badge{font-weight:600}
 
@@ -6418,8 +5981,7 @@ html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{c
 .qm-form-scroll .qm-lower-desc-section{
   height:auto;max-height:none;flex:0 0 auto;overflow:visible;
 }
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:clamp(30px,4.4dvh,36px);min-height:clamp(30px,4.4dvh,36px);
   max-height:clamp(30px,4.4dvh,36px);
 }
@@ -6441,14 +6003,8 @@ html[data-theme="dark"] .mh-wsum-avail,html[data-theme="dakna"] .mh-wsum-avail{c
 #quickModal .qg-item .mh-kind-badge{padding:0 7px;font-size:10px;line-height:1.6}
 #quickModal .qg-item .qm-acc-btn-name{line-height:1.25}
 /* add styles a/b keep their look, same fit rules for the dock */
-html[data-mh-add="a"] .qm-form-scroll .c-row,
-html[data-mh-add="b"] .qm-form-scroll .c-row{
-  height:clamp(38px,5.4dvh,46px);min-height:clamp(38px,5.4dvh,46px);
-  max-height:clamp(38px,5.4dvh,46px);flex:0 0 clamp(38px,5.4dvh,46px);
-}
-html[data-mh-add="a"] #qmDescRow,html[data-mh-add="b"] #qmDescRow{
-  height:auto;max-height:none;flex:0 0 auto;
-}
+
+
 
 /* ---- 5: More page shrink again + smaller font ---- */
 #settings .more-menu-row{min-height:84px;padding:12px;gap:6px}
@@ -6475,23 +6031,16 @@ html[data-mh-add="a"] #qmDescRow,html[data-mh-add="b"] #qmDescRow{
   max-height:clamp(34px,5dvh,46px);flex:0 0 clamp(34px,5dvh,46px);
 }
 .qm-form-scroll .qm-lower-desc-section{height:auto;max-height:none;flex:0 0 auto}
-.qm-form-scroll .picker-trigger,
-.qm-form-scroll input,.qm-form-scroll textarea{
+.qm-form-scroll .picker-trigger,.qm-form-scroll input,.qm-form-scroll textarea{
   height:clamp(28px,4.2dvh,36px);min-height:clamp(28px,4.2dvh,36px);
   max-height:clamp(28px,4.2dvh,36px);
 }
-html[data-mh-add="a"] .qm-form-scroll .c-row,
-html[data-mh-add="b"] .qm-form-scroll .c-row{
-  height:clamp(34px,5dvh,46px);min-height:clamp(34px,5dvh,46px);
-  max-height:clamp(34px,5dvh,46px);flex:0 0 clamp(34px,5dvh,46px);
-}
-html[data-mh-add="a"] #qmDescRow,html[data-mh-add="b"] #qmDescRow{
-  height:auto;max-height:none;flex:0 0 auto;
-}
-html[data-mh-add="b"] .mh-add-grid{gap:6px}
-html[data-mh-add="b"] .mh-add-gcard{padding:6px 4px;gap:2px}
-html[data-mh-add="b"] .mh-add-gcard .mh-logo-lg{width:28px;height:28px}
-html[data-mh-add="b"] .mh-add-gname{font-size:12.5px}
+
+
+
+
+
+
 @media (max-height:680px){
   #quickModal .qm-acc-grid-grouped{
     display:grid !important;grid-template-columns:1fr 1fr;column-gap:10px;
@@ -6506,10 +6055,8 @@ html[data-mh-add="b"] .mh-add-gname{font-size:12.5px}
   #quickModal .quick-grid-head,#quickModal .shaded-dock-head{min-height:30px}
 }
 /* note 3: icons/arrows in the log feed are not bold either */
-#dailyTransactionsFeed .mh-tx-ico,#stmtTransactionsFeed .mh-tx-ico,
-#catDetailBody .mh-tx-ico{font-size:var(--fs-caption);font-weight:500}
-#dailyTransactionsFeed .mh-trn-arrow,#stmtTransactionsFeed .mh-trn-arrow,
-#catDetailBody .mh-trn-arrow{font-weight:500}
+#dailyTransactionsFeed .mh-tx-ico,#stmtTransactionsFeed .mh-tx-ico,#catDetailBody .mh-tx-ico{font-size:var(--fs-caption);font-weight:500}
+#dailyTransactionsFeed .mh-trn-arrow,#stmtTransactionsFeed .mh-trn-arrow,#catDetailBody .mh-trn-arrow{font-weight:500}
 
 /* 2.0.5 note 4 fit pass 3: form area never shrinks (الوصف
    cannot slide under Save); dock absorbs the remainder. */
@@ -6592,8 +6139,7 @@ html[data-mh-add="b"] .mh-add-gname{font-size:12.5px}
 .tx-row{grid-template-columns:28px minmax(40px,1fr) 186px 70px;gap:4px;
   padding-inline-start:16px;padding-inline-end:4px}
 .day-head{padding-inline-start:16px;padding-inline-end:4px}
-html[data-hide-tx-icons="on"] .tx-row,
-html[data-hide-tx-icons="on"] .day-head{
+html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{
   grid-template-columns:minmax(0,1fr) 104px 84px;
 }
 
@@ -6608,8 +6154,7 @@ html[data-hide-tx-icons="on"] .tx-amt-col{width:84px;max-width:84px}
    inside its card, category inset, account shifted, amount end. */
 .tx-row{grid-template-columns:28px minmax(46px,1fr) 180px 70px}
 .tx-acc-col{margin-inline-start:-6px}
-html[data-hide-tx-icons="on"] .tx-row,
-html[data-hide-tx-icons="on"] .day-head{
+html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{
   grid-template-columns:minmax(0,1fr) 98px 84px;
 }
 
@@ -6731,8 +6276,7 @@ html[data-mh-more="a"] #settings .more-menu-rows{border-radius:18px!important}
 .tx-main{min-width:0;overflow:hidden}
 .tx-amt-col{width:58px;max-width:58px;padding-inline:1px}
 .day-head{padding-inline-start:12px;padding-inline-end:12px}
-html[data-hide-tx-icons="on"] .tx-row,
-html[data-hide-tx-icons="on"] .day-head{grid-template-columns:minmax(0,1fr) 108px 68px}
+html[data-hide-tx-icons="on"] .tx-row,html[data-hide-tx-icons="on"] .day-head{grid-template-columns:minmax(0,1fr) 108px 68px}
 html[data-hide-tx-icons="on"] .tx-amt-col{width:68px;max-width:68px}
 
 
@@ -6752,12 +6296,9 @@ html[data-hide-tx-icons="on"] .tx-amt-col{width:68px;max-width:68px}
 .mh-home-total-acc{color:var(--mint2,#0b7a52)}
 .mh-home-total-due{color:#dc2626}
 .mh-home-total-avail{color:#1d4ed8}
-html[data-mode="dark"] .mh-home-total-acc,
-html[data-theme="dakna"] .mh-home-total-acc{color:#6ee7b7}
-html[data-mode="dark"] .mh-home-total-due,
-html[data-theme="dakna"] .mh-home-total-due{color:#ff6b6b}
-html[data-mode="dark"] .mh-home-total-avail,
-html[data-theme="dakna"] .mh-home-total-avail{color:#4db8ff}
+html[data-mode="dark"] .mh-home-total-acc,html[data-theme="dakna"] .mh-home-total-acc{color:#6ee7b7}
+html[data-mode="dark"] .mh-home-total-due,html[data-theme="dakna"] .mh-home-total-due{color:#ff6b6b}
+html[data-mode="dark"] .mh-home-total-avail,html[data-theme="dakna"] .mh-home-total-avail{color:#4db8ff}
 .mh-home-onecard-divider{border:0;border-top:1px solid var(--line);margin:12px 2px}
 .mh-home-onecard .mh-acc-scroll{grid-auto-columns:minmax(168px,52%);gap:10px;margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}
 .mh-home-onecard .mh-acc-card{display:flex;flex-direction:column;gap:8px;
@@ -6768,8 +6309,7 @@ html[data-theme="dakna"] .mh-home-total-avail{color:#4db8ff}
 .mh-acc-strip{margin-top:auto;display:flex;align-items:center;gap:8px;
   background:rgba(255,255,255,.58);border:1px solid rgba(20,60,45,.06);
   border-radius:13px;padding:6px 10px;min-height:42px;box-sizing:border-box}
-html[data-mode="dark"] .mh-acc-strip,
-html[data-theme="dakna"] .mh-acc-strip{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.10)}
+html[data-mode="dark"] .mh-acc-strip,html[data-theme="dakna"] .mh-acc-strip{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.10)}
 .mh-acc-strip-acc{justify-content:space-between}
 .mh-acc-strip-acc small{font-size:11px;color:var(--text-sub);font-weight:600;white-space:nowrap}
 .mh-acc-strip .mh-acc-bal,.mh-acc-strip .mh-acc-avail{
@@ -6779,8 +6319,7 @@ html[data-theme="dakna"] .mh-acc-strip{background:rgba(255,255,255,.10);border-c
 .mh-acc-strip-col + .mh-acc-strip-col{border-inline-start:1px solid var(--line)}
 .mh-acc-strip-col small{font-size:10.5px;color:var(--text-sub);font-weight:600;white-space:nowrap}
 .mh-acc-strip .mh-acc-avail{color:#1d4ed8}
-html[data-mode="dark"] .mh-acc-strip .mh-acc-avail,
-html[data-theme="dakna"] .mh-acc-strip .mh-acc-avail{color:#4db8ff}
+html[data-mode="dark"] .mh-acc-strip .mh-acc-avail,html[data-theme="dakna"] .mh-acc-strip .mh-acc-avail{color:#4db8ff}
 
 /* ---- 3+4: picker switch + B panels + visa cards ---- */
 #quickModal .mh-cycle-picker{width:34px;height:34px;flex:0 0 34px;border-radius:50%;
@@ -6798,18 +6337,14 @@ html[data-theme="dakna"] .mh-acc-strip .mh-acc-avail{color:#4db8ff}
   margin-inline-end:7px}
 .mh-picker-b-col.is-card{background:color-mix(in srgb,#d9a514 13%,var(--panel));
   margin-inline-start:7px}
-html[data-mode="dark"] .mh-picker-b-col.is-acc,
-html[data-theme="dakna"] .mh-picker-b-col.is-acc{background:color-mix(in srgb,#34d399 14%,var(--panel))}
-html[data-mode="dark"] .mh-picker-b-col.is-card,
-html[data-theme="dakna"] .mh-picker-b-col.is-card{background:color-mix(in srgb,#e9c46a 14%,var(--panel))}
+html[data-mode="dark"] .mh-picker-b-col.is-acc,html[data-theme="dakna"] .mh-picker-b-col.is-acc{background:color-mix(in srgb,#34d399 14%,var(--panel))}
+html[data-mode="dark"] .mh-picker-b-col.is-card,html[data-theme="dakna"] .mh-picker-b-col.is-card{background:color-mix(in srgb,#e9c46a 14%,var(--panel))}
 .mh-picker-b-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 6px}
 .mh-picker-b-head .qm-acc-group-lbl{margin:0;font-size:12.5px;font-weight:800}
 .mh-picker-b-col.is-acc .qm-acc-group-lbl{color:#0b7a52}
 .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#96690a}
-html[data-mode="dark"] .mh-picker-b-col.is-acc .qm-acc-group-lbl,
-html[data-theme="dakna"] .mh-picker-b-col.is-acc .qm-acc-group-lbl{color:#6ee7b7}
-html[data-mode="dark"] .mh-picker-b-col.is-card .qm-acc-group-lbl,
-html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46a}
+html[data-mode="dark"] .mh-picker-b-col.is-acc .qm-acc-group-lbl,html[data-theme="dakna"] .mh-picker-b-col.is-acc .qm-acc-group-lbl{color:#6ee7b7}
+html[data-mode="dark"] .mh-picker-b-col.is-card .qm-acc-group-lbl,html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46a}
 #quickModal .mh-picker-b-row{display:flex;align-items:center;gap:7px;width:100%;
   min-height:44px;padding:6px 7px;border-radius:12px;background:transparent;
   border:1.5px solid transparent;color:var(--text);text-align:start}
@@ -6821,8 +6356,7 @@ html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46
 #quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1;min-width:0;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:12.5px}
 #quickModal .mh-picker-b-row .mh-logo-sm{width:28px;height:28px;flex:0 0 28px}
-#quickModal .mh-picker-b-row .mh-brand-img,
-#quickModal .mh-picker-b-row .mh-brand-svg{border-radius:8px}
+#quickModal .mh-picker-b-row .mh-brand-img,#quickModal .mh-picker-b-row .mh-brand-svg{border-radius:8px}
 .mh-picker-check{flex:0 0 20px;width:20px;height:20px;border-radius:50%;
   display:grid;place-items:center;background:#0a6b4f;color:#fff;font-size:12px;font-weight:900}
 .mh-picker-b-col.is-card .mh-picker-check{background:#96690a}
@@ -6860,18 +6394,13 @@ html[data-theme="dakna"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 
 /* ---- 5: More A/B smaller font, A alignment, B fits ---- */
-html[data-mh-more="a"] #settings .mh-profile,
-html[data-mh-more="b"] #settings .mh-profile{
+html[data-mh-more="a"] #settings .mh-profile,html[data-mh-more="b"] #settings .mh-profile{
   flex-direction:row;align-items:center;text-align:start;gap:10px;
   padding:8px 4px 10px;margin:0}
-html[data-mh-more="a"] #settings .mh-profile-logo,
-html[data-mh-more="b"] #settings .mh-profile-logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px}
-html[data-mh-more="a"] #settings .mh-profile-main,
-html[data-mh-more="b"] #settings .mh-profile-main{align-items:flex-start;flex:1;min-width:0}
-html[data-mh-more="a"] #settings .mh-profile-main b,
-html[data-mh-more="b"] #settings .mh-profile-main b{font-size:15px}
-html[data-mh-more="a"] #settings .mh-profile-main span,
-html[data-mh-more="b"] #settings .mh-profile-main span{font-size:11.5px}
+html[data-mh-more="a"] #settings .mh-profile-logo,html[data-mh-more="b"] #settings .mh-profile-logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px}
+html[data-mh-more="a"] #settings .mh-profile-main,html[data-mh-more="b"] #settings .mh-profile-main{align-items:flex-start;flex:1;min-width:0}
+html[data-mh-more="a"] #settings .mh-profile-main b,html[data-mh-more="b"] #settings .mh-profile-main b{font-size:15px}
+html[data-mh-more="a"] #settings .mh-profile-main span,html[data-mh-more="b"] #settings .mh-profile-main span{font-size:11.5px}
 html[data-mh-more="a"] #settings .more-menu-stack{gap:10px!important}
 html[data-mh-more="a"] #settings .more-menu-group>h2{font-size:11.5px;margin:0 4px 5px}
 html[data-mh-more="a"] #settings .more-menu-row{
@@ -6928,12 +6457,10 @@ html[data-mh-more="b"] #settings .more-menu-danger .more-menu-row{
   border:1px solid color-mix(in srgb,#d9a514 24%,transparent);
   box-shadow:0 8px 20px color-mix(in srgb,#d9a514 24%,transparent),
     inset 0 1px 0 rgba(255,255,255,.5)}
-html[data-mode="dark"] .mh-picker-b-col.is-acc,
-html[data-theme="dakna"] .mh-picker-b-col.is-acc{
+html[data-mode="dark"] .mh-picker-b-col.is-acc,html[data-theme="dakna"] .mh-picker-b-col.is-acc{
   background:color-mix(in srgb,#34d399 8%,var(--panel));
   box-shadow:0 8px 20px color-mix(in srgb,#34d399 16%,transparent)}
-html[data-mode="dark"] .mh-picker-b-col.is-card,
-html[data-theme="dakna"] .mh-picker-b-col.is-card{
+html[data-mode="dark"] .mh-picker-b-col.is-card,html[data-theme="dakna"] .mh-picker-b-col.is-card{
   background:color-mix(in srgb,#e9c46a 9%,var(--panel));
   box-shadow:0 8px 20px color-mix(in srgb,#e9c46a 16%,transparent)}
 .mh-picker-b-head{padding:1px 3px 7px}
@@ -7005,13 +6532,10 @@ html[data-mh-more="a"] #settings .mh-profile-main span{font-size:var(--fs-micro)
 
 /* 2: More A/B profile header — no mismatched background band;
    header sits on the page background like the groups below. */
-html[data-mh-more="a"] #settings .mh-profile,
-html[data-mh-more="b"] #settings .mh-profile{
+html[data-mh-more="a"] #settings .mh-profile,html[data-mh-more="b"] #settings .mh-profile{
   background:transparent;box-shadow:none;color:var(--text)}
-html[data-mh-more="a"] #settings .mh-profile-main span,
-html[data-mh-more="b"] #settings .mh-profile-main span{color:var(--muted)}
-html[data-mh-more="a"] #settings .mh-profile-ver,
-html[data-mh-more="b"] #settings .mh-profile-ver{
+html[data-mh-more="a"] #settings .mh-profile-main span,html[data-mh-more="b"] #settings .mh-profile-main span{color:var(--muted)}
+html[data-mh-more="a"] #settings .mh-profile-ver,html[data-mh-more="b"] #settings .mh-profile-ver{
   background:var(--mint,#0a6b4f);border-color:transparent;color:#fff}
 
 /* 3: log day income total same size as expense total;
@@ -7045,10 +6569,7 @@ html[data-tab="settings"] body{background-image:none!important}
   border:1px solid var(--line);border-radius:20px;padding:4px 14px}
 /* 3: logo icons curved like the wallet icons (11px on 38px),
    everywhere the square logo appears. */
-.mh-logo-wrap .mh-brand-img,.mh-logo-wrap .mh-brand-svg,
-.mh-acc-ico .mh-brand-img,.mh-acc-ico .mh-brand-svg,
-.mh-stmt-ico .mh-brand-img,.mh-stmt-ico .mh-brand-svg,
-.mh-wone-logo .mh-brand-img,.mh-wone-logo .mh-brand-svg{
+.mh-logo-wrap .mh-brand-img,.mh-logo-wrap .mh-brand-svg,.mh-acc-ico .mh-brand-img,.mh-acc-ico .mh-brand-svg,.mh-stmt-ico .mh-brand-img,.mh-stmt-ico .mh-brand-svg,.mh-wone-logo .mh-brand-img,.mh-wone-logo .mh-brand-svg{
   border-radius:29%}
 .mh-stmt-ico{border-radius:29%;overflow:hidden}
 
@@ -7066,8 +6587,7 @@ html[data-tab="settings"] body{background-image:none!important}
 .mh-wsum-inner b{font-size:17px;font-variant-numeric:tabular-nums}
 /* 2: Vodafone white circle smaller, more red margin —
    wallet + home only (visa untouched) */
-.mh-wone-logo .mh-brand-img[data-brand="vodafone"],
-.mh-acc-ico .mh-brand-img[data-brand="vodafone"]{
+.mh-wone-logo .mh-brand-img[data-brand="vodafone"],.mh-acc-ico .mh-brand-img[data-brand="vodafone"]{
   padding:11%;background:#e60000;object-fit:contain}
 /* 4: visa icon-only QNB/Suez sit on the edge; valU/Contact smaller */
 .mh-visa-logo-qnb{max-width:22px;max-height:20px;margin-inline-end:0}
@@ -7098,8 +6618,7 @@ html[data-tab="settings"] body{background-image:none!important}
 .mh-wsum-dot.is-spent{background:#ff8a8a}
 /* 2: Vodafone new icon (white circle smaller, more red) —
    picker B + current picker too */
-#quickModal .mh-picker-b-row .mh-brand-img[data-brand="vodafone"],
-#quickModal .qg-item .mh-brand-img[data-brand="vodafone"]{
+#quickModal .mh-picker-b-row .mh-brand-img[data-brand="vodafone"],#quickModal .qg-item .mh-brand-img[data-brand="vodafone"]{
   padding:11%;background:#e60000;object-fit:contain}
 /* 3: visa gaps bigger */
 .mh-visa-pick-grid{gap:11px}
@@ -7114,22 +6633,19 @@ html[data-tab="settings"] body{background-image:none!important}
    ويمين في RTL) والاسم جنبها، 3 في الصف، المحدد حد أخضر و✓ */
 html[data-mh-picker="current"] #quickModal .qm-acc-grid-grouped .quick-grid{
   grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,
-html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
   display:flex;flex-direction:row;align-items:center;gap:6px;
   min-height:54px;padding:7px 7px;border-radius:16px;text-align:start;
   background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 13%,var(--panel)) !important;
   border:1.5px solid color-mix(in srgb,var(--pick-tint,#0f7a5f) 30%,var(--panel)) !important;
   box-shadow:none !important;color:var(--text)}
-html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,
-html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected{
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected{
   background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 16%,var(--panel)) !important;
   border:2px solid #0a7a52 !important;padding:6.5px 6.5px;
   box-shadow:none !important;color:var(--text)}
 html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
   width:32px;height:32px;flex:0 0 32px}
-html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-img,
-html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-svg{
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-img,html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-svg{
   border-radius:29%}
 html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
   flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
@@ -7143,8 +6659,7 @@ html[data-mh-picker="current"] #quickModal .qm-acc-group-lbl{
 @media (max-height:680px){
   html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
     width:26px;height:26px;flex-basis:26px}
-  html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,
-  html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+  html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
     min-height:44px;padding:5px 6px;gap:5px}
 }
 /* 4: محدد النوع ستايل ب إطار ملوّن — خلفية فاتحة/شفافة وحد
@@ -7155,21 +6670,14 @@ html[data-mh-picker="current"] #quickModal .qm-acc-group-lbl{
 #quickModal .mm-type-tabs .mm-tab.inc{--type-c:var(--xw-blue)}
 #quickModal .mm-type-tabs .mm-tab.exp{--type-c:var(--xw-red)}
 #quickModal .mm-type-tabs .mm-tab.trn{--type-c:var(--trn)}
-html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.inc,
-html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.inc{--type-c:#1d4ed8}
-html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.exp,
-html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.exp{--type-c:#c62828}
-html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#0b5c47}
-html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#0a6b4f}
-html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.inc,
-html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.inc{--type-c:#60a5fa}
-html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.exp,
-html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.exp{--type-c:#f87171}
-html[data-mode="dark"][data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.trn,
-html[data-mode="dark"][data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.trn{--type-c:#34d399}
-#quickModal .mm-type-tabs .mm-tab.active,
-html[data-mh-add="a"] #quickModal .mm-type-tabs .mm-tab.active,
-html[data-mh-add="b"] #quickModal .mm-type-tabs .mm-tab.active{
+
+
+
+
+
+
+
+#quickModal .mm-type-tabs .mm-tab.active{
   background:color-mix(in srgb,var(--type-c) 7%,var(--panel));
   border:1.5px solid var(--type-c);color:var(--type-c);font-weight:800;
   box-shadow:none}
@@ -7197,13 +6705,11 @@ html[dir="ltr"] #quickModal .mm-type-tabs .mm-tab{direction:ltr}
 #wallet .mh-wsum-oneline .mh-wsum-inner{padding:4px 9px;gap:0}
 #wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.15}
 #wallet .mh-wsum-oneline .mh-wsum-inner b{font-size:15px;line-height:1.2}
-#walletViewAcc .wallet-section-card,
-#walletCardsBlock .wallet-section-card{padding:2px 12px}
+#walletViewAcc .wallet-section-card,#walletCardsBlock .wallet-section-card{padding:2px 12px}
 #walletCardsBlock{margin-top:8px}
 #wallet .listitem.mh-wone-row{gap:9px!important;padding:6px 2px!important}
 .mh-wone-logo{width:33px;height:33px;flex:0 0 33px}
-.mh-wone-logo .mh-logo-wrap,.mh-wone-logo .mh-brand-img,
-.mh-wone-logo .mh-brand-svg{width:33px;height:33px;border-radius:10px}
+.mh-wone-logo .mh-logo-wrap,.mh-wone-logo .mh-brand-img,.mh-wone-logo .mh-brand-svg{width:33px;height:33px;border-radius:10px}
 .mh-wone-name-line{line-height:1.2}
 .mh-wone-nums{gap:12px}
 .mh-wone-col{gap:0;min-width:50px}
@@ -7215,8 +6721,7 @@ html[dir="ltr"] #quickModal .mm-type-tabs .mm-tab{direction:ltr}
    المستحق-المتاح), every theme. Numbers keep blue/red. */
 .mh-acc-strip{background:rgba(18,58,44,.15);
   border-color:rgba(18,58,44,.16)}
-html[data-mode="dark"] .mh-acc-strip,
-html[data-theme="dakna"] .mh-acc-strip{background:rgba(0,0,0,.34);
+html[data-mode="dark"] .mh-acc-strip,html[data-theme="dakna"] .mh-acc-strip{background:rgba(0,0,0,.34);
   border-color:rgba(255,255,255,.09)}
 
 /* 3: log account column closer to the category column.
@@ -7284,8 +6789,7 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:14px}
    their clear blue/red. */
 .mh-acc-strip{border:0;
   background:color-mix(in srgb,var(--pa9) 94%,var(--panel))}
-html[data-mode="dark"] .mh-acc-strip,
-html[data-theme="dakna"] .mh-acc-strip{border:0;
+html[data-mode="dark"] .mh-acc-strip,html[data-theme="dakna"] .mh-acc-strip{border:0;
   background:color-mix(in srgb,var(--pa9) 94%,var(--panel))}
 .mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+1) .mh-acc-strip{background:color-mix(in srgb,var(--pa0) 94%,var(--panel))}
 .mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+2) .mh-acc-strip{background:color-mix(in srgb,var(--pa2) 94%,var(--panel))}
@@ -7343,8 +6847,7 @@ html[data-theme="dakna"] .mh-acc-strip{border:0;
     0 4px 12px rgba(20,60,45,.09);
   backdrop-filter:blur(6px) saturate(1.25);
   -webkit-backdrop-filter:blur(6px) saturate(1.25)}
-html[data-mode="dark"] .mh-home-onecard .mh-acc-strip,
-html[data-theme="dakna"] .mh-home-onecard .mh-acc-strip{
+html[data-mode="dark"] .mh-home-onecard .mh-acc-strip,html[data-theme="dakna"] .mh-home-onecard .mh-acc-strip{
   background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.07)) !important;
   border:1px solid rgba(255,255,255,.24) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
@@ -7406,104 +6909,116 @@ html[data-mh-homecards="c"] .mh-mini-visa::before{
 /* 4: merged two-line green top (design A, bigger) — line 1
    month + tools, line 2 الصافي/المصروفات/الدخل glass frames,
    one strip. Log + reports; other top options unchanged. */
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader{
   height:auto;min-height:0;margin-top:10px;
   padding:calc(12px + env(safe-area-inset-top,0px)) 12px 6px;
   background:linear-gradient(180deg,#0e8a64,#0a6b4f);
   border-radius:26px 26px 0 0;color:#fff;box-shadow:none;
   grid-template-columns:minmax(0,1fr) auto}
-html[data-theme="dakna"][data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader,
-html[data-theme="dakna"][data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader{
+html[data-theme="dakna"][data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader,html[data-theme="dakna"][data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader{
   background:linear-gradient(180deg,#0a6b4f,#074a38)}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .rep-inline-dates{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .rep-inline-dates{
   grid-column:1;grid-row:1;justify-self:start}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .xw-ico-frame,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .xw-ico-frame{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .xw-ico-frame,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .xw-ico-frame{
   grid-column:2;grid-row:1;justify-self:end;
   background:transparent !important;border:0 !important;
   box-shadow:none !important;padding:0;gap:6px;height:40px}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-ico-btn,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .utb-ico-btn,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn{
   width:40px;height:40px;min-width:40px;border-radius:50%;
   background:rgba(255,255,255,.16) !important;color:#fff !important;
   border:1px solid rgba(255,255,255,.38)}
 html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .utb-ico-btn.active{
   background:rgba(255,255,255,.34) !important}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper{
   height:40px;min-height:40px;border-radius:999px;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);
   box-shadow:none;color:#fff}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-label,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-label{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-label,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-label{
   color:#fff;font-size:calc(var(--fs-base)*1.05);font-weight:700;
   min-width:92px;border-inline-color:rgba(255,255,255,.28)}
-html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-arrow,
-html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-arrow{
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .step-arrow,html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .step-arrow{
   color:#cdeee0;width:26px}
-html[data-mh-top="a"] #trans .mm-stats-card,
-html[data-mh-top="a"] #analytics .mm-stats-card{
+html[data-mh-top="a"] #trans .mm-stats-card,html[data-mh-top="a"] #analytics .mm-stats-card{
   margin-top:0;height:auto;
   top:calc(58px + env(safe-area-inset-top,0px));
   background:linear-gradient(180deg,#0a6b4f,#06402f);
   border:0;border-radius:0 0 26px 26px;padding:6px 12px 14px;
   box-shadow:0 12px 26px rgba(6,64,47,.28);color:#fff}
-html[data-theme="dakna"][data-mh-top="a"] #trans .mm-stats-card,
-html[data-theme="dakna"][data-mh-top="a"] #analytics .mm-stats-card{
+html[data-theme="dakna"][data-mh-top="a"] #trans .mm-stats-card,html[data-theme="dakna"][data-mh-top="a"] #analytics .mm-stats-card{
   background:linear-gradient(180deg,#074a38,#042e22);
   box-shadow:0 12px 26px rgba(0,0,0,.45)}
-html[data-mh-top="a"] #trans .mm-stats-card::before,
-html[data-mh-top="a"] #analytics .mm-stats-card::before{display:none}
-html[data-mh-top="a"] #trans .mm-stats,
-html[data-mh-top="a"] #analytics .mm-stats{
+html[data-mh-top="a"] #trans .mm-stats-card::before,html[data-mh-top="a"] #analytics .mm-stats-card::before{display:none}
+html[data-mh-top="a"] #trans .mm-stats,html[data-mh-top="a"] #analytics .mm-stats{
   gap:8px;height:auto;background:transparent !important;
   border:0;box-shadow:none;padding:0}
-html[data-mh-top="a"] #trans .mm-stat-box,
-html[data-mh-top="a"] #analytics .mm-stat-box{
+html[data-mh-top="a"] #trans .mm-stat-box,html[data-mh-top="a"] #analytics .mm-stat-box{
   background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.08));
   border:1px solid rgba(255,255,255,.38);border-radius:16px;
   padding:10px 6px 12px;min-height:68px;gap:3px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1),
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1){order:3}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2),
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2){order:2}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3),
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3){
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1),html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1){order:3}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2),html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2){order:2}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3),html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3){
   order:1;
   background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.14));
   border-color:rgba(255,255,255,.55)}
-html[data-mh-top="a"] #trans .mm-stat-box + .mm-stat-box,
-html[data-mh-top="a"] #analytics .mm-stat-box + .mm-stat-box{
+html[data-mh-top="a"] #trans .mm-stat-box + .mm-stat-box,html[data-mh-top="a"] #analytics .mm-stat-box + .mm-stat-box{
   border-inline-start:1px solid rgba(255,255,255,.38)}
-html[data-mh-top="a"] #trans .mm-stat-box small,
-html[data-mh-top="a"] #analytics .mm-stat-box small{
+html[data-mh-top="a"] #trans .mm-stat-box small,html[data-mh-top="a"] #analytics .mm-stat-box small{
   display:inline-flex;align-items:center;gap:5px;color:#e6f4ee !important;
   font-size:calc(var(--fs-base)*.95);font-weight:600;line-height:1.2}
-html[data-mh-top="a"] #trans .mm-stat-box small::before,
-html[data-mh-top="a"] #analytics .mm-stat-box small::before{
+html[data-mh-top="a"] #trans .mm-stat-box small::before,html[data-mh-top="a"] #analytics .mm-stat-box small::before{
   content:"";width:7px;height:7px;border-radius:50%;flex:0 0 7px}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1) small::before,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1) small::before{background:#7cc4ff}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2) small::before,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2) small::before{background:#ff8a8a}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3) small::before,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3) small::before{background:#f4c542}
-html[data-mh-top="a"] #trans .mm-stat-box b,
-html[data-mh-top="a"] #analytics .mm-stat-box b{
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1) small::before,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1) small::before{background:#7cc4ff}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2) small::before,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2) small::before{background:#ff8a8a}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3) small::before,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3) small::before{background:#f4c542}
+html[data-mh-top="a"] #trans .mm-stat-box b,html[data-mh-top="a"] #analytics .mm-stat-box b{
   font-size:calc(var(--fs-base)*1.55);font-weight:800;line-height:1.15;
   color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1) b,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1) b{color:#8fd0ff !important}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2) b,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2) b{color:#ffb3b3 !important}
-html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3) b,
-html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3) b{color:#fff !important}
-html[data-mh-top="a"] #trans .mm-stat-box.stat-selected,
-html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected{
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1) b,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1) b{color:#8fd0ff !important}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2) b,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2) b{color:#ffb3b3 !important}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3) b,html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3) b{color:#fff !important}
+html[data-mh-top="a"] #trans .mm-stat-box.stat-selected,html[data-mh-top="a"] #analytics .mm-stat-box.stat-selected{
   margin:0;
   background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.20));
   border-color:rgba(255,255,255,.75)}
+
+/* ============================================================
+   Mahfazti 2.0.20 — add form current only (A/B + top switch
+   deleted, green top strip removed), wallet green card
+   taller, merged top: month at wallet place, smaller boxes,
+   income on the left in LTR (logical order)
+   ============================================================ */
+/* 1: no green strip above the add form — plain title row on
+   the page background, back affordance kept */
+#quickModal header.top{background:transparent !important;
+  box-shadow:none;border:0}
+#quickModal header.top .utb-tab-btn{color:var(--text) !important;
+  background:transparent !important;border:0;box-shadow:none}
+/* 2: wallet green one-line card taller (52px -> 64px);
+   number font stays small, wallet still one page */
+#wallet .mh-wsum-oneline{padding:15px 10px}
+/* 3: merged top — tools at inline-start, month at inline-end
+   (same place as the wallet month); boxes smaller with clear
+   space from the frame edges; order income/expenses/net in
+   reading direction (income left in LTR) */
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .ym-stepper,
+html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .ym-stepper,
+html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .rep-inline-dates{
+  grid-column:2;justify-self:end}
+html[data-mh-top="a"][data-tab="trans"] #mainUnifiedHeader .xw-ico-frame,
+html[data-mh-top="a"][data-tab="analytics"] #mainUnifiedHeader .xw-ico-frame{
+  grid-column:1;justify-self:start}
+html[data-mh-top="a"] #trans .mm-stats-card,
+html[data-mh-top="a"] #analytics .mm-stats-card{padding:8px 20px 16px}
+html[data-mh-top="a"] #trans .mm-stats,
+html[data-mh-top="a"] #analytics .mm-stats{gap:10px}
+html[data-mh-top="a"] #trans .mm-stat-box,
+html[data-mh-top="a"] #analytics .mm-stat-box{
+  min-height:58px;padding:8px 6px 9px;order:0}
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(1),
+html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(1),
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(2),
+html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(2),
+html[data-mh-top="a"] #trans .mm-stat-box:nth-child(3),
+html[data-mh-top="a"] #analytics .mm-stat-box:nth-child(3){order:0}

@@ -1,17 +1,16 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', add:'current', picker:'current', more:'current', homecards:'current' };
+const MH200_DEFAULTS = { kind:'badge', hero:'a', top:'a', picker:'current', more:'current', homecards:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'], hero:['a','b','c'],
-  top:['current','a','c'], add:['current','a','b'],
+  top:['current','a','c'],
   picker:['current','b','visa'], more:['current','a','b'],
   homecards:['current','c']
 };
 const MH200_LABELS = {
   hero:{a:'هيرو أ',b:'هيرو ب',c:'هيرو ج'},
   top:{current:'أعلى: الحالي',a:'أعلى: شريط مدمج',c:'أعلى: ج'},
-  add:{current:'نموذج: الحالي',a:'نموذج: أ',b:'نموذج: ب'},
   homecards:{current:'كروت الرئيسية: الحالي',c:'كروت الرئيسية: ميني فيزا'},
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
@@ -58,14 +57,6 @@ function mhInjectCycleBtns(){
     themeBtn.insertAdjacentHTML('afterend',
       mhCycleBtnHtml('top').replace('data-mh-cycle=', 'id="mhCycleMain" data-mh-cycle='));
   }
-  /* نموذج الإضافة: في الهيدر جنب العنوان */
-  const qmHead = document.querySelector('#quickModal header.top');
-  if(qmHead && !document.getElementById('mhCycleAdd')){
-    const d = document.createElement('div');
-    d.className = 'utb-right xw-ico-frame mh-cycle-add-frame';
-    d.innerHTML = mhCycleBtnHtml('add').replace('data-mh-cycle=', 'id="mhCycleAdd" data-mh-cycle=');
-    qmHead.appendChild(d);
-  }
   /* اختيار الحساب/البطاقة: ⇄ جنب أيقونة القائمة في رأس الدوك */
   const accToggle = document.getElementById('qmAccViewToggleBtn');
   if(accToggle && !document.getElementById('mhCyclePicker'))
@@ -91,6 +82,7 @@ function mh200Migrate19(){
     const p = state.prefs.mh200 = Object.assign({}, state.prefs.mh200 || {});
     let dirty = false;
     if('log' in p){ delete p.log; dirty = true; }
+    if('add' in p){ delete p.add; dirty = true; }
     if(!p.top19){ p.top = 'a'; p.top19 = 1; dirty = true; }
     /* no persist here: at script load storage is not verified
        yet and persist() errors; the in-memory prefs are saved
@@ -103,17 +95,14 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
   h.setAttribute('data-mh-hero', mh200Pref('hero'));
   h.setAttribute('data-mh-top', mh200Pref('top'));
-  h.setAttribute('data-mh-add', mh200Pref('add'));
   h.setAttribute('data-mh-homecards', mh200Pref('homecards'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
   try{ mhInjectCycleBtns(); }catch(_){}
-  const qm = document.getElementById('quickModal');
-  if(qm) qm.setAttribute('data-mh-add', mh200Pref('add'));
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptAdd:'add', mhOptPicker:'picker', mhOptMore:'more', mhOptHomeCards:'homecards' };
+  const map = { mhOptKind:'kind', mhOptHero:'hero', mhOptTop:'top', mhOptPicker:'picker', mhOptMore:'more', mhOptHomeCards:'homecards' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);
@@ -453,108 +442,18 @@ function mh200SyncTop(){
   try{ mh200SyncTopOne('trans'); mh200SyncTopOne('analytics'); }catch(_){}
 }
 
-/* ---------- نموذج الإضافة أ/ب: شرائح وشبكة الحسابات ---------- */
-function mh200AddStyleAB(){ const s = mh200Pref('add'); return s === 'a' || s === 'b'; }
-/* أ/ب: النموذج كامل زي الماكيت والدوك مخفي، بيظهر بس عند لمس
-   المبلغ (آلة حاسبة) أو القسم (منتقي الأقسام) */
-function mh200HideDockAB(){
-  if(mh200AddStyleAB() && typeof setQmDockMode === 'function') setQmDockMode('');
-}
-function mh200PickAcc(id, isCard, field){
-  if(field === 'to'){ qmState.toAccountId = id; }
-  else { qmState.accountId = id; qmState.isCard = !!isCard; }
-  if(typeof renderQuickPickers === 'function') renderQuickPickers();
-  mh200HideDockAB();
-}
-function mh200QuickAmt(v){
-  qmState.calcTarget = 'qmAmount';
-  qmState.calcExpr = String(v);
-  if(typeof updateQmCalcDisplay === 'function') updateQmCalcDisplay(true);
-  mh200HideDockAB();
-}
-function mh200SyncSaveLabel(style){
-  const btn = document.getElementById('qmBtnSavePrimary');
-  if(!btn || typeof qmState === 'undefined') return;
-  const en = state.prefs && state.prefs.lang === 'en';
-  if(style === 'current'){ btn.textContent = en ? 'Save' : 'حفظ'; return; }
-  if(qmState.editId){ btn.textContent = en ? 'Save changes' : 'حفظ التعديلات'; return; }
-  if(style === 'b'){ btn.textContent = en ? 'Save' : 'حفظ'; return; }
-  btn.textContent = qmState.type === 'income' ? (en ? 'Save income' : 'حفظ الدخل')
-    : qmState.type === 'transfer' ? (en ? 'Save transfer' : 'حفظ التحويل')
-    : (en ? 'Save expense' : 'حفظ المصروف');
-}
+/* ---------- نموذج الإضافة: الشكل الحالي بس (2.0.20 شالت أ/ب) ---------- */
 function mh200RenderAddExtras(){
-  const style = mh200Pref('add');
-  mh200SyncSaveLabel(style);
+  const btn = document.getElementById('qmBtnSavePrimary');
+  if(btn) btn.textContent = (state.prefs && state.prefs.lang === 'en') ? 'Save' : 'حفظ';
   const qm = document.getElementById('quickModal');
   const hasQm = typeof qmState !== 'undefined' && qmState;
-  /* التقسيط للمصروف بالبطاقة بس — غير كده مفيش صف حساب أصلًا */
+  /* التقسيط للمصروف بالبطاقة بس */
   if(qm){
     qm.classList.toggle('mh-card-selected', !!(hasQm && qmState.isCard && qmState.type === 'expense'));
     qm.classList.toggle('mh-transfer', !!(hasQm && qmState.type === 'transfer'));
   }
   if(hasQm && typeof setQmCardMode === 'function') setQmCardMode(qmState.cardMode);
-  const note = document.getElementById('qmNote');
-  if(note) note.placeholder = style === 'a' ? 'ملاحظات...' : style === 'b' ? 'اختياري' : '';
-  const dl = document.getElementById('qmDateLabel');
-  if(dl) dl.textContent = style === 'a' ? 'التاريخ والوقت' : 'التاريخ';
-  const desc = document.getElementById('qmDesc');
-  if(desc) desc.placeholder = style === 'b' ? 'اختياري' : '';
-  const chips = document.getElementById('mhAddChips');
-  const grid = document.getElementById('mhAddGrid');
-  const quick = document.getElementById('mhQuickAmts');
-  if(quick) quick.style.display = style === 'a' ? '' : 'none';
-  if(!chips && !grid) return;
-  if(style === 'current'){
-    if(chips) chips.style.display = 'none';
-    if(grid) grid.style.display = 'none';
-    return;
-  }
-  const items = (typeof qmPickerItems === 'function') ? qmPickerItems(true) : [];
-  const isTrn = qmState && qmState.type === 'transfer';
-  const chipBtn = (a, field) => {
-    const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
-    return `<button type="button" class="mh-add-chip ${on ? 'selected' : ''}"
-      onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
-      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-sm', true)}
-      <span class="mh-add-chip-name" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
-  };
-  const gridBtn = (a, field) => {
-    const on = String(a.id) === String(field === 'to' ? qmState.toAccountId : qmState.accountId);
-    return `<button type="button" class="mh-add-gcard ${on ? 'selected' : ''}"
-      onclick="mh200PickAcc('${escJs(a.id)}', ${!!a.isCard}, '${field}')">
-      ${mhLogoWrap(a.name, a.kind || (a.isCard ? 'card' : 'bank'), a.isCard, 'mh-logo-lg', true)}
-      <span class="mh-add-gname" data-xw-raw>${esc(a.name)}</span>${mhKindBadge(a.isCard)}</button>`;
-  };
-  if(chips){
-    chips.style.display = style === 'a' ? '' : 'none';
-    if(style === 'a'){
-      /* زي mock A: الشرائح على طول من غير عنوان (العنوان للتحويل بس) */
-      chips.innerHTML =
-        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('من حساب / بطاقة','From account / card')}</div>` : '') +
-        `<div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'from')).join('')}</div>` +
-        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('إلى حساب / بطاقة','To account / card')}</div>
-         <div class="mh-add-chips-row">${items.map(a=>chipBtn(a,'to')).join('')}</div>` : '');
-      /* الشريحة المختارة تبان: لو بره الشاشة تتوسّط في صفها */
-      chips.querySelectorAll('.mh-add-chips-row').forEach(row=>{
-        const sel = row.querySelector('.mh-add-chip.selected');
-        if(!sel) return;
-        const rr = row.getBoundingClientRect(), sr = sel.getBoundingClientRect();
-        if(sr.left < rr.left || sr.right > rr.right)
-          row.scrollLeft += (sr.left - rr.left) - (rr.width - sr.width) / 2;
-      });
-    }
-  }
-  if(grid){
-    grid.style.display = style === 'b' ? '' : 'none';
-    if(style === 'b'){
-      grid.innerHTML =
-        `<div class="mh-add-chips-lbl">${isTrn ? mhT('من حساب / بطاقة','From account / card') : mhT('من حساب / بطاقة','Account / card')}</div>
-         <div class="mh-add-grid">${items.map(a=>gridBtn(a,'from')).join('')}</div>` +
-        (isTrn ? `<div class="mh-add-chips-lbl">${mhT('إلى حساب / بطاقة','To account / card')}</div>
-         <div class="mh-add-grid">${items.map(a=>gridBtn(a,'to')).join('')}</div>` : '');
-    }
-  }
 }
 
 
@@ -614,37 +513,8 @@ function mhLogRowsHtml(rows, d){
     const _open = openQuickAddModal;
     openQuickAddModal = function(){
       const r = _open.apply(this, arguments);
-      mh200HideDockAB();
       const sc = document.getElementById('qmScrollArea');
       if(sc) sc.scrollTop = 0;
-      return r;
-    };
-  }
-  /* أ/ب: تبديل النوع واختيار حساب/قسم يرجّع النموذج الكامل من غير
-     دوك، فالوصف والملاحظات باينين قبل الحفظ زي الماكيت */
-  const mh200WrapHideDock = (name, when) => {
-    if(typeof window[name] !== 'function') return;
-    const _fn = window[name];
-    window[name] = function(){
-      const r = _fn.apply(this, arguments);
-      if(!when || when()) mh200HideDockAB();
-      return r;
-    };
-  };
-  mh200WrapHideDock('setQuickTxType', ()=>!(typeof qmState !== 'undefined' && qmState && qmState.editId));
-  mh200WrapHideDock('selectQuickAcc');
-  mh200WrapHideDock('selectQuickToAcc');
-  mh200WrapHideDock('selectQuickSubCat');
-  mh200WrapHideDock('selectQuickMainCat',
-    ()=>typeof qmState !== 'undefined' && qmState && qmState.dock === 'calc');
-  if(typeof onQmDescBlur === 'function'){
-    const _blur = onQmDescBlur;
-    onQmDescBlur = function(){
-      const r = _blur.apply(this, arguments);
-      setTimeout(()=>{
-        if(mh200AddStyleAB() && typeof qmState !== 'undefined' && qmState && !qmState.dock)
-          document.getElementById('quickModal')?.classList.add('hide-bottom-dock');
-      }, 180);
       return r;
     };
   }
