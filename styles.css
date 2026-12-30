@@ -8796,7 +8796,7 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 #quickModal .mh-visa-pick-grid.mh-picker-dense{grid-auto-rows:min-content;align-items:start}
 #quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-check{width:14px;height:14px;font-size:9px;bottom:4px;inset-inline-end:4px}
 
-/* 2.0.48: picker B full-width rows on narrow screens, toast clear of title, wider transfer names */
+/* 2.0.49: picker B full-width rows on narrow screens, toast clear of title, wider transfer names */
 @media (max-width:380px){
   #quickModal .mh-picker-b{grid-template-columns:minmax(0,1fr);gap:10px}
   #quickModal .mh-picker-b-col{width:100%;min-width:0}
@@ -8819,3 +8819,60 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 }
 .tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{flex:0 0 auto;max-width:none}
 .tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{flex:0 0 auto}
+
+
+/* 2.0.49: both transfer sides full, fee subcategory wraps,
+   picker B readable at 390 with a long name, selected tab unclipped */
+.tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){
+  display:flex;align-items:center;gap:3px;min-width:0;width:100%}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{
+  flex:1 1 0 !important;min-width:0 !important;max-width:none !important;
+  display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;row-gap:2px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip-name{
+  flex:1 1 100%;min-width:0;width:100%;max-width:none;
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:normal;word-break:normal;
+  font-size:max(10.5px,min(calc(var(--fs-base)*.88),11.5px)) !important;line-height:1.2}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{flex:0 0 auto}
+.mh-tx-main{min-width:0;flex:1 1 auto}
+.mh-tx-sub:has(.mh-trn-arrow){overflow:visible;white-space:normal}
+.tx-main{min-width:0}
+.tx-sub{overflow:visible;flex-wrap:wrap}
+.tx-sub-cat,.tx-sub-memo{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:normal;word-break:normal;line-height:1.2}
+@media (max-width:430px){
+  #quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)),
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong){
+    grid-template-columns:minmax(0,1fr);gap:10px}
+  #quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-col,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-col{
+    width:100%;min-width:0}
+  #quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-row,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-row{
+    flex-wrap:nowrap;min-height:40px !important;height:auto;max-height:none;gap:8px}
+  #quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-row .qm-acc-btn-name,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-row .qm-acc-btn-name{
+    flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:normal;word-break:normal;
+    font-size:max(11px,min(calc(var(--fs-base)*.95),12px)) !important;line-height:1.25 !important}
+}
+#quickModal .mm-type-tabs .mm-tab{
+  min-width:0;overflow:visible;white-space:nowrap}
+#quickModal .qm-acc-grid-grouped{
+  padding-bottom:12px;scroll-padding-bottom:12px}
+@media (max-width:380px){
+  #quickModal .mm-type-tabs .mm-tab{padding-inline:5px}
+  #quickModal .mm-type-tabs .mm-tab.active::before{margin-inline-end:3px}
+}
+
+.mh-tx-row.trn{gap:7px}
+.mh-tx-row.trn .mh-tx-amt{
+  width:58px;min-width:58px;max-width:58px;flex:0 0 58px}

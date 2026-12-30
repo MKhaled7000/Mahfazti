@@ -1,16 +1,16 @@
 {
- "version": "2.0.48",
+ "version": "2.0.49",
  "releaseDate": "2026-12-30",
  "notes": [
-  "منتقي ب على الشاشات الضيقة بقى صفوف بعرض كامل: الاسم الطويل سطرين بس بخط مقروء، وعلامة الصح واللوجو من غير تداخل ولا قص.",
-  "رسوم التحويل السالبة بتترفض برسالة واضحة «الرسوم لا يمكن أن تكون سالبة» بدل ما تتحول لصفر في صمت.",
-  "تنبيه تبديل الشكل بقى تحت وصغير وبيختفي بسرعة، مش بيغطي عنوان الشاشة.",
-  "عمود اسم التحويل في السجل بقى أوسع والخط أكبر، والطرفين ظاهرين كاملين على 360."
+  "صف التحويل في السجل وآخر العمليات: اسم المصدر والمستقبِل الاتنين ظاهرين كاملين على 360 و390 حتى لو الاتنين طوال.",
+  "حاسبة الرسوم: الناتج السالب بيترفض برسالة «الرسوم لا يمكن أن تكون سالبة» بدل ما يتصفر في صمت.",
+  "«رسوم تحويل» في السجل بتلف على سطرين على 360 بدل ما تتقص بنقط حذف.",
+  "منتقي ب على 390 مع اسم طويل بقى صفوف بعرض كامل بخط مقروء، والتبويب المختار والمحدد مش مقصوصين."
  ],
  "notesEn": [
-  "Picker B on narrow screens is now full-width rows: long names take two lines in a readable font, with check and logo clear of the name and no clipping.",
-  "Negative transfer fees are rejected with a clear message instead of silently becoming zero.",
-  "The style-switch toast is now small at the bottom and disappears quickly, clear of the screen title.",
-  "The transfer name column in the log is wider with a larger font, both sides fully visible at 360."
+  "Transfer rows in the log and recent transactions show both source and destination names in full at 360 and 390, even when both are long.",
+  "The fees calculator rejects a negative result with a clear message instead of silently turning it into zero.",
+  "The transfer-fee subcategory wraps to two lines at 360 instead of being clipped with an ellipsis.",
+  "Picker B at 390 with a long name uses full-width rows in a readable font, with the selected tab and row unclipped."
  ]
 }

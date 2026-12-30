@@ -217,7 +217,7 @@ function getActiveCatTree(){
   return qmState.type === 'income' ? state.categoryTree.income : state.categoryTree.expense;
 }
 
-function evaluateCalcExpression(expr){
+function evaluateCalcExpression(expr, keepNegative){
   const source=String(expr||'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').trim();
   if(!source || /[^0-9.+\-*\/()\s]/.test(source)) return 0;
   let i=0;
@@ -231,7 +231,7 @@ function evaluateCalcExpression(expr){
   function unary(){skip();if(source[i]==='+'){i++;return unary();}if(source[i]==='-'){i++;return -unary();}return primary();}
   function mulDiv(){let v=unary();while(true){skip();const op=source[i];if(op!=='*'&&op!=='/')break;i++;const r=unary();if(op==='/'&&r===0)throw new Error('division by zero');v=op==='*'?v*r:v/r;if(!Number.isFinite(v))throw new Error('overflow');}return v;}
   function addSub(){let v=mulDiv();while(true){skip();const op=source[i];if(op!=='+'&&op!=='-')break;i++;const r=mulDiv();v=op==='+'?v+r:v-r;if(!Number.isFinite(v))throw new Error('overflow');}return v;}
-  try{const result=addSub();skip();if(i!==source.length) return 0;return Math.max(0,round2(result));}catch(_){return 0;}
+  try{const result=addSub();skip();if(i!==source.length) return 0;const rounded=round2(result);return keepNegative?rounded:Math.max(0,rounded);}catch(_){return 0;}
 }
 
 function updateInstallmentPreview(){
@@ -273,7 +273,15 @@ function updateQmCalcDisplay(commitResult){
     prevEl.textContent = expr || '0';
   }
   if(commitResult || !hasOp){
-    const valNum = evaluateCalcExpression(expr);
+    const rawNum = evaluateCalcExpression(expr, true);
+    if(targetId === 'qmFee' && rawNum < 0){
+      setv(targetId, '');
+      if(commitResult) toast('الرسوم لا يمكن أن تكون سالبة',{immediate:true});
+      updateQuickTransferPreview();
+      syncQmSaveVisibility();
+      return;
+    }
+    const valNum = Math.max(0, rawNum);
     setv(targetId, valNum > 0 ? String(valNum) : '');
     updateQuickTransferPreview();
   }
@@ -287,7 +295,13 @@ function qmCalcPress(key){
   } else if(key === '⌫'){
     expr = expr.slice(0, -1);
   } else if(key === '='){
-    const valNum = evaluateCalcExpression(expr);
+    const rawNum = evaluateCalcExpression(expr, true);
+    if((qmState.calcTarget || 'qmAmount') === 'qmFee' && rawNum < 0){
+      setv('qmFee', '');
+      updateQmCalcDisplay(true);
+      return;
+    }
+    const valNum = Math.max(0, rawNum);
     expr = valNum > 0 ? String(valNum) : '';
     qmState.calcExpr = expr;
     updateQmCalcDisplay(true);
@@ -392,6 +406,13 @@ function setQmDockMode(mode, calcFieldId){
   if(effectiveMode === 'calc'){
     const amtInp = document.getElementById(qmState.calcTarget || 'qmAmount');
     if(amtInp){ amtInp.classList.add('focused-field'); amtInp.closest('.c-row')?.classList.add('focused-row'); }
+  }
+  if(effectiveMode === 'acc' || effectiveMode === 'toAcc'){
+    requestAnimationFrame(()=>{
+      const dock = effectiveMode === 'acc' ? dAcc : dToAcc;
+      dock?.querySelector('.mh-picker-b-row.selected,.qg-item.selected,.mh-visa-pick.selected')
+        ?.scrollIntoView({block:'nearest'});
+    });
   }
 }
 
@@ -1204,7 +1225,7 @@ function saveQuickModalImpl(){
     if(!qmState.accountId) return toast('اختر الحساب أولاً');
     if(!qmState.category) return toast('اختر القسم أولاً');
   }
-  if(qmState.type === 'transfer' && (!Number.isFinite(ctx.fee) || ctx.fee < 0)) return toast('الرسوم لا يمكن أن تكون سالبة');
+  if(qmState.type === 'transfer' && (!Number.isFinite(ctx.fee) || ctx.fee < 0)) return toast('الرسوم لا يمكن أن تكون سالبة',{immediate:true});
   if(qmState.type === 'transfer') return qmSaveTransfer(ctx);
   try{ ctx.snapshot = quickCurrencySnapshot(ctx.amount, getQuickSelectedCurrency(), ctx.date); }
   catch(err){ return toast(err.message); }

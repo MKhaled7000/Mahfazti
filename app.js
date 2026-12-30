@@ -159,8 +159,8 @@ function suggestSmartTransferFee(){
 /* Auto-suggest learned fee when typing transfer amount */
 (function(){
   const origUpdCalc = updateQmCalcDisplay;
-  updateQmCalcDisplay = function(){
-    origUpdCalc();
+  updateQmCalcDisplay = function(commitResult){
+    origUpdCalc(commitResult);
     if(qmState.type === 'transfer' && qmState.calcTarget === 'qmAmount' && !qmState.editId){
       const suggested = suggestSmartTransferFee();
       if(suggested > 0){
