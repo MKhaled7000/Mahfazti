@@ -190,8 +190,13 @@ function isFabIconsOnly(){
 /* 2.0.31 note 13: shortcuts live on the + button only —
    tap adds, long-press opens shortcuts; no lightning button. */
 function isFabMergeAdd(){ return true; }
+let _mhHintTimer = null;
 function mhDismissShortcutHint(){
-  document.querySelectorAll('.mh-shortcut-hint').forEach(h=>h.remove());
+  if(_mhHintTimer){ clearTimeout(_mhHintTimer); _mhHintTimer = null; }
+  document.querySelectorAll('.mh-shortcut-hint').forEach(h=>{
+    h.classList.add('mh-hint-hide');
+    setTimeout(()=>h.remove(), 280);
+  });
   try{
     state.prefs = state.prefs || {};
     if(!state.prefs.mhShortcutHintSeen){ state.prefs.mhShortcutHintSeen = 1; persist(); }
@@ -208,6 +213,10 @@ function mhShowShortcutHint(force){
     const en = state.prefs?.lang === 'en';
     el.innerHTML = `<span>${en ? 'Long-press + for shortcuts' : 'اضغط مطولاً على + للاختصارات'}</span><button type="button" aria-label="${en ? 'Dismiss' : 'إغلاق'}" onclick="mhDismissShortcutHint()">✕</button>`;
     document.body.appendChild(el);
+    /* 2.0.35: auto-dismiss after a few seconds, never stays
+       covering the content (team error 3). */
+    if(_mhHintTimer) clearTimeout(_mhHintTimer);
+    _mhHintTimer = setTimeout(()=>mhDismissShortcutHint(), 4000);
   }catch(_){}
 }
 function syncFabSettingsUI(){

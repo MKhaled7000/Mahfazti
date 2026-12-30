@@ -245,8 +245,8 @@ function renderAccountsAndCards(){
     accList.innerHTML = mhWAccItems.length
       ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
-        ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p></div>'
-        : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
+        ? '<div class="empty xw-empty-state"><p>كل الحسابات مخفية حالياً. لإظهارها افتح قائمة المحفظة واختار «إخفاء / إظهار».</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>'
+        : '<div class="empty xw-empty-state"><p>لا توجد حسابات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-acc" onclick="openAddAccountFullModal()" aria-label="إضافة حساب">＋ إضافة حساب</button></div>');
     if(typeof initDragReorderContainer === 'function' && mhWAccItems.length){
       initDragReorderContainer(document.getElementById('accountsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('account', ids));
     }
@@ -259,7 +259,7 @@ function renderAccountsAndCards(){
       `<div class="wallet-section-card mh-wcards-card"><div class="wallet-section-body">` +
       (mhWCardItems.length
         ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
-        : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p></div>') +
+        : '<div class="empty xw-empty-state"><p>لا توجد بطاقات مسجلة بعد.</p><button type="button" class="primary xw-empty-add-btn mh-empty-add-card" onclick="openAddCardFullModal()" aria-label="إضافة بطاقة">＋ إضافة بطاقة</button></div>') +
       `</div></div>`;
     if(typeof initDragReorderContainer === 'function' && mhWCardItems.length){
       initDragReorderContainer(document.getElementById('cardsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('card', ids));

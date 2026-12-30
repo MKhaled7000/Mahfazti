@@ -8036,3 +8036,167 @@ html[dir="ltr"] #quickModal .qm-amt-inline-wrap{padding:0}
   background:rgba(255,255,255,.14);color:#fff;
   border:1px solid rgba(255,255,255,.35);border-radius:999px;
   padding:4px 14px;font-weight:700;direction:ltr}
+
+/* ============================================================
+   Mahfazti 2.0.35 — team errors only:
+   1 long account names wrap, never clip (log + wallet rows)
+   2 wallet one page at shorter viewports (compact tiers,
+     390x844 untouched)
+   3 shortcut hint auto-dismiss (dashboard.js) + compact,
+     non-blocking position
+   4 home card colours by brand identity, not order — current
+     cards tinted from the same --mv-bg as mini-Visa/picker
+   5 filter options framed app style, selected clear frame
+   + empty wallet: separate add-account / add-card buttons
+   ============================================================ */
+/* 1: long names wrap in log rows (incl. transfer, statement,
+   analysis and home recent rows sharing the chip) */
+.tx-acc-col .mh-acc-chip,.mh-tx-sub .mh-acc-chip{
+  max-width:100%;min-width:0;width:auto}
+.tx-acc-col .mh-acc-chip-name,.mh-tx-sub .mh-acc-chip-name,
+.mh-tx-row .mh-acc-chip-name{
+  max-width:none;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.2;flex:1 1 auto;min-width:0;text-align:start}
+.tx-acc-col:has(.mh-trn-arrow){flex-wrap:nowrap}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{flex:1 1 0;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:none}
+.mh-tx-row.trn .mh-acc-chip-name{max-width:none}
+.tx-acc-col .mh-kind-badge{flex:0 0 auto}
+/* 1: long names wrap in wallet rows */
+#wallet .mh-wone-who{min-width:0}
+#wallet .mh-wone-main{flex:1 1 auto;min-width:0}
+#wallet .mh-wone-name-line{min-width:0}
+#wallet .mh-wone-name-line b{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere;word-break:break-word;line-height:1.2;
+  min-width:0;text-align:start}
+
+/* 4: home current cards — light brand tint from the exact
+   mini-Visa/picker colour (--mv-bg set per identity in
+   home.js), never nth-child order. Fawry yellow, Suez blue. */
+html[data-mh-homecards="current"] .mh-home-onecard .mh-acc-scroll .mh-acc-card.mh-home-brand{
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--mv-bg) 30%,var(--panel)),
+    color-mix(in srgb,var(--mv-bg) 13%,var(--panel))) !important;
+  border:1.5px solid color-mix(in srgb,var(--mv-bg) 58%,var(--line)) !important}
+html[data-mh-homecards="current"] .mh-home-onecard .mh-acc-card.mh-home-brand .mh-acc-strip{
+  background:color-mix(in srgb,var(--mv-bg) 18%,rgba(255,255,255,.72));
+  border-color:color-mix(in srgb,var(--mv-bg) 38%,var(--line))}
+html[data-mode="dark"][data-mh-homecards="current"] .mh-home-onecard .mh-acc-card.mh-home-brand .mh-acc-strip,
+html[data-theme="dakna"][data-mh-homecards="current"] .mh-home-onecard .mh-acc-card.mh-home-brand .mh-acc-strip{
+  background:color-mix(in srgb,var(--mv-bg) 26%,rgba(0,0,0,.34))}
+
+/* 3: shortcut hint — compact pill above the nav, wraps inside
+   the screen, never blocks taps on the content under it */
+.mh-shortcut-hint{
+  bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));
+  max-width:min(92vw,330px);white-space:normal;text-align:center;
+  padding-block:7px;padding-inline:14px 7px;gap:8px;
+  pointer-events:none;line-height:1.3;
+  transition:opacity .28s ease,transform .28s ease}
+.mh-shortcut-hint button{pointer-events:auto;flex:0 0 24px}
+.mh-shortcut-hint.mh-hint-hide{
+  opacity:0;transform:translate(-50%,8px)}
+
+/* 5: filter options framed app style */
+.mm-f-card{
+  background:var(--panel);color:var(--text);
+  border:2px solid color-mix(in srgb,var(--mint) 22%,var(--line));
+  border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mm-f-card.active{
+  border:2.5px solid var(--mint) !important;border-radius:16px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel)) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 28%,transparent)}
+#appDialogCustomBody .cs-opt-list{gap:8px;padding:2px}
+#appDialogCustomBody .cs-opt-btn{
+  background:var(--panel);color:var(--text);border-radius:16px;
+  border:2px solid color-mix(in srgb,var(--mint) 22%,var(--line));
+  box-shadow:0 2px 8px rgba(0,0,0,.04)}
+#appDialogCustomBody .cs-opt-btn + .cs-opt-btn{
+  border-top:2px solid color-mix(in srgb,var(--mint) 22%,var(--line))}
+#appDialogCustomBody .cs-opt-btn.active,
+#appDialogCustomBody .cs-opt-btn.selected{
+  border:2.5px solid var(--mint);border-radius:16px;color:var(--text);
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel));
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 28%,transparent)}
+#appDialogCustomBody .mm-cat-item{
+  background:var(--panel);color:var(--text);border-radius:14px;
+  border:2px solid color-mix(in srgb,var(--mint) 22%,var(--line));
+  box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:6px}
+#appDialogCustomBody .mm-cat-item.active{
+  border:2.5px solid var(--mint) !important;border-radius:14px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel)) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mint) 28%,transparent)}
+
+/* empty wallet add buttons (accounts / cards separately) */
+#wallet .xw-empty-state{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:18px 14px;text-align:center}
+#wallet .xw-empty-add-btn{
+  min-height:44px;padding:9px 22px;border-radius:999px;
+  font-weight:800;font-size:var(--fs-body)}
+
+/* 2: wallet compact tiers for shorter viewports.
+   390x844 is untouched (first tier starts below it). */
+@media (max-height:843px){
+  .app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom,0px))}
+  #wallet .mh-wsum-oneline{padding:8px 14px;margin-bottom:5px}
+  #wallet .mh-wsum-title-frame{min-height:46px}
+  #wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:46px;padding:4px 8px;gap:2px}
+  #walletCardsBlock{margin-top:5px}
+  #wallet .listitem.mh-wone-row{padding-block:3px !important}
+  #wallet .mh-wone-logo{width:30px;height:30px;flex-basis:30px}
+  #wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{width:30px;height:30px}
+}
+@media (max-height:760px){
+  .app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 10px + env(safe-area-inset-bottom,0px))}
+  #wallet .mh-wsum-oneline{padding:6px 12px;margin-bottom:4px}
+  #wallet .mh-wsum-title-frame{min-height:40px}
+  #wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:40px;padding:3px 7px;gap:1px}
+  #wallet .mh-wsum-oneline .mh-wsum-inner b{line-height:1.1}
+  #walletCardsBlock{margin-top:4px}
+  #wallet .wallet-section-card{padding-block:0}
+  #wallet .listitem.mh-wone-row{padding-block:2px !important}
+  #wallet .mh-wone-logo{width:27px;height:27px;flex-basis:27px}
+  #wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{
+    width:27px;height:27px;border-radius:8px}
+  #wallet .mh-wone-name-line b{line-height:1.15}
+  #wallet .mh-wone-col b{line-height:1.15}
+}
+@media (max-height:680px){
+  .app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom,0px))}
+  #wallet .mh-wsum-oneline{padding:5px 10px;margin-bottom:3px}
+  #wallet .mh-wsum-title-frame{min-height:36px}
+  #wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:36px;padding:2px 6px;gap:0}
+  #wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.05}
+  #walletCardsBlock{margin-top:3px}
+  #wallet .listitem.mh-wone-row{padding-block:1px !important}
+  #wallet .mh-wone-logo{width:24px;height:24px;flex-basis:24px}
+  #wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{
+    width:24px;height:24px;border-radius:7px}
+}
+/* 2.0.35 screenshot-review fixes: wider name area so long
+   names wrap in fewer lines; hint stays one line */
+.tx-row{grid-template-columns:26px 66px minmax(0,1fr) 78px}
+html[data-hide-tx-icons="on"] .tx-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 78px}
+.tx-acc-col{margin-inline-start:4px}
+html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
+#wallet .listitem.mh-wone-row{
+  grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) minmax(0,.85fr);
+  padding-inline:14px !important}
+.mh-shortcut-hint{width:max-content}
+.mh-shortcut-hint span{flex:1 1 auto}

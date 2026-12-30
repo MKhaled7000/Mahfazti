@@ -215,7 +215,8 @@ function mhHomeAccCardHtml(a){
       <b class="mh-mv-num" dir="ltr">${esc(mhMoney(b))}</b>
     </button>`;
   }
-  return `<button type="button" class="mh-acc-card" onclick="openAccountStatement('${escJs(a.id)}')">
+  const _bg = mhMiniVisaBg(a.name, false);
+  return `<button type="button" class="mh-acc-card mh-home-brand" style="--mv-bg:${_bg};--mv-fg:${mhMiniVisaFg(_bg)}" onclick="openAccountStatement('${escJs(a.id)}')">
       <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(a.name,a.type,false,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(a.name)}</span></span>
       <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('الرصيد الحالي','Current balance')}</small><b class="mh-acc-bal ${signCls(b)}" dir="ltr">${esc(mhMoney(b))}</b></span>
     </button>`;
@@ -233,7 +234,8 @@ function mhHomeCardCardHtml(c){
       </span>
     </button>`;
   }
-  return `<button type="button" class="mh-acc-card mh-card-card" onclick="openCardStatement('${escJs(c.id)}')">
+  const _bg = mhMiniVisaBg(c.name, true);
+  return `<button type="button" class="mh-acc-card mh-card-card mh-home-brand" style="--mv-bg:${_bg};--mv-fg:${mhMiniVisaFg(_bg)}" onclick="openCardStatement('${escJs(c.id)}')">
       <span class="mh-acc-top"><span class="mh-acc-ico mh-brand-ico">${mhLogoWrap(c.name,'card',true,'',true)}</span><span class="mh-acc-name" data-xw-raw>${esc(c.name)}</span></span>
       <span class="mh-acc-due-line"><small>${mhT('المستحق','Outstanding')}</small><b class="${dispVal(d)>0?'red':dispVal(d)<0?'blue':''}" dir="ltr">${esc(mhMoney(d))}</b></span>
       <span class="mh-acc-strip mh-acc-strip-acc"><small>${mhT('المتاح','Available')}</small><b class="mh-acc-avail" dir="ltr">${esc(mhMoney(av))}</b></span>
