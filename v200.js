@@ -371,7 +371,9 @@ function mh200SyncTopOne(kind){
     (kind === 'trans' ? '#hdrTransControls' : '#hdrAnaControls') + ' .mh-top-search');
   if(!greenSearch){
     const hdr = document.getElementById(kind === 'trans' ? 'hdrTransControls' : 'hdrAnaControls');
-    const stepper = hdr && hdr.querySelector('.ym-stepper, .rep-inline-dates');
+    /* 2.0.62: prefer the month stepper itself — '.ym-stepper, .rep-inline-dates'
+       matched the hidden inline-dates first in analytics, flipping search/month sides vs the log */
+    const stepper = hdr && (hdr.querySelector('.ym-stepper') || hdr.querySelector('.rep-inline-dates'));
     if(stepper) stepper.insertAdjacentHTML('afterend', mhTopSearchHtml(kind, 'mh-top-search'));
     else strip.insertAdjacentHTML('afterbegin', mhTopSearchHtml(kind, 'mh-top-search'));
     greenSearch = (hdr && hdr.querySelector('.mh-top-search')) || strip.querySelector('.mh-top-search');

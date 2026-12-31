@@ -269,6 +269,31 @@ function renderAccountsAndCards(){
       initDragReorderContainer(document.getElementById('cardsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('card', ids));
     }
   }
+  const _ws=document.getElementById('walletSearchInp');
+  if(_ws&&_ws.value)mhWalletSearchInput(_ws.value);
+}
+
+/* 2.0.62: wallet header search filters account/card rows by name.
+   DOM-only filtering keeps input focus; re-applied after each render. */
+let _walletSearchActive=false;
+function mhWalletSearchFocus(){
+  if(!_walletSearchActive){_walletSearchActive=true;
+    try{history.pushState({xwGuard:2,xwSearch:1},'');}catch(_){}}
+}
+function mhWalletSearchInput(q){
+  q=String(q||'').trim().toLowerCase();
+  document.querySelectorAll('#wallet .mh-wone-row').forEach(r=>{
+    const name=(r.querySelector('.mh-wone-name-line b')?.textContent||'').toLowerCase();
+    r.style.display=(!q||name.includes(q))?'':'none';
+  });
+}
+function mhClearWalletSearch(){
+  const inp=document.getElementById('walletSearchInp');
+  if(!_walletSearchActive&&!(inp&&inp.value))return false;
+  _walletSearchActive=false;
+  if(inp){inp.value='';inp.blur();}
+  mhWalletSearchInput('');
+  return true;
 }
 
 function cardOperationHasPayments(op){

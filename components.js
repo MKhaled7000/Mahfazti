@@ -193,6 +193,12 @@ window.addEventListener('popstate', function(){
     try{history.pushState({xwGuard:2},'');}catch(_){}
     return;
   }
+  /* 2.0.62: back cancels the wallet search like log/home */
+  if(typeof mhClearWalletSearch === 'function' && mhClearWalletSearch()){
+    toast('تم إلغاء البحث');
+    try{history.pushState({xwGuard:2},'');}catch(_){}
+    return;
+  }
   const searchRow = document.getElementById('transSearchRow');
   const searchBox = document.getElementById('mmSearchBox');
   const searchInp = document.getElementById('actSearch');

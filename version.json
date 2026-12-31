@@ -1,16 +1,16 @@
 {
- "version": "2.0.61",
+ "version": "2.0.62",
  "releaseDate": "2026-12-31",
  "notes": [
-  "اتشالت ميزة الالتزامات من التطبيق.",
-  "اتشال ثيم داكنة.",
-  "كل تاب بقى له ملف تنسيق لوحده.",
-  "وصف العملية ما بقاش يظهر في سطر السجل، ولسه محفوظ وقابل للبحث والتعديل."
+  "مربع البحث في شاشة التحليل بقى في نفس مكان شاشة السجل.",
+  "هيدر المحفظة بقى شبه هيدر السجل: الشهر والبحث جوه الكارت الأخضر والـ3 نقط بس فوق.",
+  "بحث المحفظة بيفلتر الحسابات والبطاقات بالاسم، والرجوع بيقفله.",
+  "زر الخطة اتشال من هيدر المحفظة وموجود في الاختصارات السريعة وأدوات مالية."
  ],
  "notesEn": [
-  "The commitments feature was removed.",
-  "The Dakna theme was removed.",
-  "Each tab now has its own style file.",
-  "The transaction description no longer shows in the log row; it stays stored, searchable and editable."
+  "The analytics search box now sits exactly where the log search box sits.",
+  "The wallet header now matches the log header: month and search inside the green card, only the 3-dots button on top.",
+  "Wallet search filters accounts and cards by name; back closes and clears it.",
+  "The plan button left the wallet header; it lives in quick shortcuts and financial tools."
  ]
 }

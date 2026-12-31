@@ -251,3 +251,41 @@ html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
   grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
   gap:10px;padding-inline:17px !important}
 #wallet .mh-wone-col{display:flex;justify-content:center;text-align:center}
+
+/* 2.0.62 (Mohamed): wallet header like the log header — green card,
+   month + search inside it, only the 3-dots glass button on the left
+   of the month/search row at the same height; plan button removed
+   (lives in quick shortcuts + financial tools). */
+html[data-tab="wallet"] #mainUnifiedHeader{
+  height:auto;min-height:58px;box-sizing:border-box;margin-top:10px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 12px 6px;
+  background:linear-gradient(180deg,#0e8a64,#0a6b4f);
+  border-radius:26px 26px 0 0;color:#fff;box-shadow:none;
+  display:flex;align-items:center;gap:8px}
+#hdrWalletControls{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+html[data-tab="wallet"] #mainUnifiedHeader .ym-stepper{
+  height:40px;min-height:40px;border-radius:999px;flex:0 0 auto;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);
+  box-shadow:none;color:#fff}
+html[data-tab="wallet"] #mainUnifiedHeader .step-label{
+  color:#fff;font-size:calc(var(--fs-base)*1.05);font-weight:700;
+  min-width:92px;border-inline-color:rgba(255,255,255,.28)}
+html[data-tab="wallet"] #mainUnifiedHeader .step-arrow{color:#cdeee0;width:26px}
+#hdrWalletControls .mh-wallet-search{
+  flex:1 1 auto;min-width:0;height:40px;margin:0;padding:0 10px;gap:6px}
+#hdrWalletControls .wt-overflow-wrap{flex:0 0 auto}
+#hdrWalletControls #wtBtnOverflow{
+  width:40px;height:40px;min-width:40px;border-radius:999px;
+  background:rgba(255,255,255,.14) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.42);box-shadow:none;
+  display:grid;place-items:center;font-size:18px;line-height:1}
+/* accounts green card merges under the header like log stats card */
+#walletStyleTop .mh-wsum-oneline{
+  margin-top:0;border-radius:0 0 26px 26px;
+  background:linear-gradient(180deg,#0a6b4f,#06402f);
+  padding:6px 12px 14px;box-shadow:0 12px 26px rgba(6,64,47,.28)}
+/* boxes same geometry as log boxes: taller, glass, radius 18 */
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{
+  min-height:64px;height:64px;border-radius:18px}
+#wallet .mh-wsum-ol-row{gap:10px}
+#walletCardsBlock .mh-wsum-oneline{padding:12px}
