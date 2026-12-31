@@ -284,7 +284,7 @@ function mhWalletSearchInput(q){
   q=String(q||'').trim().toLowerCase();
   document.querySelectorAll('#wallet .mh-wone-row').forEach(r=>{
     const name=(r.querySelector('.mh-wone-name-line b')?.textContent||'').toLowerCase();
-    r.style.display=(!q||name.includes(q))?'':'none';
+    r.classList.toggle('mh-wone-hidden',!!q&&!name.includes(q));
   });
 }
 function mhClearWalletSearch(){

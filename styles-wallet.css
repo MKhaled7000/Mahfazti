@@ -289,3 +289,8 @@ html[data-tab="wallet"] #mainUnifiedHeader .step-arrow{color:#cdeee0;width:26px}
   min-height:64px;height:64px;border-radius:18px}
 #wallet .mh-wsum-ol-row{gap:10px}
 #walletCardsBlock .mh-wsum-oneline{padding:12px}
+
+/* 2.0.63: wallet search must actually hide non-matching rows.
+   The grid !important rule above beat the inline display:none set by
+   mhWalletSearchInput, so rows stayed visible. Hidden class wins. */
+#wallet .listitem.mh-wone-row.mh-wone-hidden{display:none !important}

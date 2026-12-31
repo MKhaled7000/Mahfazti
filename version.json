@@ -1,16 +1,12 @@
 {
- "version": "2.0.62",
+ "version": "2.0.63",
  "releaseDate": "2026-12-31",
  "notes": [
-  "مربع البحث في شاشة التحليل بقى في نفس مكان شاشة السجل.",
-  "هيدر المحفظة بقى شبه هيدر السجل: الشهر والبحث جوه الكارت الأخضر والـ3 نقط بس فوق.",
-  "بحث المحفظة بيفلتر الحسابات والبطاقات بالاسم، والرجوع بيقفله.",
-  "زر الخطة اتشال من هيدر المحفظة وموجود في الاختصارات السريعة وأدوات مالية."
+  "بحث المحفظة بقى بيخفي الصفوف غير المطابقة فعليًا.",
+  "إصلاح قصّ في الرئيسية على الشاشات الضيقة بالإنجليزي: رقم المتاح في سطر البطاقات، واسم التصنيف في ليجند الدونات، وعنوان آخر العمليات."
  ],
  "notesEn": [
-  "The analytics search box now sits exactly where the log search box sits.",
-  "The wallet header now matches the log header: month and search inside the green card, only the 3-dots button on top.",
-  "Wallet search filters accounts and cards by name; back closes and clears it.",
-  "The plan button left the wallet header; it lives in quick shortcuts and financial tools."
+  "Wallet search now actually hides non-matching rows.",
+  "Fixed home clipping on narrow screens in English: the Available figure in the cards row, donut legend category names, and the Recent transactions title."
  ]
 }

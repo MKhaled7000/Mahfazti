@@ -413,3 +413,40 @@ html[data-theme="dark"] .mh-hero-net small{color:var(--muted)}
 .mh-mv-logo-dark{background:rgba(255,255,255,.95);
   border-radius:9px;padding:3px 7px;
   box-shadow:0 2px 7px rgba(0,0,0,.16)}
+
+/* 2.0.63: home clipping at 360px in English (pre-existing, found by
+   channel review). Long EN labels/numbers must wrap or shrink instead
+   of being cut by the card's overflow:hidden. Arabic/390 unaffected:
+   rules only engage when content does not fit or under 380px. */
+/* Cards head row: Outstanding/Available totals wrap under the title
+   instead of pushing the last digit of Available off the card. */
+.mh-home-row-head{flex-wrap:wrap;row-gap:2px}
+.mh-home-row-head h2{flex:0 0 auto}
+.mh-home-head-totals{flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+@media (max-width:380px){
+  .mh-home-head-totals{gap:8px}
+  .mh-home-head-total{gap:4px}
+  .mh-home-head-total small{font-size:calc(var(--fs-base)*.74)}
+  .mh-home-head-total b{font-size:calc(var(--fs-base)*1.02)}
+  /* Mini-Visa cols: smaller label/number so Available keeps its
+     last digit inside the card at 360. */
+  .mh-mv-cols{gap:6px}
+  .mh-mv-col small{font-size:calc(var(--fs-base)*.72)}
+  .mh-mv-col b{font-size:calc(var(--fs-base)*1.0)}
+  /* Recent transactions title + View all fit on one line. */
+  .mh-block-head{gap:8px}
+  .mh-block-head h2{font-size:calc(var(--fs-title)*.88);min-width:0}
+  .mh-view-all{flex:0 0 auto;white-space:nowrap}
+}
+/* Donut legend: category name wraps to a second line instead of
+   ellipsis-clipping (EN names are longer than Arabic ones). */
+.mh-legend-cat{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.25;min-width:0}
+.mh-legend-pct{flex:0 0 auto}
+@media (max-width:380px){
+  /* Give the legend room so long EN category names fit on one line
+     instead of breaking mid-word. */
+  .mh-donut-svg{width:104px;height:104px}
+  .mh-donut-wrap{gap:10px}
+  .mh-legend-cat{overflow-wrap:normal;word-break:normal}
+}
