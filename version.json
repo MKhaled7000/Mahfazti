@@ -1,12 +1,10 @@
 {
- "version": "2.0.59",
- "releaseDate": "2026-12-30",
+ "version": "2.0.60",
+ "releaseDate": "2026-12-31",
  "notes": [
-  "الوصف بقى بيظهر في سطر المعاملة في السجل، تحت القسم، حتى لو فيه قسم فرعي.",
-  "كل نسخة تلقائية بقت باين وقتها وسببها، وينفع أكتر من نسخة في نفس اليوم من غير ما الجديدة تمسح اللي قبلها."
+  "وصف العملية ما بقاش يظهر في سطر السجل، ولسه محفوظ وقابل للبحث والتعديل من العملية نفسها."
  ],
  "notesEn": [
-  "The description now shows in the log row, under the category, even when there is a sub-category.",
-  "Every automatic backup now shows its time and reason, and several can exist on the same day without a new one overwriting an earlier one."
+  "The transaction description no longer shows in the log row; it stays saved, searchable and editable from the transaction itself."
  ]
 }

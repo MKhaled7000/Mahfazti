@@ -657,15 +657,6 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         if(pm && pm[1]) cleanMemo = pm[1].trim();
       }
       const memoLine = isDupTitle ? '' : xwAppTitleLabel(cleanMemo);
-      /* 2.0.59: the description (الوصف) shows in the log row itself,
-         on its own line under the category/sub line. It used to be
-         stored and searchable but never rendered, so a row with a
-         sub-category (or a card payment) hid every written note.
-         Only an exact repeat of what the row already says is skipped. */
-      const rawDesc = String(it.description || '').replace(/\s+/g, ' ').trim();
-      const descDup = [catClean, subClean, rawTitle, memoLine]
-        .some(v => v && rawDesc.toLowerCase() === String(v).trim().toLowerCase());
-      const descLine = (rawDesc && !descDup) ? rawDesc : '';
       const itemKind = it._kind || 'tx';
       const itemCurrency=String(it.currency||state.accounts.find(a=>String(a.id)===String(it.accountId))?.currency||'EGP').toUpperCase();
 
@@ -701,7 +692,6 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
       const txIcoCls = it.type==='income' ? 'inc' : ((it.type==='transfer' || isCardPayRow) ? 'trn' : 'exp');
       return { it, catLabel, instBadge, sub: it.subCategory ? xwAppCatLabel(it.subCategory) : '',
         memo: (memoLine && !it.subCategory && !isCardPayRow) ? memoLine : '',
-        desc: descLine,
         accHtml, fromSide:_fromSide, toSide:_toSide, amtClass, amtPrefix,
         amtTxt: maskable(amtPrefix + fmt(Math.abs(Number(it.amount)||0))) +
           (itemCurrency==='EGP' ? '' : ' ' + esc(itemCurrency)),
