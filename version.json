@@ -1,12 +1,10 @@
 {
- "version": "2.0.63",
+ "version": "2.0.64",
  "releaseDate": "2026-12-31",
  "notes": [
-  "بحث المحفظة بقى بيخفي الصفوف غير المطابقة فعليًا.",
-  "إصلاح قصّ في الرئيسية على الشاشات الضيقة بالإنجليزي: رقم المتاح في سطر البطاقات، واسم التصنيف في ليجند الدونات، وعنوان آخر العمليات."
+  "عنوان صف آخر العمليات في الرئيسية بقى يلف على سطر تاني بدل ما يتقص على الشاشات الضيقة، في العربي والإنجليزي."
  ],
  "notesEn": [
-  "Wallet search now actually hides non-matching rows.",
-  "Fixed home clipping on narrow screens in English: the Available figure in the cards row, donut legend category names, and the Recent transactions title."
+  "Recent transaction titles on Home now wrap to a second line instead of being clipped on narrow screens, in Arabic and English."
  ]
 }

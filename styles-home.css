@@ -450,3 +450,11 @@ html[data-theme="dark"] .mh-hero-net small{color:var(--muted)}
   .mh-donut-wrap{gap:10px}
   .mh-legend-cat{overflow-wrap:normal;word-break:normal}
 }
+
+/* 2.0.64: recent-transaction title wraps instead of ellipsis-clipping.
+   2.0.63 fixed the section header row but the row title itself still
+   clipped at 360 in English (136px in 118px) and regressed in Arabic
+   (122px in 118px, was full on 2.0.62). Wrapping keeps the full title
+   readable in both languages; short titles stay on one line. */
+.mh-tx-main b{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.25;min-width:0}
