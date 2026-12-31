@@ -11,7 +11,7 @@ function syncQmRecurringUI(){
   const btn = document.getElementById('qmRecurringBtn');
   const badge = document.getElementById('qmRecurBadge');
   if(!btn) return;
-  const allow = (qmState.type !== 'transfer');
+  const allow = (qmState.type !== 'transfer' && !qmState.isCard);
   if(wrap) wrap.style.display = allow ? 'inline-block' : 'none';
   if(!allow){ qmState.recurringMonthly = false; closeQmRecurMenu(); }
   btn.classList.toggle('active', !!qmState.recurringMonthly);
@@ -44,20 +44,20 @@ function toggleQmRecurringMonthly(ev){
     id: 'qmRecurMonthsMenu',
     disabled: () => qmState.type === 'transfer',
     isOn: () => !!qmState.recurringMonthly,
-    on: () => { qmState.recurringMonthly = true; syncQmRecurringUI(); },
+    on: () => { qmState.recurringMonthly = true; qmState.recurringMonths = 2; setv('qmRecurMonths', '2'); qmMenuPills('qmRecurMonthsMenu', 'rm', 2); syncQmRecurringUI(); },
     off: () => { qmState.recurringMonthly = false; qmState.recurringMonths = 0; setv('qmRecurMonths', '0'); },
     afterOff: () => { syncQmRecurringUI(); toast('تم إلغاء التكرار الشهري'); }
   });
 }
 function selectQmRecurMonths(mVal){
-  const n = Math.max(0, Math.min(24, Number(mVal) || 0));
+  const n = Math.max(2, Math.min(24, Number(mVal) || 2));
   qmState.recurringMonthly = true;
   qmState.recurringMonths = n;
   setv('qmRecurMonths', String(n));
   qmMenuPills('qmRecurMonthsMenu', 'rm', n);
   closeQmRecurMenu();
   syncQmRecurringUI();
-  toast(n > 0 ? `تم تفعيل التكرار الشهري لمدة ${n} شهر ✓` : 'تم تفعيل التكرار الشهري (مفتوح) ✓');
+  toast(`تم تفعيل التكرار الشهري لمدة ${n} شهر ✓`);
 }
 function getQmAccViewMode(){
   return (state.prefs && state.prefs.qmAccViewMode === 'list') ? 'list' : 'grid';
@@ -79,46 +79,6 @@ function openCategoriesFromQuickEntry(){
   if(typeof openCategoriesManagerModal === 'function'){
     openCategoriesManagerModal();
   }
-}
-function upsertRecurringMonthlyCommitment(txObj, createdMonths){
-  if(!txObj || !qmState.recurringMonthly || txObj.type === 'transfer') return;
-  /* 2.0.37: recurring income (salary) is not a debt commitment */
-  if(txObj.type === 'income') return;
-  const created = Math.max(1, Number(createdMonths) || 1);
-  const duration = Number(qmState.recurringMonths || 0);
-  /* transactions already created for every month of the
-     duration: a commitment on top would double-count them */
-  if(duration > 0 && created >= duration) return;
-  state.commitments = Array.isArray(state.commitments) ? state.commitments : [];
-  const startYM = String(txObj.date || today()).slice(0, 7);
-  const dayNum = Number(String(txObj.date || today()).slice(8, 10)) || 1;
-  const title = String(txObj.title || txObj.subCategory || txObj.category || 'التزام شهري').trim();
-  const comId = 'com-rec-' + String(txObj.id);
-  const existing = state.commitments.find(c => c.id === comId || c.sourceTxId === txObj.id);
-  const payload = {
-    id: existing ? existing.id : comId,
-    sourceTxId: txObj.id,
-    recurringMonthly: true,
-    title,
-    type: 'شهري',
-    freq: 'monthly',
-    amount: round2(Number(txObj.amount) || 0),
-    currency: 'EGP',
-    /* starts after the months already recorded as transactions,
-       never the same month (that double-counted the purchase) */
-    start: addMonthsYM(startYM, created),
-    durationMonths: Number(qmState.recurringMonths||0) || undefined,
-    end: Number(qmState.recurringMonths||0) > 0 ? addMonthsYM(startYM, Number(qmState.recurringMonths) - 1) : '',
-    day: dayNum,
-    category: txObj.category || '',
-    subCategory: txObj.subCategory || '',
-    accountId: txObj.accountId || null,
-    txType: txObj.type || 'expense',
-    note: txObj.description || txObj.title || '',
-    createdAt: Date.now()
-  };
-  if(existing) Object.assign(existing, payload);
-  else state.commitments.push(payload);
 }
 
 /* =========================================================
@@ -1395,7 +1355,6 @@ function qmSaveEditTx(ctx){
           if(monthsChanged)op.months=nextMonths;
           if(typeof recalculateInstallmentOpWithTerms==='function'){ op.purchaseMonth=date.slice(0,7); recalculateInstallmentOpWithTerms(op,card,monthsChanged?undefined:op.monthlyRate,monthsChanged?undefined:op.adminRate); }
           else qmApplyInstallmentPlan(op, card, Number(op.months)||12, date, {});
-          syncCardInstallmentsToCommitments();
         }
         if(split&&card){
           for(const r of cardPurchaseRows(op.id)){r.category=t.category;r.subCategory=t.subCategory;r.description=ctx.description;r.time=ctx.time;}
@@ -1439,19 +1398,15 @@ function qmSaveCardPurchase(ctx){
   const category = qmState.category || 'مشتريات بطاقة';
   const source = 'card-purchase:' + op.id;
   const rowId = 'card-purchase-' + op.id;
-  const repTotC = Number(qmState.recurringMonths||0);
-  if(opType === 'installment' && Array.isArray(op.schedules)){
+    if(opType === 'installment' && Array.isArray(op.schedules)){
     const template=qmTxRow(ctx,{id:rowId,type:'card_purchase',title:'شراء بالبطاقة - '+title,category,amount,date,accountId:null,accountLabel:card.name,source,createdAt:nowTs});
     syncInstallmentTransactionRows(op,card,template);
   } else {
     const cardTx = qmTxRow(ctx, {id: rowId, type: 'card_purchase', title: 'شراء بالبطاقة - ' + title, category, amount, date,
       accountId: null, accountLabel: card.name, source,
-      extra: {recurringMonthly: !!qmState.recurringMonthly, repeatIndex: (qmState.recurringMonthly && repTotC > 1) ? 1 : undefined, repeatTotal: (qmState.recurringMonthly && repTotC > 1) ? repTotC : undefined},
       createdAt: nowTs});
     state.transactions.push(cardTx);
-    if(qmState.recurringMonthly) upsertRecurringMonthlyCommitment(cardTx);
   }
-  if(opType === 'installment') syncCardInstallmentsToCommitments();
   return qmSaveEnd(opType==='installment'?'تم تسجيل التقسيط وإضافة أقساطه ✓':'تم تسجيل الشراء على البطاقة ✓');
 }
 /* V15.3.244: دخل/مصروف عادي، مع التكرار الشهري */
@@ -1469,7 +1424,6 @@ function qmSaveRegular(ctx){
     state.transactions.push(rowTx);
     if(rIdx === 0) firstCreatedTx = rowTx;
   }
-  if(qmState.recurringMonthly && firstCreatedTx) upsertRecurringMonthlyCommitment(firstCreatedTx, repTot);
   return qmSaveEnd('تم الحفظ ✓');
 }
 
@@ -1548,7 +1502,6 @@ async function cancelAndDeleteLinkedPaymentTx(txId){
     state.cancelledTransactions=[archive,...(state.cancelledTransactions||[])].slice(0,500);
     if(typeof auditRecord==='function')auditRecord('حذف','سداد',tx.id,tx,null);
     state.transactions=state.transactions.filter(x=>String(x.id)!==String(txId));
-    if(typeof syncCardInstallmentsToCommitments==='function')syncCardInstallmentsToCommitments();
   },'تم إلغاء السداد ✓');
   if(!success)return;
   if(document.getElementById('statementFullModal')?.classList.contains('show')&&typeof renderFullStatementModalContent==='function')renderFullStatementModalContent();

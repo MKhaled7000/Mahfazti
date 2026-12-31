@@ -20,7 +20,6 @@ function ensureManagementState(){
   const defaultAlertRules=[
     {type:'budget-near-limit',enabled:true,thresholdPercent:80},
     {type:'budget-exceeded',enabled:true},
-    {type:'commitment-unpaid',enabled:true},
     {type:'negative-balance',enabled:true}
   ];
   for(const rule of defaultAlertRules)if(!state.alertRules.some(x=>x.type===rule.type))state.alertRules.push({...rule});
@@ -160,28 +159,6 @@ function xwDueReminderItems(){
   const todayStr = today();
   const tomorrow = localDateISO(new Date(Date.now() + 86400000));
   const horizon = localDateISO(new Date(Date.now() + 86400000));
-  for(const c of (state.commitments||[])){
-    if(c.cardOpId || c.txType === 'income') continue;
-    let dueDate = '';
-    if(c.freq === 'once'){
-      dueDate = String(c.dueDate || (c.start ? c.start + '-01' : '')).slice(0, 10);
-      const paid = round2((state.commitmentPayments||[]).filter(p=>String(p.commitmentId)===String(c.id)).reduce((s,p)=>s+(Number(p.amount)||0),0));
-      if(dueDate && dueDate <= horizon && round2((Number(c.amount)||0) - paid) > 0)
-        items.push({ key:'com:'+c.id+':'+dueDate, title:c.title || 'التزام', dueDate });
-    } else {
-      const month = todayStr.slice(0, 7);
-      const nextMonth = tomorrow.slice(0, 7);
-      for(const m of [...new Set([month, nextMonth])]){
-        if(typeof commitmentDue==='function' && !commitmentDue(c, m)) continue;
-        const lastDay = new Date(Number(m.slice(0,4)), Number(m.slice(5,7)), 0).getDate();
-        const day = Math.min(lastDay, Math.max(1, Number(c.day) || 1));
-        dueDate = m + '-' + String(day).padStart(2, '0');
-        const paid = round2((state.commitmentPayments||[]).filter(p=>String(p.commitmentId)===String(c.id) && p.month===m).reduce((s,p)=>s+(Number(p.amount)||0),0));
-        if(dueDate <= horizon && round2((Number(c.amount)||0) - paid) > 0)
-          items.push({ key:'com:'+c.id+':'+dueDate, title:c.title || 'التزام شهري', dueDate });
-      }
-    }
-  }
   for(const op of (state.cardOps||[])){
     if(op.type === 'swipe' && op.dueDate){
       const dueDate = String(op.dueDate).slice(0, 10);

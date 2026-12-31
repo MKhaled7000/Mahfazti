@@ -902,7 +902,6 @@ async function saveFullAccountCardForm(){
     else card.balance = round2(limit - avail - opsOut); // ممكن يبقى سالب = رصيد ليه على البطاقة
     card.terms = { ...(card.terms||{}), ...newTerms };
     migrateOldCardPurchaseDueDates(state,true);
-    syncCardInstallmentsToCommitments();
     closeAccountModal(); persist(); try{refreshSecondaryFeeds();}catch(_){} toast('تم حفظ تعديلات البطاقة ✓');
     return;
   }

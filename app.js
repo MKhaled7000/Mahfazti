@@ -46,7 +46,7 @@ document.documentElement.classList.add('xwallet-boot-loading');
     if(repairs.total||dueMigrated||markerOnly){
       if(!markerOnly)await createPreRestoreSnapshot('قبل إصلاح السجلات القديمة');
       const before=cloneWalletStateForRollback(state),snaps=cloneWalletStateForRollback(_autoSnapshotsMemory);
-      state=candidate;syncCardInstallmentsToCommitments();
+      state=candidate;
       await commitCriticalWalletState(before,snaps,'إصلاح السجلات القديمة');
       if(!markerOnly)toast(dueMigrated&&!repairs.total?'تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة ✓':'تم تصحيح السجلات المؤكدة مع حفظ نسخة استعادة ✓');
     }
@@ -75,7 +75,6 @@ document.documentElement.classList.add('xwallet-boot-loading');
   setv('defDueVal',curYM);
   const defDueLbl=document.getElementById('defDueLabel');
   if(defDueLbl)defDueLbl.textContent=formatYMArabic(curYM);
-  recalcMonthlyCommitmentEnd();
   updateBackupStatusUI();
   renderAll();
   document.documentElement.classList.remove('xwallet-boot-loading');

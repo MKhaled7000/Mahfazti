@@ -4,12 +4,10 @@ function syncUnifiedHeaderForPage(pageId){
   const hTrans = document.getElementById('hdrTransControls');
   const hAna = document.getElementById('hdrAnaControls');
   const hWal = document.getElementById('hdrWalletControls');
-  const hCom = document.getElementById('hdrComControls');
   const hSet = document.getElementById('hdrSettingsControls');
   if(hTrans) hTrans.style.display = (curId === 'trans') ? '' : 'none';
   if(hAna) hAna.style.display = (curId === 'analytics') ? '' : 'none';
   if(hWal) hWal.style.display = (curId === 'wallet') ? '' : 'none';
-  if(hCom) hCom.style.display = (curId === 'commitments') ? '' : 'none';
   if(hSet) hSet.style.display = (curId === 'settings') ? '' : 'none';
   const setLbl = document.getElementById('settingsPeriodLabel');
   if(setLbl && typeof formatYMArabic === 'function' && typeof selected === 'function'){
@@ -65,30 +63,14 @@ function toggleTransSearchBarOnly(){
   updateFabVisibility();
 }
 
-function toggleComSearchBar(){
-  const wrap = document.getElementById('comSearchBarWrap');
-  const btn = document.getElementById('btnToggleComSearchHdr');
-  const inp = document.getElementById('comSearch');
-  if(!wrap) return;
-  const opening = wrap.style.display === 'none';
-  wrap.style.display = opening ? 'block' : 'none';
-  btn?.classList.toggle('active', opening);
-  if(opening){
-    try{ history.pushState({xwGuard:2, xwComSearch:1}, ''); }catch(_){}
-    setTimeout(()=>inp?.focus(), 40);
-  } else {
-    if(inp){ inp.value = ''; inp.blur(); }
-    if(typeof renderPlanScreen === 'function') renderPlanScreen();
-  }
-}
 
 /* dashboard.js */
 
 /* ---- Original app.js lines 836-1099 ---- */
 /* Navigation & Page Title Card */
 const TAB_TITLES = {
-  ar: { home:'الرئيسية', trans:'المعاملات', analytics:'التقارير', wallet:'المحفظة', commitments:'الالتزامات', settings:'المزيد' },
-  en: { home:'Home', trans:'Transactions', analytics:'Reports', wallet:'Wallet', commitments:'Commitments', forecast:'Planning', settings:'More' }
+  ar: { home:'الرئيسية', trans:'المعاملات', analytics:'التقارير', wallet:'المحفظة', settings:'المزيد' },
+  en: { home:'Home', trans:'Transactions', analytics:'Reports', wallet:'Wallet', forecast:'Planning', settings:'More' }
 };
 
 function updateTopTabTitle(pageId){
@@ -116,10 +98,6 @@ function updateTopTabTitle(pageId){
     el.textContent = lang==='en' ? 'Wallet' : 'المحفظة';
     return;
   }
-  if(curId === 'commitments'){
-    el.textContent = lang==='en' ? 'Commitments' : 'الالتزامات';
-    return;
-  }
   if(curId === 'forecast'){
     el.textContent = lang==='en' ? 'Monthly Summary' : 'الملخص الشهري';
     return;
@@ -133,7 +111,6 @@ const FAB_SHORTCUT_DEFS = [
   { id:'chart', label:'◔ الرسم البياني', en:'◔ Chart' },
   { id:'search', label:'🔍 بحث', en:'🔍 Search' },
   { id:'filter', label:'🎛 فلتر', en:'🎛 Filter' },
-  { id:'commitments', label:'🗓 الالتزامات', en:'🗓 Commitments' },
   { id:'monthly', label:'📅 ملخص السنة', en:'📅 Year Summary' },
   { id:'salary', label:'💵 حاسبة الراتب', en:'💵 Salary Calculator' },
   { id:'backup', label:'💾 نسخة سريعة', en:'💾 Quick Backup' },
@@ -144,10 +121,6 @@ const FAB_SHORTCUT_DEFS = [
 function getFabShortcutsList(){
   const arr = state.prefs?.fabShortcuts;
   if(Array.isArray(arr) && arr.length){
-    if(!state.prefs.fabCommitmentsSeeded && !arr.includes('commitments')){
-      arr.splice(2, 0, 'commitments');
-      state.prefs.fabCommitmentsSeeded = true;
-    }
     if(!state.prefs.fabPlanSeeded){
       if(!arr.includes('plan'))arr.push('plan');
       state.prefs.fabPlanSeeded = true;
@@ -156,10 +129,10 @@ function getFabShortcutsList(){
       if(!arr.includes('theme'))arr.push('theme');
       state.prefs.fabThemeSeeded = true;
     }
-    const clean=arr.filter(id=>id!=='yearly');
+    const clean=arr.filter(id=>id!=='yearly'&&id!=='commitments');
     return !state.prefs.fabChartConfigured&&!clean.includes('chart')?[...clean,'chart']:clean;
   }
-  return ['search','filter','commitments','swipe','monthly','salary','backup','chart','plan','theme'];
+  return ['search','filter','swipe','monthly','salary','backup','chart','plan','theme'];
 }
 function isFabSpeedDialEnabled(){
   return state.prefs?.fabSpeedDial !== false;
@@ -264,7 +237,6 @@ function runFabShortcut(id){
   if(id === 'chart'){toggleAnaChartFromHeader();updateFabVisibility();}
   else if(id === 'search') document.querySelector('.screen.active')?.id==='analytics'?toggleAnaSearchBar():toggleSearchFromFab();
   else if(id === 'filter') toggleFilterFromFab();
-  else if(id === 'commitments'){ openPlanModal(); }
   else if(id === 'monthly') toggleMonthlySummaryView();
   else if(id === 'salary'){ openSalaryModal(); }
   else if(id === 'plan'){ if(typeof launchFinancialToolWindow === 'function') launchFinancialToolWindow('plan'); else openPlanModal(); }
@@ -418,7 +390,6 @@ function go(id, btn){
     document.getElementById('transTabExp')?.classList.remove('active');
     const dw = document.getElementById('transDailyMainWrap');
     if(dw) dw.style.display = 'block';
-    const cw=document.getElementById('transCommitmentsWrap');if(cw)cw.style.display='none';
     document.getElementById('transTabCommit')?.classList.remove('active');
   }
   document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
@@ -473,14 +444,13 @@ function renderActiveScreenOnly(){
   updateFabVisibility();
   const activePage = document.querySelector('.screen.active')?.id || 'home';
   if(activePage === 'home'){ if(typeof renderHomeScreen==='function') renderHomeScreen(); }
-  else if(activePage === 'trans'){ if(activeTransSubTab==='inc'||activeTransSubTab==='exp') renderReportsScreen(); else if(activeTransSubTab==='commitments') renderPlanScreen(); else renderTransactionsScreen(); }
+  else if(activePage === 'trans'){ if(activeTransSubTab==='inc'||activeTransSubTab==='exp') renderReportsScreen(); else renderTransactionsScreen(); }
   else if(activePage === 'forecast'){ renderForecastMonthlyView(); }
   else if(activePage === 'analytics' || activePage === 'reports'){
     renderReportsScreen();
     if(activeCatDrillState) renderCategoryDrillDownContent();
   }
   else if(activePage === 'wallet') renderAccountsAndCards();
-  else if(activePage === 'commitments' || activePage === 'plan') renderPlanScreen();
   else if(activePage === 'settings'){
     renderSettingsCategories();
     renderAutoSnapshotsList();
@@ -498,7 +468,6 @@ function renderAll(){
   renderForecastMonthlyView();
   if(activeCatDrillState) renderCategoryDrillDownContent();
   renderAccountsAndCards();
-  renderPlanScreen();
   renderSettingsCategories();
   renderAutoSnapshotsList();
 }
@@ -506,9 +475,9 @@ function renderAll(){
 /* Horizontal Swipe Navigation */
 function applyPageVisibilityPrefs(){
   const hidden = (state.prefs && state.prefs.hiddenPages) || {};
-  ['trans', 'analytics', 'wallet', 'commitments'].forEach(pid => {
+  ['trans', 'analytics', 'wallet'].forEach(pid => {
     const isHidden = !!hidden[pid];
-    const nav = document.querySelector(`.nav[data-page="${pid==='commitments'?'plan':pid}"]`);
+    const nav = document.querySelector(`.nav[data-page="${pid}"]`);
     if(nav) nav.style.display = isHidden ? 'none' : '';
     const cb = document.getElementById('prefShowPage_' + pid);
     if(cb) cb.checked = !isHidden;
@@ -518,7 +487,7 @@ function applyPageVisibilityPrefs(){
 function onPageVisibilityChanged(){
   state.prefs = state.prefs || {};
   state.prefs.hiddenPages = state.prefs.hiddenPages || {};
-  ['trans', 'analytics', 'wallet', 'commitments'].forEach(pid => {
+  ['trans', 'analytics', 'wallet'].forEach(pid => {
     const cb = document.getElementById('prefShowPage_' + pid);
     if(cb) state.prefs.hiddenPages[pid] = !cb.checked;
   });
@@ -556,7 +525,7 @@ function onPageVisibilityChanged(){
     const openCatTs = document.getElementById('catsManagerModal')?.classList.contains('show');
     if(document.querySelector('.modal.show') && !openSalTs && !openCatTs) { ignoreTouch = true; return; }
     const tgt = e.target;
-    if(tgt && tgt.closest('input, textarea, select, .cat-drag-handle, .excel-table-wrap, .com-table-wrap, .com-all-table, .yr-table-wrap, .mh-acc-scroll, .mh-month-pills, [contenteditable="true"]')) {
+    if(tgt && tgt.closest('input, textarea, select, .cat-drag-handle, .excel-table-wrap, .yr-table-wrap, .mh-acc-scroll, .mh-month-pills, [contenteditable="true"]')) {
       ignoreTouch = true;
       return;
     }
@@ -604,10 +573,6 @@ function onPageVisibilityChanged(){
       }
       if(curPage === 'analytics'){
         shiftReportPeriod(step);
-        return;
-      }
-      if(curPage === 'commitments'){
-        shiftActiveMonth(step);
         return;
       }
     }

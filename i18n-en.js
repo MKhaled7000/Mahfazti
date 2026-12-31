@@ -1466,5 +1466,4 @@ const XW_EN_RUNS = {
 "قبل إصلاح السجلات القديمة":"Before repairing old records",
 "تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة":"Old card purchase due dates updated, with a restore point saved",
 "وسجلاته والأثر المعروض على بقية المحفظة؟":"and its records and the effect shown on the rest of the wallet?",
-"داكنة":"Dakna (dark)",
 };

@@ -1,10 +1,16 @@
 {
- "version": "2.0.60",
+ "version": "2.0.61",
  "releaseDate": "2026-12-31",
  "notes": [
-  "وصف العملية ما بقاش يظهر في سطر السجل، ولسه محفوظ وقابل للبحث والتعديل من العملية نفسها."
+  "اتشالت ميزة الالتزامات من التطبيق.",
+  "اتشال ثيم داكنة.",
+  "كل تاب بقى له ملف تنسيق لوحده.",
+  "وصف العملية ما بقاش يظهر في سطر السجل، ولسه محفوظ وقابل للبحث والتعديل."
  ],
  "notesEn": [
-  "The transaction description no longer shows in the log row; it stays saved, searchable and editable from the transaction itself."
+  "The commitments feature was removed.",
+  "The Dakna theme was removed.",
+  "Each tab now has its own style file.",
+  "The transaction description no longer shows in the log row; it stays stored, searchable and editable."
  ]
 }

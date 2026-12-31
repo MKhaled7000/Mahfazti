@@ -384,25 +384,13 @@ function switchTransSubTab(mode){
     switchReportTab(mode);
     return;
   }
-  if(mode === 'commitments'){
-    go('commitments', document.querySelector('.nav[data-page="commitments"]'));
-    return;
-  }
   activeTransSubTab = (mode === 'monthly') ? 'monthly' : 'daily';
   document.getElementById('transTabDaily')?.classList.toggle('active', activeTransSubTab === 'daily' || activeTransSubTab === 'monthly');
-  document.getElementById('transTabCommit')?.classList.toggle('active', activeTransSubTab === 'commitments');
 
   const dailyWrap = document.getElementById('transDailyMainWrap');
-  const commitmentsWrap = document.getElementById('transCommitmentsWrap');
-  const isCommit = activeTransSubTab === 'commitments';
-  if(dailyWrap) dailyWrap.style.display = isCommit ? 'none' : 'block';
-  if(commitmentsWrap) commitmentsWrap.style.display = isCommit ? 'block' : 'none';
+  if(dailyWrap) dailyWrap.style.display = 'block';
 
-  if(isCommit){
-    renderPlanScreen();
-  } else {
-    renderTransactionsScreen();
-  }
+  renderTransactionsScreen();
   updateFabVisibility();
   updateTopTabTitle('trans');
 }
@@ -657,6 +645,7 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
         if(pm && pm[1]) cleanMemo = pm[1].trim();
       }
       const memoLine = isDupTitle ? '' : xwAppTitleLabel(cleanMemo);
+      /* 2.0.61: description stays stored/searchable/editable but is not rendered in the log row (owner decision). */
       const itemKind = it._kind || 'tx';
       const itemCurrency=String(it.currency||state.accounts.find(a=>String(a.id)===String(it.accountId))?.currency||'EGP').toUpperCase();
 
@@ -988,7 +977,6 @@ function duplicateItemToday(id, kind){
         newOp.schedules = built.schedules;
       }
       state.cardOps.push(newOp);
-      if(newOp.type === 'installment') syncCardInstallmentsToCommitments();
     } else if(state.cards.length){
       const fallbackCard = state.cards[0];
       state.cardOps.push({
@@ -1125,7 +1113,6 @@ function deleteCardPurchaseGroup(opId){
   for(const row of rows)archiveCardPurchaseDeletion(row,op);
   state.transactions=state.transactions.filter(t=>String(t.source||'')!=='card-purchase:'+String(opId));
   state.cardOps=state.cardOps.filter(o=>String(o.id)!==String(opId));
-  syncCardInstallmentsToCommitments();
 }
 function deleteAnyItem(id,kind){
   if(kind==='ledger'){

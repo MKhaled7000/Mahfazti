@@ -408,7 +408,6 @@ function openEditCardModal(cardId){ if(typeof openEditCardFullModal==='function'
       return true;
     }
 
-    syncCardInstallmentsToCommitments();
     persist();
     toast('تم تعديل البطاقة ✓');
     return true;
@@ -428,7 +427,6 @@ function applyCardTermsScope(cardId, scope){
       recalculated++;
     });
   }
-  syncCardInstallmentsToCommitments();
   closeAppDialog();
   persist();
   if(scope==='all')toast(`تم تحديث ${recalculated} عملية غير مسددة وتجاهل ${skippedPaid} عملية لها سداد سابق ✓`);
@@ -462,7 +460,6 @@ function deleteCard(cardId){
         state.cardOps=(state.cardOps||[]).filter(o=>!current.opIds.has(String(o.id)));
         state.cards=state.cards.filter(c=>String(c.id)!==String(cardId));
         if(typeof auditRecord==='function')auditRecord('حذف','بطاقة',cardId,card,null);
-        if(typeof syncCardInstallmentsToCommitments==='function')syncCardInstallmentsToCommitments();
       });
       if(success)toast('تم حذف البطاقة وسجلاتها المحددة بالمعرفات مع نسخة استعادة ✓');
     };
@@ -547,7 +544,6 @@ function openEditCardOpModal(opId){
       linkedTx.date = op.date;
       Object.assign(linkedTx,operationCurrencySnapshot);
     }
-    syncCardInstallmentsToCommitments();
     persist();
     refreshSecondaryFeeds();
     toast('تم تعديل المعاملة ✓');
@@ -623,33 +619,12 @@ function migrateOldCardPurchaseDueDates(wallet,force){
   return changed;
 }
 
-/* =========================================================
-   #6: COMMITMENTS PAGE (الالتزامات)
-   - 6.1 & 6.2 جميع المستحقات: Add Amount column (المبلغ) & change "التزامات شهرية" to "شهري"
-   ========================================================= */
-function refreshCommitmentCurrencyPickers(){
-  const preferred=String(state.prefs?.defaultCurrency||'EGP').toUpperCase();
-  for(const id of ['defCurrency','monCurrency']){
-    const el=document.getElementById(id);if(!el||typeof managementCurrencyOptions!=='function')continue;
-    const current=String(el.value||preferred).toUpperCase();
-    el.innerHTML=managementCurrencyOptions(current);
-    if(!Array.from(el.options||[]).some(o=>String(o.value).toUpperCase()===current))el.value=preferred;
-  }
-}
 
-function recalcMonthlyCommitmentEnd(){
-  const startYM = val('comStartVal') || selected();
-  const dur = Math.max(1, Math.round(num('monDuration') || 12));
-  const endYM = addMonthsYM(startYM, dur - 1);
-  setv('comEndVal', endYM);
-  setv('comEndAutoLabel', formatYMArabic(endYM));
-}
 
 /* ---- Original app.js lines 3376-3429 ---- */
 
 /* ---- Original app.js lines 3453-3768 ---- */
 function getUnifiedMonthlyDues(m){
-  syncCardInstallmentsToCommitments();
   const items = [];
   let totalDue = 0;
   const conversionErrors = [];
@@ -670,30 +645,6 @@ function getUnifiedMonthlyDues(m){
       normalized.baseAmount=null;
     }
   };
-
-  const deferredList = (state.commitments||[]).filter(c => c.freq === 'once' && ((c.dueDate && String(c.dueDate).slice(0,7) === m) || (!c.dueDate && c.start === m)));
-  for(const c of deferredList){
-    const amt = round2(Number(c.amount)||0);
-    const paid = round2((state.commitmentPayments||[]).filter(p=>p.commitmentId===c.id).reduce((s,p)=>s+(Number(p.amount)||0),0));
-    const rem = round2(Math.max(0, amt - paid));
-    addDueItem({
-      uid: c.id, kind: 'commitment', categoryType: 'مستحق', title: c.title,
-      sub: c.dueDate ? `استحقاق: ${formatYMArabic(String(c.dueDate).slice(0,7))}` : 'مرة واحدة',
-      amount: amt, paid, remaining: rem
-    },amt,c.currency||'EGP',c.dueDate||`${m}-01`);
-  }
-
-  const monthlyList = (state.commitments||[]).filter(c => (c.freq||'monthly') === 'monthly' && !c.cardOpId && c.txType !== 'income' && commitmentDue(c, m));
-  for(const c of monthlyList){
-    const amt = round2(Number(c.amount)||0);
-    const paid = round2((state.commitmentPayments||[]).filter(p=>p.commitmentId===c.id && p.month===m).reduce((s,p)=>s+(Number(p.amount)||0),0));
-    const rem = round2(Math.max(0, amt - paid));
-    addDueItem({
-      uid: c.id, kind: 'commitment', categoryType: 'شهري', title: c.title,
-      sub: `${formatYMArabic(c.start)} ← ${formatYMArabic(c.end)}`,
-      amount: amt, paid, remaining: rem
-    },amt,c.currency||'EGP',`${m}-01`);
-  }
 
   for(const op of (state.cardOps||[])){
     const card = state.cards.find(x=>x.id===op.cardId);
@@ -729,16 +680,9 @@ function getUnifiedMonthlyDues(m){
 }
 
 function duePaymentTargetCurrency(kind,uid,opId){
-  if(kind==='commitment')return String((state.commitments||[]).find(x=>String(x.id)===String(uid))?.currency||'EGP').toUpperCase();
   return String((state.cards||[]).find(c=>String(c.id)===String((state.cardOps||[]).find(o=>String(o.id)===String(opId))?.cardId))?.currency||'EGP').toUpperCase();
 }
 function duePaymentRemaining(kind,entityId,opId,month){
-  if(kind==='commitment'){
-    const commitment=(state.commitments||[]).find(x=>String(x.id)===String(entityId));
-    if(!commitment)return 0;
-    const paid=(state.commitmentPayments||[]).filter(p=>String(p.commitmentId)===String(entityId)&&((commitment.freq==='once')||String(p.month||'')===String(month||''))).reduce((sum,p)=>sum+(Number(p.amount)||0),0);
-    return round2(Math.max(0,(Number(commitment.amount)||0)-paid));
-  }
   const op=(state.cardOps||[]).find(x=>String(x.id)===String(opId));
   if(!op)return 0;
   if(kind==='card_swipe')return round2(Math.max(0,(Number(op.amount)||0)-(Number(op.paid)||0)));
@@ -804,42 +748,6 @@ function openPayDueDialog(kind, entityId, opId, month, defaultAmt, itemTitle){
     }catch(err){toast(err.message);return false;}
     const nowTs = Date.now();
 
-    if(kind === 'commitment'){
-      const c = state.commitments.find(x=>x.id===entityId);
-      if(!c) return false;
-      const payRecId = uid('cmp');
-      state.commitmentPayments.push({
-        id: payRecId,
-        commitmentId: c.id,
-        month: m,
-        amount: payAmt,
-        currency:targetCurrency,
-        accountAmount:sourceAmount,
-        accountCurrency:sourceCurrency,
-        date: payDate,
-        accountId: accId
-      });
-      state.transactions.push({
-        id: uid('com-pay'),
-        type: 'expense',
-        title: 'سداد ' + c.title,
-        category: c.type || 'التزامات',
-        amount: sourceAmount,
-        date: payDate,
-        currency:sourceCurrency,
-        ...paymentSnapshot,
-        settledAmount:payAmt,
-        settledCurrency:targetCurrency,
-        accountId: accId,
-        source: 'commitment-payment',
-        linkedCommitmentPaymentId: payRecId,
-        createdAt: nowTs
-      });
-      persist();
-      toast('تم تسجيل السداد وخصمه من الحساب ✓');
-      return true;
-    }
-
     const op = state.cardOps.find(o=>o.id===opId);
     if(!op) return false;
     const card = state.cards.find(c=>c.id===op.cardId);
@@ -884,125 +792,18 @@ function openPayDueDialog(kind, entityId, opId, month, defaultAmt, itemTitle){
   updateDuePaymentFxPreview(kind,entityId,opId);
 }
 
-function openEditCommitmentModal(id){
-  const c = state.commitments.find(x=>x.id===id);
-  if(!c) return;
-  if(c.cardOpId){
-    openEditCardOpModal(c.cardOpId);
-    return;
-  }
-  const isOnce = c.freq === 'once';
-  const curDueYM = c.start || (c.dueDate ? String(c.dueDate).slice(0,7) : selected());
-  const currentCurrency='EGP';
-  const formHtml = `
-    <div class="c-list">
-      <div class="c-row"><label>اسم العملية</label><input id="edComTitle" value="${esc(c.title)}"></div>
-      <div class="c-row"><label>المبلغ</label><input id="edComAmount" type="number" step="0.01" value="${Number(c.amount)||0}"></div>
-      ${isOnce
-        ? `<div class="c-row"><label>شهر الاستحقاق</label><button type="button" class="picker-trigger" onclick="openCompactYMPicker('edComDue', false)"><b id="edComDueLabel">${esc(formatYMArabic(curDueYM))}</b></button><input type="hidden" id="edComDueVal" value="${esc(curDueYM)}"></div>`
-        : `<div class="c-row"><label>تاريخ البدء</label><input id="edComStartYM" type="month" value="${esc(c.start||selected())}"></div>
-           <div class="c-row"><label>الفترة بالأشهر</label><input id="edComDur" type="number" min="1" max="360" value="${Number(c.durationMonths)||12}"></div>`
-      }
-      <div class="c-row"><label>ملاحظة</label><input id="edComNote" value="${esc(c.note||'')}"></div>
-    </div>
-  `;
-  showAppCustomForm('تعديل — ' + c.title, formHtml, ()=>{
-    const title = val('edComTitle').trim();
-    const amount = num('edComAmount');
-    const nextCurrency='EGP';
-    if(!title || amount <= 0){ toast('أدخل الاسم والمبلغ بشكل صحيح'); return false; }
-    c.title = title;
-    c.amount = amount;
-    c.currency=nextCurrency;
-    if(isOnce){
-      const ddYM = val('edComDueVal') || curDueYM || selected();
-      c.dueDate = ddYM + '-01';
-      c.start = ddYM;
-      c.end = ddYM;
-    } else {
-      const st = val('edComStartYM') || c.start || selected();
-      const dur = Math.max(1, Math.round(num('edComDur')||12));
-      c.start = st;
-      c.durationMonths = dur;
-      c.end = addMonthsYM(st, dur - 1);
-    }
-    c.note = val('edComNote').trim();
-    persist();
-    toast('تم تعديل الالتزام ✓');
-    return true;
-  });
-}
-function deleteCommitment(id){
-  const commitment=(state.commitments||[]).find(x=>String(x.id)===String(id));
-  if(!commitment)return;
-  showAppConfirm('حذف الالتزام', 'يمكن حذف الالتزام فقط إذا لم تكن له سجلات سداد أو ارتباط بعملية بطاقة. هل تريد المتابعة؟', ()=>{
-    const hasPayments=(state.commitmentPayments||[]).some(p=>String(p.commitmentId)===String(id));
-    const hasLinkedTx=(state.transactions||[]).some(t=>String(t.linkedCommitmentPaymentId||'')!==''&&(state.commitmentPayments||[]).some(p=>String(p.id)===String(t.linkedCommitmentPaymentId)&&String(p.commitmentId)===String(id)));
-    const hasArchivedPayments=(state.cancelledTransactions||[]).some(x=>String(x.related?.commitmentPayment?.commitmentId||'')===String(id)) || (state.auditLog||[]).some(e=>e.action==='حذف'&&e.entity==='سداد التزام'&&String(e.before?.commitmentId||'')===String(id));
-    if(commitment.cardOpId||hasPayments||hasLinkedTx||hasArchivedPayments){
-      toast('لا يمكن حذف التزام مرتبط بعملية بطاقة أو له سجلات سداد. ألغِ السداد المرتبط أو عالج عملية البطاقة أولاً.');
-      return;
-    }
-    if(typeof auditRecord==='function')auditRecord('حذف','التزام',commitment.id,commitment,null);
-    state.commitments = state.commitments.filter(x=>String(x.id)!==String(id));
-    persist(); toast('تم حذف الالتزام ✓');
-  }, true);
-}
 
 function openMonthlyDueActionsModal(kind, uidStr, opId, month, leftAmt, titleStr){
-  const isCardItem = kind !== 'commitment';
   const html = `
     <div class="u-fxd-column u-gap-8px" style="display:flex">
       <button type="button" class="primary" onclick="closeAppDialog();openPayDueDialog('${escJs(kind)}','${escJs(uidStr)}','${escJs(opId)}','${escJs(month)}',${leftAmt},'${escJs(titleStr)}')">${leftAmt > 0 ? '💳 تسجيل سداد المستحق' : '✓ مسدد بالكامل'}</button>
-      <button type="button" class="secondary u-bdc-var-blue u-c-var-blue" onclick="closeAppDialog();${isCardItem ? `openEditCardOpModal('${escJs(opId)}')` : `openEditCommitmentModal('${escJs(uidStr)}')`}">✎ تعديل البيانات</button>
-      <button type="button" class="smallbtn danger u-p-10px u-br-var-r" onclick="closeAppDialog();${isCardItem ? `deleteCardOp('${escJs(opId)}')` : `deleteCommitment('${escJs(uidStr)}')`}">🗑 حذف</button>
+      <button type="button" class="secondary u-bdc-var-blue u-c-var-blue" onclick="closeAppDialog();openEditCardOpModal('${escJs(opId)}')">✎ تعديل البيانات</button>
+      <button type="button" class="smallbtn danger u-p-10px u-br-var-r" onclick="closeAppDialog();deleteCardOp('${escJs(opId)}')">🗑 حذف</button>
     </div>
   `;
   showAppCustomForm(titleStr, html, null, true);
 }
 
-function renderPlanScreen(){
-  refreshCommitmentCurrencyPickers();
-  const m = selected();
-  const { items, totalDue, conversionErrors=[] } = getUnifiedMonthlyDues(m);
-  const heroMonthEl = document.getElementById('comHeroMonthLabel');
-  if(heroMonthEl) heroMonthEl.textContent = formatYMArabic(m);
-  const missingCurrencies=[...new Set(conversionErrors.map(x=>x.currency))];
-  const dueText = totalDue===null ? `تعذر احتساب الإجمالي بالجنيه؛ راجع أسعار: ${missingCurrencies.join('، ')}` : maskable(egpSmart(totalDue));
-  const heroTotalEl = document.getElementById('comHeroTotal');
-  if(heroTotalEl) heroTotalEl.textContent = dueText;
-  const sumTotalEl = document.getElementById('comSummaryTotal');
-  if(sumTotalEl) sumTotalEl.textContent = dueText;
-  const comMonthEl = document.getElementById('comMonthLabel');
-  if(comMonthEl) comMonthEl.textContent = formatYMArabic(m);
-  const comArrows = document.querySelectorAll('#comNavStepper .step-arrow');
-  if(comArrows[0]) comArrows[0].setAttribute('aria-label', homePeriodMode === 'yearly' ? 'السنة السابقة' : 'الشهر السابق');
-  if(comArrows[1]) comArrows[1].setAttribute('aria-label', homePeriodMode === 'yearly' ? 'السنة التالية' : 'الشهر التالي');
-
-  const comQ = (document.getElementById('comSearch')?.value || '').trim().toLowerCase();
-  const clrComBtn = document.getElementById('btnClearComSearch');
-  if(clrComBtn) clrComBtn.style.display = comQ ? 'block' : 'none';
-  const filteredItems = comQ ? items.filter(it => [it.title, it.categoryType, it.sub, String(it.amount||'')].some(s => String(s||'').toLowerCase().includes(comQ))) : items;
-  const listEl = document.getElementById('commitmentsList');
-  if(!filteredItems.length){
-    listEl.innerHTML = comQ ? '<div class="empty">لا توجد التزامات مطابقة للبحث.</div>' : '<div class="empty">لا توجد مبالغ مستحقة في هذا الشهر.</div>';
-  } else {
-    listEl.innerHTML = '<div class="commitment-list">'+filteredItems.map(it=>{
-      const left=it.remaining;
-      const remainingClass=dispVal(left)>0?(['card_swipe','card_fee','card_inst'].includes(it.kind)?'red':'orange'):(dispVal(left)<0?'mint':'');
-      const actCall=`openMonthlyDueActionsModal('${escJs(it.kind)}','${escJs(it.uid)}','${escJs(it.opId||'')}','${m}',${left},'${escJs(it.title)}')`;
-      const amount=value=>`${maskable(fmtNum(value))} ${esc(it.currency||'EGP')}`;
-      return `<details class="commitment-entry">
-        <summary class="commitment-compact-summary"><span class="mh-row-ico" aria-hidden="true">◷</span><span class="commitment-compact-info"><b data-xw-raw>${esc(xwAppTitleLabel(it.title))}</b><small>${esc(it.sub)}</small></span><span class="commitment-compact-due ${remainingClass}"><small>${dispVal(left)>0?'المتبقي':'مسدد'}</small><b dir="ltr">${amount(left)}</b><span class="commitment-expand-mark" aria-hidden="true">⌄</span></span></summary>
-        <div class="commitment-expanded"><span class="commitment-description">${esc(it.categoryType)}</span>
-        <span class="commitment-amounts" dir="ltr"><span><small>المبلغ</small><b>${amount(it.amount)}</b></span><span class="${amtCls(it.paid,'mint')}"><small>المسدد</small><b>${amount(it.paid)}</b></span><span class="${remainingClass}"><small>المتبقي</small><b>${amount(left)}</b></span></span>
-        <button type="button" class="smallbtn commitment-open-actions" onclick="${actCall}">السداد والإجراءات</button></div>
-      </details>`;
-    }).join('')+'</div>';
-
-  }
-
-}
 
 function openConvertCardToAccountModal(cardId){
   const card = (state.cards||[]).find(c=>String(c.id)===String(cardId));

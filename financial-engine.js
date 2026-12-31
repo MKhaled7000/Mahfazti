@@ -272,11 +272,6 @@ function cardCurrentAvailable(card){
   return round2(Math.max(0, lim - cardTotalOutstanding(card)));
 }
 
-function commitmentDue(c,month){
-  const st = String(c.start||'0000-01');
-  const en = String(c.end||'');
-  return month >= st && (!en || month <= en);
-}
 
 function isSuezCanalBankCard(card){
   const nm = String(card?.name||'').toLowerCase();

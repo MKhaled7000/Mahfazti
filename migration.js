@@ -456,7 +456,7 @@ async function importMmbakFile(file){
       /* restoring an .mmbak onto a wallet that already has data adds to it;
          say so before the user presses استيراد. */
       const extrasNote = extra
-        ? `<div class="hint u-c-var-mint">${xwPick('الملف فيه كمان الخطة والالتزامات والأقساط، وهترجع مع الاسترجاع.','This file also carries the plan, commitments and instalment plans; they come back with the restore.')}</div>`
+        ? `<div class="hint u-c-var-mint">${xwPick('الملف فيه كمان الخطة والأقساط، وهترجع مع الاسترجاع.','This file also carries the plan and instalment plans; they come back with the restore.')}</div>`
         : '';
       const existingDataNote = ((state.accounts||[]).length || (state.transactions||[]).length)
         ? `<div class="hint u-c-ffbd69">${xwPick('عندك بيانات بالفعل: الاستيراد هيستبدل الحسابات والكروت والحركات والأقساط الحالية بمحتوى الملف، ونقطة استعادة بتتحفظ قبلها.','This wallet already has data: importing replaces the current accounts, cards, transactions and instalments with the file, after saving a restore point.')}</div>`
@@ -576,8 +576,8 @@ function commitMmbakRestore(){
   showAppConfirm(
     'استرجاع من ملف',
     withExtras
-      ? 'الحسابات والكروت والحركات والأقسام الحالية هتتمسح وتتحل مكانها محتويات الملف، ومعاها الخطة والالتزامات والأقساط والإعدادات اللي في النسخة. نقطة استعادة بتتحفظ قبلها.'
-      : 'الحسابات والكروت والحركات والأقسام الحالية هتتمسح وتتحل مكانها محتويات الملف. الخطة والالتزامات مش موجودة في ملفات ماني مانجير وهتفضل زي ما هي. نقطة استعادة بتتحفظ قبلها.',
+      ? 'الحسابات والكروت والحركات والأقسام الحالية هتتمسح وتتحل مكانها محتويات الملف، ومعاها الخطة والأقساط والإعدادات اللي في النسخة. نقطة استعادة بتتحفظ قبلها.'
+      : 'الحسابات والكروت والحركات والأقسام الحالية هتتمسح وتتحل مكانها محتويات الملف. الخطة مش موجودة في ملفات ماني مانجير وهتفضل زي ما هي. نقطة استعادة بتتحفظ قبلها.',
     ()=>commitMmbakDirect({replace:true}),
     true
   );

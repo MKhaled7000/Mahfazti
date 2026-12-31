@@ -75,13 +75,10 @@ const THEMES = {
 const IDENTITIES = {
   sadeem: {accent:'darkblue', legacy:'navy',  mode:'light'},
   calm:   {accent:'green',    legacy:'cream', mode:'light'},
-  dark:   {accent:'blue',     legacy:'slate', mode:'dark'},
-  dakna:  {accent:'teal',     legacy:'black', mode:'dark'}
+  dark:   {accent:'blue',     legacy:'slate', mode:'dark'}
 };
-const IDENTITY_KEYS = ['sadeem','calm','dark','dakna'];
-/* داكنة has its own fixed palette from its mockup: the accent
-   picker must not repaint them, so inline accent vars are cleared there. */
-const FIXED_PALETTE_IDENTITIES = ['dakna'];
+const IDENTITY_KEYS = ['sadeem','calm','dark'];
+const FIXED_PALETTE_IDENTITIES = [];
 function xwClearAccentVars(){
   const r=document.documentElement.style;
   for(const v of ['--mint','--mint2','--hero1','--hero2','--hero3']) r.removeProperty(v);
@@ -126,7 +123,7 @@ const ACCENTS = {
   violet:{mint:'#6d4aff',mint2:'#5e3de2',h1:'#5e3de2',h2:'#4a2fc4',h3:'#3b239e'},
   darkblue:{mint:'#24466e',mint2:'#1a3454',h1:'#24466e',h2:'#1a3454',h3:'#12263e'}
 };
-const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dakna',dark:'dark',paper:'calm',waraqa:'calm'} /* ورقية removed in 1.4.0: saved paper/waraqa falls back to كريمي */;
+const LEGACY_IDENTITY = {cream:'calm',light:'calm',navy:'sadeem',slate:'dark',mm:'dark',gold:'dark',indigo:'dark',metallic:'dark',black:'dark',dakna:'dark',dark:'dark',paper:'calm',waraqa:'calm'} /* ورقية removed in 1.4.0: saved paper/waraqa falls back to كريمي */;
 let _pendingIdentity = null, _pendingMode = null, _pendingAccentAuto = true;
 function xwIdentityOf(){
   const t = document.documentElement.getAttribute('data-theme');
@@ -209,7 +206,7 @@ function selectIdentity(identity){
   if(FIXED_PALETTE_IDENTITIES.includes(identity)) xwClearAccentVars();
   else if(_pendingAccentAuto !== false) xwSetAccent(IDENTITIES[identity].accent);
 }
-const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك', dakna:'داكنة'};
+const IDENTITY_NAMES = {sadeem:'فاتح', calm:'كريمي', dark:'دارك'};
 /* header theme button — one tap cycles فاتح → كريمي → دارك → ميزان,
    persists immediately (same prefs the picker saves) and toasts the new name. */
 function cycleTheme(){
@@ -993,14 +990,14 @@ function previewDayGroupWidth(checked){
    ========================================================= */
 const XW_AR_TO_EN = {
   // Bottom Nav & Main Tabs
-  'المعاملات':'Transactions', 'التحليل':'Analytics', 'المحفظة':'Wallet', 'الالتزامات':'Commitments', 'المزيد':'More',
+  'المعاملات':'Transactions', 'التحليل':'Analytics', 'المحفظة':'Wallet', 'المزيد':'More',
   'السجل':'Records', 'الملخص':'Summary', 'الدخل':'Income', 'المصروفات':'Expenses', 'التحويلات':'Transfers', 'الصافي':'Net',
   'الأصول':'Assets', 'المديونيات':'Liabilities', 'الحسابات':'Accounts', 'البطاقات':'Cards',
-  'الرصيد':'Balance', 'المتاح':'Available', 'المستحق':'Due', 'إجمالي التزامات الشهر':'Monthly Commitments Total',
+  'الرصيد':'Balance', 'المتاح':'Available', 'المستحق':'Due', 
   // Filter Cards & Actions
   'بالتاريخ':'Date', 'بالمبلغ':'Amount', 'بالحساب':'Account', 'بالقسم':'Category', 'بالنوع':'Type',
 'دخل':'Income', 'مصروف':'Expense', 'مصروفات':'Expenses', 'تحويل':'Transfer', 'تحويلات':'Transfers',
-  'بحث':'Search', 'ابحث':'Search', 'ابحث في البنود...':'Search categories...', 'ابحث في الالتزامات':'Search commitments...',
+  'بحث':'Search', 'ابحث':'Search', 'ابحث في البنود...':'Search categories...', 
   // Quick Entry
   'إضافة معاملة':'Add Transaction', 'تعديل معاملة':'Edit Transaction', 'التاريخ':'Date', 'الحساب':'Account',
   'من حساب':'From Account', 'إلى حساب':'To Account', 'القسم':'Category', 'اختر القسم':'Select Category',
@@ -1027,7 +1024,7 @@ const XW_AR_TO_EN = {
   'تأكيد الخروج':'Exit Confirmation', 'هل تريد الخروج من تطبيق محفظتي؟':'Do you want to exit Mahfazti?', 'محفظتي':'Mahfazti', 'محفظتي مقفل':'Mahfazti is locked',
   'البقاء في التطبيق':'Stay in App', 'نعم، خروج':'Yes, Exit', 'اليوم':'Today', 'إغلاق':'Close', 'تأكيد':'Confirm',
   'الصنف':'Item', 'النسبة':'Share', 'الإجمالي':'Total', 'المعاملة':'Item', 'النوع':'Type', 'الموعد':'Due Date', 'الإجراء':'Action',
-  'سداد':'Pay', 'مدفوع':'Paid', 'لا توجد بيانات':'No data available', 'لا توجد التزامات مطابقة للبحث.':'No matching commitments.',
+  'سداد':'Pay', 'مدفوع':'Paid', 'لا توجد بيانات':'No data available', 
   'لا توجد مبالغ مستحقة في هذا الشهر.':'No dues for this month.', 'إضافة حساب':'Add Account', 'تعديل الحساب':'Edit Account', 'إضافة بطاقة':'Add Card', 'تعديل البطاقة':'Edit Card',
   'اختر الحساب أو البطاقة':'Select Account or Card',
   'فلترة بالتاريخ (من : إلى)':'Filter by Date (From : To)', 'فلترة بالمبلغ (من : إلى)':'Filter by Amount (From : To)',
@@ -1048,13 +1045,12 @@ const XW_AR_TO_EN = {
 'الاختصارات السريعة':'Quick Shortcuts',
 'اختصارات الضغط المطوّل على +':'Long-press + shortcuts',
 'الاختصارات الظاهرة عند الضغط المطوّل على +:':'Shortcuts shown on long-press +:',
-'صفحة الالتزامات':'Commitments Page',
 'داكن':'Dark',
 'معدني':'Metallic',
 'أسود':'Black',
 'شكل العناصر والخلفية':'Items & Background Style',
 'فتح ›':'Open ›',
-'حجم الخط':'Font Size','داكنة':'Dark Glass',
+'حجم الخط':'Font Size',
 'الأرقام العشرية':'Decimal Places',
 'إخفاء الأرقام بالبصمة':'Biometric Privacy Mask',
 'لا توجد حسابات مسجلة.':'No accounts added.',

@@ -196,11 +196,8 @@ window.addEventListener('popstate', function(){
   const searchRow = document.getElementById('transSearchRow');
   const searchBox = document.getElementById('mmSearchBox');
   const searchInp = document.getElementById('actSearch');
-  const comSearchWrap = document.getElementById('comSearchBarWrap');
-  const comSearchInp = document.getElementById('comSearch');
   const isSearchRowOpen = !!(searchRow && searchRow.style.display !== 'none');
   const isFilterBoxOpen = !!(searchBox && searchBox.style.display !== 'none');
-  const isComSearchOpen = !!(comSearchWrap && comSearchWrap.style.display !== 'none');
   if(_transSearchActive || isSearchRowOpen || isFilterBoxOpen || (searchInp && searchInp.value) || hasAnyTransAdvFilter()){
     _transSearchActive = false;
     if(searchRow) searchRow.style.display = 'none';
@@ -212,14 +209,6 @@ window.addEventListener('popstate', function(){
     clearTransactionsSearch();
     updateFabVisibility();
     toast('تم إلغاء البحث');
-    try{history.pushState({xwGuard:2},'');}catch(_){}
-    return;
-  }
-  if(isComSearchOpen || (comSearchInp && comSearchInp.value)){
-    if(comSearchWrap) comSearchWrap.style.display = 'none';
-    if(comSearchInp){ comSearchInp.value = ''; comSearchInp.blur(); }
-    document.getElementById('btnToggleComSearchHdr')?.classList.remove('active');
-    if(typeof renderPlanScreen === 'function') renderPlanScreen();
     try{history.pushState({xwGuard:2},'');}catch(_){}
     return;
   }
@@ -285,17 +274,6 @@ function handleFabClick(){
       if(fold.open){
         fold.scrollIntoView({behavior:'smooth', block:'start'});
         setTimeout(()=>document.getElementById(inputId)?.focus(), 120);
-      }
-    }
-    return;
-  }
-  if(activePage === 'plan'){
-    const foldId = 'addCommitmentFold';
-    const fold = document.getElementById(foldId);
-    if(fold){
-      fold.open = !fold.open;
-      if(fold.open){
-        fold.scrollIntoView({behavior:'smooth', block:'start'});
       }
     }
     return;
@@ -458,7 +436,6 @@ const UI_TEXT_PAIRS = [
   ['تحليل المعاملات', 'Analytics'],
   ['الحسابات', 'Accounts'],
   ['البطاقات', 'Cards'],
-  ['الالتزامات', 'Commitments'],
   ['المزيد', 'More'],
   ['المعاملات اليومية', 'Daily Transactions'],
   ['الملخص الشهري', 'Monthly Summary'],
@@ -473,10 +450,8 @@ const UI_TEXT_PAIRS = [
   ['البطاقات المسجلة', 'Registered Cards'],
   ['إضافة معاملة', 'Add Transaction'],
   ['مدفوعات مستحقة', 'Due Payments'],
-  ['التزامات شهرية', 'Monthly Commitments'],
   ['معاملات بالبطاقة', 'Card Operations'],
   ['مستحقات الشهر', 'Monthly Dues'],
-  ['جميع المستحقات', 'All Commitments'],
   ['إعدادات عامة', 'General Settings'],
   ['الخصوصية والأمان', 'Privacy & Security'],
   ['حاسبة المرتب', 'Salary Calculator'],
@@ -500,7 +475,6 @@ const UI_TEXT_PAIRS = [
   ['المزيد', 'More'],
   ['الحسابات', 'Accounts'],
   ['البطاقات', 'Cards'],
-  ['الالتزامات', 'Commitments'],
   ['إضافة معاملة', 'Add Transaction'],
   ['تعديل معاملة', 'Edit Transaction'],
   ['إعدادات عامة', 'General Settings'],
@@ -594,7 +568,6 @@ function applyLanguageTranslations(lang){
   if(searchInp) searchInp.placeholder = isEn ? 'Search' : 'ابحث';
   /* 2.0.41: every search placeholder follows the language */
   const ph = [['anaSearchInp','Search categories...','ابحث في البنود...'],
-    ['comSearch','Search commitments...','ابحث في الالتزامات'],
     ['stmtSearchInp','Search','ابحث']];
   for(const [id,en,ar] of ph){
     const el = document.getElementById(id);
@@ -693,7 +666,7 @@ function renderAppDatePicker(){
    auto-close of the search rows was removed. Opening the filter
    inside a search box pulls focus and dismisses the keyboard, and
    this handler then closed the search row and cleared its text on
-   all three searches (actSearch, anaSearchInp, comSearch). Search
+   all three searches (actSearch, anaSearchInp). Search
    now stays open until the user closes it himself. */
 
 /* ---- category icon by content (1.3.0; broadened 1.6.0 note 10):
@@ -773,7 +746,7 @@ function mhCatIcon(name){
    generic glyph.
    Unknown names fall back to a generic bank / wallet / cash /
    card glyph in the app's mint/gold family. Used in the wallet
-   rows and the home account cards (all themes, incl. dakna).
+   rows and the home account cards (all themes).
    ============================================================ */
 const MH_BRANDS = [
   /* [name pattern (normalised), bg, fg, label, mark, accent] */

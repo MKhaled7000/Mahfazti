@@ -1,0 +1,253 @@
+#walletViewAcc .wallet-section-card{margin-top:6px}
+#wallet .wallet-section-card{border:0;}
+#wallet .wallet-table-head{
+  background:transparent;border:0;box-shadow:none;
+}
+#wallet .wth-title{font-size:var(--fs-title);font-weight:800}
+#wallet .wallet-section-body{padding:0}
+#wallet .wallet-table-head{
+  padding:16px 4px 12px;gap:10px;box-sizing:border-box;max-width:100%;
+}
+#wallet .wth-cards-cols{
+  box-sizing:border-box;
+}
+#wallet .wth-col-box{box-sizing:border-box}
+#wallet .wallet-table-head{
+  padding-inline:10px;flex-wrap:wrap;row-gap:4px;overflow:visible;
+}
+#wallet .wth-left{min-width:0}
+#wallet .wth-title{white-space:nowrap}
+#wallet .wth-cards-cols{flex:1 1 auto;max-width:none;min-width:0;
+  justify-content:flex-end;gap:10px}
+#wallet .wth-col-box{flex:0 1 auto;min-width:0;padding-inline:6px}
+#walletStyleTop:empty{display:none}
+#wallet .wallet-section-card{margin-top:0}
+#wallet .wallet-table-head .wth-cards-cols{margin-inline:0}
+#wallet .wth-left{flex:0 0 auto}
+#walletViewCard{margin-top:0}
+#wallet .wallet-section-card{
+  border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+#wallet .listitem.mh-wone-row{flex-direction:row!important;align-items:center!important;min-height:0!important}
+#wallet .wallet-table-head{display:none!important}
+#walletViewAcc .wallet-section-card{
+  border:1px solid var(--line);border-radius:20px;}
+#walletCardsBlock .wallet-section-card{
+  border:1px solid var(--line);border-radius:20px;}
+#wallet .mh-wsum-title-frame{line-height:1.15;
+  font-size:calc(var(--fs-base) + 1px)}
+#walletViewAcc .wallet-section-card,#walletCardsBlock .wallet-section-card{padding:2px 12px}
+#wallet .listitem.mh-wone-row{gap:9px!important;}
+#wallet .mh-wsum-oneline .mh-wsum-inner b{
+  font-size:calc(var(--fs-base)*1.05);}
+#wallet .mh-wsum-oneline{padding:12px 18px}
+#wallet .mh-wsum-ol-row{gap:10px}
+#wallet .mh-wsum-title-frame{padding:8px 6px}
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  direction:inherit;
+  }
+#wallet .mh-wsum-oneline .mh-wsum-inner small,
+#wallet .mh-wsum-oneline .mh-wsum-inner b{text-align:center;align-self:center}
+#wallet .mh-wsum-title-frame{text-align:center;justify-content:center}
+#wallet .listitem.mh-wone-row{
+  display:grid !important;
+  align-items:center;padding:5px 18px !important}
+#wallet .wallet-section-card{padding:2px 0}
+#wallet .wallet-order-handle,#wallet .wallet-row-mode-btn{
+  position:absolute;inset-inline-end:2px;top:50%;
+  transform:translateY(-50%);z-index:2;background:var(--panel);
+  box-shadow:var(--shadow)}
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  justify-content:center;gap:5px;padding:6px 10px;
+  align-items:center;text-align:center}
+#wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.1}
+#wallet .mh-wsum-oneline .mh-wsum-inner b{line-height:1.15}
+#wallet .mh-wsum-red{color:#ffb3b3}
+#wallet .mh-wsum-blue{color:#ffffff}
+#wallet .mh-wone-who{min-width:0}
+#wallet .mh-wone-main{flex:1 1 auto;min-width:0}
+#wallet .mh-wone-name-line{min-width:0}
+#wallet .mh-wone-name-line b{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere;word-break:break-word;line-height:1.2;
+  min-width:0;text-align:start}
+#wallet .xw-empty-state{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:18px 14px;text-align:center}
+#wallet .xw-empty-add-btn{
+  font-weight:800;}
+@media (max-height:843px){
+.app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:843px){
+#wallet .mh-wsum-oneline{padding:8px 14px;margin-bottom:5px}
+}
+@media (max-height:843px){
+#wallet .mh-wsum-title-frame{min-height:46px}
+}
+@media (max-height:843px){
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:46px;padding:4px 8px;gap:2px}
+}
+@media (max-height:843px){
+#walletCardsBlock{margin-top:5px}
+}
+@media (max-height:843px){
+#wallet .mh-wone-logo{width:30px;height:30px;flex-basis:30px}
+}
+@media (max-height:843px){
+#wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{width:30px;height:30px}
+}
+@media (max-height:760px){
+.app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 10px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:760px){
+#wallet .mh-wsum-oneline{padding:6px 12px;margin-bottom:4px}
+}
+@media (max-height:760px){
+#wallet .mh-wsum-title-frame{min-height:40px}
+}
+@media (max-height:760px){
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:40px;padding:3px 7px;gap:1px}
+}
+@media (max-height:760px){
+#wallet .mh-wsum-oneline .mh-wsum-inner b{line-height:1.1}
+}
+@media (max-height:760px){
+#walletCardsBlock{margin-top:4px}
+}
+@media (max-height:760px){
+#wallet .wallet-section-card{padding-block:0}
+}
+@media (max-height:760px){
+#wallet .mh-wone-logo{width:27px;height:27px;flex-basis:27px}
+}
+@media (max-height:760px){
+#wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{
+    width:27px;height:27px;border-radius:8px}
+}
+@media (max-height:760px){
+#wallet .mh-wone-name-line b{line-height:1.15}
+}
+@media (max-height:760px){
+#wallet .mh-wone-col b{line-height:1.15}
+}
+@media (max-height:680px){
+.app:has(#wallet.active){
+    padding-bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:680px){
+#wallet .mh-wsum-oneline{padding:5px 10px;margin-bottom:3px}
+}
+@media (max-height:680px){
+#wallet .mh-wsum-title-frame{min-height:36px}
+}
+@media (max-height:680px){
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+    min-height:36px;padding:2px 6px;gap:0}
+}
+@media (max-height:680px){
+#wallet .mh-wsum-oneline .mh-wsum-inner small{line-height:1.05}
+}
+@media (max-height:680px){
+#walletCardsBlock{margin-top:3px}
+}
+@media (max-height:680px){
+#wallet .mh-wone-logo{width:24px;height:24px;flex-basis:24px}
+}
+@media (max-height:680px){
+#wallet .mh-wone-logo .mh-logo-wrap,
+  #wallet .mh-wone-logo .mh-brand-img,
+  #wallet .mh-wone-logo .mh-brand-svg{
+    width:24px;height:24px;border-radius:7px}
+}
+#wallet.mh-wallet-many .mh-wsum-oneline{margin-bottom:5px}
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+  padding:4px 8px;gap:2px}
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{
+  border-radius:8px}
+#wallet.mh-wallet-many .wallet-section-card{padding-block:0}
+#wallet.mh-wallet-many .mh-wsum-oneline{padding:10px 14px}
+#wallet.mh-wallet-many .mh-wsum-title-frame{min-height:52px}
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{min-height:52px}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wsum-oneline{padding:5px 12px;margin-bottom:4px}
+}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wsum-title-frame{min-height:38px}
+}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+    min-height:38px;padding:2px 7px;gap:0}
+}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{
+    border-radius:7px}
+}
+#wallet.mh-wallet-many .mh-wone-logo{width:33px;height:33px;flex-basis:33px}
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+#wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:33px;height:33px}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wone-logo{width:27px;height:27px;flex-basis:27px}
+}
+@media (max-height:760px){
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:27px;height:27px}
+}
+@media (max-height:680px){
+#wallet.mh-wallet-many .mh-wone-logo{width:24px;height:24px;flex-basis:24px}
+}
+@media (max-height:680px){
+#wallet.mh-wallet-many .mh-wone-logo .mh-logo-wrap,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-img,
+  #wallet.mh-wallet-many .mh-wone-logo .mh-brand-svg{width:24px;height:24px}
+}
+#wallet .mh-wone-row:last-child{border-bottom:1px solid transparent !important}
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:7px !important;min-height:48px}
+@media (max-height:843px){
+#wallet .listitem.mh-wone-row{padding-block:6px !important;min-height:44px}
+}
+@media (max-height:760px){
+#wallet .listitem.mh-wone-row{padding-block:5px !important;min-height:40px}
+}
+@media (max-height:760px){
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:4px !important;min-height:38px}
+}
+@media (max-height:680px){
+#wallet .listitem.mh-wone-row{padding-block:3px !important;min-height:34px}
+}
+@media (max-height:680px){
+#wallet.mh-wallet-many .listitem.mh-wone-row{padding-block:2px !important;min-height:32px}
+}
+#wallet .listitem.mh-wone-row{padding-block:7px !important;min-height:48px}
+#wallet .mh-wsum-oneline{margin-bottom:3px}
+#wallet .mh-wsum-oneline{padding-block:7px}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:48px}
+#walletCardsBlock{margin-top:3px}
+.app:has(#wallet.active){padding-bottom:calc(var(--nav-h) + 30px + env(safe-area-inset-bottom,0px))}
+#wallet{margin-inline:0}
+#wallet .xw-empty-add-btn{
+  width:min(280px,100%);min-height:48px;border-radius:14px;
+  font-size:var(--fs-section);padding:10px 18px}
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 38%,var(--surface2))}
+html[data-theme="dark"] #walletViewAcc .wallet-section-card,
+html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 88%,#000000)}
+#wallet .listitem.mh-wone-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  gap:10px;padding-inline:17px !important}
+#wallet .mh-wone-col{display:flex;justify-content:center;text-align:center}
