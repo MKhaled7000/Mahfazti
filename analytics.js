@@ -179,7 +179,7 @@ function renderReportsScreen(){
   const expData = getReportFilteredTransactions(false);
   const totIncPeriod = round2(incData.list.reduce((s,t)=>s+analyticsBaseAmount(t), 0));
   const totExpPeriod = round2(expData.list.reduce((s,t)=>s+analyticsBaseAmount(t), 0));
-  const totNetPeriod = round2(totIncPeriod - totExpPeriod);
+  const totNetPeriod = dispNet(totIncPeriod, totExpPeriod); /* 2.0.67 */
   const boxInc = document.getElementById('repBoxTotalInc');
   const boxExp = document.getElementById('repBoxTotalExp');
   if(boxInc) boxInc.textContent = maskable(egpSmart(totIncPeriod));
@@ -381,7 +381,7 @@ function renderCategoryDrillDownContent(){
   const expData = getReportFilteredTransactions(false);
   const { periodLabel, yearForChart, list } = isInc ? incData : expData;
 
-  document.getElementById('catDetailTitle').textContent = subFilter ? `${xwAppCatLabel(catName)} / ${subFilter}` : xwAppCatLabel(catName);
+  document.getElementById('catDetailTitle').textContent = subFilter ? `${xwAppCatLabel(catName)} / ${xwAppCatLabel(subFilter)}` : xwAppCatLabel(catName);
   document.getElementById('btnToggleMainRepChart')?.classList.toggle('active', catDrillChartOpen);
 
   const allMainCatTxs = list
@@ -397,14 +397,17 @@ function renderCategoryDrillDownContent(){
     bySub.set(sub, round2((bySub.get(sub)||0) + analyticsBaseAmount(t)));
   }
   const subEntries = [...bySub.entries()].sort((a,b)=>b[1]-a[1]);
-  const subRowsHtml = subEntries.map(([sub, amt])=>{
+  /* 2.0.67: subcategory rows display-allocated to the shown total */
+  const _subDisp = dispAlloc(subEntries.map(([,amt])=>amt), totalCatAmt);
+  const subRowsHtml = subEntries.map(([sub, amt], _si)=>{
+    const dAmt = _subDisp[_si];
     const pct = totalCatAmt > 0 ? Math.round((amt / totalCatAmt) * 100) : 0;
     const isSel = (subFilter === sub);
     return `
       <tr class="${isSel?'selected-sub':''}" onclick="selectSubcategoryInDrillDown('${escJs(sub)}')">
-        <td><b>${esc(sub)}</b></td>
+        <td><b>${esc(typeof xwAppCatLabel==='function'?xwAppCatLabel(sub):sub)}</b></td>
         <td>${pct}%</td>
-        <td class="num ${amtCls(amt,isInc?'blue':'red')}"><b>${maskable(fmtNum(amt))}</b></td>
+        <td class="num ${amtCls(dAmt,isInc?'blue':'red')}"><b>${maskable(fmtNum(dAmt))}</b></td>
       </tr>
     `;
   }).join('');

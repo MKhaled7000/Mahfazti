@@ -628,7 +628,7 @@ function renderFullStatementModalContent(){
   }
   stmtInc = round2(stmtInc);
   stmtExp = round2(stmtExp);
-  const stmtNet = round2(stmtInc - stmtExp);
+  const stmtNet = dispNet(stmtInc, stmtExp); /* 2.0.67 displayed net */
 
   const stmtIncEl = document.getElementById('stmtIncomeHero');
   stmtIncEl.textContent = maskable(fmtSum(stmtInc)); stmtIncEl.className = amtCls(stmtInc,'blue');

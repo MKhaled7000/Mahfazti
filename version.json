@@ -1,28 +1,16 @@
 {
- "version": "2.0.66",
+ "version": "2.0.67",
  "releaseDate": "2027-01-01",
  "notes": [
-  "شاشة البداية بقت استمرار لشاشة النظام: نفس الخلفية الكريمي ونفس أيقونة المحفظة في مكانها من غير قفزة، والكتابة بتظهر تحتها بهدوء. اتشالت البطاقة المائلة.",
-  "بطاقات منتقي الحساب بقت أبعد عن بعض حاجة بسيطة بنفس الحجم.",
-  "أقساط البطاقة الجديدة بتراعي يوم قفل الكشف، وبطاقة قناة السويس رسومها في شهر الاستحقاق وأول قسط اللي بعده. الأقساط القديمة زي ما هي.",
-  "النسخة التلقائية المحلية ليها تاريخها «نسخة على الجهاز» وما بتأثرش على تنبيه النسخ الخارجي؛ تاريخ درايف بيتحرك بنسخة درايف فعلية بس.",
-  "سطر رأس اليوم في السجل فيه شكلين جداد B وD مع زرار تبديل، والاختيار بيتحفظ؛ الحالي هو الافتراضي.",
-  "تنضيف وتقسيم ملفات الستايل من غير أي تغيير بصري.",
-  "الصافي المتوقع بيتحسب بالقروش وبيتقرب عند العرض بس.",
-  "التحديث الناقص الملفات ما بيتنشطش، والإصدار السابق بيفضل شغال لحد اكتمال التحميل.",
-  "فشل الحفظ على الجهاز بيظهر رسالة أوضح مع إعادة محاولة وتصدير فوري.",
-  "المستخدم الجديد بيبدأ والقفل معطل لحد ما يعد رمز أو بصمة؛ اختيار القدام ثابت."
+  "فرق الجنيه في العرض اتصلح: مجموع الصفوف المعروضة يساوي الإجمالي المعروض في المحفظة والرئيسية وسنة السجل وجدول الأقسام الفرعية، من غير تغيير أي قيمة مخزنة.",
+  "بحث السجل بيقول نطاقه: البحث في الشهر المفتوح بس (أو السنة أو الفترة المحددة).",
+  "معاملة جديدة بتبدأ بآخر حساب وتصنيف استخدمتهم فعليًا، بدل أول حساب وأول تصنيف كل مرة.",
+  "ترجمة بقايا عربي في الوضع الإنجليزي: تحذير رمز المرور، رؤوس الخطة السنوية، وتصنيفات ليجند التقارير."
  ],
  "notesEn": [
-  "The splash is now a continuation of the system splash: same cream background and the same wallet icon in place with no jump, and the name fades in below it. The tilted card is removed.",
-  "Account-picker cards sit a little farther apart at the same size.",
-  "New card installment plans follow the statement closing day; Suez Canal Bank fees fall in the due month with the first installment after it. Existing plans are unchanged.",
-  "The local automatic backup has its own on-device date and does not silence the external-backup alert; the Drive date moves only on a real Drive backup.",
-  "The log day header gains styles B and D with a switch button; the choice is saved and current stays the default.",
-  "Style files split and cleaned with no visual change.",
-  "Projected net is computed in piastres and rounded only for display.",
-  "An incomplete update never activates; the previous version keeps serving until the download completes.",
-  "A local save failure shows a clearer message with retry and immediate export.",
-  "New users start with the app lock off until they set a PIN or biometric; existing choices are unchanged."
+  "The one-pound display difference is fixed: displayed rows now sum to the displayed total in the wallet, home cards, year view and subcategory table, with no stored value changed.",
+  "Log search now states its scope: the open month only (or the year, or the selected period).",
+  "A new transaction starts on the last account and category you actually used, instead of the first account and first category every time.",
+  "Arabic leftovers in English mode translated: the PIN warning, annual plan column headers, and report legend categories."
  ]
 }

@@ -227,7 +227,7 @@ function mhHeroStripHtml(cur){
   return `<div class="mh-hero-stats">
     <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
     <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
-    <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(cur.net)}" dir="ltr">${esc(mhMoney(cur.net))}</b></div>
+    <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(dispNet(cur.inc,cur.exp))}" dir="ltr">${esc(mhMoney(dispNet(cur.inc,cur.exp)))}</b></div>
   </div>`;
 }
 function mhHeroHtml(assets, debt, net, cur){
@@ -349,6 +349,19 @@ function mh200TopSearch(kind, val){
     if(inp){ inp.value = val; if(typeof renderReportsScreen === 'function') renderReportsScreen(); }
   }
 }
+/* 2.0.67: log search only covers the open period — say so in the
+   search box itself (month, year, or the picked date range). */
+function mhLogSearchPlaceholder(){
+  const adv = (typeof transAdvFilter !== 'undefined') ? transAdvFilter : {};
+  /* short enough that «بس»/only is never clipped at 390px; the
+     stepper beside it already shows the month and year */
+  if(adv.dateFrom || adv.dateTo)
+    return mhT('ابحث في الفترة بس','Search period only');
+  if(typeof homePeriodMode !== 'undefined' && homePeriodMode === 'yearly')
+    return mhT('ابحث في ' + activeYear + ' بس','Search ' + activeYear + ' only');
+  return mhT('ابحث في ' + monthNamesAr[activeMonth-1] + ' بس',
+             'Search ' + monthNamesEn[activeMonth-1] + ' only');
+}
 function mhTopSearchHtml(kind, cls){
   const isTrans = kind === 'trans';
   const btn = isTrans
@@ -356,7 +369,7 @@ function mhTopSearchHtml(kind, cls){
     : `<button type="button" class="mh-top-search-btn mh-top-chart-btn" aria-label="${mhT('إظهار / إخفاء الرسم البياني','Toggle chart')}" title="${mhT('إظهار / إخفاء الرسم البياني','Toggle chart')}" onclick="toggleAnaChartFromHeader()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></button>`;
   return `<div class="${cls}">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" autocomplete="off" placeholder="${mhT('ابحث في العمليات...','Search transactions...')}"
+        <input type="search" autocomplete="off" placeholder="${isTrans ? mhLogSearchPlaceholder() : mhT('ابحث في البنود...','Search categories...')}"
           onfocus="mh200TopSearchFocus('${kind}')" oninput="mh200TopSearch('${kind}', this.value)">
         ${btn}
       </div>`;
@@ -386,8 +399,13 @@ function mh200SyncTopOne(kind){
   /* 2.0.41: placeholder follows language + page, even when the
      bar was first built in the other language */
   if(gInp) gInp.placeholder = kind === 'trans'
-    ? mhT('ابحث في العمليات...','Search transactions...')
+    ? mhLogSearchPlaceholder()
     : mhT('ابحث في البنود...','Search categories...');
+  /* 2.0.67: the hidden drawer input says the same scope */
+  if(kind === 'trans'){
+    const drawer = document.getElementById('actSearch');
+    if(drawer) drawer.placeholder = mhLogSearchPlaceholder();
+  }
   const fBtn = greenSearch.querySelector('.mh-top-filter-btn');
   if(fBtn && typeof hasAnyTransAdvFilter === 'function')
     fBtn.classList.toggle('active', hasAnyTransAdvFilter() ||

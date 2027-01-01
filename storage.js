@@ -162,6 +162,34 @@ const fmtNum=n=>(state.prefs?.homeDecimals ? fmt(n) : fmtInt(n));
 const egp=n=>fmt(n)+' EGP';
 const egpSmart=n=>fmtNum(n)+' EGP';
 const fmtSum=n=>fmtNum(n); /* one number format for all summary strips — the old mizan-only 2-decimals rule made Analytics and Wallet show the same total in different formats */
+/* 2.0.67: displayed rows must sum to the displayed total. Rounding
+   each row and the total on its own lost a pound on screen
+   (33.335 x3 showed 33+33+33 beside a 100 total). Largest-remainder
+   allocation: floor every row to the display unit (whole pound, or
+   piastre when decimals are on), then hand the remaining units to
+   the rows with the largest fractional parts. Display only — no
+   stored value ever changes. vals = the rows included in total. */
+const dispAlloc=(vals,total)=>{
+  const dec=!!state.prefs?.homeDecimals, unit=dec?0.01:1;
+  const raw=(vals||[]).map(v=>Number(v)||0);
+  if(!raw.length)return[];
+  const tot=(total===undefined||total===null)?raw.reduce((s,v)=>s+v,0):Number(total)||0;
+  const target=Math.round(_dispRound(tot,dec)/unit);
+  const scaled=raw.map(v=>v/unit);
+  const base=scaled.map(v=>Math.floor(v+1e-9));
+  let rem=target-base.reduce((s,v)=>s+v,0);
+  const order=scaled.map((v,i)=>({i,frac:v-base[i]}))
+    .sort((a,b)=>(b.frac-a.frac)||(a.i-b.i));
+  let k=0;
+  while(rem>0){base[order[k%order.length].i]++;rem--;k++;}
+  while(rem<0){base[order[order.length-1-(k%order.length)].i]--;rem++;k++;}
+  return base.map(v=>{const x=round2(v*unit);return x===0?0:x;});
+};
+/* 2.0.67: a displayed net beside displayed income/expenses equals
+   displayed income minus displayed expenses (same pound rule). */
+const dispNet=(inc,exp)=>state.prefs?.homeDecimals
+  ? round2((Number(inc)||0)-(Number(exp)||0))
+  : dispVal(inc)-dispVal(exp);
 const maskable=str=>state.prefs?.privacy ? '••••' : str;
 const monthKey=d=>String(d||'').slice(0,7);
 const selected=()=>String(activeYear)+'-'+String(activeMonth).padStart(2,'0');

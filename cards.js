@@ -192,14 +192,29 @@ function renderAccountsAndCards(){
   /* 2.0.10: المحفظة بشكل واحد بس — القائمة الواحدة. */
   const mhWAccItems = visibleAccounts.map(a => ({
     id:a.id, name:a.name, kind:a.type, isCard:false, hidden:!!a.hidden,
+    incl:a.includeInTotals!==false,
     currency:a.currency, spent:xwAccountMonthSpent(a,xwYM),
     avail:xwAccountBalanceAt(a,xwYM), availLabel:balanceLabel
   }));
   const mhWCardItems = visibleCards.map(c => ({
     id:c.id, name:c.name, kind:'card', isCard:true, hidden:!!c.hidden,
+    incl:c.includeInTotals!==false,
     currency:c.currency, spent:cardTotalOutstanding(c),
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
+  /* 2.0.67: rows included in a section total are display-allocated
+     so their shown sum equals the shown total (dispAlloc). Rows
+     excluded from totals keep their own rounding. */
+  const mhWAlloc=(items,key,total)=>{
+    const inc=items.filter(it=>it.incl);
+    const disp=dispAlloc(inc.map(it=>it[key]),total);
+    inc.forEach((it,i)=>{it['disp_'+key]=disp[i];});
+    items.forEach(it=>{if(it['disp_'+key]===undefined)it['disp_'+key]=dispVal(it[key]);});
+  };
+  mhWAlloc(mhWAccItems,'spent',accSpentSum);
+  mhWAlloc(mhWAccItems,'avail',accLeftSum);
+  mhWAlloc(mhWCardItems,'spent',cardSpentSum);
+  mhWAlloc(mhWCardItems,'avail',cardLeftSum);
   /* 2.0.37: many rows (e.g. 7 accounts + 6 cards) compact so the
      wallet still fits one page; 11 or fewer keep the usual size */
   document.getElementById('wallet')?.classList.toggle(
@@ -237,8 +252,8 @@ function renderAccountsAndCards(){
         <span class="mh-wone-who"><span class="mh-wone-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard,'',true)}</span>
         <span class="mh-wone-main"><span class="mh-wone-name-line"><b data-xw-raw>${esc(it.name)}</b></span>${mhWCur(it)}</span></span>
         <span class="mh-wone-nums">
-          <span class="mh-wone-col" aria-label="${xwTrHead('السحب')}"><b class="red" dir="ltr">${maskable(fmtNum(it.spent))}</b></span>
-          <span class="mh-wone-col" aria-label="${it.availLabel}"><b class="${signCls(it.avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.avail))}</b></span>
+          <span class="mh-wone-col" aria-label="${xwTrHead('السحب')}"><b class="red" dir="ltr">${maskable(fmtNum(it.disp_spent))}</b></span>
+          <span class="mh-wone-col" aria-label="${it.availLabel}"><b class="${signCls(it.disp_avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.disp_avail))}</b></span>
         </span>
         ${mhWBtns(it)}
       </div>`;

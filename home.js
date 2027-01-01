@@ -221,8 +221,8 @@ function mhHomeCardTotals(accs, cards){
 /* 2.0.19: home account/card cards — current design (glass
    white amount strip, المستحق small red above the strip on
    cards) or design C mini-visa when selected in appearance. */
-function mhHomeAccCardHtml(a){
-  const b = accountBalance(a);
+function mhHomeAccCardHtml(a, dispB){
+  const b = (dispB===undefined) ? accountBalance(a) : dispB;
   { /* 2.0.47: mini-Visa only, current cards deleted */
     const bg = mhMiniVisaBg(a.name, false);
     return `<button type="button" class="mh-acc-card mh-mini-visa" style="--mv-bg:${bg};--mv-fg:${mhMiniVisaFg(bg)}" onclick="openAccountStatement('${escJs(a.id)}')">
@@ -232,9 +232,10 @@ function mhHomeAccCardHtml(a){
     </button>`;
   }
 }
-function mhHomeCardCardHtml(c){
-  const d = cardTotalOutstanding(c);
-  const av = (typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0;
+function mhHomeCardCardHtml(c, dispD, dispAv){
+  const d = (dispD===undefined) ? cardTotalOutstanding(c) : dispD;
+  const av = (dispAv===undefined)
+    ? ((typeof cardCurrentAvailable==='function') ? cardCurrentAvailable(c) : 0) : dispAv;
   { /* 2.0.47: mini-Visa only */
     const bg = mhMiniVisaBg(c.name, true);
     return `<button type="button" class="mh-acc-card mh-card-card mh-mini-visa" style="--mv-bg:${bg};--mv-fg:${mhMiniVisaFg(bg)}" onclick="openCardStatement('${escJs(c.id)}')">
@@ -259,8 +260,7 @@ function renderHomeScreen(){
 
   const accs = (state.accounts || []).filter(a=>!a.hidden);
   const cards = (state.cards || []).filter(c=>!c.hidden);
-  const accCards = accs.map(mhHomeAccCardHtml).join('');
-  const cardCards = cards.map(mhHomeCardCardHtml).join('');
+  const {accCards, cardCards} = mhHomeCardsAlloc(accs, cards);
 
   const donut = mhDonutData(curKey);
   const legend = donut.rows.length
@@ -300,12 +300,29 @@ function renderHomeScreen(){
   </section>`;
 }
 
+/* 2.0.67: home cards display-allocated against their header totals
+   (included rows only), so shown cards sum to the shown total. */
+function mhHomeCardsAlloc(accs, cards){
+  const t = mhHomeCardTotals(accs, cards);
+  const alloc=(items,fn,total)=>{
+    const inc=items.filter(x=>x.includeInTotals!==false);
+    const disp=dispAlloc(inc.map(fn),total);
+    const m=new Map(); inc.forEach((x,i)=>m.set(x,disp[i]));
+    return x=>m.has(x)?m.get(x):dispVal(fn(x));
+  };
+  const accDisp=alloc(accs,a=>accountBalance(a),t.acc);
+  const dueDisp=alloc(cards,c=>cardTotalOutstanding(c),t.due);
+  const avDisp=alloc(cards,c=>(typeof cardCurrentAvailable==='function')?cardCurrentAvailable(c):0,t.avail);
+  return {
+    accCards: accs.map(a=>mhHomeAccCardHtml(a,accDisp(a))).join(''),
+    cardCards: cards.map(c=>mhHomeCardCardHtml(c,dueDisp(c),avDisp(c))).join('')
+  };
+}
 function mhAccCardsHtml(){
   const accs = (state.accounts || []).filter(a=>!a.hidden);
   const cards = (state.cards || []).filter(c=>!c.hidden);
-  const a = accs.map(mhHomeAccCardHtml).join('');
-  const c = cards.map(mhHomeCardCardHtml).join('');
-  return {acc:a, card:c, totals:mhHomeCardTotals(accs, cards)};
+  const {accCards, cardCards} = mhHomeCardsAlloc(accs, cards);
+  return {acc:accCards, card:cardCards, totals:mhHomeCardTotals(accs, cards)};
 }
 /* 1.10.0 note 4: horizontal scrolling of the home account cards must
    not fire the card tap (which opened log/statement by mistake).

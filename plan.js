@@ -70,7 +70,22 @@ function planRowTotals(row){
   const exp=round2(planCols('exp').reduce((s,c)=>s+planCellVal(row,c),0));
   return {inc,exp,diff:round2(inc-exp)};
 }
-function planRowName(r){return r.ym?String(r.label||'').replace(/\s*\d{4}\s*$/,''):String(r.label||'');}
+function planRowName(r){
+  const n=r.ym?String(r.label||'').replace(/\s*\d{4}\s*$/,''):String(r.label||'');
+  /* 2.0.67: month row heads follow the app language */
+  return (typeof xwTrIfEn==='function')?xwTrIfEn(n):n;
+}
+/* 2.0.67: plan column heads — the app's own default column names
+   translate in English; a name the user typed stays as typed. */
+function planColLabel(name){
+  const s=String(name||'');
+  if((state?.prefs?.lang)!=='en')return s;
+  const defaults={'المرتب':'Salary','أخرى':'Other','المصاريف':'Expenses'};
+  if(defaults[s])return defaults[s];
+  const m=/^(دخل|صرف)\s+(\d+)$/.exec(s);
+  if(m)return (m[1]==='دخل'?'Income ':'Expense ')+m[2];
+  return s;
+}
 
 let _planCollapsed=false;
 function planFixRowspans(wrap){
@@ -117,18 +132,18 @@ function renderPlanModal(){
   /* الصف الأول: البنود الرئيسية. البند اللي له فروع يمتد فوقها، والتاني بيمتد صفين */
   const mainCells=(kind,plain)=>planMains(kind).map(m=>{
     const subs=planSubs(m.id);
-    if(subs.length)return `<th class="plan-h plan-main ${kind} grp${plain?' plain':''}" data-xw-raw colspan="${subs.length}"${plain?'':` data-grp="${m.id}"`}>${esc(m.name)}</th>`;
-    return `<th class="plan-h plan-main ${kind}${plain?' plain':''}" data-xw-raw${rs}${plain?'':` data-col="${m.id}"`}>${esc(m.name)}</th>`;
+    if(subs.length)return `<th class="plan-h plan-main ${kind} grp${plain?' plain':''}" data-xw-raw colspan="${subs.length}"${plain?'':` data-grp="${m.id}"`}>${esc(planColLabel(m.name))}</th>`;
+    return `<th class="plan-h plan-main ${kind}${plain?' plain':''}" data-xw-raw${rs}${plain?'':` data-col="${m.id}"`}>${esc(planColLabel(m.name))}</th>`;
   }).join('');
-  const subCells=(kind,plain)=>planMains(kind).map(m=>planSubs(m.id).map(c=>`<th class="plan-h plan-sub ${kind}${plain?' plain':''}" data-xw-raw${plain?'':` data-col="${c.id}"`}>${esc(c.name)}</th>`).join('')).join('');
+  const subCells=(kind,plain)=>planMains(kind).map(m=>planSubs(m.id).map(c=>`<th class="plan-h plan-sub ${kind}${plain?' plain':''}" data-xw-raw${plain?'':` data-col="${c.id}"`}>${esc(planColLabel(c.name))}</th>`).join('')).join('');
   const head=(corner,plain)=>{
-    let h=`<tr class="plan-r1${plain?' plan-yearrow':''}"><th class="plan-corner plan-rowhead plan-year"${rs}>${esc(corner)}</th>${mainCells('inc',plain)}<th class="plan-h tot inc plain"${rs}>إجمالي<br>الدخل</th>${mainCells('exp',plain)}<th class="plan-h tot exp plain"${rs}>إجمالي<br>المصاريف</th><th class="plan-h diff plain"${rs}>الفرق</th></tr>`;
+    let h=`<tr class="plan-r1${plain?' plan-yearrow':''}"><th class="plan-corner plan-rowhead plan-year"${rs}>${esc(corner)}</th>${mainCells('inc',plain)}<th class="plan-h tot inc plain"${rs}>${xwPick('إجمالي<br>الدخل','Total<br>income')}</th>${mainCells('exp',plain)}<th class="plan-h tot exp plain"${rs}>${xwPick('إجمالي<br>المصاريف','Total<br>expenses')}</th><th class="plan-h diff plain"${rs}>${xwPick('الفرق','Difference')}</th></tr>`;
     if(two)h+=`<tr class="plan-r2${plain?' plan-yearrow':''}">${subCells('inc',plain)}${subCells('exp',plain)}</tr>`;
     return h;
   };
   const firstYm=(g.rows.find(r=>r.ym)||{}).ym;
   let html='<div class="plan-selbar" id="planSelBar" hidden></div><div class="plan-scroll-hint" hidden>↔ اسحب أفقيًا لعرض باقي الأعمدة</div><div class="plan-scroll" dir="ltr"><table class="plan-sheet" dir="ltr"><thead>';
-  html+=head(firstYm?firstYm.slice(0,4):'الشهر',false)+'</thead><tbody>';
+  html+=head(firstYm?firstYm.slice(0,4):xwPick('الشهر','Month'),false)+'</thead><tbody>';
   let prevYear=firstYm?firstYm.slice(0,4):null;
   for(const r of g.rows){
     if(r.ym&&prevYear&&r.ym.slice(0,4)!==prevYear){

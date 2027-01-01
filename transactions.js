@@ -410,7 +410,13 @@ function renderForecastMonthlyView(){
     const mLabel = isEn ? monthNamesEn[mn-1] : monthNamesAr[mn-1];
     monthRows.push({ mn, ym, mLabel, inc: mt.inc, exp: mt.exp, net: mt.net });
   }
-  const yrNet = round2(yrInc - yrExp);
+  const yrNet = dispNet(yrInc, yrExp); /* 2.0.67 displayed net */
+  /* 2.0.67: month rows display-allocated per column; row net is
+     displayed income minus displayed expenses, so every column
+     sums to its displayed year total. */
+  const _dInc = dispAlloc(monthRows.map(r=>r.inc), yrInc);
+  const _dExp = dispAlloc(monthRows.map(r=>r.exp), yrExp);
+  monthRows.forEach((r,i)=>{ r.dInc=_dInc[i]; r.dExp=_dExp[i]; r.dNet=round2(r.dInc-r.dExp); });
   const incEl = document.getElementById('fcMonthIncHero');
   const expEl = document.getElementById('fcMonthExpHero');
   const netEl = document.getElementById('fcMonthNetHero');
@@ -433,9 +439,9 @@ function renderForecastMonthlyView(){
     feed.innerHTML = `<div class="day-group">` + headHtml + monthRows.map(r => `
       <div class="mm-month-row ${r.mn === activeMonth ? 'cur-month' : ''}" onclick="selectMonthFromForecastTab(${activeYear}, ${r.mn})">
         <div><b>${esc(r.mLabel)}</b></div>
-        <div class="num ${amtCls(r.inc,'blue')}">${maskable(fmtNum(r.inc))}</div>
-        <div class="num ${amtCls(r.exp,'red')}">${maskable(fmtNum(r.exp))}</div>
-        <div class="num ${signCls(r.net)}">${maskable(fmtNum(r.net))}</div>
+        <div class="num ${amtCls(r.dInc,'blue')}">${maskable(fmtNum(r.dInc))}</div>
+        <div class="num ${amtCls(r.dExp,'red')}">${maskable(fmtNum(r.dExp))}</div>
+        <div class="num ${signCls(r.dNet)}">${maskable(fmtNum(r.dNet))}</div>
       </div>
     `).join('') + `</div>`;
   }
@@ -748,7 +754,10 @@ function renderTransactionsScreen(){
       const mLabel = isEn ? monthNamesEn[mn-1] : monthNamesAr[mn-1];
       monthRows.push({ mn, ym, mLabel, inc: mt.inc, exp: mt.exp, net: mt.net });
     }
-    const yrNet = round2(yrInc - yrExp);
+    const yrNet = dispNet(yrInc, yrExp); /* 2.0.67 displayed net */
+    const _dInc = dispAlloc(monthRows.map(r=>r.inc), yrInc);
+    const _dExp = dispAlloc(monthRows.map(r=>r.exp), yrExp);
+    monthRows.forEach((r,i)=>{ r.dInc=_dInc[i]; r.dExp=_dExp[i]; r.dNet=round2(r.dInc-r.dExp); });
     const yrIncEl = document.getElementById('incomeHero');
     yrIncEl.textContent = maskable(fmtSum(yrInc)); yrIncEl.className = amtCls(yrInc,'blue');
     const yrExpEl = document.getElementById('expenseHero');
@@ -769,9 +778,9 @@ function renderTransactionsScreen(){
     feed.innerHTML = `<div class="day-group">` + headHtml + monthRows.map(r => `
       <div class="mm-month-row ${r.mn === activeMonth ? 'cur-month' : ''}" onclick="selectMonthFromMonthlyTab(${activeYear}, ${r.mn})">
         <div><b>${esc(r.mLabel)}</b></div>
-        <div class="num ${amtCls(r.inc,'blue')}">${maskable(fmtNum(r.inc))}</div>
-        <div class="num ${amtCls(r.exp,'red')}">${maskable(fmtNum(r.exp))}</div>
-        <div class="num ${signCls(r.net)}">${maskable(fmtNum(r.net))}</div>
+        <div class="num ${amtCls(r.dInc,'blue')}">${maskable(fmtNum(r.dInc))}</div>
+        <div class="num ${amtCls(r.dExp,'red')}">${maskable(fmtNum(r.dExp))}</div>
+        <div class="num ${signCls(r.dNet)}">${maskable(fmtNum(r.dNet))}</div>
       </div>
     `).join('') + `</div>`;
     return;
@@ -866,7 +875,7 @@ function renderTransactionsScreen(){
   if(q || accFilter || hasAdv){
     const fInc = round2(combined.filter(x=>x.type==='income').reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fExp = round2(combined.filter(x=>isActualExpenseTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
-    const fNet = round2(fInc - fExp);
+    const fNet = dispNet(fInc, fExp); /* 2.0.67 */
     const fIncEl = document.getElementById('incomeHero');
     fIncEl.textContent = maskable(fmtSum(fInc)); fIncEl.className = amtCls(fInc,'blue');
     const fExpEl = document.getElementById('expenseHero');
@@ -880,8 +889,9 @@ function renderTransactionsScreen(){
     const tExpEl = document.getElementById('expenseHero');
     tExpEl.textContent = maskable(fmtSum(t.exp)); tExpEl.className = amtCls(t.exp,'red');
     const remEl = document.getElementById('remaining');
-    remEl.textContent = maskable(fmtSum(t.net));
-    remEl.className = signCls(t.net);
+    const _dNet = dispNet(t.inc, t.exp); /* 2.0.67 */
+    remEl.textContent = maskable(fmtSum(_dNet));
+    remEl.className = signCls(_dNet);
   }
 
   const emptyMsg = isEn ? 'No transactions in this period.<br>Tap <b>+</b> to add one.' : `لا توجد معاملات مطابقة في ${formatYMArabic(m)}.`;
