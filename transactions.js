@@ -976,11 +976,15 @@ function duplicateItemToday(id, kind){
     const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(split?origOp.amount:orig.amount)||0,copiedCurrency,dToday):{};
     {
       const _card = origCard;
-      /* 2.0.81: a copied installment keeps its original rates, so the
-         limit guard prices it with those rates, not the card's
-         current terms (same rule as the 2.0.78 amount edit). */
-      const _origRates=typeof cardOpOriginalRates==='function'?cardOpOriginalRates(origOp):null;
-      const _need = cardPurchaseNeed(_card, Number(origOp?.type==='installment'?origOp.amount:orig.amount)||0, origOp?.type, Number(origOp?.months)||12, _origRates);
+      /* 2.0.81: a copied installment keeps its original rates, not
+         the card's current terms. 2.0.82: guard on the exact debt
+         the copy adds (amount + stored interest + stored fee, i.e.
+         the original-rate total), because repricing from a derived
+         rate can differ by rounding from the stored interest and
+         let a copy slip past the limit or block one inside it. */
+      const _need = origOp?.type==='installment'
+        ? round2((Number(origOp.amount)||0)+(Number(origOp.interest)||0)+(Number(origOp.feeDue)||0))
+        : (Number(orig.amount)||0);
       if(cardPurchaseExceedsLimit(_card, _need)){
         const avail=cardCurrentAvailable(_card);
         return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});

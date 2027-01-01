@@ -1,0 +1,2 @@
+Mahfazti 2.0.82
+- Installment-copy limit guard uses the exact debt the copy adds (amount + stored original-rate interest + stored fee) instead of repricing from a derived rate, whose rounding could differ from the stored interest (e.g. 16,120 vs 16,125) and slip a copy past the limit or block one inside it.
