@@ -17,7 +17,7 @@
     <span class="mh-splash-sub">مديرك المالي الذكي</span>
   </div>
 </div>
-<script>setTimeout(function(){var s=document.getElementById('mhSplash');if(s)s.remove();},1600);</script>
+<script>window.__mhSplashT0=Date.now();window.mhSplashReady=function(){var wait=Math.max(0,600-(Date.now()-window.__mhSplashT0));setTimeout(function(){var s=document.getElementById('mhSplash');if(s)s.remove();},wait);};setTimeout(function(){var s=document.getElementById('mhSplash');if(s)s.remove();},4000);</script>
 <svg class="u-pos-absolute u-w-0 u-h-0" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="xwCocktailGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="25%" stop-color="#e6c15a"/><stop offset="50%" stop-color="#34d399"/><stop offset="75%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs></svg>
 
 <div id="globalUpdateBar" class="global-update-bar">
@@ -86,7 +86,7 @@
         <input id="repCustomFrom" type="hidden" onchange="onRepInlineDateChange()">
       </div>
       <div class="rep-date-mini" onclick="openNativeInputPicker('repCustomTo')" title="إلى تاريخ">
-        <b id="repToDisp" dir="ltr">20-11-2026</b>
+        <b id="repToDisp" dir="ltr"></b>
         <input id="repCustomTo" type="hidden" onchange="onRepInlineDateChange()">
       </div>
     </div>
@@ -356,7 +356,7 @@
 <!-- =========================================================
      #1 واجهة إدخال وتعديل المعاملات (تطابق 100% للهيدر والخلفية + شريط الحفظ أسفل القسم العلوي + إخفاء الأسفل عند كتابة الملاحظات أو الوصف + كيبورد 4 صفوف بدون 00)
      ========================================================= -->
-<div class="modal fullpage-modal" id="quickModal" onclick="if(event.target===this)closeQuickModal()">
+<div class="modal fullpage-modal" id="quickModal" onclick="if(event.target===this)closeQuickModal()" role="dialog" aria-modal="true" aria-label="quickModal">
   <div class="sheet fullpage-sheet">
     <!-- 1.1 الهيدر متطابق تماماً في الأبعاد والأماكن والخلفية مع صفحة المعاملات اليومية -->
     <header class="top u-fxs-0">
@@ -378,7 +378,7 @@
           <div class="picker-trigger u-pos-relative" id="qmDateTrigger">
             <b id="qmDateWd" class="qm-mz-only"></b>
             <span class="qm-dt-sep qm-mz-only">|</span>
-            <b id="qmDateDisplay" dir="ltr">20-11-2026</b>
+            <b id="qmDateDisplay" dir="ltr"></b>
             <span class="qm-dt-sep qm-mz-only">|</span>
             <span id="qmTimeInline" class="qm-mz-only" onclick="event.stopPropagation()"><b id="qmTimeDisplayM" dir="ltr">--:--</b><input id="qmTimeM" type="time" step="60" aria-label="الوقت" onchange="onQmTimeInlineChange()" oninput="onQmTimeInlineChange()"></span>
             <div class="inline-months-wrap" id="qmRecurWrap" onclick="event.stopPropagation()">
@@ -540,7 +540,7 @@
 <!-- =========================================================
      #3.3 & 3.4 صفحة تفاصيل البند في تحليل المعاملات (الإبقاء على هيدر تحليل البيانات بصفوفه الـ 3 + استبدال شهري/سنوي باسم البند + أيقونة الرسم البياني بالمنتصف + بدون العناوين الثلاثة)
      ========================================================= -->
-<div class="modal fullpage-modal" id="catDetailModal" onclick="if(event.target===this)closeCatDetailModal()">
+<div class="modal fullpage-modal" id="catDetailModal" onclick="if(event.target===this)closeCatDetailModal()" role="dialog" aria-modal="true" aria-label="catDetailModal">
   <div class="sheet fullpage-sheet u-ovy-auto">
     <!-- الصف الأول: هيدر التطبيق -->
     <header class="top u-m-2px-0-8px u-fxs-0">
@@ -584,7 +584,7 @@
 <!-- =========================================================
      #6.2 شاشة كشف الحساب المطابقة تماماً لهيدر المعاملات اليومية (4 صفوف + إبقاء الشريط السفلي للصفحات ظاهراً)
      ========================================================= -->
-<div class="modal fullpage-modal with-bottom-nav" id="statementFullModal" onclick="if(event.target===this)closeFullStatementModal()">
+<div class="modal fullpage-modal with-bottom-nav" id="statementFullModal" onclick="if(event.target===this)closeFullStatementModal()" role="dialog" aria-modal="true" aria-label="statementFullModal">
   <div class="sheet fullpage-sheet u-ovy-auto u-pb-65px-important">
     <!-- XW-STMT-HEADER-START -->
     <header class="top unified-top-bar u-fxs-0">
@@ -674,7 +674,7 @@
 <!-- =========================================================
      #5.2 شاشة تخصيص الأقسام الكبيرة بنفس الهيدر والشريط السفلي
      ========================================================= -->
-<div class="modal more-subpage fullpage-modal with-bottom-nav" id="catsManagerModal" onclick="if(event.target===this)closeCategoriesManagerModal()">
+<div class="modal more-subpage fullpage-modal with-bottom-nav" id="catsManagerModal" onclick="if(event.target===this)closeCategoriesManagerModal()" role="dialog" aria-modal="true" aria-label="catsManagerModal">
   <div class="sheet fullpage-sheet u-ovy-auto u-pb-84px-important">
     <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
@@ -703,7 +703,7 @@
 </div>
 
 <!-- Full-Page Account & Card Add/Edit Modal -->
-<div class="modal fullpage-modal" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
+<div class="modal fullpage-modal" id="accountModal" onclick="if(event.target===this)closeAccountModal()" role="dialog" aria-modal="true" aria-label="accountModal">
   <div class="sheet fullpage-sheet u-ovy-auto">
     <div class="acc-fp-topbar">
       <button type="button" class="acc-fp-back" onclick="closeAccountModal()" title="رجوع" aria-label="رجوع">←</button>
@@ -715,7 +715,7 @@
 </div>
 
 <!-- Independent Full-Page Settings Sub-Pages Modal -->
-<div class="modal more-subpage fullpage-modal" id="settingsSubModal" onclick="if(event.target===this)closeSettingsSubPage()">
+<div class="modal more-subpage fullpage-modal" id="settingsSubModal" onclick="if(event.target===this)closeSettingsSubPage()" role="dialog" aria-modal="true" aria-label="settingsSubModal">
   <div class="sheet fullpage-sheet">
     <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
@@ -1005,7 +1005,7 @@
 </div>
 
 <!-- 2.4 About App Modal -->
-<div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')" role="dialog" aria-modal="true" aria-label="aboutAppModal">
   <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V2.0.68</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
       <div>• التخزين: على جهازك وحده، مع قفل برمز PIN أو البصمة</div>
       <div>• النسخ الاحتياطي: ملف تصدير واستيراد تحتفظ به، ونسخ تلقائي محلي، ونسخة على جوجل درايف لحسابك</div>
@@ -1018,7 +1018,7 @@
 </div>
 
 <!-- Full-Page Salary Calculator Modal (Reversed Tabs: مدخلات الشهر | إعدادات مرتب السنة) -->
-<div class="modal more-subpage fullpage-modal" id="salaryModal" onclick="if(event.target===this)closeSalaryModal()">
+<div class="modal more-subpage fullpage-modal" id="salaryModal" onclick="if(event.target===this)closeSalaryModal()" role="dialog" aria-modal="true" aria-label="salaryModal">
   <div class="sheet fullpage-sheet">
     <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
@@ -1077,7 +1077,7 @@
 </div>
 
 <!-- Full-Page Plan Modal (الخطة الشهرية) -->
-<div class="modal more-subpage fullpage-modal" id="planModal" onclick="if(event.target===this)closePlanModal()">
+<div class="modal more-subpage fullpage-modal" id="planModal" onclick="if(event.target===this)closePlanModal()" role="dialog" aria-modal="true" aria-label="planModal">
   <div class="sheet fullpage-sheet">
     <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
@@ -1097,7 +1097,7 @@
     </div>
   </div>
 </div>
-<div class="modal more-subpage fullpage-modal with-bottom-nav" id="planItemsModal">
+<div class="modal more-subpage fullpage-modal with-bottom-nav" id="planItemsModal" role="dialog" aria-modal="true" aria-label="planItemsModal">
   <div class="sheet fullpage-sheet u-ovy-auto u-pb-84px-important">
     <header class="top unified-top-bar u-fxs-0">
       <div class="utb-left">
@@ -1122,7 +1122,7 @@
 </div>
 
 <!-- Update Available Card Modal -->
-<div class="modal center-modal" id="updateAvailableModal" onclick="if(event.target===this)dismissUpdateModal()">
+<div class="modal center-modal" id="updateAvailableModal" onclick="if(event.target===this)dismissUpdateModal()" role="dialog" aria-modal="true" aria-label="updateAvailableModal">
   <div class="sheet u-maxw-390px">
     <h3 class="u-mb-8px">
       <span class="u-c-var-mint" id="updModalTitle">🚀 يتوفر تحديث جديد</span>
@@ -1141,7 +1141,7 @@
 </div>
 
 <!-- Unified Custom Dialog Modal -->
-<div class="modal center-modal" id="appDialogModal" onclick="if(event.target===this)closeAppDialog()">
+<div class="modal center-modal" id="appDialogModal" onclick="if(event.target===this)closeAppDialog()" role="dialog" aria-modal="true" aria-label="appDialogModal">
   <div class="sheet u-maxw-390px">
     <h3 class="u-jc-space-between u-mb-8px">
       <span id="appDialogTitle">تأكيد</span>
@@ -1161,7 +1161,7 @@
 </div>
 
 <!-- Custom Centered Select Picker Modal (Placed AFTER appDialogModal with z-index: 100 so it ALWAYS opens in front!) -->
-<div class="modal center-modal" id="customSelectModal" onclick="if(event.target===this)closeCustomSelectModal()">
+<div class="modal center-modal" id="customSelectModal" onclick="if(event.target===this)closeCustomSelectModal()" role="dialog" aria-modal="true" aria-label="customSelectModal">
   <div class="sheet u-maxw-350px">
     <h3 class="u-jc-center u-mb-10px" id="csModalTitle">اختر</h3>
     <div class="cs-opt-list" id="csModalOptions"></div>
@@ -1172,7 +1172,7 @@
 </div>
 
 <!-- Internal App Date Picker Modal (Replaces Native Browser Date Picker Everywhere) -->
-<div class="modal center-modal" id="appDatePickerModal" onclick="if(event.target===this)closeAppDatePicker()">
+<div class="modal center-modal" id="appDatePickerModal" onclick="if(event.target===this)closeAppDatePicker()" role="dialog" aria-modal="true" aria-label="appDatePickerModal">
   <div class="sheet u-maxw-340px u-p-14px">
     <div class="adp-head">
       <button type="button" class="adp-nav adp-year" onclick="shiftAppDatePickerYear(-1)" title="سنة لورا" aria-label="سنة لورا">‹‹</button>
@@ -1193,7 +1193,7 @@
 </div>
 
 <!-- Exit Confirmation Modal -->
-<div class="modal center-modal" id="exitConfirmModal" onclick="if(event.target===this)cancelExitApp()">
+<div class="modal center-modal" id="exitConfirmModal" onclick="if(event.target===this)cancelExitApp()" role="dialog" aria-modal="true" aria-label="exitConfirmModal">
   <div class="sheet u-maxw-340px u-ta-center">
     <h3 class="u-jc-center u-mb-8px">تأكيد الخروج</h3>
     <p class="hint u-fs-var-fs-caption u-m-0-0-14px">هل تريد الخروج من تطبيق محفظتي؟</p>
@@ -1237,9 +1237,7 @@
 <script src="migration.js?v=2.0.68"></script>
 <script src="mmbak.js?v=2.0.68"></script>
 <script src="accounts.js?v=2.0.68"></script>
-<script src="installments.js?v=2.0.68"></script>
 <script src="cards.js?v=2.0.68"></script>
-<script src="reports.js?v=2.0.68"></script>
 <script src="payroll.js?v=2.0.68"></script>
 <script src="analytics.js?v=2.0.68"></script>
 <script src="quick-entry.js?v=2.0.68"></script>

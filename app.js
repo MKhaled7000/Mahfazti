@@ -77,6 +77,7 @@ document.documentElement.classList.add('xwallet-boot-loading');
   if(defDueLbl)defDueLbl.textContent=formatYMArabic(curYM);
   updateBackupStatusUI();
   renderAll();
+  if(window.mhSplashReady)window.mhSplashReady();
   document.documentElement.classList.remove('xwallet-boot-loading');
   if(restoredFromIndexedDB)toast('تمت استعادة أحدث بياناتك تلقائياً من IndexedDB ✓');
   try{await migrateLegacyPlainPin();}catch(err){console.warn('Legacy PIN migration deferred:',err);}
@@ -240,3 +241,13 @@ document.addEventListener('click', function(e){
   const wrap = document.getElementById('qmCardModeWrap');
   if(wrap && !wrap.contains(e.target) && typeof closeQmMonthsMenu === 'function') closeQmMonthsMenu();
 });
+
+/* 2.0.68 a11y: label any input/select lacking one, from placeholder or nearby label text. */
+function mhLabelInputs(){document.querySelectorAll('input,select,textarea').forEach(function(el){
+  if(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby'))return;
+  if(el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+  var row=el.closest('.c-row,.ft-field,.field,label');var lbl=row?row.querySelector('label,span'):null;
+  var name=el.getAttribute('placeholder')||(lbl?lbl.textContent.trim():'')||el.id||'حقل';
+  el.setAttribute('aria-label',name.slice(0,60));
+});}
+mhLabelInputs();new MutationObserver(function(){mhLabelInputs();}).observe(document.body,{childList:true,subtree:true});
