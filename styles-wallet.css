@@ -638,7 +638,26 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
 .c-row:has(.mh-name-limit-hint){flex-wrap:wrap}
 .mh-name-limit-hint{flex:1 1 100%}
 
-/* 2.0.75 (Mohamed): wallet green cards lighter + shorter */
-#walletStyleTop .mh-wsum-oneline{background:linear-gradient(180deg,#12805f,#0a6b4f);padding:4px 12px 10px}
-#walletCardsBlock .mh-wsum-oneline{background:linear-gradient(135deg,#12805f,#0a6b4f);padding:8px 12px}
-#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:54px;height:54px}
+/* 2.0.76 (Mohamed): the CREAM frame holding accounts/cards is
+   lighter (not the green card — its 2.0.74 lightening is reverted
+   above by removing that block, so the pre-2.0.74 greens apply);
+   the 3 boxes are a little shorter (54 -> 48). Row amount columns
+   sit exactly under their header boxes: the name column keeps its
+   1.7fr width (long names untouched), only the two amount columns
+   shift to their box centres (measured 390/360).
+   The shift is constant, so tapping wallet search (focus/keyboard
+   height changes) cannot change the distance between the columns. */
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 58%,var(--surface2))}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner,
+#wallet.mh-wallet-many .mh-wsum-title-frame,
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+  min-height:48px;height:48px}
+#wallet .mh-wsum-oneline,#wallet.mh-wallet-many .mh-wsum-oneline{padding-inline:14px}
+#wallet .mh-wone-nums .mh-wone-col:nth-child(1){
+  transform:translateX(min(calc(17.5vw - 15.05px),76px))}
+#wallet .mh-wone-nums .mh-wone-col:nth-child(2){
+  transform:translateX(min(calc(5.83vw - 7.95px),22.5px))}
+/* wallet keeps its RTL column order in LTR too (2.0.15), so the
+   same shift applies in both directions. */

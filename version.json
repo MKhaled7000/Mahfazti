@@ -1,16 +1,20 @@
 {
- "version": "2.0.75",
+ "version": "2.0.76",
  "releaseDate": "2027-01-01",
  "notes": [
-  "تعديل شراء من شاشة البطاقة فوق الحد يتمنع، والفحص على مقدار الزيادة بس.",
-  "الدخل المحذوف المطابق للبحث أو الفلتر ما بيتحسبش في الملخص.",
-  "تعديل التقسيط عند تغيير شهر الشراء بيحدث سعر الصرف في صفوف الأقساط.",
-  "نسخ عملية بطاقة أصلها مفقود بيقف برسالة بدل ما يروح لأول بطاقة."
+  "فريم الحسابات والبطاقات الكريمي في المحفظة أفتح، والكارت الأخضر رجع للونه قبل 2.0.74، والمربعات الثلاثة أقصر.",
+  "عمودا السحب والمتاح في المحفظة تحت مربعيهما بالظبط من غير تغيير عمود الاسم، ودوسة البحث ما بتغيرش المسافة بينهما.",
+  "مساحة بيكر الحسابات الزيادة اتشالت فكل الكروت تظهر، وفريم QNB والسويس الأبيض أصغر، ولوجوهات فودافون وفوري وكونتكت اتحركت يمين شوية وفوري فوق كمان.",
+  "مبالغ كروت الرئيسية بنفس حجم خط «الرصيد الحالي» ومش بولد، وشريط الدخل/المصروفات/صافي الشهر اتحذف من الرئيسية والبحث طلع فوق.",
+  "سهم التحويل في نص السطر في السجل وآخر العمليات.",
+  "رسالة إيقاف النسخ بالإنجليزي في الواجهة الإنجليزية."
  ],
  "notesEn": [
-  "Editing a purchase from the card screen above the limit is blocked, checking only the increase.",
-  "Deleted income matching search or filters is no longer counted in the summary.",
-  "Editing an installment's purchase month updates the exchange rate in its rows.",
-  "Copying a card operation whose original is missing stops with a message instead of using the first card."
+  "The cream accounts/cards frame in the wallet is lighter, the green card is back to its pre-2.0.74 colour, and the three boxes are shorter.",
+  "The wallet withdrawal and available columns sit exactly under their boxes without changing the name column, and tapping search does not change the distance between them.",
+  "The picker accounts extra space is removed so all cards show, the QNB/Suez white logo frame is smaller, and Vodafone/Fawry/Contact logos moved slightly right (Fawry also up).",
+  "Home card amounts match the Current balance label size and are not bold; the income/expenses/month-net strip is removed from home and search moved up.",
+  "The transfer arrow sits in the middle of the row in the log and recent transactions.",
+  "The copy-stop message is in English in the English interface."
  ]
 }

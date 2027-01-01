@@ -1,9 +1,4 @@
-/* --- moved verbatim from styles.css (2.0.66 split); loaded before the rules below, as before --- */
-.mh-hero-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
-  border-radius:20px;padding:14px 16px;
-}
+
 html[data-theme="calm"] .mh-hero{
   margin:12px 16px 0;border-radius:26px;
   padding-top:16px;
@@ -15,29 +10,9 @@ html[data-theme="dark"] .mh-hero{
   border:1px solid var(--line);border-inline-start:4px solid var(--mint);
   box-shadow:none;padding-bottom:16px;
 }
-.mh-hero-stats b.blue{color:#1d4ed8}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#6aa6ff}
-.mh-hero-stats b.blue{color:#bfdbfe}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#93c5fd}
-.mh-hero-stats{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.24)}
-.mh-hero-stats b.blue{color:#45a5ff}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff}
-.mh-hero-stats{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24)}
-.mh-hero-stats b.blue{color:#7cc4ff}
-.mh-hero-stats b.red{color:#ffa0a0}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#8fd0ff}
-.mh-hero-stats b.blue{color:#35c4ff}
-.mh-hero-stats b.red{color:#ff6e6e}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#35c4ff}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6e6e}
 html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero{
   background:linear-gradient(150deg,#07563f,#06402f);
 }
-.mh-hero-stats{background:rgba(255,255,255,.035)!important}
-.mh-hero .mh-hero-stats b.blue{color:#9CE2FF!important}
-.mh-hero-stats{background:rgba(255,255,255,.12)!important}
-.mh-hero .mh-hero-stats b.blue{color:#35c4ff!important}
-.mh-hero .mh-hero-stats b.red{color:#ff6e6e!important}
 .mh-legend-cat{font-weight:800}
 .mh-legend-ico{
   background:#ffffff!important;
@@ -153,8 +128,6 @@ html[dir="ltr"] .mh-home-search-bar input{text-align:left}
 .mh-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mh-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:var(--fs-title)}
 .mh-brand-logo{width:34px;height:34px;border-radius:10px;background:#f3e3cf}
-.mh-hero-stats small{display:block;font-size:var(--fs-micro);color:#cdeee0}
-.mh-hero-stats b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums}
 .mh-quick{
   display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
   margin:-18px 16px 0;position:relative;z-index:2;
@@ -222,8 +195,6 @@ html[dir="ltr"] .mh-home-search-bar input{text-align:left}
 .mh-block{margin:14px 16px 0;padding:var(--card-pad)}
 .mh-quick{border-radius:var(--card-r);padding:14px 8px}
 .mh-hero{border-radius:0 0 28px 28px;padding-bottom:24px}
-.mh-hero-stats{border-radius:var(--card-r);padding:12px var(--card-pad)}
-.mh-hero-stats small{font-size:var(--fs-micro)}
 .mh-acc-card{border-radius:var(--card-r);padding:var(--card-pad);min-height:118px;border:0}
 .mh-acc-card:nth-child(even){border:0}
 .mh-block-head h2{font-size:var(--fs-title)}
@@ -242,24 +213,12 @@ html[dir="ltr"] .mh-home-search-bar input{text-align:left}
 .mh-q-ico{width:44px;height:44px;font-size:var(--fs-section)}
 .mh-quick{padding:12px 8px;margin-top:-14px}
 .mh-hero{padding:calc(14px + env(safe-area-inset-top,0px)) 20px 30px}
-.mh-hero-stats{
-  grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;
-  padding:10px 6px;text-align:center;
-}
-.mh-hero-stats>div{padding:0 6px;min-width:0}
-.mh-hero-stats>div + div{border-inline-start:1px solid rgba(255,255,255,.22)}
-.mh-hero-stats small{color:#eafff5;font-weight:700}
-.mh-hero-stats b{color:#fff;font-weight:800;white-space:nowrap}
 .mh-acc-scroll{grid-auto-columns:minmax(186px,62%)}
 .mh-acc-card{min-height:96px;padding:13px 14px;gap:4px}
 html[data-theme="calm"] #home{margin:0}
 html[data-theme="calm"] .mh-quick{margin:-14px 28px 0}
 html[data-theme="calm"] .mh-q-ico{border-radius:14px}
 html[data-theme="dark"] #home{margin:0}
-html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line);border-radius:10px}
-html[data-theme="dark"] .mh-hero-stats small{color:var(--muted)}
-html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
-html[data-theme="dark"] .mh-hero-stats>div + div{border-inline-start-color:var(--line)}
 html[data-theme="dark"] .mh-quick{margin:10px 16px 0;border-radius:10px;box-shadow:none}
 html[data-theme="dark"] .mh-q-ico{border-radius:8px}
 
@@ -271,11 +230,7 @@ html[data-theme="dark"] .mh-q-ico{border-radius:8px}
 
 
 .mh-quick button{font-size:calc(var(--fs-caption) * .95);white-space:nowrap;gap:6px}
-.mh-hero-stats small{white-space:nowrap}
 html[data-font-scale="18"] .mh-quick button{font-size:var(--fs-micro);white-space:normal;line-height:1.3}
-.mh-hero-stats{padding:8px 6px;margin-top:10px}
-.mh-hero-stats b{padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:#1e2b36}
-html[data-theme="dark"] .mh-hero-stats b{background:var(--panel2);color:var(--text)}
 .mh-hero{padding:calc(10px + env(safe-area-inset-top,0px)) 18px 22px}
 .mh-quick{padding:10px 8px;margin-top:-14px}
 .mh-q-ico{width:40px;height:40px}
@@ -311,8 +266,6 @@ html[data-theme="dark"] .mh-quick{margin:8px 16px 0}
 }
 .mh-acc-card{padding-inline:10px}
 html[data-app-dir="ltr"] .mh-view-all{unicode-bidi:plaintext}
-.mh-hero-stats b{background:transparent;padding:1px 2px;color:#ffffff}
-html[data-theme="dark"] .mh-hero-stats b{background:transparent;color:var(--text)}
 #home{margin:0}
 .mh-hero{margin:10px 0 0;border-radius:26px}
 html[data-theme="calm"] .mh-hero{margin:10px 0 0}
@@ -338,25 +291,13 @@ html[data-theme="dark"] .mh-acc-card{
 html[data-theme="dark"] .mh-acc-card:nth-child(even){background:var(--panel2)}
 html[data-theme="dark"] .mh-card-card{background:linear-gradient(150deg,#1d3d5f,#0f2438)}
 html[data-theme="dark"] .q-trn{background:#24507e}
-
-.mh-hero-stats b{background:transparent;color:#ffffff}
-html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line)}
-html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
 .q-more svg{width:22px;height:22px}
-.mh-hero-stats b{background:transparent;color:#ffffff}
-html[data-theme="dark"] .mh-hero-stats{background:var(--surface);border-color:var(--line)}
-html[data-theme="dark"] .mh-hero-stats b{color:var(--text)}
-
-.mh-hero-stats b{font-variant-numeric:tabular-nums}
 html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero{
   background:
     radial-gradient(circle at 88% 18%,rgba(233,196,106,.5) 0 34px,transparent 35px),
     radial-gradient(circle at 80% 30%,rgba(233,196,106,.35) 0 22px,transparent 23px),
     linear-gradient(155deg,#0e8a64 0%,#0a6b4f 45%,#06402f 100%);
 }
-html[data-theme="dark"] .mh-hero-stats{background:var(--surface)!important}
-html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff!important}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070!important}
 
 
 .mh-quick{margin-inline:16px}
@@ -403,7 +344,6 @@ html[data-theme="calm"] .mh-quick,html[data-theme="calm"] .mh-block{margin-inlin
 html[data-theme="dark"] .mh-donut-block .mh-legend-ico{
   background:transparent !important;border:0;box-shadow:none;
 }
-.mh-hero .mh-hero-stats{margin-top:8px}
 .mh-hero-minis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .mh-hero-mini{
   background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
@@ -500,18 +440,8 @@ html .mh-home-onecard .mh-acc-scroll .mh-mini-visa{
 .mh-mv-num{font-size:calc(var(--fs-base)*1.35)}
 .mh-mv-col b{font-size:calc(var(--fs-base)*1.15)}
 .mh-mv-logo{max-width:48px;max-height:19px}
-.mh-hero-stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  background:rgba(255,255,255,.13) !important;
-  border:1px solid rgba(255,255,255,.22);border-radius:18px;
-  padding:10px 6px;margin-top:8px}
-.mh-hero-stats>div{padding:0 6px;min-width:0;text-align:center}
-.mh-hero-stats>div + div{border-inline-start:1px solid rgba(255,255,255,.22)}
-.mh-hero-stats small{display:block;text-align:center}
-.mh-hero-stats b{display:block;text-align:center}
 .mh-hero-mini{text-align:center}
 .mh-hero-mini small,.mh-hero-mini b{text-align:center}
-html[data-theme="dark"] .mh-hero-stats{background:rgba(255,255,255,.10) !important}
 .mh-mv-name{white-space:normal;overflow:visible;text-overflow:clip;
   overflow-wrap:break-word;line-height:1.25;flex:1 1 auto;min-width:0}
 html[dir="ltr"] .mh-block-head h2,
@@ -530,12 +460,6 @@ html[dir="ltr"] .mh-view-all{margin-inline-start:auto}
 @media (max-width:380px){
 .mh-hero-mini b{white-space:nowrap}
 }
-@media (max-width:380px){
-.mh-hero-stats>div{padding:0 3px;min-width:0}
-}
-@media (max-width:380px){
-.mh-hero-stats b{white-space:nowrap}
-}
 .mh-brand-logo{width:48px;height:48px;border-radius:14px}
 .mh-hero-top{align-items:center}
 .mh-hero-net{margin-inline-start:auto;text-align:end;
@@ -543,11 +467,8 @@ html[dir="ltr"] .mh-view-all{margin-inline-start:auto}
 .mh-hero-net small{font-size:var(--fs-caption);color:#cdeee0;font-weight:600}
 html[data-theme="dark"] .mh-hero-net small{color:var(--muted)}
 .mh-hero .mh-hero-minis{margin-top:14px}
-.mh-hero .mh-hero-stats{margin-top:12px}
 .mh-hero-minis{align-items:start!important}
 .mh-hero-mini{height:auto!important;align-self:start!important}
-.mh-hero-stats{align-items:start!important}
-.mh-hero-stats>div{height:auto!important;align-self:start!important}
 .mh-quick{margin-top:14px}
 .mh-tx-main{min-width:0;flex:1 1 auto}
 .mh-mv-logo{max-width:48px;max-height:19px}
@@ -604,11 +525,16 @@ html[data-theme="dark"] .mh-hero-net small{color:var(--muted)}
 /* 2.0.68: view-all/reports links 44px; negative net red; expense contrast on green */
 .mh-view-all{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .mh-hero-bal b.red{color:#ff9d9d}
-.mh-hero .mh-hero-stats b.red{color:#ffc2c2!important}
 
 /* 2.0.71 (Mohamed): net balance in a box like assets/debts */
 .mh-hero-minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mh-hero-mini{padding:10px 6px;text-align:center}
 .mh-hero-mini small{line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
 .mh-hero-mini-net b.red{color:#ffc4c4}
-.mh-hero-stats{padding:6px;margin-top:8px}
+
+/* 2.0.76 (Mohamed): home card amounts same font size as the
+   «الرصيد الحالي» label (.mh-mv-lbl = fs-base*.88), not bold.
+   The income/expenses/month-net strip is deleted from its roots,
+   so search moved up. */
+.mh-mv-num,.mh-mv-col b{
+  font-size:calc(var(--fs-base)*.88);font-weight:400}

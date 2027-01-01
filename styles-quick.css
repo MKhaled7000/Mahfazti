@@ -959,7 +959,7 @@ html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
   flex:1 1 100%;font-size:calc(var(--fs-base)*.56)}
 #quickModal .quick-grid,#quickModal .mh-visa-pick-grid{
   grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  align-items:stretch;grid-auto-rows:1fr}
+  align-items:stretch;grid-auto-rows:auto}
 #quickModal .quick-grid .qg-item,
 #quickModal .mh-visa-pick-grid .mh-visa-pick{
   grid-column:auto !important;height:100%;min-width:0}
@@ -1581,3 +1581,18 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
 html[dir="rtl"] #quickModal .qm-back-btn span{transform:none}
 #qmCardModeWrap .inline-inst-toggle{color:#06402f;background:color-mix(in srgb,var(--mint) 22%,var(--panel))}
 html[data-mode="dark"] #qmCardModeWrap .inline-inst-toggle{color:#a7f3d0}
+
+/* 2.0.76 (Mohamed): picker accounts extra space removed — rows
+   size to their own content (grid-auto-rows:auto above) instead of
+   every row stretching to the tallest (long-name) row, so all
+   cards show. QNB/Suez white frame smaller, logo itself untouched;
+   Vodafone a little right, Fawry up + right, Contact right. */
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-qnb),
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-suez){
+  padding:1px 3px;min-height:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(5px,-6px)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry{
+  transform:translate(5px,-5px)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-contact){
+  transform:translate(5px,-3px)}

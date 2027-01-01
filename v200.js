@@ -218,13 +218,6 @@ function mhHeroTopHtml(net){
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
   </div>`;
 }
-function mhHeroStripHtml(cur){
-  return `<div class="mh-hero-stats">
-    <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
-    <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
-    <div><small>${mhT('صافي الشهر','Month net')}</small><b class="${signCls(dispNet(cur.inc,cur.exp))}" dir="ltr">${esc(mhMoney(dispNet(cur.inc,cur.exp)))}</b></div>
-  </div>`;
-}
 function mhHeroHtml(assets, debt, net, cur){
   const proj = mhHomeProjectionHtml(net);
   ({assets, debt, net} = mhDispTotals(assets, debt, net));
@@ -237,7 +230,6 @@ function mhHeroHtml(assets, debt, net, cur){
       <div class="mh-hero-mini mh-hero-mini-net"><small>${mhT('صافي الرصيد','Net balance')}</small><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b></div>
     </div>
     ${proj}
-    ${mhHeroStripHtml(cur)}
     ${mhHomeSearchHtml()}
   </section>`;
 }

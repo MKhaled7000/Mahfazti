@@ -680,3 +680,16 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
 .mh-day-b-num{font-size:26px}
 html #trans .mm-stats{flex:0 0 48px;height:48px}
 html #trans .mm-stat-box{min-height:48px;height:48px;padding:4px}
+
+/* 2.0.76 (Mohamed): transfer arrow in the middle of the row —
+   1fr / arrow / 1fr grid, both names beside the arrow, in the log
+   and in home recent transactions, RTL and LTR alike. */
+.tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){
+  display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;column-gap:5px;width:100%}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:first-child{justify-self:end;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{justify-self:start;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{justify-self:center}

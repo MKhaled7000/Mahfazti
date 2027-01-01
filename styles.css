@@ -1172,8 +1172,6 @@ header.top{gap:4px}
 .mm-stat-box b.red{color:#dc2626}
 #statementFullModal .mm-stat-box b{background:transparent;padding:1px 4px}
 html[data-theme="dark"] .mm-stat-box b.red{color:#dc2626}
-.mh-hero-stats b.red{color:#dc2626}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6b5e}
 #accountsList .listitem{
   display:block;padding:9px 12px;margin-bottom:7px;cursor:pointer;
 }
@@ -1209,8 +1207,6 @@ html[data-app-dir="ltr"] .xw-switch input:checked + .xw-slider::after{transform:
 html[data-app-dir="rtl"] .xw-switch input:checked + .xw-slider::after{transform:translateX(-20px)}
 .mm-stat-box b.red{color:#fecaca}
 html[data-theme="dark"] .mm-stat-box b.red{color:#fecaca}
-.mh-hero-stats b.red{color:#fecaca}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#fca5a5}
 :root{--tx-cols:38px minmax(0,1fr) 104px 92px;--tx-gap:8px}
 .tx-amt-col{width:100%;min-width:0;text-align:center}
 .mh-day-pill{width:100%;text-align:center;padding-inline:2px;
@@ -1362,8 +1358,6 @@ html[data-theme="dark"] .nav-add{background:linear-gradient(150deg,#2f6dab,#1632
 .mm-stat-box b.red{color:#ff7070}
 html[data-theme="dark"] .mm-stat-box b.red{color:#ff7070}
 #statementFullModal .mm-stat-box b{background:transparent;color:var(--text)}
-.mh-hero-stats b.red{color:#ff7070}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070}
 #accountsList .listitem{
   background:var(--panel);border:1px solid var(--line);
   border-radius:var(--card-r);box-shadow:var(--shadow);
@@ -1371,7 +1365,6 @@ html[data-theme="dark"] .mh-hero-stats b.red{color:#ff7070}
 }
 .mm-stat-box b.red{color:#ffa0a0}
 html[data-theme="dark"] .mm-stat-box b.red{color:#ffa8a8}
-html[data-theme="dark"] .mh-hero-stats b.red{color:#ffa8a8}
 #accountsList .listitem{padding:10px 14px}
 #customSelectModal{padding:24px}
 #customSelectModal .sheet{
@@ -1424,7 +1417,6 @@ html[data-theme="dark"] .mm-stat-box b.red{color:#ff6e6e}
   border-radius:14px;
 }
 .mm-stats-card .mm-stat-box b.red{color:#FFC4C4!important}
-.mh-hero .mh-hero-stats b.red{color:#FFC4C4!important}
 html[data-money-scale="large"]{--mh-money-extra:2px}
 html[data-money-scale="xl"]{--mh-money-extra:4px}
 .mh-projection{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;font-size:var(--fs-caption);color:inherit}
@@ -2210,3 +2202,16 @@ html[data-hide-tx-icons="on"] #stmtTransactionsFeed .tx-row,html[data-hide-tx-ic
 .ym-stepper .step-arrow{min-width:40px;min-height:40px}
 .search-inner-filter-btn{min-width:40px;min-height:40px}
 .utb-ico-btn{min-width:40px;min-height:40px}
+
+/* 2.0.76 (Mohamed): home-card logos — QNB/Suez white frame smaller
+   (logo untouched), Vodafone a little right, Fawry up + right,
+   Contact right. Same moves as the picker. */
+.mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-qnb),
+.mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-suez){
+  padding:2px 4px;min-height:20px}
+.mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(5px,-6px)}
+.mh-mini-visa .mh-mv-logo-chip.mh-mv-logo-fawry{
+  transform:translate(5px,-5px)}
+.mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-contact){
+  transform:translate(5px,-3px)}

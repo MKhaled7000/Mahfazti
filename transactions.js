@@ -959,7 +959,7 @@ function duplicateItemToday(id, kind){
   const orig = state.transactions.find(x=>String(x.id)===String(id));
   if(!orig) return;
   if(orig.linkedCardOpId||orig.linkedCommitmentPaymentId||orig.linkedCardPaymentRecordId||orig.source==='card-payment'||orig.source==='commitment-payment'){
-    toast('لا تنسخ حركة سداد مرتبطة من سجل المعاملات؛ استخدم شاشة البطاقة أو الالتزام لتسجيل سداد جديد.');
+    toast(xwPick('لا تنسخ حركة سداد مرتبطة من سجل المعاملات؛ استخدم شاشة البطاقة أو الالتزام لتسجيل سداد جديد.','Do not copy a linked payment from the log; use the card screen to record a new payment.'));
     return;
   }
 
@@ -968,9 +968,9 @@ function duplicateItemToday(id, kind){
     const origOp = state.cardOps.find(o=>o.id===oldOpId);
     const newOpId = uid('op');
     const dToday = today();
-    if(!origOp)return toast('العملية الأصلية غير موجودة؛ لم يتم النسخ');
+    if(!origOp)return toast(xwPick('العملية الأصلية غير موجودة؛ لم يتم النسخ','The original operation is missing; nothing was copied'));
     const origCard=state.cards.find(c=>c.id===origOp.cardId);
-    if(!origCard)return toast('بطاقة العملية الأصلية غير موجودة؛ لم يتم النسخ');
+    if(!origCard)return toast(xwPick('بطاقة العملية الأصلية غير موجودة؛ لم يتم النسخ','The original operation card is missing; nothing was copied'));
     const split=origOp?.type==='installment'&&cardPurchaseRows(origOp.id).some(isSplitInstallmentRow);
     const copiedCurrency=String(orig.currency||state.cards.find(c=>c.id===origOp?.cardId)?.currency||'EGP').toUpperCase();
     const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(split?origOp.amount:orig.amount)||0,copiedCurrency,dToday):{};
@@ -1025,7 +1025,7 @@ function duplicateItemToday(id, kind){
   let copiedExtra={};
   if(typeof isCardRefundTx==='function' && isCardRefundTx(orig)){
     const card=state.cards.find(c=>String(c.id)===String(orig.accountId));
-    if(!card) return toast('البطاقة الأصلية غير موجودة؛ لم يتم النسخ');
+    if(!card) return toast(xwPick('البطاقة الأصلية غير موجودة؛ لم يتم النسخ','The original card is missing; nothing was copied'));
     const credit=applyCardCredit(card.id, Number(orig.amount)||0);
     copiedExtra={cardCredits:[{cardId:card.id, parts:credit.parts}]};
   }
