@@ -693,3 +693,25 @@ html #trans .mm-stat-box{min-height:48px;height:48px;padding:4px}
 .mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{justify-self:start;min-width:0}
 .tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,
 .mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{justify-self:center}
+
+/* 2.0.80 (Mohamed): transfer row alignment — names packed from the
+   account column start like every other row, arrow close between
+   them (the 2.0.76 centred grid shifted the whole line right), in
+   the log and in home recent transactions alike. */
+.tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){
+  display:flex !important;align-items:center;justify-content:flex-start;
+  column-gap:5px;width:100%}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip:last-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:first-child,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip:last-child{
+  justify-self:auto;flex:0 1 auto;min-width:0}
+.tx-acc-col:has(.mh-trn-arrow) .mh-trn-arrow,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-trn-arrow{flex:0 0 auto;align-self:center}
+/* same row template as normal rows so the account column starts
+   at exactly the same place (was 26/52/64, normal is 26/66/78) */
+.tx-row:has(.mh-trn-arrow){grid-template-columns:26px 66px minmax(0,1fr) 78px !important;gap:6px !important}
+@media (max-width:380px){
+.tx-row:has(.mh-trn-arrow){grid-template-columns:26px 54px minmax(0,1fr) 70px !important;gap:4px !important}
+}
+.mh-tx-row.trn{gap:12px}

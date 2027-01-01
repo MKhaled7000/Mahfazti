@@ -1,10 +1,1 @@
-{
- "version": "2.0.79",
- "releaseDate": "2027-01-01",
- "notes": [
-  "محاذاة المحفظة اتصلحت: عمود السحب تحت مربع السحب وعمود المتاح تحت مربع المتاح في الاتجاهين."
- ],
- "notesEn": [
-  "Wallet alignment fixed: the withdraw column sits under the withdraw box and the available column under the available box, in both directions."
- ]
-}
+{"notes":["أيقونات فودافون والقاهرة في الفيزا اتحركت يمين شوية، وصف الحسابات بقى ارتفاعه ثابت زي المبلغ والقسم، والفيزا كلها باينة من غير سكرول.","محاذاة سطر التحويل في السجل وآخر العمليات رجعت مكانها، وكشف الحساب نفس التصميم بحجم وخط أصغر، وأيقونات فودافون وكونتكت في البيكر بقت مكانها زي الباقي."],"notesEn":["Vodafone and Cairo Visa icons moved a little right, the accounts row height is fixed like the amount and category rows, and the whole Visa picker fits without scrolling.","Transfer row alignment in the log and recent transactions is back in place, the statement card keeps its design at a smaller size and font, and the Vodafone/Contact picker icons sit like the rest."],"releaseDate":"2027-01-01","version":"2.0.80"}

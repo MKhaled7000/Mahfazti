@@ -1596,3 +1596,47 @@ html[data-mode="dark"] #qmCardModeWrap .inline-inst-toggle{color:#a7f3d0}
   transform:translate(5px,-5px)}
 #quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-contact){
   transform:translate(5px,-3px)}
+
+/* 2.0.80 (Mohamed): Vodafone + Cairo Visa icons a little right;
+   accounts head row fixed at the same height as the amount and
+   category rows (all form rows 46px); the whole Visa picker fits
+   without scrolling; Vodafone/Contact icons in the current picker
+   sit beside the name like the rest (en-long no longer stacks). */
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(8px,-6px)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-bdc){
+  transform:translate(6px,-3px)}
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;box-sizing:border-box}
+#quickModal .qm-acc-grid-grouped>.quick-grid-head.shaded-dock-head{
+  height:46px;min-height:46px;max-height:46px;box-sizing:border-box;
+  display:flex;align-items:center}
+#quickModal .mh-picker-repeat-head{
+  margin:4px -12px 4px;min-height:30px;height:30px;box-sizing:border-box;
+  display:flex;align-items:center}
+#quickModal .qm-mid-actions .primary{min-height:42px;padding-block:8px}
+#quickModal .mh-visa-pick-grid{gap:8px}
+#quickModal .mh-visa-pick{min-height:58px;padding:8px 11px}
+@media (max-height:680px){
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  height:42px;min-height:42px;max-height:42px;flex-basis:42px}
+#quickModal .qm-acc-grid-grouped>.quick-grid-head.shaded-dock-head{
+  height:42px;min-height:42px;max-height:42px}
+#quickModal .mh-visa-pick{min-height:52px;padding:7px 9px}
+}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-long:not(.mh-name-en-xlong)),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-long:not(.mh-name-en-xlong)){
+  flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;
+  height:auto;min-height:54px}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long:not(.mh-name-en-xlong){
+  width:auto;flex:1 1 auto;min-width:0;text-align:start;
+  font-size:min(calc(var(--fs-base)*.8),11px) !important;line-height:1.15}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-long:not(.mh-name-en-xlong)),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-long:not(.mh-name-en-xlong)){
+  min-height:54px !important}
+}

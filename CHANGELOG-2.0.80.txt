@@ -1,0 +1,3 @@
+Mahfazti 2.0.80
+- Vodafone/Cairo Visa icons a little right; accounts head row fixed height like amount/category rows; whole Visa picker fits without scrolling.
+- Transfer row alignment back in place in log and recent transactions; statement card smaller size/font, same design; Vodafone/Contact picker icons beside the name like the rest.

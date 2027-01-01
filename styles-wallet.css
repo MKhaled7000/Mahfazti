@@ -662,7 +662,7 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
 /* wallet keeps its RTL column order in LTR too (2.0.15), so the
    same shift applies in both directions. */
 
-/* 2.0.79 (Mohamed): wallet alignment broke when the app direction
+/* 2.0.80 (Mohamed): wallet alignment broke when the app direction
    is LTR — the 2.0.76 translateX shifts assumed RTL and pushed both
    amount columns under the available box. Remove the shifts and
    give header boxes and rows the SAME grid geometry (1fr 1fr 1fr,

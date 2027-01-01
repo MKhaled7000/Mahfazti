@@ -236,3 +236,18 @@ html[data-mode] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{color:#FFC
 #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{background:transparent!important;border:0!important;padding:0!important}
 #statementFullModal .mh-stmt-stats .mm-stat-box{background:rgba(255,255,255,.13)!important}
 html[data-theme] #statementFullModal .mh-stmt-merged .mh-stmt-stats,html[data-theme] #statementFullModal .mh-stmt-merged .mh-stmt-stats .mm-stats{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* 2.0.80 (Mohamed): statement card same design, smaller size and
+   font (card ~276px -> ~222px at font 11). */
+#statementFullModal .mh-stmt-merged{padding:12px 14px 10px;border-radius:22px}
+#statementFullModal .mh-stmt-ico{width:44px;height:44px;flex-basis:44px;border-radius:14px}
+#statementFullModal .mh-stmt-name{font-size:calc(var(--fs-base)*1.5)}
+#statementFullModal .mh-stmt-edit-btn{width:38px;height:38px;flex-basis:38px}
+#statementFullModal .mh-stmt-balbox{margin-top:10px;padding:10px 12px 11px;border-radius:17px;gap:3px}
+#statementFullModal .mh-stmt-balbox>small{font-size:var(--fs-caption)}
+#statementFullModal .mh-stmt-bal b{font-size:calc(var(--fs-base)*2.2)}
+#statementFullModal .mh-stmt-bal small{font-size:var(--fs-body)}
+#statementFullModal .mh-stmt-merged .mh-stmt-stats{margin-top:8px}
+#statementFullModal .mh-stmt-stats .mm-stats{gap:8px}
+#statementFullModal .mh-stmt-stats .mm-stat-box{padding:8px 4px;gap:2px;border-radius:16px}
+#statementFullModal .mh-stmt-stats .mm-stat-box b{font-size:calc(var(--fs-base)*1.3)}
