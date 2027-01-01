@@ -295,16 +295,33 @@ function computeCardInstallmentNumbers(card, amount, months, customIrDec, custom
   return { isSuez: false, monthlyRate:mRate, adminRate:aRate, interest, fee, base, principalAndInterest:round2(amount + interest), total: round2(amount + interest + fee) };
 }
 
-function buildInstallmentSchedulesForCard(card, purchaseYM, months, baseInstallment, fee, principalAndInterestTotal){
+function buildInstallmentSchedulesForCard(card, purchaseDate, months, baseInstallment, fee, principalAndInterestTotal, opts){
   const isSuez = isSuezCanalBankCard(card);
-  const feeYM = addMonthsYM(purchaseYM, 1);
-  const firstInstOffset = isSuez ? 2 : 1;
   const count=Math.max(1,Math.floor(Number(months)||1));
   const base=round2(Number(baseInstallment)||0);
   const target=Number.isFinite(Number(principalAndInterestTotal))?round2(Number(principalAndInterestTotal)):round2(base*count);
-  let [py, pm] = purchaseYM.split('-').map(Number);
+  /* 2.0.66 (Mohamed): a NEW installment plan follows the statement
+     closing day, exactly like dueDateFor: the first installment lands
+     in the due month of the statement the purchase falls in. Suez
+     keeps its shape (admin fee in the due month, first installment
+     the month after). Existing stored plans are never moved: callers
+     rebuilding an old plan pass opts.preserveFirstYM/preserveFeeYM. */
+  const purchaseYM=String(purchaseDate||'').slice(0,7);
+  let feeYM, firstYM;
+  if(opts&&opts.preserveFirstYM){
+    firstYM=String(opts.preserveFirstYM).slice(0,7);
+    feeYM=String(opts.preserveFeeYM||addMonthsYM(firstYM,isSuez?-1:0)).slice(0,7);
+  }else if(/\d{4}-\d{2}-\d{2}/.test(String(purchaseDate||''))&&typeof dueDateFor==='function'){
+    const dueYM=dueDateFor(card,String(purchaseDate).slice(0,10)).slice(0,7);
+    feeYM=dueYM;
+    firstYM=isSuez?addMonthsYM(dueYM,1):dueYM;
+  }else{
+    feeYM=addMonthsYM(purchaseYM,1);
+    firstYM=addMonthsYM(purchaseYM,isSuez?2:1);
+  }
+  let [py, pm] = firstYM.split('-').map(Number);
   const schedules = Array.from({length: count}, (_, i) => {
-    const dt = new Date(py, (pm - 1) + firstInstOffset + i, 1);
+    const dt = new Date(py, (pm - 1) + i, 1);
     const mk = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
     const cents=Math.max(0,Math.round(target*100));
     const q=Math.floor(cents/count), remainder=cents-q*count;
@@ -336,7 +353,7 @@ function healSuezCanalBankOps(){
         op.total = round2(amt + (Number(op.feeDue)||0));
         const purchaseYM=op.purchaseMonth||String(op.date||today()).slice(0,7);
         const paidByMonth=new Map(oldSchedules.map(sc=>[String(sc.month),Number(sc.paid)||0]));
-        const built=buildInstallmentSchedulesForCard(card,purchaseYM,m,expectedBase,op.feeDue||nums.fee,amt);
+        const built=buildInstallmentSchedulesForCard(card,purchaseYM,m,expectedBase,op.feeDue||nums.fee,amt,{preserveFirstYM:oldSchedules[0]?.month,preserveFeeYM:op.feeMonth});
         op.purchaseMonth=purchaseYM;
         op.feeMonth=op.feeMonth||built.feeYM;
         op.feeDue=Number(op.feeDue)||nums.fee;

@@ -147,7 +147,7 @@ function mhSnapshotWhen(s){
 async function createAutomaticLocalSnapshot(source){
   _autoSnapshotsMemory = Array.isArray(_autoSnapshotsMemory) ? _autoSnapshotsMemory : [];
   const previousSnapshots=cloneWalletStateForRollback(_autoSnapshotsMemory);
-  const previousBackupDate=state.prefs?.lastDriveBackup;
+  const previousBackupDate=state.prefs?.lastLocalBackup;const previousBackupAt=state.prefs?.lastLocalBackupAt;
   const dStr = today();
   // Never fall back to an unverified plaintext snapshot when hashing or backup creation fails.
   const backupDocument = await createBackupDocument(state);
@@ -163,10 +163,12 @@ async function createAutomaticLocalSnapshot(source){
   };
   _autoSnapshotsMemory.unshift(entry);
   _autoSnapshotsMemory = _autoSnapshotsMemory.slice(0, MH_AUTO_SNAP_KEEP);
-  state.prefs.lastDriveBackup = dStr;
+  /* 2.0.66 (Mohamed): a local automatic snapshot is not a Drive backup;
+     it gets its own date and never silences the external-backup alert. */
+  state.prefs.lastLocalBackup = dStr;state.prefs.lastLocalBackupAt = now.toISOString();
   try{ localStorage.setItem('mh_last_auto_snap', dStr); }catch(_){}
   try{await persistAutoSnapshotStore();}
-  catch(err){_autoSnapshotsMemory=previousSnapshots;if(previousBackupDate===undefined)delete state.prefs.lastDriveBackup;else state.prefs.lastDriveBackup=previousBackupDate;throw err;}
+  catch(err){_autoSnapshotsMemory=previousSnapshots;if(previousBackupDate===undefined)delete state.prefs.lastLocalBackup;else state.prefs.lastLocalBackup=previousBackupDate;if(previousBackupAt===undefined)delete state.prefs.lastLocalBackupAt;else state.prefs.lastLocalBackupAt=previousBackupAt;throw err;}
 }
 
 function renderAutoSnapshotsList(){
@@ -186,7 +188,7 @@ function openAutoSnapshotsDialog(){
     toast('لا توجد نسخ تلقائية محفوظة بعد. فعّل النسخ التلقائي أولاً.');
     return;
   }
-  const html = `<div class="cs-opt-list">` + snaps.map((s, idx)=>{
+  const localAt=state.prefs?.lastLocalBackupAt;const html = `<p class="hint">نسخة على الجهاز: ${localAt?esc(new Date(localAt).toLocaleString(state.prefs?.lang==='en'?'en-GB':'ar-EG',{dateStyle:'medium',timeStyle:'short'})):esc(formatDateDMY(state.prefs?.lastLocalBackup||snaps[0]?.date||''))}</p><div class="cs-opt-list">` + snaps.map((s, idx)=>{
     const w = mhSnapshotWhen(s);
     return `
     <div class="mh-snap-row">
@@ -372,7 +374,6 @@ async function quickShareBackupToDrive(){
           files: [shareFile]
         });
         state.prefs.lastBackupDate = today();
-        state.prefs.lastDriveBackup = today();
         persist();
         toast('تمت مشاركة ملف .mmbak؛ احتفظ به في مكان آمن');
         return;
@@ -416,7 +417,7 @@ async function checkScheduledDriveBackupOnBoot(){
   renderAutoSnapshotsList();
   const freq = state.prefs?.autoDriveFreq || 'off';
   if(freq === 'off') return;
-  const last = localStorage.getItem('mh_last_auto_snap') || state.prefs?.lastDriveBackup || '';
+  const last = localStorage.getItem('mh_last_auto_snap') || state.prefs?.lastLocalBackup || '';
   const todayStr = today();
   if(last === todayStr) return;
   const nowDate = new Date();

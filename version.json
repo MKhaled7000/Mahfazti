@@ -2,9 +2,15 @@
  "version": "2.0.66",
  "releaseDate": "2027-01-01",
  "notes": [
-  "شاشة البداية بقت استمرار لشاشة النظام: نفس الخلفية الكريمي ونفس أيقونة المحفظة في مكانها من غير قفزة، والكتابة بتظهر تحتها بهدوء. اتشالت البطاقة المائلة."
+  "شاشة البداية بقت استمرار لشاشة النظام: نفس الخلفية الكريمي ونفس أيقونة المحفظة في مكانها من غير قفزة، والكتابة بتظهر تحتها بهدوء. اتشالت البطاقة المائلة.",
+  "بطاقات منتقي الحساب بقت أبعد عن بعض حاجة بسيطة بنفس الحجم.",
+  "أقساط البطاقة الجديدة بتراعي يوم قفل الكشف، وبطاقة قناة السويس رسومها في شهر الاستحقاق وأول قسط اللي بعده. الأقساط القديمة زي ما هي.",
+  "النسخة التلقائية المحلية ليها تاريخها «نسخة على الجهاز» وما بتأثرش على تنبيه النسخ الخارجي؛ تاريخ درايف بيتحرك بنسخة درايف فعلية بس."
  ],
  "notesEn": [
-  "The splash is now a continuation of the system splash: same cream background and the same wallet icon in place with no jump, and the name fades in below it. The tilted card is removed."
+  "The splash is now a continuation of the system splash: same cream background and the same wallet icon in place with no jump, and the name fades in below it. The tilted card is removed.",
+  "Account-picker cards sit a little farther apart at the same size.",
+  "New card installment plans follow the statement closing day; Suez Canal Bank fees fall in the due month with the first installment after it. Existing plans are unchanged.",
+  "The local automatic backup has its own on-device date and does not silence the external-backup alert; the Drive date moves only on a real Drive backup."
  ]
 }

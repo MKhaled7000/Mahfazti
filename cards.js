@@ -347,7 +347,7 @@ function recalculateInstallmentOpWithTerms(op, card, monthlyRateDecimal, adminRa
   const purchaseYM = op.purchaseMonth || String(op.date||today()).slice(0,7);
   const oldPaidByMonth = {};
   (op.schedules||[]).forEach(sc=>{ oldPaidByMonth[sc.month] = Number(sc.paid)||0; });
-  const built = buildInstallmentSchedulesForCard(card, purchaseYM, months, base, fee, nums.principalAndInterest);
+  const built = buildInstallmentSchedulesForCard(card, purchaseYM, months, base, fee, nums.principalAndInterest, {preserveFirstYM:(op.schedules||[])[0]?.month,preserveFeeYM:op.feeMonth});
   op.purchaseMonth = purchaseYM;
   op.monthlyRate=nums.monthlyRate;op.adminRate=nums.adminRate;
   op.interest = interest;

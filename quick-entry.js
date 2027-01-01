@@ -238,7 +238,7 @@ function updateInstallmentPreview(){
   const op=qmState.editId?state.cardOps.find(o=>String(o.id)===String(state.transactions.find(t=>String(t.id)===String(qmState.editId))?.source||'').replace('card-purchase:','')):null;
   const existingTerms=op&&Number(op.months)===months;
   const n=computeCardInstallmentNumbers(card,amount,months,existingTerms?op.monthlyRate:undefined,existingTerms?op.adminRate:undefined);
-  const plan=buildInstallmentSchedulesForCard(card,(val('qmDate')||today()).slice(0,7),months,n.base,n.fee,n.principalAndInterest);
+  const plan=buildInstallmentSchedulesForCard(card,(val('qmDate')||today()),months,n.base,n.fee,n.principalAndInterest,op?{preserveFirstYM:(op.schedules||[])[0]?.month,preserveFeeYM:op.feeMonth}:undefined);
   const amounts=plan.schedules.map(x=>x.amount);
   const min=Math.min(...amounts),max=Math.max(...amounts);
   const cap=(ar,en)=>state.prefs?.lang==='en'?en:ar;
@@ -1205,7 +1205,7 @@ function qmTransferFields(amount, receivedAmount, fromCurrency, toCurrency, from
 /* V15.3.243: حساب أقساط عملية البطاقة مرة واحدة (إضافة أو تعديل) */
 function qmApplyInstallmentPlan(op, card, months, date, o){
   const nums = computeCardInstallmentNumbers(card, op.amount, months);
-  const built = buildInstallmentSchedulesForCard(card, date.slice(0,7), months, nums.base, nums.fee, nums.principalAndInterest);
+  const built = buildInstallmentSchedulesForCard(card, date, months, nums.base, nums.fee, nums.principalAndInterest, o.preserve?{preserveFirstYM:(op.schedules||[])[0]?.month,preserveFeeYM:op.feeMonth}:undefined);
   op.purchaseMonth = date.slice(0,7);
   if(o.months) op.months = months;
   op.monthlyRate=nums.monthlyRate;op.adminRate=nums.adminRate;
@@ -1354,7 +1354,7 @@ function qmSaveEditTx(ctx){
         if(op.type === 'installment' && card && financialTermsChanged){
           if(monthsChanged)op.months=nextMonths;
           if(typeof recalculateInstallmentOpWithTerms==='function'){ op.purchaseMonth=date.slice(0,7); recalculateInstallmentOpWithTerms(op,card,monthsChanged?undefined:op.monthlyRate,monthsChanged?undefined:op.adminRate); }
-          else qmApplyInstallmentPlan(op, card, Number(op.months)||12, date, {});
+          else qmApplyInstallmentPlan(op, card, Number(op.months)||12, date, {preserve:true});
         }
         if(split&&card){
           for(const r of cardPurchaseRows(op.id)){r.category=t.category;r.subCategory=t.subCategory;r.description=ctx.description;r.time=ctx.time;}

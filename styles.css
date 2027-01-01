@@ -4723,7 +4723,7 @@ html[data-mode="dark"] .mh-picker-b-col.is-card .qm-acc-group-lbl{color:#e9c46a}
 .mh-picker-b-col.is-card .mh-picker-check{background:#96690a}
 
 .mh-visa-pick-lbl{margin:4px 2px 5px;font-size:12px;font-weight:800;color:var(--text-sub)}
-.mh-visa-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mh-visa-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 #quickModal .mh-visa-pick{display:flex;flex-direction:column;
   width:100%;
   }
@@ -4801,7 +4801,8 @@ html[data-mode="dark"] .mh-picker-b-col.is-card{
 
 
 
-.mh-visa-pick-grid{gap:6px}
+/* 2.0.66 (Mohamed): picker cards a little farther apart, size unchanged */
+.mh-visa-pick-grid{gap:9px}
 #quickModal .mh-visa-pick-lbl{font-size:calc(var(--fs-base)*1.0);}
 .mh-visa-pick-top{min-height:20px;flex:0 0 auto}
 .mh-visa-pick-logo-slot{height:20px}
@@ -5656,7 +5657,8 @@ html[dir="ltr"] #quickModal .qm-amt-inline-wrap{padding:0}
   grid-area:label;align-self:center;padding-top:0}
 #quickModal .qm-form-scroll #qmDesc{
   grid-area:box;}
-#quickModal .mh-visa-pick-grid{gap:7px}
+/* 2.0.66 (Mohamed): picker cards a little farther apart (7 -> 10), size unchanged */
+#quickModal .mh-visa-pick-grid{gap:10px}
 #quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
 #quickModal #qmToAccSelectedText{
   display:block;}
@@ -7175,11 +7177,9 @@ html[data-hide-tx-icons="on"] #catDetailBody .tx-row{
 .mh-snap-source{color:var(--text-sub,var(--muted));font-size:var(--fs-micro);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* 2.0.66 (Mohamed): Visa picker cards a little narrower, height
-   exactly unchanged. Grid inline padding 9px each side takes
-   18px off the row, i.e. 6px off each of the 3 cards
-   (106px -> 100px at 390/font 11); min-height/padding-block of
-   the cards are untouched, so height stays 64px. Logos keep
-   object-fit:contain and their true aspect. */
-#quickModal .mh-visa-pick-grid{padding-inline:9px;box-sizing:border-box}
+/* 2.0.65/2.0.66 (Mohamed): Visa picker cards 100px wide (was 106),
+   height exactly 64px; 2.0.66 widens the gap 7 -> 10px and takes
+   the extra 6px off the grid inline padding (9 -> 6px a side) so
+   card width/height stay 100x64. Logos keep object-fit:contain. */
+#quickModal .mh-visa-pick-grid{padding-inline:6px;box-sizing:border-box}
 #quickModal .mh-visa-pick .mh-mv-logo{object-fit:contain}

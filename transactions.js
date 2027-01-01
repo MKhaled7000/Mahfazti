@@ -970,7 +970,7 @@ function duplicateItemToday(id, kind){
       if(newOp.type === 'installment'){
         const pYM = dToday.slice(0,7);
         const months = Number(newOp.months)||12;
-        const built = buildInstallmentSchedulesForCard(card, pYM, months, newOp.installment, newOp.feeDue||0, (Number(newOp.amount)||0)+(Number(newOp.interest)||0));
+        const built = buildInstallmentSchedulesForCard(card, dToday, months, newOp.installment, newOp.feeDue||0, (Number(newOp.amount)||0)+(Number(newOp.interest)||0));
         newOp.purchaseMonth = pYM;
         newOp.feeMonth = built.feeYM;
         newOp.feePaid = 0;
