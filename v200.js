@@ -222,7 +222,7 @@ function mhHeroStripHtml(cur){
   return `<div class="mh-hero-stats">
     <div><small>${mhT('الدخل','Income')}</small><b class="${amtCls(cur.inc,'blue')}" dir="ltr">${esc(mhMoney(cur.inc))}</b></div>
     <div><small>${mhT('المصروفات','Expenses')}</small><b class="${amtCls(cur.exp,'red')}" dir="ltr">${esc(mhMoney(cur.exp))}</b></div>
-    <div><small>${mhT('الصافي','Net')}</small><b class="${signCls(dispNet(cur.inc,cur.exp))}" dir="ltr">${esc(mhMoney(dispNet(cur.inc,cur.exp)))}</b></div>
+    <div><small>${mhT('صافي الشهر','Month net')}</small><b class="${signCls(dispNet(cur.inc,cur.exp))}" dir="ltr">${esc(mhMoney(dispNet(cur.inc,cur.exp)))}</b></div>
   </div>`;
 }
 function mhHeroHtml(assets, debt, net, cur){
@@ -234,7 +234,7 @@ function mhHeroHtml(assets, debt, net, cur){
     <div class="mh-hero-minis">
       <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
       <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
-      <div class="mh-hero-mini mh-hero-mini-net"><small>${mhT('صافي الرصيد الحالي','Current net balance')}</small><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b></div>
+      <div class="mh-hero-mini mh-hero-mini-net"><small>${mhT('صافي الرصيد','Net balance')}</small><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b></div>
     </div>
     ${proj}
     ${mhHeroStripHtml(cur)}

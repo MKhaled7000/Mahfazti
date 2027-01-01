@@ -1020,9 +1020,20 @@ function duplicateItemToday(id, kind){
   const copyDate=today();
   const copyCurrency=String(orig.currency||state.accounts.find(a=>String(a.id)===String(orig.accountId))?.currency||'EGP').toUpperCase();
   const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(orig.amount)||0,copyCurrency,copyDate):{};
+  /* 2.0.72: copying a card refund must apply its credit to the card
+     again, with fresh parts — never copy the old cardCredits record
+     without applying it. */
+  let copiedExtra={};
+  if(typeof isCardRefundTx==='function' && isCardRefundTx(orig)){
+    const card=state.cards.find(c=>String(c.id)===String(orig.accountId));
+    if(!card) return toast('البطاقة الأصلية غير موجودة؛ لم يتم النسخ');
+    const credit=applyCardCredit(card.id, Number(orig.amount)||0);
+    copiedExtra={cardCredits:[{cardId:card.id, parts:credit.parts}]};
+  }
   state.transactions.push({
     ...orig,
     ...copiedFx,
+    ...copiedExtra,
     id: uid('tx'),
     date: copyDate,
     createdAt: nowTs

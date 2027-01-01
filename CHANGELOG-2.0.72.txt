@@ -1,0 +1,3 @@
+Mahfazti 2.0.72
+- Net balance (top) vs Month net (below) labels, Arabic and English.
+- Copying a card refund applies its credit to the card with fresh parts.

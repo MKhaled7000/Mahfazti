@@ -1,14 +1,12 @@
 {
- "version": "2.0.71",
+ "version": "2.0.72",
  "releaseDate": "2027-01-01",
  "notes": [
-  "استرداد البطاقة ينقص المصروف مش دخل، ومنع الشراء فوق حد البطاقة، والأقساط القديمة ما تتغيرش لوحدها.",
-  "كشف الحساب كارت أخضر مدمج، وصافي الرصيد الحالي في مربع، وبحث السجل عام في كل الشهور.",
-  "اليوم 07/05، وصف الدخل والمصروفات والصافي أقصر، ورجوع يلغي البحث في أي صفحة."
+  "صافي الرصيد فوق وصافي الشهر تحت، عشان الفرق يبقى واضح.",
+  "نسخ حركة استرداد البطاقة بيطبق الائتمان على البطاقة فعليًا."
  ],
  "notesEn": [
-  "Card refunds reduce expenses instead of counting as income; purchases above the card limit are blocked; stored installment plans are never rewritten on load.",
-  "Compact green statement card, current net balance in its own box, and global log search across all months.",
-  "Day shown as 07/05, shorter income/expenses/net strip, and back cancels search on every page."
+  "Net balance on top and Month net below, so the difference is clear.",
+  "Copying a card refund now actually applies its credit to the card."
  ]
 }
