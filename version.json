@@ -1,10 +1,10 @@
 {
- "version": "2.0.69",
+ "version": "2.0.70",
  "releaseDate": "2027-01-01",
  "notes": [
-  "أسماء الحسابات والبطاقات في المحفظة كاملة دايمًا: سطر واحد لو يكفي مع تصغير الخط خطوات، ولو طويلة تلف على سطرين من غير قص ولا نقط."
+  "أسماء المحفظة كاملة من غير قص، وحد اسم الحساب والبطاقة 20 حرف عشان يظهر سطر واحد في المحفظة. الأسماء القديمة الأطول تفضل زي ما هي وتظهر كاملة."
  ],
  "notesEn": [
-  "Wallet account and card names always shown in full: one line when it fits with stepped font shrinking, otherwise wrapping to two lines with no truncation."
+  "Wallet names always in full with no truncation; account and card names limited to 20 characters to fit one wallet line. Longer existing names stay untouched and display in full."
  ]
 }

@@ -632,3 +632,8 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
 #wallet .listitem.mh-wone-row{grid-template-columns:minmax(0,1.7fr) minmax(0,.65fr) minmax(0,.65fr)}
 #wallet .mh-wone-name-line b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;min-width:0}
 #wallet .mh-zero{color:var(--muted)}
+
+/* 2.0.70: name-limit hint under the name field */
+.mh-name-limit-hint{grid-column:1/-1;color:var(--muted);font-size:var(--fs-micro);text-align:start}
+.c-row:has(.mh-name-limit-hint){flex-wrap:wrap}
+.mh-name-limit-hint{flex:1 1 100%}

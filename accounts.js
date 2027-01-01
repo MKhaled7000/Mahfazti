@@ -775,7 +775,8 @@ function renderFullAccountCardForm(preserveName){
       </div>
       <div class="c-row">
         <label>${isCard ? 'اسم البطاقة' : 'اسم الحساب'}</label>
-        <input id="fpEntName" value="${esc(prevName)}" placeholder="">
+        <input id="fpEntName" value="${esc(prevName)}" placeholder="" maxlength="40">
+        <small class="mh-name-limit-hint">الحد الأقصى 20 حرف عشان الاسم يظهر سطر واحد في المحفظة</small>
       </div>
       ${!isCard ? `
         <div class="c-row">
@@ -844,6 +845,13 @@ async function saveFullAccountCardForm(){
   const isEdit = (_fpAccState.mode === 'edit');
   const name = val('fpEntName').trim();
   if(!name) return toast('اكتب الاسم أولاً');
+  /* 2.0.70 (Mohamed): name limit from measured wallet width
+     (130px at 390, font 11): 20 chars fits one line. Existing
+     longer names are never truncated or rejected unchanged. */
+  const _origName = isEdit ? ((state.accounts||[]).concat(state.cards||[])
+    .find(x=>String(x.id)===String(_fpAccState.id))?.name || '') : '';
+  if(name.length > 20 && name !== _origName)
+    return toast('الاسم طويل: الحد الأقصى 20 حرف عشان يظهر سطر واحد في المحفظة');
   const includeInTotals = !!document.getElementById('fpIncludeTotals')?.checked;
   const hidden = !!document.getElementById('fpHiddenItem')?.checked;
 
