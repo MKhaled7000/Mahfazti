@@ -498,7 +498,7 @@ async function applyImportedBackupState(parsedDoc,source,encrypted){
     if(restoreWalletStateAfterCriticalFailure(previousState)){try{applyPreferences();renderAll();}catch(_){}}
     throw err;
   }
-  try{applyPreferences();renderAll();if(typeof renderManagementHub==='function')renderManagementHub();}
+  try{applyPreferences();renderAll();if(typeof renderManagementHub==='function')renderManagementHub();const pv=document.getElementById('mmbakPreview');if(pv)pv.innerHTML='';}
   catch(renderError){console.warn('Backup restore committed; view refresh deferred',renderError);}
   const integrityText=parsedDoc.integrity==='verified'?'تم التحقق من بصمة SHA-256 للنسخة':(parsedDoc.integrity==='authenticated'?'تم التحقق من تشفير ومصادقة النسخة':'تم استيراد نسخة قديمة غير مزودة ببصمة تحقق');
   toast(xwPick(`${integrityText}${encrypted?' وفك تشفيرها':''} من ${source}؛ تم التحقق من الحفظ محلياً ✓`,`Backup verified${encrypted?' and decrypted':''} from ${source}; saved locally ✓`));
