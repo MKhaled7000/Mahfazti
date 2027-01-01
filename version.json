@@ -1,20 +1,10 @@
 {
- "version": "2.0.76",
+ "version": "2.0.77",
  "releaseDate": "2027-01-01",
  "notes": [
-  "فريم الحسابات والبطاقات الكريمي في المحفظة أفتح، والكارت الأخضر رجع للونه قبل 2.0.74، والمربعات الثلاثة أقصر.",
-  "عمودا السحب والمتاح في المحفظة تحت مربعيهما بالظبط من غير تغيير عمود الاسم، ودوسة البحث ما بتغيرش المسافة بينهما.",
-  "مساحة بيكر الحسابات الزيادة اتشالت فكل الكروت تظهر، وفريم QNB والسويس الأبيض أصغر، ولوجوهات فودافون وفوري وكونتكت اتحركت يمين شوية وفوري فوق كمان.",
-  "مبالغ كروت الرئيسية بنفس حجم خط «الرصيد الحالي» ومش بولد، وشريط الدخل/المصروفات/صافي الشهر اتحذف من الرئيسية والبحث طلع فوق.",
-  "سهم التحويل في نص السطر في السجل وآخر العمليات.",
-  "رسالة إيقاف النسخ بالإنجليزي في الواجهة الإنجليزية."
+  "إصلاح تعديل وصف شراء بطاقة مسدد جزئيًا: كان بيترفض غلط كأن المبلغ زاد بقيمة المسدد، وبقى يتعدل عادي، والزيادة الحقيقية فوق المتاح لسه بتتمنع."
  ],
  "notesEn": [
-  "The cream accounts/cards frame in the wallet is lighter, the green card is back to its pre-2.0.74 colour, and the three boxes are shorter.",
-  "The wallet withdrawal and available columns sit exactly under their boxes without changing the name column, and tapping search does not change the distance between them.",
-  "The picker accounts extra space is removed so all cards show, the QNB/Suez white logo frame is smaller, and Vodafone/Fawry/Contact logos moved slightly right (Fawry also up).",
-  "Home card amounts match the Current balance label size and are not bold; the income/expenses/month-net strip is removed from home and search moved up.",
-  "The transfer arrow sits in the middle of the row in the log and recent transactions.",
-  "The copy-stop message is in English in the English interface."
+  "Fixed editing the description of a partly paid card purchase: it was wrongly rejected as if the amount had increased by the paid part; it now saves normally, and a real increase above the available balance is still blocked."
  ]
 }

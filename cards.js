@@ -595,17 +595,23 @@ function openEditCardOpModal(opId){
       operationCurrencySnapshot=transactionCurrencySnapshot(amount,currency,nextDate);
     }catch(error){toast(error?.message||'تعذر تثبيت سعر صرف عملية البطاقة');return false;}
 
+    const changed=cardOperationFinancialTermsChanged(op,amount,nextDate)||(isInst&&(Number(op.months)!==Number(nextTerms.months)||Math.abs(nextTerms.monthlyRate-nextTerms.currentMonthlyRate)>1e-9||Math.abs(nextTerms.adminRate-nextTerms.currentAdminRate)>1e-9));
     /* 2.0.75: editing from the card screen obeys the same limit guard;
-       only the increase over the current outstanding needs availability. */
-    if(card){
-      const oldNeed=opOutstanding(op);
+       only the increase over the current outstanding needs availability.
+       2.0.77: oldNeed must be on the same gross basis as newNeed.
+       opOutstanding(op) is net of payments, so a description-only edit
+       of a partly paid purchase looked like an increase equal to the
+       amount already paid and was wrongly rejected. With no financial
+       change there is nothing extra to fit in the available balance,
+       so the guard is skipped; a real increase is still blocked. */
+    if(card&&changed){
+      const oldNeed=isInst?computeCardInstallmentNumbers(card,Number(op.amount)||0,Number(op.months)||12,nextTerms.currentMonthlyRate,nextTerms.currentAdminRate).total:(Number(op.amount)||0);
       const newNeed=isInst?computeCardInstallmentNumbers(card,amount,num('edOpMonths')||12,percentToRate(num('edOpIrPct')),percentToRate(num('edOpFeePct'))).total:amount;
       if(cardPurchaseExceedsLimit(card,round2(newNeed-oldNeed))){
         toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(cardCurrentAvailable(card))+')','Amount exceeds the card available balance ('+fmt(cardCurrentAvailable(card))+')'),{immediate:true,cls:'mh-top-toast'});
         return false;
       }
     }
-    const changed=cardOperationFinancialTermsChanged(op,amount,nextDate)||(isInst&&(Number(op.months)!==Number(nextTerms.months)||Math.abs(nextTerms.monthlyRate-nextTerms.currentMonthlyRate)>1e-9||Math.abs(nextTerms.adminRate-nextTerms.currentAdminRate)>1e-9));
     op.title = title;
     op.amount = amount;
     op.purchaseMonth = pYM;
