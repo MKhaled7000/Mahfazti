@@ -732,3 +732,32 @@ html[data-tab="trans"] #mainUnifiedHeader,
 html[data-tab="analytics"] #mainUnifiedHeader{top:10px}
 html #trans .mm-stats-card,html #analytics .mm-stats-card{
   top:calc(68px + env(safe-area-inset-top,0px))}
+
+/* 2.0.86 (Mohamed): transfer row on ONE aligned line — chips never
+   wrap under each other; each name keeps its own side of the arrow
+   and wraps at spaces inside its chip only when truly long.
+   Day income total is a blue pill the exact size of the expense
+   pill, beside it. */
+.tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){
+  flex-wrap:nowrap !important;align-items:center;overflow:hidden}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip{
+  display:inline-flex !important;flex-wrap:nowrap !important;
+  align-items:center;flex:0 1 auto !important;min-width:0 !important;
+  max-width:none !important}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-acc-chip-name{
+  flex:0 1 auto !important;width:auto !important;min-width:0 !important;
+  white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}
+.tx-acc-col:has(.mh-trn-arrow) .mh-kind-dot,
+.mh-tx-sub:has(.mh-trn-arrow) .mh-kind-dot{flex:0 0 auto}
+.mh-day-b-totals .mh-day-pill{width:78px;height:30px;box-sizing:border-box;flex:0 0 78px}
+.mh-day-b-totals .mh-day-b-inc{
+  background:color-mix(in srgb,var(--xw-blue,#2563eb) 12%,transparent);
+  color:var(--xw-blue,#2563eb);font-size:var(--fs-caption);font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;padding:5px 4px}
+@media (max-width:380px){
+.mh-day-b-totals .mh-day-pill{width:70px;flex-basis:70px}
+.mh-day-b-totals{gap:6px}
+.day-head-b{gap:8px}
+}

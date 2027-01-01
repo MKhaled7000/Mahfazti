@@ -440,7 +440,7 @@ function mhLogRowsHtml(rows, d){
   const head = `<div class="day-head day-head-b">
           <span class="mh-day-b-num" dir="ltr">${esc(dayNum2)}</span>
           <span class="mh-day-b-meta"><b>${esc(d.dayName)}</b><small>${esc(monthName)} ${esc(d.yrNum)}</small></span>
-          <span class="mh-day-b-totals">${expPill}${hasInc?`<small class="mh-day-b-inc">${mhT('دخل','Income')} ${maskable(fmt(d.dayInc))}</small>`:''}</span>
+          <span class="mh-day-b-totals">${expPill}${hasInc?`<span class="mh-day-pill inc day-inc mh-day-b-inc" title="${mhT('إجمالي الدخل','Income total')}" aria-label="${mhT('إجمالي الدخل','Income total')}">${maskable(fmt(d.dayInc))}</span>`:''}</span>
         </div>`;
   return `
       <div class="day-group">
