@@ -715,3 +715,20 @@ html #trans .mm-stat-box{min-height:48px;height:48px;padding:4px}
 .tx-row:has(.mh-trn-arrow){grid-template-columns:26px 54px minmax(0,1fr) 70px !important;gap:4px !important}
 }
 .mh-tx-row.trn{gap:12px}
+
+/* 2.0.83 (Mohamed): day income total BESIDE the expense total in
+   the day header (was stacked under it); transfer names full and
+   aligned with the account column in both directions (the 52px
+   name cap clipped them); green card does not shift on scroll —
+   the header keeps its 10px top gap when sticky and the stats
+   card sticks exactly under it (58+10), instead of both jumping
+   up 10px at the first scroll. */
+.mh-day-b-totals{flex-direction:row-reverse;align-items:center;gap:8px}
+.day-head-b{min-height:48px}
+.tx-acc-col:has(.mh-trn-arrow){flex-wrap:wrap;row-gap:2px}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip{flex:0 0 auto}
+.tx-acc-col:has(.mh-trn-arrow) .mh-acc-chip-name{max-width:none;overflow:visible;text-overflow:clip}
+html[data-tab="trans"] #mainUnifiedHeader,
+html[data-tab="analytics"] #mainUnifiedHeader{top:10px}
+html #trans .mm-stats-card,html #analytics .mm-stats-card{
+  top:calc(68px + env(safe-area-inset-top,0px))}

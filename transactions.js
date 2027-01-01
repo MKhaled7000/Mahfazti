@@ -977,7 +977,7 @@ function duplicateItemToday(id, kind){
     {
       const _card = origCard;
       /* 2.0.81: a copied installment keeps its original rates, not
-         the card's current terms. 2.0.82: guard on the exact debt
+         the card's current terms. 2.0.83: guard on the exact debt
          the copy adds (amount + stored interest + stored fee, i.e.
          the original-rate total), because repricing from a derived
          rate can differ by rounding from the stored interest and

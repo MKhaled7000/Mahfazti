@@ -1640,3 +1640,38 @@ html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-l
 html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-long:not(.mh-name-en-xlong)){
   min-height:54px !important}
 }
+
+/* 2.0.83 (Mohamed): form inputs roomy again (46 -> 52) and every
+   form row one fixed height; every dock title head (accounts /
+   cards / category / amount) one fixed height, shorter than the
+   form rows so the whole Visa picker still fits without scroll;
+   tapping the description never shrinks its row (focus/keyboard
+   states keep the same 52px, grown text still expands). */
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  height:52px;min-height:52px;max-height:52px;flex:0 0 52px;box-sizing:border-box}
+#quickModal .qm-form-scroll .qm-lower-desc-section.qm-desc-grown{
+  height:auto;min-height:52px;max-height:none;flex:0 0 auto}
+#quickModal.hide-bottom-dock .qm-form-scroll .c-row,
+#quickModal.hide-bottom-dock .qm-form-scroll #qmAmountRow,
+#quickModal.qm-kb-open .qm-form-scroll .c-row,
+#quickModal.qm-kb-open .qm-form-scroll #qmAmountRow{
+  height:52px;min-height:52px;max-height:52px;flex:0 0 52px}
+#quickModal.hide-bottom-dock .qm-form-scroll .qm-lower-desc-section:not(.qm-desc-grown),
+#quickModal.qm-kb-open .qm-form-scroll .qm-lower-desc-section:not(.qm-desc-grown){
+  height:52px;min-height:52px;max-height:52px;flex:0 0 52px}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head,
+#quickModal .qm-acc-grid-grouped>.quick-grid-head.shaded-dock-head,
+#quickModal .mh-picker-repeat-head{
+  height:38px;min-height:38px;max-height:38px;box-sizing:border-box;
+  display:flex;align-items:center;padding-block:0}
+#quickModal .mh-picker-repeat-head{margin:4px -12px}
+@media (max-height:680px){
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  height:48px;min-height:48px;max-height:48px;flex-basis:48px}
+}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head,
+#quickModal .mh-picker-repeat-head{flex:0 0 38px}

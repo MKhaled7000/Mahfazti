@@ -677,3 +677,32 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
    names stay on one line (wrap only for truly long names) */
 #wallet .mh-wsum-ol-row{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr)}
 #wallet .listitem.mh-wone-row{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr)}
+
+/* 2.0.83 (Mohamed): wallet page like approved mockup 1 — green
+   header card (month/search/dots + accounts boxes), light cream
+   list frame, separate green cards card, taller calm rows, boxes
+   a little taller. Header boxes and rows keep the same grid so
+   amounts stay centred under their boxes in both directions. */
+html[data-tab="wallet"] #mainUnifiedHeader{border-radius:26px 26px 0 0}
+#walletStyleTop .mh-wsum-oneline{border-radius:0 0 26px 26px;padding:6px 12px 14px}
+#walletCardsBlock .mh-wsum-oneline{
+  border-radius:26px;padding:12px;margin-top:10px;
+  background:linear-gradient(180deg,#0a6b4f,#06402f);
+  box-shadow:0 12px 26px rgba(6,64,47,.28)}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner,
+#wallet.mh-wallet-many .mh-wsum-title-frame,
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+  min-height:54px;height:54px;border-radius:18px}
+#wallet .listitem.mh-wone-row{min-height:56px;padding-block:8px !important}
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 72%,var(--surface2));
+  border-radius:22px;margin-top:10px}
+html[data-theme="dark"] #walletViewAcc .wallet-section-card,
+html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
+  background:color-mix(in srgb,var(--panel) 92%,#000000)}
+
+#walletStyleTop .mh-wsum-oneline{padding-inline:14px}
+#walletCardsBlock .mh-wsum-oneline{padding-inline:14px}
+#wallet .listitem.mh-wone-row,#wallet.mh-wallet-many .listitem.mh-wone-row{
+  min-height:56px !important}
