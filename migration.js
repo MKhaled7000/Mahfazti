@@ -823,7 +823,7 @@ async function commitMmbakDirect(options){
     mmPending=null;
     if(typeof applyPreferences==='function')applyPreferences();if(typeof renderAll==='function')renderAll();
     const preview=document.getElementById('mmbakPreview');
-    if(preview)preview.innerHTML=''; /* 2.0.84: old import preview disappears after import */
+    if(preview)preview.innerHTML=''; /* 2.0.85: old import preview disappears after import */
     toast('تم الاستيراد وحفظه والتحقق منه محلياً ✓');
   }catch(err){
     if(previousState){if(typeof restoreWalletStateAfterCriticalFailure==='function')restoreWalletStateAfterCriticalFailure(previousState);else state=previousState;}

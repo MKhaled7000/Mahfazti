@@ -861,7 +861,7 @@ function mhBrandIcon(name, kind){
   return head + inner + '</svg>';
 }
 
-/* 2.0.84: Escape closes the topmost open modal (error/confirm
+/* 2.0.85: Escape closes the topmost open modal (error/confirm
    dialogs included), through the modal's own backdrop handler so
    each modal's cleanup runs exactly as a backdrop tap. */
 document.addEventListener('keydown',e=>{

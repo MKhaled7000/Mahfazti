@@ -1675,3 +1675,8 @@ html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en
 }
 #quickModal .quick-grid-head,#quickModal .shaded-dock-head,
 #quickModal .mh-picker-repeat-head{flex:0 0 38px}
+
+/* 2.0.85 (Mohamed): Vodafone Visa icon a little down and right
+   (was translate(8px,-6px)). */
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(11px,-2px)}

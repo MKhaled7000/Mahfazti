@@ -706,3 +706,9 @@ html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
 #walletCardsBlock .mh-wsum-oneline{padding-inline:14px}
 #wallet .listitem.mh-wone-row,#wallet.mh-wallet-many .listitem.mh-wone-row{
   min-height:56px !important}
+
+/* 2.0.85 (Mohamed): withdrawal and available boxes exactly the
+   same pixel size — same grid column (.8fr/.8fr), same height,
+   no min-width difference. */
+#wallet .mh-wsum-oneline .mh-wsum-inner{
+  width:100%;min-width:0;max-width:none;box-sizing:border-box}
