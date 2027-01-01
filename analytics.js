@@ -53,7 +53,7 @@ function toggleCatDrillChart(){ toggleUnifiedReportChart(); }
 const XW_PASTEL_STR = ['#5fae8a', '#e69a5c', '#5f95c9', '#e3b53f', '#d97aa8', '#4fa8a0', '#a9805a', '#9d92d9', '#9aa84f', '#e48b84'];
 function xwChartColor(i){ return document.documentElement.getAttribute('data-mode')==='light' ? XW_PASTEL_STR[i%XW_PASTEL_STR.length] : CHART_COLORS[i % CHART_COLORS.length]; }
 const CHART_COLORS = ['#ff6b6b','#ff9f43','#feca57','#1dd1a1','#48dbfb','#54a0ff','#5f27cd','#ff9ff3','#00d2d3','#c8d6e5','#ee5253','#10ac84'];
-function analyticsBaseAmount(t){return typeof transactionBaseAmount==='function'?transactionBaseAmount(t):(Number(t?.amount)||0); }
+function analyticsBaseAmount(t){const a=typeof transactionBaseAmount==='function'?transactionBaseAmount(t):(Number(t?.amount)||0);return isCardRefundTx(t)?-Math.abs(a):a;}
 
 /* اللون أخضر ثابت في كل الثيمات (مش مربوط بلون الثيم). لون الكلمة المختارة بستايل مباشر على العنصر، عشان ما يتغلبش بأي ستايل تاني أو نسخة قديمة من الملف */
 function paintAnalyticsStatSel(){
@@ -124,7 +124,7 @@ function openReportPeriodPicker(){
 }
 
 function getReportFilteredTransactions(isInc){
-  const allMatchingType = (state.transactions||[]).filter(t => !t.deletedAt && (isInc ? t.type==='income' : isActualExpenseTx(t)));
+  const allMatchingType = (state.transactions||[]).filter(t => !t.deletedAt && (isInc ? (t.type==='income'&&!isCardRefundTx(t)) : (isActualExpenseTx(t)||isCardRefundTx(t))));
   if(reportPeriodMode === 'monthly'){
     const curYM = selected();
     return {
@@ -208,7 +208,7 @@ function renderReportsScreen(){
   let grandTotal = 0;
   for(const t of list){
     const amt = analyticsBaseAmount(t);
-    if(amt <= 0) continue;
+    if(amt === 0) continue;
     const cat = String(t.category||'أخرى').trim() || 'أخرى';
     const prev = byMain.get(cat) || { amt: 0, count: 0 };
     byMain.set(cat, { amt: round2(prev.amt + amt), count: prev.count + 1 });
@@ -435,7 +435,7 @@ function renderCategoryDrillDownContent(){
   // 2) Line Chart with Vertical Y-Axis (Filtered by subFilter if a subcategory is selected!)
   const allYearMatching = (state.transactions||[]).filter(t => {
     if(t.deletedAt) return false;
-    if(isInc ? t.type!=='income' : !isActualExpenseTx(t)) return false;
+    if(isInc ? (t.type!=='income'||isCardRefundTx(t)) : !(isActualExpenseTx(t)||isCardRefundTx(t))) return false;
     if((String(t.category||'أخرى').trim()||'أخرى') !== catName) return false;
     if(subFilter){
       const tSub = String(t.subCategory||'').trim() || catName;

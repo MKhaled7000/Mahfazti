@@ -6,6 +6,9 @@ function isCardPurchaseTx(t){
   return t.type==='card_purchase' || String(t.source||'').startsWith('card-purchase:');
 }
 function monthTx(m){return state.transactions.filter(t=>!t.deletedAt&&monthKey(t.date)===m)}
+function isCardRefundTx(t){return !!t&&!t.deletedAt&&t.source==='card-refund';}
+/* 2.0.71: a card refund reduces expenses, never counts as income */
+function expenseSignedAmount(t){const a=amountForBaseCurrency(t);return isCardRefundTx(t)?-a:(isActualExpenseTx(t)?a:0);}
 function isActualExpenseTx(t){
   if(!t || t.deletedAt) return false;
   /* Option B: a credit-card purchase counts as spending when it happens (Money Manager parity).
@@ -21,15 +24,15 @@ function amountForBaseCurrency(transaction){
 }
 function totals(m){
   const a=monthTx(m);
-  const inc=round2(a.filter(t=>t.type==='income').reduce((s,t)=>s+amountForBaseCurrency(t),0));
-  const exp=round2(a.filter(t=>isActualExpenseTx(t)).reduce((s,t)=>s+amountForBaseCurrency(t),0));
+  const inc=round2(a.filter(t=>t.type==='income'&&!isCardRefundTx(t)).reduce((s,t)=>s+amountForBaseCurrency(t),0));
+  const exp=round2(a.reduce((s,t)=>s+expenseSignedAmount(t),0));
   return{a,inc,exp,net:round2(inc-exp)};
 }
 function totalsForYear(year){
   const prefix=String(year);
   const a=(state.transactions||[]).filter(t=>t&&!t.deletedAt&&String(t.date||'').startsWith(prefix));
-  const inc=round2(a.filter(t=>t.type==='income').reduce((sum,t)=>sum+amountForBaseCurrency(t),0));
-  const exp=round2(a.filter(t=>isActualExpenseTx(t)).reduce((sum,t)=>sum+amountForBaseCurrency(t),0));
+  const inc=round2(a.filter(t=>t.type==='income'&&!isCardRefundTx(t)).reduce((sum,t)=>sum+amountForBaseCurrency(t),0));
+  const exp=round2(a.reduce((sum,t)=>sum+expenseSignedAmount(t),0));
   return {a,inc,exp,net:round2(inc-exp)};
 }
 function amountInAccountCurrency(amount,sourceCurrency,targetCurrency,date,lockedSourceRate){
@@ -331,36 +334,5 @@ function buildInstallmentSchedulesForCard(card, purchaseDate, months, baseInstal
   return { feeYM, firstInstYM: schedules[0]?.month || feeYM, schedules };
 }
 
-// Auto-heal any existing Suez Canal Bank installment ops so 6000 / 6 is 1000
-function healSuezCanalBankOps(){
-  for(const op of (state.cardOps || [])){
-    if(op.type !== 'installment') continue;
-    const card = (state.cards || []).find(c => c.id === op.cardId);
-    if(card && isSuezCanalBankCard(card)){
-      const m = Number(op.months) || 12;
-      const amt = Number(op.amount) || 0;
-      const expectedBase = round2(amt / m);
-      const oldSchedules=Array.isArray(op.schedules)?op.schedules:[];
-      const scheduledTotal=round2(oldSchedules.reduce((sum,sc)=>sum+(Number(sc.amount)||0),0));
-      const scheduleMismatch=oldSchedules.length!==m||Math.abs(scheduledTotal-amt)>0.009;
-      const installmentMismatch=Math.abs((Number(op.installment)||0)-expectedBase)>0.009;
-      if(amt > 0 && (installmentMismatch||scheduleMismatch)){
-        const nums = computeCardInstallmentNumbers(card, amt, m);
-        if((Number(op.feeDue)||0) <= 0 && nums.fee > 0) op.feeDue = nums.fee;
-        op.adminFee = op.feeDue || nums.fee;
-        op.interest = 0;
-        op.installment = expectedBase;
-        op.total = round2(amt + (Number(op.feeDue)||0));
-        const purchaseYM=op.purchaseMonth||String(op.date||today()).slice(0,7);
-        const paidByMonth=new Map(oldSchedules.map(sc=>[String(sc.month),Number(sc.paid)||0]));
-        const built=buildInstallmentSchedulesForCard(card,purchaseYM,m,expectedBase,op.feeDue||nums.fee,amt,{preserveFirstYM:oldSchedules[0]?.month,preserveFeeYM:op.feeMonth});
-        op.purchaseMonth=purchaseYM;
-        op.feeMonth=op.feeMonth||built.feeYM;
-        op.feeDue=Number(op.feeDue)||nums.fee;
-        op.schedules=built.schedules.map(sc=>({...sc,paid:Math.min(sc.amount,paidByMonth.get(String(sc.month))||0)}));
-      }
-    }
-  }
-}
-healSuezCanalBankOps();
+/* 2.0.71: stored Suez plans are never rewritten on load */
 

@@ -1403,7 +1403,7 @@ html[data-theme="dark"] .mm-stat-box b.red{color:#ff6e6e}
   background:transparent;border:0;box-shadow:none;
   color:var(--mint2);font-weight:700;min-height:42px;
 }
-:root{--stats-h:64px}
+:root{--stats-h:48px}
 #statementFullModal .mm-stat-box small{
   color:#eafff5;font-weight:700;
 }

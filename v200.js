@@ -1,23 +1,21 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list', dayhead:'current' };
+const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list' };
 const MH200_ALLOWED = {
   kind:['badge','dot'],
-  picker:['current','b','visa'], more:['list'], dayhead:['current','b','d']
+  picker:['current','b','visa'], more:['list']
 };
 const MH200_LABELS = {
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
-  more:{list:'المزيد: قائمة مجمعة هادية'},
-  dayhead:{current:'سطر اليوم: الحالي',b:'سطر اليوم: B رقم اليوم كبير',d:'سطر اليوم: D كبسولة موحدة'}
+  more:{list:'المزيد: قائمة مجمعة هادية'}
 };
 /* 2.0.38: switch-style labels in English too (title/toast) */
 const MH200_LABELS_EN = {
   kind:{badge:'Badge',dot:'Dot'},
   picker:{current:'Account picker: Current',b:'Account picker: B',visa:'Account picker: Visa'},
-  more:{list:'More: Calm grouped list'},
-  dayhead:{current:'Day header: Current',b:'Day header: B big day number',d:'Day header: D unified capsule'}
+  more:{list:'More: Calm grouped list'}
 };
 function mh200Label(key, value){
   const en = (typeof mhIsEn === 'function' && mhIsEn());
@@ -73,7 +71,7 @@ function mh200Migrate19(){
     if(!state || !state.prefs) return;
     const p = state.prefs.mh200 = Object.assign({}, state.prefs.mh200 || {});
     let dirty = false;
-    for(const k of ['log','add','hero','top','homecards','top19']) if(k in p){ delete p[k]; dirty = true; }
+    for(const k of ['log','add','hero','top','homecards','top19','dayhead']) if(k in p){ delete p[k]; dirty = true; }
     /* no persist here: at script load storage is not verified
        yet and persist() errors; the in-memory prefs are saved
        by the next natural save, and migration re-checks. */
@@ -85,7 +83,6 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
-  h.setAttribute('data-mh-dayhead', mh200Pref('dayhead'));
   try{ mhInjectCycleBtns(); }catch(_){}
   mh200SyncOptionSelects();
 }
@@ -219,8 +216,6 @@ function mhHeroTopHtml(net){
      the opposite side — never under the logo; no switch/theme */
   return `<div class="mh-hero-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
-    <span class="mh-hero-net"><small>${mhT('صافي الرصيد الحالي','Current net balance')}</small>
-    <span class="mh-hero-bal"><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></span></span>
   </div>`;
 }
 function mhHeroStripHtml(cur){
@@ -239,6 +234,7 @@ function mhHeroHtml(assets, debt, net, cur){
     <div class="mh-hero-minis">
       <div class="mh-hero-mini"><small>${mhT('أصول','Assets')}</small><b dir="ltr">${esc(mhMoney(assets))}</b></div>
       <div class="mh-hero-mini"><small>${mhT('مديونيات','Debts')}</small><b dir="ltr">${esc(mhMoney(debt))}</b></div>
+      <div class="mh-hero-mini mh-hero-mini-net"><small>${mhT('صافي الرصيد الحالي','Current net balance')}</small><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b></div>
     </div>
     ${proj}
     ${mhHeroStripHtml(cur)}
@@ -333,6 +329,7 @@ function mh200ParseNum(txt){
 function mh200TopSearchFocus(kind){
   /* 2.0.33: back closes the in-card search too — arm the
      same history guard the old search row used. */
+  if(kind === 'analytics'){ try{ history.pushState({xwGuard:2, xwSearch:1}, ''); }catch(_){} }
   if(kind === 'trans' && typeof _transSearchActive !== 'undefined' && !_transSearchActive){
     _transSearchActive = true;
     try{ history.pushState({xwGuard:2, xwSearch:1}, ''); }catch(_){}
@@ -351,17 +348,7 @@ function mh200TopSearch(kind, val){
 }
 /* 2.0.68: log search only covers the open period — say so in the
    search box itself (month, year, or the picked date range). */
-function mhLogSearchPlaceholder(){
-  const adv = (typeof transAdvFilter !== 'undefined') ? transAdvFilter : {};
-  /* short enough that «بس»/only is never clipped at 390px; the
-     stepper beside it already shows the month and year */
-  if(adv.dateFrom || adv.dateTo)
-    return mhT('ابحث في الفترة بس','Search period only');
-  if(typeof homePeriodMode !== 'undefined' && homePeriodMode === 'yearly')
-    return mhT('ابحث في ' + activeYear + ' بس','Search ' + activeYear + ' only');
-  return mhT('ابحث في ' + monthNamesAr[activeMonth-1] + ' بس',
-             'Search ' + monthNamesEn[activeMonth-1] + ' only');
-}
+function mhLogSearchPlaceholder(){return mhT('ابحث','Search');}
 function mhTopSearchHtml(kind, cls){
   const isTrans = kind === 'trans';
   const btn = isTrans
@@ -452,37 +439,18 @@ function mhLogRowsHtml(rows, d){
             <div class="tx-amt-col mh-amt-pill ${r.amtClass}">${r.amtTxt}</div>
           </div>
         </div>`).join('');
-  /* 2.0.66 (Mohamed): day-header styles B and D beside the current
-     one, switchable in the log so he can choose; the loser will be
-     root-deleted afterwards. Default stays current until he switches,
-     and the choice is saved in prefs.mh200.dayhead. */
-  const style = mh200Pref('dayhead');
+  /* 2.0.71 (Mohamed): one day header only (big day number),
+     toggle and the other two styles root-deleted. Day is 07/05. */
   const hasInc = dispVal(d.dayInc,true)!==0;
-  const incPill = hasInc ? `<span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} day-inc">${maskable(fmt(d.dayInc))}</span>` : '';
   const expPill = `<span class="mh-day-pill exp ${amtCls(d.dayExp,'red',true)} day-exp ${dispVal(d.dayExp,true)===0?'is-zero':''}">${maskable(fmt(d.dayExp))}</span>`;
   const monthName = (()=>{ try{ return new Date(d.dStr+'T12:00:00').toLocaleDateString(d.isEn?'en-GB':'ar-EG',{month:'long'}); }catch(_){ return ''; } })();
-  let head;
-  if(style==='b'){
-    head = `<div class="day-head day-head-b">
-          <span class="mh-day-b-num" dir="ltr">${esc(String(Number(d.dayNum)||d.dayNum))}</span>
+  const dayNum2 = String(Number(d.dayNum)||d.dayNum).padStart(2,'0');
+  const head = `<div class="day-head day-head-b">
+          <span class="mh-day-b-num" dir="ltr">${esc(dayNum2)}</span>
           <span class="mh-day-b-meta"><b>${esc(d.dayName)}</b><small>${esc(monthName)} ${esc(d.yrNum)}</small></span>
           <span class="mh-day-b-totals">${expPill}${hasInc?`<small class="mh-day-b-inc">${mhT('دخل','Income')} ${maskable(fmt(d.dayInc))}</small>`:''}</span>
         </div>`;
-  }else if(style==='d'){
-    head = `<div class="day-head day-head-d">
-          <span class="mh-day-d-date" dir="ltr">${d.formattedDayHeader}</span>
-          ${hasInc?`<span class="mh-day-d-inc">${mhT('دخل','Income')} ${maskable(fmt(d.dayInc))}</span>`:''}
-          <span class="mh-day-d-exp">${maskable(fmt(d.dayExp))}</span>
-        </div>`;
-  }else{
-    head = `<div class="day-head">
-          <span class="mh-date-chip" dir="ltr">${d.formattedDayHeader}</span>
-          ${hasInc ? incPill : '<span class="mh-day-pill day-inc is-hidden-pill" aria-hidden="true"></span>'}
-          ${expPill}
-        </div>`;
-  }
-  const toggle = d.isFirstDay ? `<div class="mh-dayhead-toggle-row">${mhCycleBtnHtml('dayhead','mh-cycle-dayhead')}</div>` : '';
-  return `${toggle}
+  return `
       <div class="day-group">
         ${head}
         ${rowsHtml}

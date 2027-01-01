@@ -666,8 +666,6 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
 /* 2.0.66 (Mohamed): day-header B (big day number) and D (unified
    beige capsule) beside the current style, switchable in the log.
    The expense total keeps the amount-pill column's right edge. */
-.mh-dayhead-toggle-row{display:flex;justify-content:flex-end;padding:2px 12px 0}
-.mh-cycle-dayhead{width:30px;height:30px;border-radius:10px}
 .day-head-b{display:flex;align-items:center;gap:10px;padding-inline:12px}
 .mh-day-b-num{font-size:30px;font-weight:800;line-height:1;color:var(--mint,#0b7a52)}
 .mh-day-b-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -676,10 +674,9 @@ html[data-hide-tx-icons="on"] .tx-acc-col{margin-inline-start:4px}
 .mh-day-b-totals{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .day-head-b .mh-day-pill{width:78px}
 .mh-day-b-inc{color:var(--xw-blue,#2563eb);font-size:var(--fs-caption);font-weight:600}
-.day-head-d{display:flex;align-items:center;gap:10px;margin:6px 12px 2px;margin-inline-end:-1px;
-  padding:8px 0 8px 14px;padding-inline:14px 0;border:1px solid var(--line);border-radius:999px;
-  background:color-mix(in srgb,var(--surface) 72%,#e8dcc0)}
-.mh-day-d-date{font-weight:800;font-size:var(--fs-caption);display:inline-flex;gap:6px;align-items:center}
-.mh-day-d-inc{color:var(--xw-blue,#2563eb);font-weight:700;font-size:var(--fs-caption)}
-.mh-day-d-exp{margin-inline-start:auto;color:var(--xw-red,#dc2626);font-weight:800;
-  font-size:var(--fs-amount);width:78px;text-align:center;box-sizing:border-box}
+
+/* 2.0.71 (Mohamed): day header row = transaction row height */
+.day-head-b{min-height:48px;box-sizing:border-box;padding-block:6px}
+.mh-day-b-num{font-size:26px}
+html #trans .mm-stats{flex:0 0 48px;height:48px}
+html #trans .mm-stat-box{min-height:48px;height:48px;padding:4px}

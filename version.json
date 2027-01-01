@@ -1,10 +1,14 @@
 {
- "version": "2.0.70",
+ "version": "2.0.71",
  "releaseDate": "2027-01-01",
  "notes": [
-  "أسماء المحفظة كاملة من غير قص، وحد اسم الحساب والبطاقة 20 حرف عشان يظهر سطر واحد في المحفظة. الأسماء القديمة الأطول تفضل زي ما هي وتظهر كاملة."
+  "استرداد البطاقة ينقص المصروف مش دخل، ومنع الشراء فوق حد البطاقة، والأقساط القديمة ما تتغيرش لوحدها.",
+  "كشف الحساب كارت أخضر مدمج، وصافي الرصيد الحالي في مربع، وبحث السجل عام في كل الشهور.",
+  "اليوم 07/05، وصف الدخل والمصروفات والصافي أقصر، ورجوع يلغي البحث في أي صفحة."
  ],
  "notesEn": [
-  "Wallet names always in full with no truncation; account and card names limited to 20 characters to fit one wallet line. Longer existing names stay untouched and display in full."
+  "Card refunds reduce expenses instead of counting as income; purchases above the card limit are blocked; stored installment plans are never rewritten on load.",
+  "Compact green statement card, current net balance in its own box, and global log search across all months.",
+  "Day shown as 07/05, shorter income/expenses/net strip, and back cancels search on every page."
  ]
 }

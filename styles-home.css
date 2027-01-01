@@ -605,3 +605,10 @@ html[data-theme="dark"] .mh-hero-net small{color:var(--muted)}
 .mh-view-all{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .mh-hero-bal b.red{color:#ff9d9d}
 .mh-hero .mh-hero-stats b.red{color:#ffc2c2!important}
+
+/* 2.0.71 (Mohamed): net balance in a box like assets/debts */
+.mh-hero-minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mh-hero-mini{padding:10px 6px;text-align:center}
+.mh-hero-mini small{line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.mh-hero-mini-net b.red{color:#ffc4c4}
+.mh-hero-stats{padding:6px;margin-top:8px}

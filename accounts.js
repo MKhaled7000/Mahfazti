@@ -605,7 +605,8 @@ function renderFullStatementModalContent(){
     if(stmtAllMode){
       if(it._kind === 'ledger') continue; /* التحويل مش دخل ولا مصروف، زي السجل */
       const baseAmt = (typeof amountForBaseCurrency === 'function') ? amountForBaseCurrency(it) : (Number(it.amount)||0);
-      if(it.type === 'income') stmtInc += baseAmt;
+      if(isCardRefundTx(it)) stmtExp -= baseAmt;
+      else if(it.type === 'income') stmtInc += baseAmt;
       else if(isActualExpenseTx(it)) stmtExp += baseAmt;
       continue;
     }
@@ -618,11 +619,13 @@ function renderFullStatementModalContent(){
         const statementAmount=typeof convertCurrencyAmount==='function'
           ? convertCurrencyAmount(Number(it.amount)||0,it.currency||acc?.currency||'EGP',acc?.currency||'EGP',it.date||today(),it.exchangeRateAtCreation??it.currencyRate)
           : (Number(it.amount)||0);
-        if(it.type === 'income' || it.type === 'fund') stmtInc += statementAmount;
+        if(isCardRefundTx(it)) stmtExp -= statementAmount;
+        else if(it.type === 'income' || it.type === 'fund') stmtInc += statementAmount;
         else if(isActualExpenseTx(it) || it.type === 'credit_payment') stmtExp += statementAmount;
       }
     } else {
-      if(it.type === 'income') stmtInc += Number(it.amount)||0;
+      if(isCardRefundTx(it)) stmtExp -= Number(it.amount)||0;
+      else if(it.type === 'income') stmtInc += Number(it.amount)||0;
       else stmtExp += Number(it.amount)||0;
     }
   }
@@ -645,7 +648,7 @@ function renderFullStatementModalContent(){
     stmtEditBtn.title = lbl; stmtEditBtn.setAttribute('aria-label', lbl);
   }
   const stmtTitleEl = document.getElementById('stmtHeaderTitle');
-  if(stmtTitleEl) stmtTitleEl.textContent = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
+  if(stmtTitleEl) stmtTitleEl.dataset.baseTitle = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
   const heroNameEl = document.getElementById('stmtHeroName');
   const heroLblEl = document.getElementById('stmtHeroLbl');
   const heroBalEl = document.getElementById('stmtHeroBal');
@@ -670,6 +673,7 @@ function renderFullStatementModalContent(){
       heroLbl = isEn ? 'Current balance' : 'رصيد الحساب الحالي';
     }
     heroNameEl.textContent = heroName;
+    if(stmtTitleEl) stmtTitleEl.textContent = (stmtTitleEl.dataset.baseTitle||'') + ' - ' + heroName;
     const heroIcoEl = document.getElementById('stmtHeroIco');
     if(heroIcoEl && typeof mhBrandIcon === 'function') heroIcoEl.innerHTML = mhBrandIcon(heroName, kind === 'card' ? 'card' : 'bank');
     if(heroLblEl) heroLblEl.textContent = heroLbl;
@@ -775,8 +779,8 @@ function renderFullAccountCardForm(preserveName){
       </div>
       <div class="c-row">
         <label>${isCard ? 'اسم البطاقة' : 'اسم الحساب'}</label>
-        <input id="fpEntName" value="${esc(prevName)}" placeholder="" maxlength="40">
-        <small class="mh-name-limit-hint">الحد الأقصى 20 حرف عشان الاسم يظهر سطر واحد في المحفظة</small>
+        <input id="fpEntName" value="${esc(prevName)}" placeholder="" maxlength="20">
+        <small class="mh-name-limit-hint">${prevName.length>20 ? xwPick('الاسم الحالي أطول من 20 حرف وهيتحفظ زي ما هو لو ما غيّرتوش؛ أي اسم جديد حدّه 20 حرف','This name is longer than 20 characters and stays as is if unchanged; a new name is limited to 20 characters') : xwPick('الحد الأقصى 20 حرف','Maximum 20 characters')}</small>
       </div>
       ${!isCard ? `
         <div class="c-row">
@@ -844,14 +848,14 @@ async function saveFullAccountCardForm(){
   const isCard = (_fpAccState.entityKind === 'card');
   const isEdit = (_fpAccState.mode === 'edit');
   const name = val('fpEntName').trim();
-  if(!name) return toast('اكتب الاسم أولاً');
+  if(!name) return toast(xwPick('اكتب الاسم أولاً','Enter the name first'));
   /* 2.0.70 (Mohamed): name limit from measured wallet width
      (130px at 390, font 11): 20 chars fits one line. Existing
      longer names are never truncated or rejected unchanged. */
   const _origName = isEdit ? ((state.accounts||[]).concat(state.cards||[])
     .find(x=>String(x.id)===String(_fpAccState.id))?.name || '') : '';
   if(name.length > 20 && name !== _origName)
-    return toast('الاسم طويل: الحد الأقصى 20 حرف عشان يظهر سطر واحد في المحفظة');
+    return toast(xwPick('الاسم طويل: الحد الأقصى 20 حرف','Name is too long: maximum 20 characters'));
   const includeInTotals = !!document.getElementById('fpIncludeTotals')?.checked;
   const hidden = !!document.getElementById('fpHiddenItem')?.checked;
 

@@ -1,0 +1,5 @@
+Mahfazti 2.0.71
+- Card refund reduces expenses, not income.
+- Purchases above card limit blocked; stored Suez plans never rewritten on load.
+- Compact green statement card; net balance box; global log search.
+- Day 07/05; shorter stats strip; back cancels search everywhere.

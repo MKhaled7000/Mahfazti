@@ -187,3 +187,21 @@ html[data-theme="dark"] .mh-stmt-edit-btn{color:#6ee7b7}
   direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 #stmtTransactionsFeed{
   padding-top:8px;gap:8px}
+
+/* 2.0.71 (Mohamed): statement = compact green card (mock v3) */
+#statementFullModal .mh-stmt-merged{
+  background:linear-gradient(150deg,var(--hero1,#0a6b4f),var(--hero2,#07563f) 60%,var(--hero3,#06402f));
+  color:#fff;border:0;box-shadow:0 10px 24px rgba(6,64,47,.28);
+  padding:12px 14px 10px;
+}
+#statementFullModal .mh-stmt-title{color:#fff;font-size:var(--fs-section);font-weight:800;min-width:0;overflow-wrap:break-word}
+#statementFullModal .mh-stmt-balrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+#statementFullModal .mh-stmt-balrow>small{color:#cdeee0;font-size:var(--fs-caption)}
+#statementFullModal .mh-stmt-bal b{color:#fff}
+#statementFullModal .mh-stmt-edit-btn{color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32)}
+#statementFullModal .mh-stmt-merged .mh-stmt-stats{height:48px;margin-top:8px}
+#statementFullModal .mh-stmt-stats .mm-stats{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:2px 6px}
+#statementFullModal .mh-stmt-stats .mm-stat-box small{color:#eafff5}
+#statementFullModal .mh-stmt-stats .mm-stat-box b{color:#fff}
+html[data-mode] #statementFullModal .mh-stmt-stats .mm-stat-box b.blue{color:#9CE2FF!important}
+html[data-mode] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{color:#FFC4C4!important}

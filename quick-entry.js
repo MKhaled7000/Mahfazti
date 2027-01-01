@@ -750,6 +750,9 @@ function syncQmEditActionBar(){
   }
 }
 function setQuickTxType(t){
+  /* 2.0.71: switching type in a new form re-applies that type's last
+     used account/category; same-tab tap and edits keep selection */
+  if(!qmState.editId && t!==qmState.type){qmState.accountId='';qmState.category='';qmState.subCategory='';qmState.cardMode='swipe';}
   qmState.type = t;
   document.getElementById('qmTabInc').classList.toggle('active', t==='income');
   document.getElementById('qmTabExp').classList.toggle('active', t==='expense');
@@ -1014,8 +1017,8 @@ const QM_ICON_LIST = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none
    form is never left without a selection. */
 function qmLastUsed(type){
   const rows=(state.transactions||[]).map((t,i)=>({t,i})).filter(({t})=>t&&!t.deletedAt&&(
-    type==='income' ? t.type==='income'
-      : (typeof isActualExpenseTx==='function' ? isActualExpenseTx(t) : t.type==='expense')));
+    type==='income' ? (t.type==='income'&&t.source!=='card-refund')
+      : ((typeof isActualExpenseTx==='function' ? isActualExpenseTx(t) : t.type==='expense')&&t.source!=='transfer-fee')));
   const key=({t,i})=>{
     const c=Number(t.createdAt)||0; if(c>0)return c;
     const d=Date.parse(String(t.date||'')+'T'+(t.time||'00:00'));
@@ -1312,7 +1315,8 @@ async function saveQuickModal(){
 function saveQuickModalImpl(){
   if(!qmCommitPendingCalcForSave()) return false;
   const ctx = qmSaveCtx();
-  if(!Number.isFinite(ctx.amount)||ctx.amount<=0)return toast('أدخل المبلغ بشكل صحيح');
+  ctx.amount=round2(ctx.amount);ctx.fee=round2(ctx.fee);
+  if(!Number.isFinite(ctx.amount)||ctx.amount<0.01)return toast(xwPick('أدخل مبلغًا لا يقل عن قرش','Enter an amount of at least 0.01'));
   if(!/^\d{4}-\d{2}-\d{2}$/.test(ctx.date)||dateForMonthDay(ctx.date.slice(0,7),ctx.date.slice(8))!==ctx.date)return toast('اختر تاريخاً صحيحاً');
   // V15.3.128: في شاشة الإضافة لازم يختار الحساب والقسم بنفسه
   if(!qmState.editId && (qmState.type === 'expense' || qmState.type === 'income')){
@@ -1452,6 +1456,13 @@ function qmSaveCardPurchase(ctx){
   if(!card) return toast('اختر البطاقة');
   const title = note || qmState.subCategory || qmState.category || 'شراء بالبطاقة';
   const opType = qmState.cardMode;
+  /* 2.0.71: never record a purchase above the card limit */
+  if((Number(card.limit)||0)>0){
+    const avail=cardCurrentAvailable(card);
+    let need=amount;
+    if(opType==='installment'){const n=computeCardInstallmentNumbers(card,amount,num('qmCardMonths')||12);need=n.total;}
+    if(round2(need)>round2(avail))return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
+  }
   const op = {id:uid('op'), cardId:card.id, type:opType, title, amount, date, ...ctx.snapshot, paid:0, dueDate:dueDateFor(card,date), createdAt:nowTs};
   if(opType === 'installment') qmApplyInstallmentPlan(op, card, num('qmCardMonths') || 12, date, {months:true, feePaid:true});
   state.cardOps.push(op);
@@ -1549,7 +1560,7 @@ async function cancelAndDeleteLinkedPaymentTx(txId){
         if(!target)throw new Error('قسط شهر السداد غير موجود؛ لم يتم الحذف');
       }else throw new Error('نوع السداد غير محدد؛ يلزم مراجعة السجل قبل حذفه');
       const paid=Number(target[field])||0;
-      if(paid+0.005<amount)throw new Error('السداد أكبر من الرصيد المسدد المسجل؛ يلزم مراجعة البيانات');
+      if(round2(paid)<round2(amount))throw new Error('السداد أكبر من الرصيد المسدد المسجل؛ يلزم مراجعة البيانات');
       target[field]=Math.max(0,round2(paid-amount));
       if(cp)state.cardPayments=state.cardPayments.filter(x=>String(x.id)!==String(cp.id));
     }else if(tx.linkedCardOpId){

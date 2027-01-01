@@ -598,7 +598,8 @@ function buildDailyGroupedFeedHtml(itemsList, emptyMsg){
     let dayInc = 0, dayExp = 0;
     for(const it of items){
       const baseValue=typeof transactionBaseAmount==='function'?transactionBaseAmount(it):(Number(it.amount)||0);
-      if(it.type === 'income') dayInc += baseValue;
+      if(isCardRefundTx(it)) dayExp -= baseValue;
+      else if(it.type === 'income') dayInc += baseValue;
       else if(isActualExpenseTx(it) || isCardPurchaseTx(it)) dayExp += baseValue;
     }
 
@@ -795,7 +796,7 @@ function renderTransactionsScreen(){
     : (isEn ? `${monthNamesEn[activeMonth-1]} ${activeYear}` : formatYMArabic(m));
   syncTransPeriodArrowLabels();
 
-  const useGlobalDateRange = !!(transAdvFilter.dateFrom || transAdvFilter.dateTo);
+  const useGlobalDateRange = !!(transAdvFilter.dateFrom || transAdvFilter.dateTo || q); /* 2.0.71: log search is global, all months */
   const rawTxSource = useGlobalDateRange
     ? (state.transactions||[])
     : (isHomeYearly ? (state.transactions||[]).filter(tx=>String(tx.date||'').startsWith(yStrHome)) : monthTx(m));
@@ -873,8 +874,8 @@ function renderTransactionsScreen(){
 
   // Update summary boxes dynamically when search/filter is active
   if(q || accFilter || hasAdv){
-    const fInc = round2(combined.filter(x=>x.type==='income').reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
-    const fExp = round2(combined.filter(x=>isActualExpenseTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
+    const fInc = round2(combined.filter(x=>x.type==='income'&&!isCardRefundTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
+    const fExp = round2(combined.reduce((s,x)=>s+(isCardRefundTx(x)?-1:(isActualExpenseTx(x)?1:0))*(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fNet = dispNet(fInc, fExp); /* 2.0.68 */
     const fIncEl = document.getElementById('incomeHero');
     fIncEl.textContent = maskable(fmtSum(fInc)); fIncEl.className = amtCls(fInc,'blue');

@@ -174,7 +174,10 @@ window.addEventListener('popstate', function(){
   const cm = document.getElementById('catsManagerModal');
   if(cm && cm.classList.contains('show')){ closeCategoriesManagerModal(); try{history.pushState({xwGuard:2},'');}catch(_){} return; }
   const sm = document.getElementById('statementFullModal');
-  if(sm && sm.classList.contains('show')){ closeFullStatementModal(); try{history.pushState({xwGuard:2},'');}catch(_){} return; }
+  if(sm && sm.classList.contains('show')){
+    const _ss=document.getElementById('stmtSearchInp'),_sr=document.getElementById('stmtSearchRow');
+    if((_ss&&_ss.value)||(_sr&&_sr.style.display!=='none')){ if(typeof clearStmtSearch==='function')clearStmtSearch(); if(_sr)_sr.style.display='none'; toast('تم إلغاء البحث'); try{history.pushState({xwGuard:2},'');}catch(_){} return; }
+    closeFullStatementModal(); try{history.pushState({xwGuard:2},'');}catch(_){} return; }
   if(activeCatDrillState){ closeCatDetailModal(); try{history.pushState({xwGuard:2},'');}catch(_){} return; }
 
   /* back exits the wallet toolbar edit/hide/reorder/delete mode first (after any open modal) */

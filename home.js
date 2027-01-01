@@ -49,9 +49,9 @@ function mhDonutData(monthKeyArg){
   const byCat = {};
   let total = 0;
   for(const t of state.transactions || []){
-    if(t.deletedAt || monthKey(t.date) !== m || !isActualExpenseTx(t)) continue;
+    if(t.deletedAt || monthKey(t.date) !== m || !(isActualExpenseTx(t)||isCardRefundTx(t))) continue;
     const cat = String(t.category || '').trim() || mhT('أخرى','Other');
-    const amt = Math.abs(amountForBaseCurrency(t));
+    const amt = (isCardRefundTx(t)?-1:1)*Math.abs(amountForBaseCurrency(t));
     byCat[cat] = round2((byCat[cat] || 0) + amt);
     total = round2(total + amt);
   }
@@ -151,7 +151,7 @@ function mhResolveSide(id, label){
 function mhRecentRowHtml(t, extraCls){
   const inc = t.type === 'income';
   const trn = t.type === 'transfer' || t.type === 'credit_payment';
-  const amt = Math.abs(amountForBaseCurrency(t));
+  const amt = (isCardRefundTx(t)?-1:1)*Math.abs(amountForBaseCurrency(t));
   const ico = trn ? '⇄' : ((typeof mhCatIcon==='function' && mhCatIcon(t.category)) || (inc?'↓':'↑'));
   let title, sub;
   if(trn){
