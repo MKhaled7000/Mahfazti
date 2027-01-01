@@ -1,0 +1,2 @@
+Mahfazti 2.0.87
+- Log transfer rows: full names on one aligned line.
