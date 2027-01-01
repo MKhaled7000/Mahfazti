@@ -1,5 +1,5 @@
 function showWalletBootBlock(message){
-  document.documentElement.classList.remove('xwallet-boot-loading');
+  document.documentElement.classList.remove('xwallet-boot-loading');document.documentElement.classList.add('mh-ready');var _sp=document.getElementById('mhSplash');if(_sp)_sp.remove();
   const panel=document.createElement('main');panel.dir='rtl';panel.style.cssText='max-width:36rem;margin:12vh auto;padding:24px;line-height:1.9';
   const heading=document.createElement('h2');heading.textContent='حماية بيانات المحفظة';
   const text=document.createElement('p');text.textContent=message;

@@ -637,7 +637,7 @@ function renderFullStatementModalContent(){
   stmtIncEl.textContent = maskable(fmtSum(stmtInc)); stmtIncEl.className = amtCls(stmtInc,'blue');
   const stmtExpEl = document.getElementById('stmtExpenseHero');
   stmtExpEl.textContent = maskable(fmtSum(stmtExp)); stmtExpEl.className = amtCls(stmtExp,'red');
-  setNetPeriodLabel('stmtNetLbl', isYearly ? 'yearly' : 'monthly');
+  setNetPeriodLabel('stmtNetLbl', (stmtQ || stmtAdvFilter.dateFrom || stmtAdvFilter.dateTo || stmtAdvFilter.amountFrom || stmtAdvFilter.amountTo || stmtAdvFilter.type || stmtAdvFilter.cat) ? 'period' : (isYearly ? 'yearly' : 'monthly'));
   const netEl = document.getElementById('stmtNetHero');
   netEl.textContent = maskable(fmtSum(stmtNet));
   netEl.className = signCls(stmtNet);
@@ -649,7 +649,7 @@ function renderFullStatementModalContent(){
     stmtEditBtn.title = lbl; stmtEditBtn.setAttribute('aria-label', lbl);
   }
   const stmtTitleEl = document.getElementById('stmtHeaderTitle');
-  if(stmtTitleEl) stmtTitleEl.dataset.baseTitle = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف البطاقة' : 'كشف الحساب');
+  if(stmtTitleEl) stmtTitleEl.dataset.baseTitle = isEn ? (kind === 'card' ? 'Card statement' : 'Account statement') : (kind === 'card' ? 'كشف بطاقة' : 'كشف حساب');
   const heroNameEl = document.getElementById('stmtHeroName');
   const heroLblEl = document.getElementById('stmtHeroLbl');
   const heroBalEl = document.getElementById('stmtHeroBal');
@@ -671,15 +671,15 @@ function renderFullStatementModalContent(){
       heroName = acc ? acc.name : (isEn ? 'Account' : 'الحساب');
       heroBal = acc ? accountBalance(acc) : 0;
       heroCur = String(acc?.currency || 'EGP').toUpperCase();
-      heroLbl = isEn ? 'Current balance' : 'رصيد الحساب الحالي';
+      heroLbl = isEn ? 'Current balance' : 'الرصيد الحالي';
     }
     heroNameEl.textContent = heroName;
-    if(stmtTitleEl) stmtTitleEl.textContent = (stmtTitleEl.dataset.baseTitle||'') + ' - ' + heroName;
+    if(stmtTitleEl) stmtTitleEl.textContent = (stmtTitleEl.dataset.baseTitle||'');
     const heroIcoEl = document.getElementById('stmtHeroIco');
     if(heroIcoEl && typeof mhBrandIcon === 'function') heroIcoEl.innerHTML = mhBrandIcon(heroName, kind === 'card' ? 'card' : 'bank');
     if(heroLblEl) heroLblEl.textContent = heroLbl;
     heroBalEl.textContent = maskable(fmtNum(heroBal));
-    if(heroCurEl) heroCurEl.textContent = heroCur === 'EGP' ? 'ج.م' : heroCur;
+    if(heroCurEl) heroCurEl.textContent = heroCur === 'EGP' ? (isEn?'EGP':'جنيه') : heroCur;
   }
   document.getElementById('stmtTransactionsFeed').innerHTML = buildDailyGroupedFeedHtml(
     combined,

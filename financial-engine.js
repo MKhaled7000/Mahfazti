@@ -7,7 +7,7 @@ function isCardPurchaseTx(t){
 }
 function monthTx(m){return state.transactions.filter(t=>!t.deletedAt&&monthKey(t.date)===m)}
 function isCardRefundTx(t){return !!t&&!t.deletedAt&&t.source==='card-refund';}
-/* 2.0.73: net label follows the displayed period */
+/* 2.0.74: net label follows the displayed period */
 function setNetPeriodLabel(id, mode){
   const el=document.getElementById(id); if(!el) return;
   const en=(typeof state!=='undefined' && state.prefs?.lang==='en');
@@ -284,6 +284,16 @@ function cardCurrentAvailable(card){
 }
 
 
+/* 2.0.74: one limit guard for new, copied and edited card purchases.
+   extraNeed = amount that would be ADDED to outstanding. */
+function cardPurchaseExceedsLimit(card, extraNeed){
+  if(!card || (Number(card.limit)||0)<=0) return false;
+  return round2(extraNeed) > round2(cardCurrentAvailable(card));
+}
+function cardPurchaseNeed(card, amount, opType, months){
+  if(opType==='installment') return computeCardInstallmentNumbers(card, amount, months||12).total;
+  return amount;
+}
 function isSuezCanalBankCard(card){
   const nm = String(card?.name||'').toLowerCase();
   return nm.includes('قناة السويس') || nm.includes('قناه السويس') || nm.includes('suez');

@@ -972,6 +972,14 @@ function duplicateItemToday(id, kind){
     const split=origOp?.type==='installment'&&cardPurchaseRows(origOp.id).some(isSplitInstallmentRow);
     const copiedCurrency=String(orig.currency||state.cards.find(c=>c.id===origOp?.cardId)?.currency||'EGP').toUpperCase();
     const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(split?origOp.amount:orig.amount)||0,copiedCurrency,dToday):{};
+    {
+      const _card = origOp ? state.cards.find(c=>c.id===origOp.cardId) : (state.cards[0]||null);
+      const _need = cardPurchaseNeed(_card, Number(split?origOp.amount:orig.amount)||0, origOp?.type, Number(origOp?.months)||12);
+      if(cardPurchaseExceedsLimit(_card, _need)){
+        const avail=cardCurrentAvailable(_card);
+        return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
+      }
+    }
     if(origOp){
       const card = state.cards.find(c=>c.id===origOp.cardId);
       const newOp = JSON.parse(JSON.stringify(origOp));

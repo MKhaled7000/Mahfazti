@@ -1399,6 +1399,15 @@ function qmSaveEditTx(ctx){
       const nextMonths=Number(num('qmCardMonths'))||Number(op?.months)||12;
       const monthsChanged=!!(split&&Number(op.months)!==nextMonths);
       if(monthsChanged&&cardOperationHasPayments(op))return toast('لا يمكن تغيير المدة بعد تسجيل سداد');
+      if(op){
+        const _card=state.cards.find(c=>c.id===op.cardId);
+        const _oldNeed=cardPurchaseNeed(_card, Number(op.amount)||0, op.type, Number(op.months)||12);
+        const _newNeed=cardPurchaseNeed(_card, amount, op.type, nextMonths);
+        if(cardPurchaseExceedsLimit(_card, round2(_newNeed-_oldNeed))){
+          const avail=cardCurrentAvailable(_card);
+          return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
+        }
+      }
       const financialTermsChanged=op&&(cardOperationFinancialTermsChanged(op,amount,date)||monthsChanged);
       const title = note || qmState.subCategory || qmState.category || 'شراء بالبطاقة';
       t.category = qmState.category || 'مشتريات بطاقة';
@@ -1457,11 +1466,9 @@ function qmSaveCardPurchase(ctx){
   const title = note || qmState.subCategory || qmState.category || 'شراء بالبطاقة';
   const opType = qmState.cardMode;
   /* 2.0.71: never record a purchase above the card limit */
-  if((Number(card.limit)||0)>0){
+  if(cardPurchaseExceedsLimit(card, cardPurchaseNeed(card,amount,opType,num('qmCardMonths')||12))){
     const avail=cardCurrentAvailable(card);
-    let need=amount;
-    if(opType==='installment'){const n=computeCardInstallmentNumbers(card,amount,num('qmCardMonths')||12);need=n.total;}
-    if(round2(need)>round2(avail))return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
+    return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
   }
   const op = {id:uid('op'), cardId:card.id, type:opType, title, amount, date, ...ctx.snapshot, paid:0, dueDate:dueDateFor(card,date), createdAt:nowTs};
   if(opType === 'installment') qmApplyInstallmentPlan(op, card, num('qmCardMonths') || 12, date, {months:true, feePaid:true});

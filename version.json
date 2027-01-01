@@ -1,10 +1,16 @@
 {
- "version": "2.0.73",
+ "version": "2.0.74",
  "releaseDate": "2027-01-01",
  "notes": [
-  "اسم الصافي بيتغير مع الفترة: صافي الشهر أو صافي السنة أو صافي الفترة."
+  "أيقونات البحث والفلترة ما تظهرش لوحدها بعد شاشة البدء.",
+  "كروت الحسابات والبطاقات في المحفظة أفتح وأقصر.",
+  "كشف الحساب بقى زي التخيل المعتمد، وفريمات أيقوناته اتشالت.",
+  "نسخ أو تعديل شراء فوق متاح البطاقة يتمنع، وكشف الحساب مع فلتر يبقى صافي الفترة."
  ],
  "notesEn": [
-  "The net label follows the period: Month net, Year net or Period net."
+  "Search and filter icons no longer appear alone after the splash.",
+  "Wallet account and card headers are lighter and shorter.",
+  "The statement matches the approved mockup, without icon frames.",
+  "Copying or editing a purchase above the card available balance is blocked, and a filtered statement shows Period net."
  ]
 }

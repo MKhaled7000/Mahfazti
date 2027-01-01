@@ -637,3 +637,8 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
 .mh-name-limit-hint{grid-column:1/-1;color:var(--muted);font-size:var(--fs-micro);text-align:start}
 .c-row:has(.mh-name-limit-hint){flex-wrap:wrap}
 .mh-name-limit-hint{flex:1 1 100%}
+
+/* 2.0.74 (Mohamed): wallet green cards lighter + shorter */
+#walletStyleTop .mh-wsum-oneline{background:linear-gradient(180deg,#12805f,#0a6b4f);padding:4px 12px 10px}
+#walletCardsBlock .mh-wsum-oneline{background:linear-gradient(135deg,#12805f,#0a6b4f);padding:8px 12px}
+#wallet .mh-wsum-title-frame,#wallet .mh-wsum-oneline .mh-wsum-inner{min-height:54px;height:54px}
