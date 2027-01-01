@@ -763,6 +763,7 @@ function renderTransactionsScreen(){
     yrIncEl.textContent = maskable(fmtSum(yrInc)); yrIncEl.className = amtCls(yrInc,'blue');
     const yrExpEl = document.getElementById('expenseHero');
     yrExpEl.textContent = maskable(fmtSum(yrExp)); yrExpEl.className = amtCls(yrExp,'red');
+    setNetPeriodLabel('remainingLbl','yearly');
     const remEl = document.getElementById('remaining');
     remEl.textContent = maskable(fmtSum(yrNet));
     remEl.className = signCls(yrNet);
@@ -873,6 +874,7 @@ function renderTransactionsScreen(){
   }).sort(compareTxNewestFirst);
 
   // Update summary boxes dynamically when search/filter is active
+  setNetPeriodLabel('remainingLbl', (q||accFilter||hasAdv) ? 'period' : (isHomeYearly ? 'yearly' : 'monthly'));
   if(q || accFilter || hasAdv){
     const fInc = round2(combined.filter(x=>x.type==='income'&&!isCardRefundTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fExp = round2(combined.reduce((s,x)=>s+(isCardRefundTx(x)?-1:(isActualExpenseTx(x)?1:0))*(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));

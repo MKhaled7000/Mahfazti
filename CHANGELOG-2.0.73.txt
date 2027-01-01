@@ -1,0 +1,2 @@
+Mahfazti 2.0.73
+- Net label follows displayed period (Month/Year/Period net) in log, reports and statement.

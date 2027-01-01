@@ -1347,6 +1347,8 @@ const XW_EN_RUNS = {
 "شهر غير صالح":"Invalid month",
 "صافي الرصيد":"Net balance",
 "صافي الشهر":"Month net",
+"صافي السنة":"Year net",
+"صافي الفترة":"Period net",
 "صالحة":"valid",
 "صالحة (لا قاعدة":"valid (no database",
 "صحة":"Health",

@@ -7,6 +7,14 @@ function isCardPurchaseTx(t){
 }
 function monthTx(m){return state.transactions.filter(t=>!t.deletedAt&&monthKey(t.date)===m)}
 function isCardRefundTx(t){return !!t&&!t.deletedAt&&t.source==='card-refund';}
+/* 2.0.73: net label follows the displayed period */
+function setNetPeriodLabel(id, mode){
+  const el=document.getElementById(id); if(!el) return;
+  const en=(typeof state!=='undefined' && state.prefs?.lang==='en');
+  el.textContent = mode==='yearly' ? (en?'Year net':'صافي السنة')
+    : mode==='period' ? (en?'Period net':'صافي الفترة')
+    : (en?'Month net':'صافي الشهر');
+}
 /* 2.0.71: a card refund reduces expenses, never counts as income */
 function expenseSignedAmount(t){const a=amountForBaseCurrency(t);return isCardRefundTx(t)?-a:(isActualExpenseTx(t)?a:0);}
 function isActualExpenseTx(t){

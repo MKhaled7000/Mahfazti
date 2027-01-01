@@ -637,6 +637,7 @@ function renderFullStatementModalContent(){
   stmtIncEl.textContent = maskable(fmtSum(stmtInc)); stmtIncEl.className = amtCls(stmtInc,'blue');
   const stmtExpEl = document.getElementById('stmtExpenseHero');
   stmtExpEl.textContent = maskable(fmtSum(stmtExp)); stmtExpEl.className = amtCls(stmtExp,'red');
+  setNetPeriodLabel('stmtNetLbl', isYearly ? 'yearly' : 'monthly');
   const netEl = document.getElementById('stmtNetHero');
   netEl.textContent = maskable(fmtSum(stmtNet));
   netEl.className = signCls(stmtNet);

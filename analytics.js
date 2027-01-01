@@ -190,6 +190,7 @@ function renderReportsScreen(){
   const sNet = document.getElementById('repStatsNet');
   if(sInc){ sInc.textContent = maskable(fmtSum(totIncPeriod)); sInc.className = amtCls(totIncPeriod,'blue'); }
   if(sExp){ sExp.textContent = maskable(fmtSum(totExpPeriod)); sExp.className = amtCls(totExpPeriod,'red'); }
+  setNetPeriodLabel('repStatsNetLbl', reportPeriodMode==='yearly' ? 'yearly' : (reportPeriodMode==='monthly' ? 'monthly' : 'period'));
   if(sNet){
     sNet.textContent = maskable(fmtSum(totNetPeriod));
     sNet.className = signCls(totNetPeriod);

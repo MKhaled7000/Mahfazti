@@ -1,12 +1,10 @@
 {
- "version": "2.0.72",
+ "version": "2.0.73",
  "releaseDate": "2027-01-01",
  "notes": [
-  "صافي الرصيد فوق وصافي الشهر تحت، عشان الفرق يبقى واضح.",
-  "نسخ حركة استرداد البطاقة بيطبق الائتمان على البطاقة فعليًا."
+  "اسم الصافي بيتغير مع الفترة: صافي الشهر أو صافي السنة أو صافي الفترة."
  ],
  "notesEn": [
-  "Net balance on top and Month net below, so the difference is clear.",
-  "Copying a card refund now actually applies its credit to the card."
+  "The net label follows the period: Month net, Year net or Period net."
  ]
 }
