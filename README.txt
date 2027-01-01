@@ -122,7 +122,9 @@ valU وContact الأصليين، والمزيد شبكة ملونة عمودي�
 
 الملفات
 -------
-index.html + styles.css (التصميم كله في ملف واحد) + ملفات JS
+index.html + ملفات التصميم: styles.css (المشترك العام) وstyles-splash.css (شاشة البداية)
+وstyles-quick.css (الإدخال السريع/المنتقي) وstyles-statement.css (كشف الحساب)
+وملف لكل تاب (styles-home/log/reports/wallet/more/plan.css) + ملفات JS
 للوظائف + manifest.webmanifest + sw.js + version.json.
 
 

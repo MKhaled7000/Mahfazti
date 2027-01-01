@@ -1,3 +1,11 @@
+/* --- moved verbatim from styles.css (2.0.66 split); loaded before the rules below, as before --- */
+body:has(#planModal.show) nav.bottom,body:has(#planItemsModal.show) nav.bottom{z-index:95}
+#planModal.financial-tool-child{z-index:110}
+body:has(#planModal.show) nav.bottom,
+body:has(#planItemsModal.show) nav.bottom{z-index:112}
+.plan-t{
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
 /* تنسيق صفحة الخطة */
 #planModal{z-index:92}
 #planItemsModal{z-index:93}

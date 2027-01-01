@@ -1,3 +1,145 @@
+/* --- moved verbatim from styles.css (2.0.66 split); loaded before the rules below, as before --- */
+.mh-hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:14px 16px;
+}
+html[data-theme="calm"] .mh-hero{
+  margin:12px 16px 0;border-radius:26px;
+  padding-top:16px;
+}
+html[data-theme="calm"] .mh-block{border-radius:18px}
+html[data-theme="dark"] .mh-hero{
+  margin:10px 16px 0;border-radius:10px;
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-inline-start:4px solid var(--mint);
+  box-shadow:none;padding-bottom:16px;
+}
+.mh-hero-stats b.blue{color:#1d4ed8}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#6aa6ff}
+.mh-hero-stats b.blue{color:#bfdbfe}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#93c5fd}
+.mh-hero-stats{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.24)}
+.mh-hero-stats b.blue{color:#45a5ff}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#45a5ff}
+.mh-hero-stats{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.24)}
+.mh-hero-stats b.blue{color:#7cc4ff}
+.mh-hero-stats b.red{color:#ffa0a0}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#8fd0ff}
+.mh-hero-stats b.blue{color:#35c4ff}
+.mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="dark"] .mh-hero-stats b.blue{color:#35c4ff}
+html[data-theme="dark"] .mh-hero-stats b.red{color:#ff6e6e}
+html[data-theme="sadeem"] .mh-hero,html[data-theme="calm"] .mh-hero{
+  background:linear-gradient(150deg,#07563f,#06402f);
+}
+.mh-hero-stats{background:rgba(255,255,255,.035)!important}
+.mh-hero .mh-hero-stats b.blue{color:#9CE2FF!important}
+.mh-hero-stats{background:rgba(255,255,255,.12)!important}
+.mh-hero .mh-hero-stats b.blue{color:#35c4ff!important}
+.mh-hero .mh-hero-stats b.red{color:#ff6e6e!important}
+.mh-legend-cat{font-weight:800}
+.mh-legend-ico{
+  background:#ffffff!important;
+  border:1px solid rgba(20,60,45,.10);
+  box-shadow:0 2px 6px rgba(20,50,38,.10);
+}
+html[data-theme="dark"] .mh-legend-ico{
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+accounts and cards alike (home + dakna home share
+   .mh-acc-scroll). */
+.mh-block .mh-acc-scroll .mh-acc-card{
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+5){background:linear-gradient(150deg,var(--pa3),color-mix(in srgb,var(--pa3) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps3) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+6){background:linear-gradient(150deg,var(--pa6),color-mix(in srgb,var(--pa6) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps6) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+7){background:linear-gradient(150deg,var(--pa9),color-mix(in srgb,var(--pa9) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps9) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+8){background:linear-gradient(150deg,var(--pa10),color-mix(in srgb,var(--pa10) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps10) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+9){background:linear-gradient(150deg,var(--pa5),color-mix(in srgb,var(--pa5) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps5) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+10){background:linear-gradient(150deg,var(--pa7),color-mix(in srgb,var(--pa7) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps7) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+11){background:linear-gradient(150deg,var(--pa8),color-mix(in srgb,var(--pa8) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps8) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+12){background:linear-gradient(150deg,var(--pa11),color-mix(in srgb,var(--pa11) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps11) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+13){background:linear-gradient(150deg,var(--pa12),color-mix(in srgb,var(--pa12) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps12) 38%,var(--line))}
+.mh-block .mh-acc-scroll .mh-acc-card:nth-child(14n+14){background:linear-gradient(150deg,var(--pa13),color-mix(in srgb,var(--pa13) 55%,var(--panel)));border-color:color-mix(in srgb,var(--ps13) 38%,var(--line))}
+both readable on the light tints (muted dark
+   tints in دارك). The white icon frame stays. */
+.mh-donut-block .mh-legend{gap:6px}
+.mh-hero + .mh-home-search{margin-top:14px}
+.mh-home-search-results.show{display:block}
+.mh-hs-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;text-align:start;padding:9px 10px;border-radius:14px;color:var(--text);
+}
+.mh-hs-row:active{background:var(--surface)}
+.mh-hs-row>b{font-variant-numeric:tabular-nums;flex:0 0 auto}
+.mh-hs-tx{display:flex;flex-direction:column;min-width:0}
+.mh-hs-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-hs-tx small{color:var(--muted);font-size:var(--fs-caption)}
+.mh-hs-empty{padding:10px}
+.mh-home-search + .mh-quick{margin-top:14px}
+html[data-theme="calm"] .mh-home-search + .mh-quick,html[data-theme="dark"] .mh-home-search + .mh-quick{margin-top:14px}
+.mh-home-wallet+.mh-home-wallet{margin-top:12px}
+.mh-mv-logo-dark,.mh-mv-logo-generic{
+  background:rgba(255,255,255,.95);border-radius:9px;padding:3px 7px;
+  box-shadow:0 2px 7px rgba(0,0,0,.16)}
+.mh-mv-logo-generic{padding:0;overflow:hidden;width:30px;height:30px}
+.mh-mv-logo-fawry{background:#ffc72c !important}
+.mh-shortcut-hint{
+  position:fixed;z-index:120;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;max-width:92vw;
+  background:#0b3d2e;color:#fff;border-radius:999px;
+  padding-block:9px;padding-inline:16px 8px;
+  font-size:var(--fs-caption);font-weight:700;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.30)}
+.mh-shortcut-hint button{
+  width:24px;height:24px;border-radius:50%;display:grid;
+  place-items:center;background:rgba(255,255,255,.18);color:#fff}
+.mh-shortcut-hint{
+  bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));
+  max-width:min(92vw,330px);white-space:normal;text-align:center;
+  padding-block:7px;padding-inline:14px 7px;gap:8px;
+  pointer-events:none;line-height:1.3;
+  transition:opacity .28s ease,transform .28s ease}
+.mh-shortcut-hint button{pointer-events:auto;flex:0 0 24px}
+.mh-shortcut-hint{width:max-content}
+.mh-shortcut-hint span{flex:1 1 auto}
+html[dir="ltr"] .mh-block-head,html[dir="ltr"] .mh-home-row-head,html[dir="ltr"] .mh-legend-row,html[dir="ltr"] .mh-tx-row,html[dir="ltr"] .mh-home-search-bar{direction:ltr;text-align:left}
+html[dir="ltr"] .mh-home-search-bar input{text-align:left}
+.mh-tx-amt{
+  direction:ltr;unicode-bidi:isolate;text-align:center;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-hero .mh-home-search{margin:12px 0 0!important;position:relative;z-index:3}
+.mh-hero .mh-home-search-bar{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;color:#eafff5!important;box-shadow:none!important}
+.mh-hero .mh-home-search-bar input{color:#fff!important;background:transparent!important}
+.mh-hero .mh-home-search-bar input::placeholder{color:#cdeee0!important}
+.mh-hero .mh-home-search-results{margin-top:8px}
+.mh-tx-row.trn{gap:7px}
+.mh-tx-row.trn .mh-tx-amt{
+  width:58px;min-width:58px;max-width:58px;flex:0 0 58px}
+/* 2.0.53: home recent transfer amount pill same width
+   (78px) and right edge as the other amount pills. */
+.mh-tx-row.trn .mh-tx-amt{
+  width:78px;min-width:78px;max-width:78px;flex:0 0 78px}
+.mh-mv-logo-generic{width:30px;height:30px;padding:0;
+  overflow:hidden;background:rgba(255,255,255,.95);
+  border-radius:9px;box-shadow:0 2px 7px rgba(0,0,0,.16)}
+.mh-mv-logo-chip.mh-mv-logo-fawry{
+  padding:0;background:transparent;border-radius:8px;
+  overflow:hidden;box-shadow:none}
+.mh-mini-visa .mh-mv-logo-chip{transform:translate(3px,-3px)}
+/* 2.0.58: Fawry yellow background square 1:1 on home and in
+   the picker. The chip kept the shared min-height:28px at
+   19px wide, so its yellow background stretched vertically
+   around the square ball; the chip itself is now square. */
+.mh-mini-visa .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:19px;height:19px;min-width:19px;min-height:19px;
+  aspect-ratio:1;flex:0 0 19px;padding:0}
+
 .screen.active{display:block}
 .mh-hero{
   position:relative;overflow:hidden;color:#fff;

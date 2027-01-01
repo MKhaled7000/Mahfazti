@@ -34,11 +34,14 @@ function mhDispTotals(assets, debt, net){
   const dA = dispVal(assets), dD = dispVal(debt);
   return {assets:dA, debt:dD, net:round2(dA - dD)};
 }
-function mhHomeProjectionHtml(current){
+function mhHomeProjectionHtml(rawNet){
+  /* 2.0.66: projected net is computed in piastres from the RAW net,
+     rounding only for display. Feeding it the already-rounded
+     displayed net lost a pound (80.49 + 0.49 showed 80, not 81). */
   const accounts=(state.accounts||[]).filter(a=>!a.hidden&&a.includeInTotals!==false);
-  const delta=round2(accounts.reduce((sum,a)=>sum+accountProjectedBalance(a)-accountBalance(a),0));
-  if(!delta)return '';
-  const projected=round2(current+delta);
+  const deltaCents=accounts.reduce((sum,a)=>sum+Math.round((accountProjectedBalance(a)-accountBalance(a))*100),0);
+  if(!deltaCents)return '';
+  const projected=(Math.round((Number(rawNet)||0)*100)+deltaCents)/100;
   return '<div class="mh-projection"><small>'+mhT('الصافي المتوقع بعد الحركات المستقبلية المسجلة','Projected net after recorded future movements')+'</small><b dir="ltr">'+esc(mhMoney(projected))+' '+mhT('ج.م','EGP')+'</b></div>';
 }
 function mhDonutData(monthKeyArg){

@@ -5,6 +5,9 @@ const ASSETS = [
   './',
   './index.html',
   './styles.css?v=2.0.66',
+  './styles-splash.css?v=2.0.66',
+  './styles-quick.css?v=2.0.66',
+  './styles-statement.css?v=2.0.66',
   './styles-home.css?v=2.0.66',
   './styles-log.css?v=2.0.66',
   './styles-reports.css?v=2.0.66',
@@ -70,10 +73,12 @@ self.addEventListener('install', event => {
     let loaded = 0;
     await broadcastUpdateProgress(0, total, 'downloading');
 
-    /* 2.0.27: one missing/failed asset must not fail the whole
-       update. Each asset is cached on its own; failures are
-       skipped (the fetch handler will load them from the network
-       on demand) and the update still activates. */
+    /* 2.0.66 (Mohamed): an incomplete update must never activate
+       over a working previous version. If any asset fails and a
+       previous app shell exists, the new cache is discarded and
+       install fails, so the previous version keeps serving until
+       a complete download succeeds. First install (no previous
+       shell) still activates with what arrived. */
     const BATCH_SIZE = 6;
     const failedAssets = [];
     for (let i = 0; i < ASSETS.length; i += BATCH_SIZE) {
@@ -92,7 +97,12 @@ self.addEventListener('install', event => {
       await broadcastUpdateProgress(loaded, total, 'downloading');
     }
     if (failedAssets.length) {
-      console.warn('Mahfazti update: skipped assets', failedAssets);
+      console.warn('Mahfazti update: failed assets', failedAssets);
+      if (hasPreviousAppShell) {
+        await caches.delete(CACHE_NAME);
+        await broadcastUpdateProgress(loaded, total, 'incomplete');
+        throw new Error('Mahfazti update incomplete; keeping previous version: ' + failedAssets.join(', '));
+      }
     }
 
     if (hasPreviousAppShell) {

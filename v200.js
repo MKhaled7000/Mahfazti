@@ -1,21 +1,23 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list' };
+const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list', dayhead:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'],
-  picker:['current','b','visa'], more:['list']
+  picker:['current','b','visa'], more:['list'], dayhead:['current','b','d']
 };
 const MH200_LABELS = {
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
-  more:{list:'المزيد: قائمة مجمعة هادية'}
+  more:{list:'المزيد: قائمة مجمعة هادية'},
+  dayhead:{current:'سطر اليوم: الحالي',b:'سطر اليوم: B رقم اليوم كبير',d:'سطر اليوم: D كبسولة موحدة'}
 };
 /* 2.0.38: switch-style labels in English too (title/toast) */
 const MH200_LABELS_EN = {
   kind:{badge:'Badge',dot:'Dot'},
   picker:{current:'Account picker: Current',b:'Account picker: B',visa:'Account picker: Visa'},
-  more:{list:'More: Calm grouped list'}
+  more:{list:'More: Calm grouped list'},
+  dayhead:{current:'Day header: Current',b:'Day header: B big day number',d:'Day header: D unified capsule'}
 };
 function mh200Label(key, value){
   const en = (typeof mhIsEn === 'function' && mhIsEn());
@@ -83,6 +85,7 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
+  h.setAttribute('data-mh-dayhead', mh200Pref('dayhead'));
   try{ mhInjectCycleBtns(); }catch(_){}
   mh200SyncOptionSelects();
 }
@@ -228,8 +231,8 @@ function mhHeroStripHtml(cur){
   </div>`;
 }
 function mhHeroHtml(assets, debt, net, cur){
-  ({assets, debt, net} = mhDispTotals(assets, debt, net));
   const proj = mhHomeProjectionHtml(net);
+  ({assets, debt, net} = mhDispTotals(assets, debt, net));
   /* أ — الشكل الوحيد (2.0.47: ب الحلقي وج المتراكب اتحذفوا) */
   return `<section class="mh-hero mh-hero-a">
     ${mhHeroTopHtml(net)}
@@ -431,13 +434,39 @@ function mhLogRowsHtml(rows, d){
             <div class="tx-amt-col mh-amt-pill ${r.amtClass}">${r.amtTxt}</div>
           </div>
         </div>`).join('');
-  return `
-      <div class="day-group">
-        <div class="day-head">
+  /* 2.0.66 (Mohamed): day-header styles B and D beside the current
+     one, switchable in the log so he can choose; the loser will be
+     root-deleted afterwards. Default stays current until he switches,
+     and the choice is saved in prefs.mh200.dayhead. */
+  const style = mh200Pref('dayhead');
+  const hasInc = dispVal(d.dayInc,true)!==0;
+  const incPill = hasInc ? `<span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} day-inc">${maskable(fmt(d.dayInc))}</span>` : '';
+  const expPill = `<span class="mh-day-pill exp ${amtCls(d.dayExp,'red',true)} day-exp ${dispVal(d.dayExp,true)===0?'is-zero':''}">${maskable(fmt(d.dayExp))}</span>`;
+  const monthName = (()=>{ try{ return new Date(d.dStr+'T12:00:00').toLocaleDateString(d.isEn?'en-GB':'ar-EG',{month:'long'}); }catch(_){ return ''; } })();
+  let head;
+  if(style==='b'){
+    head = `<div class="day-head day-head-b">
+          <span class="mh-day-b-num" dir="ltr">${esc(String(Number(d.dayNum)||d.dayNum))}</span>
+          <span class="mh-day-b-meta"><b>${esc(d.dayName)}</b><small>${esc(monthName)} ${esc(d.yrNum)}</small></span>
+          <span class="mh-day-b-totals">${expPill}${hasInc?`<small class="mh-day-b-inc">${mhT('دخل','Income')} ${maskable(fmt(d.dayInc))}</small>`:''}</span>
+        </div>`;
+  }else if(style==='d'){
+    head = `<div class="day-head day-head-d">
+          <span class="mh-day-d-date" dir="ltr">${d.formattedDayHeader}</span>
+          ${hasInc?`<span class="mh-day-d-inc">${mhT('دخل','Income')} ${maskable(fmt(d.dayInc))}</span>`:''}
+          <span class="mh-day-d-exp">${maskable(fmt(d.dayExp))}</span>
+        </div>`;
+  }else{
+    head = `<div class="day-head">
           <span class="mh-date-chip" dir="ltr">${d.formattedDayHeader}</span>
-          ${dispVal(d.dayInc,true)===0 ? '<span class="mh-day-pill day-inc is-hidden-pill" aria-hidden="true"></span>' : `<span class="mh-day-pill inc ${amtCls(d.dayInc,'blue',true)} day-inc">${maskable(fmt(d.dayInc))}</span>`}
-          <span class="mh-day-pill exp ${amtCls(d.dayExp,'red',true)} day-exp ${dispVal(d.dayExp,true)===0?'is-zero':''}">${maskable(fmt(d.dayExp))}</span>
-        </div>
+          ${hasInc ? incPill : '<span class="mh-day-pill day-inc is-hidden-pill" aria-hidden="true"></span>'}
+          ${expPill}
+        </div>`;
+  }
+  const toggle = d.isFirstDay ? `<div class="mh-dayhead-toggle-row">${mhCycleBtnHtml('dayhead','mh-cycle-dayhead')}</div>` : '';
+  return `${toggle}
+      <div class="day-group">
+        ${head}
         ${rowsHtml}
       </div>`;
 }

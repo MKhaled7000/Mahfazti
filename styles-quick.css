@@ -1,0 +1,1578 @@
+/* Mahfazti — quick entry / picker screen (split from styles.css in 2.0.66, rules moved verbatim) */
+.mm-type-tabs{display:flex;gap:6px}
+.mm-tab{
+  flex:1;min-height:38px;padding:0 8px;border-radius:var(--r);
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  font-size:var(--fs-caption);font-weight:600;text-align:center;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.mm-tab.active{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.mm-tab.active.inc{border-color:var(--xw-blue);color:var(--xw-blue);background:color-mix(in srgb,var(--xw-blue) 10%,transparent)}
+.mm-tab.active.exp{border-color:var(--xw-red);color:var(--xw-red);background:color-mix(in srgb,var(--xw-red) 10%,transparent)}
+#quickModal .sheet.fullpage-sheet{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
+#quickModal.qm-kb-open .sheet.fullpage-sheet{height:var(--qm-kb-h,100dvh)}
+#quickModal header.top{flex:0 0 auto}
+#quickModal .mm-type-tabs{flex:0 0 auto;margin:2px 0 8px}
+.qm-scroll-area{flex:0 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.qm-form-scroll{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+#qmTimeRow{display:none}
+.qm-date-inline-wrap,.qm-acc-inline-wrap,.qm-amt-inline-wrap{
+  flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+}
+#qmDateTrigger{white-space:nowrap;overflow:hidden}
+#qmDateTrigger .qm-mz-only{display:inline}
+.qm-dt-sep{color:var(--muted);margin:0 4px}
+#qmDateWd{font-size:var(--fs-micro);color:var(--text-sub);font-weight:600}
+#qmTimeInline{position:relative;display:inline-block}
+#qmTimeInline input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.qm-recur-btn,.inline-inst-toggle{
+  height:38px;min-width:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  color:var(--text-sub);font-size:var(--fs-caption);font-weight:600;flex:0 0 auto;
+}
+.qm-recur-btn.active,.inline-inst-toggle.active{border-color:var(--mint);color:var(--mint)}
+.inline-months-wrap{position:relative;flex:0 0 auto}
+.inline-months-menu{
+  position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:70;display:none;
+  grid-template-columns:repeat(5,44px);gap:4px;padding:8px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-pop);
+}
+.inline-months-menu.show,.inline-months-wrap.open .inline-months-menu{display:grid}
+.swap-acc-btn{
+  width:36px;height:30px;display:grid;place-items:center;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);color:var(--mint);
+}
+.qm-single-note-ta{flex:1;min-width:0}
+.qm-lower-desc-section{
+  display:flex;gap:10px;align-items:flex-start;min-height:48px;
+  padding:8px var(--pad);border-top:1px solid var(--line);cursor:text;
+}
+.qm-desc-label{flex:0 0 34%;font-size:var(--fs-caption);color:var(--text-sub);font-weight:600;padding-top:8px}
+.qm-placeholder{color:var(--muted)}
+.qm-mid-actions{margin-top:8px;flex:0 0 auto}
+.qm-divider-line{flex:0 0 auto;height:8px}
+.qm-bottom-dock{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+#quickModal.hide-bottom-dock .qm-bottom-dock,#quickModal.hide-bottom-dock .qm-divider-line{display:none}
+.qm-cat-pencil-btn,.qm-view-toggle-btn{
+  width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r);
+  background:var(--panel);border:1px solid var(--line);color:var(--text-sub);
+}
+.qm-acc-grid-grouped{flex:1;min-height:0;overflow-y:auto;padding:10px var(--pad)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qg-item{
+  min-height:42px;padding:6px 8px;border-radius:var(--r);
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  font-size:var(--fs-caption);font-weight:600;text-align:center;
+  display:inline-flex;align-items:center;justify-content:center;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.qg-item.selected{border-color:var(--mint);color:var(--mint);box-shadow:inset 0 -2px 0 var(--mint);background:color-mix(in srgb,var(--mint) 8%,transparent)}
+.qm-sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:360px){
+#qmDateWd,.qm-dt-sep{display:none}
+}
+.mm-tab.active.trn{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.qm-sym-tabs{direction:ltr}
+.mm-type-tabs{
+  display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;border:0;
+}
+.mm-tab{
+  border:0;background:transparent;border-radius:999px;min-height:36px;
+  font-size:var(--fs-caption);color:var(--muted);
+}
+.mm-tab.active{
+  background:var(--panel);color:var(--mint2);box-shadow:var(--shadow);border:0;
+}
+.mm-tab.active.inc{border:0;background:color-mix(in srgb,var(--xw-blue) 14%,var(--panel));color:var(--xw-blue)}
+.mm-tab.active.exp{border:0;background:color-mix(in srgb,var(--xw-red) 14%,var(--panel));color:var(--xw-red)}
+.mm-tab.active.trn{border:0}
+.qm-form-scroll,.qm-bottom-dock{border-radius:var(--card-r)}
+.qg-item{border:0;background:var(--surface);border-radius:12px;font-size:var(--fs-caption)}
+.qg-item.selected{border:0;box-shadow:inset 0 0 0 1.5px var(--mint)}
+.qm-cat-pencil-btn,.qm-view-toggle-btn{border:0;background:var(--surface);border-radius:50%}
+.qm-recur-btn,.inline-inst-toggle{border:0;border-radius:999px;font-size:var(--fs-caption)}
+.swap-acc-btn{border:0;border-radius:50%}
+.inline-months-menu{border-radius:var(--card-r)}
+.inline-months-menu{border:0}
+.qg-item{min-height:40px}
+#qmDateTrigger{overflow:visible;white-space:normal}
+.qm-date-inline-wrap,.qm-acc-inline-wrap,.qm-amt-inline-wrap{width:100%}
+.qm-recur-btn,.inline-inst-toggle{height:36px;min-height:36px}
+.qm-lower-desc-section{
+  display:grid;grid-template-columns:minmax(76px,30%) minmax(0,1fr);
+  align-items:center;gap:10px;min-height:46px;padding:5px var(--card-pad);
+}
+.qm-desc-label{flex:none;padding-top:0}
+.qm-desc-textarea{padding:6px 0;resize:none}
+#qmDateTrigger{flex-wrap:nowrap;font-size:var(--fs-caption);gap:5px}
+#qmDateTrigger b{font-size:var(--fs-caption);white-space:nowrap}
+.qm-mid-actions{flex:0 0 auto}
+#qmDateRow{grid-template-columns:minmax(62px,22%) 1fr}
+.qm-date-inline-wrap{display:flex;align-items:center;gap:6px;min-width:0}
+#qmDateTrigger{flex:1;min-width:0;justify-content:flex-start}
+#qmDateTrigger,#qmDateTrigger b{font-size:var(--fs-micro)}
+.qm-recur-btn{width:34px;height:34px;flex:0 0 auto}
+#qmAmount::placeholder{color:var(--muted)}
+.qg-item{min-height:36px}
+.mm-tab{min-height:34px}
+#quickModal .mm-type-tabs .mm-tab{min-height:36px}
+.qm-scroll-area{flex:1 1 auto;min-height:0;overflow-y:auto}
+.qm-form-scroll .qm-lower-desc-section{
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;
+  padding:5px 10px;border-top:0 !important;overflow:hidden;
+  grid-template-columns:minmax(64px,26%) minmax(0,1fr);
+}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:36px;min-height:36px;max-height:36px;
+  border:0 !important;border-bottom:0 !important;box-shadow:none !important;
+  background:var(--surface);border-radius:12px;padding:0 10px;
+  flex-wrap:nowrap;overflow:hidden;white-space:nowrap;
+}
+.qm-form-scroll textarea{padding:8px 10px;line-height:1.35;resize:none}
+.qm-desc-textarea{background:var(--surface) !important}
+#qmDateTrigger{gap:5px}
+.swap-acc-btn{
+  position:absolute;top:-14px;inset-inline-end:18px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line);color:var(--trn);
+  box-shadow:var(--shadow);font-size:13px;
+}
+.qm-bottom-dock{
+  flex:0 0 auto;height:min(348px,44dvh);min-height:min(348px,44dvh);
+  max-height:min(348px,44dvh);overflow:hidden;
+}
+#quickModal.hide-bottom-dock .qm-bottom-dock{display:none}
+.quick-grid-head,.shaded-dock-head{min-height:38px;padding:3px var(--pad)}
+.qm-acc-grid-grouped{flex:1;min-height:0;overflow-y:auto;padding:8px var(--pad)}
+.quick-grid,.qm-sub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qg-item{
+  height:38px;min-height:38px;max-height:38px;padding:4px 6px;
+  border-radius:12px;overflow:hidden;
+}
+.qg-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qm-calc-pad{flex:1;min-height:0}
+.qm-form-scroll input:not([type="checkbox"]),.qm-form-scroll textarea,.qm-form-scroll select{background:var(--surface)!important}
+.qm-bottom-dock{height:min(372px,46dvh);min-height:min(372px,46dvh);max-height:min(372px,46dvh)}
+.qm-save-idle{opacity:.55}
+.qm-form-scroll .focused-row input,.qm-form-scroll .focused-row textarea{
+  box-shadow:inset 0 0 0 2px var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 9%,var(--surface)) !important;
+}
+.qm-form-scroll .focused-row>label,.qm-form-scroll .focused-row .qm-desc-label{color:var(--mint2);font-weight:800}
+.qm-toacc-trigger{position:relative;padding-inline-end:40px !important}
+.swap-acc-btn{
+  position:absolute;top:50%;inset-inline-end:5px;transform:translateY(-50%);
+  width:30px;height:30px;display:grid;place-items:center;
+  background:transparent;border:0;box-shadow:none;border-radius:50%;
+  color:var(--trn);font-size:15px;font-weight:800;z-index:2;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:46px;max-height:none;flex:0 0 auto;
+  overflow:visible;align-items:start;padding-block:5px;
+}
+.qm-desc-label{padding-top:9px}
+.qm-form-scroll .qm-desc-textarea{
+  max-height:none;line-height:1.5;padding:8px 10px;
+  white-space:pre-wrap;overflow:hidden;
+}
+#quickModal .mm-tab.active.inc{
+  background:color-mix(in srgb,var(--xw-blue) 17%,var(--panel));
+  color:var(--xw-blue);font-weight:800;
+}
+#quickModal .mm-tab.active.exp{
+  background:color-mix(in srgb,var(--xw-red) 15%,var(--panel));
+  color:var(--xw-red);font-weight:800;
+}
+#quickModal .mm-tab.active.trn{
+  background:color-mix(in srgb,var(--trn) 17%,var(--panel));
+  color:var(--trn);font-weight:800;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  grid-template-columns:minmax(62px,23%) minmax(0,1fr);gap:8px;
+}
+#qmDateRow{grid-template-columns:minmax(56px,20%) minmax(0,1fr)}
+#qmDateTrigger{
+  flex-wrap:nowrap;gap:3px;overflow:visible;position:relative;
+  padding-inline:10px 4px;
+}
+#qmDateTrigger,#qmDateTrigger b{font-size:var(--fs-caption)}
+.qm-dt-sep{margin:0 1px}
+#qmDateTrigger .inline-months-wrap{margin-inline-start:auto;flex:0 0 auto}
+#qmDateTrigger .qm-recur-btn{
+  width:30px;height:30px;min-height:30px;border-radius:50%;
+  background:transparent;box-shadow:none;color:var(--trn);
+  display:grid;place-items:center;
+}
+#qmDateTrigger .qm-recur-btn.active{
+  background:color-mix(in srgb,var(--trn) 18%,transparent);color:var(--trn);
+}
+#qmDateTrigger .inline-months-menu{z-index:60}
+.qm-mid-actions{gap:8px}
+.qm-mid-actions #qmBtnCopyExisting,.qm-mid-actions #qmBtnDeleteExisting{
+  flex:0 0 58px;width:58px;min-height:46px;height:46px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:14px;
+}
+.qm-mid-actions #qmBtnCopyExisting{
+  background:var(--surface);color:var(--text-sub);border:0;
+}
+.qm-mid-actions #qmBtnDeleteExisting{
+  background:color-mix(in srgb,var(--xw-red) 13%,var(--panel));
+  color:var(--xw-red);border:0;
+}
+.qm-acc-inline-wrap{position:relative}
+#qmCardModeWrap{
+  position:absolute;top:50%;inset-inline-end:6px;
+  transform:translateY(-50%);z-index:3;
+}
+.qm-acc-inline-wrap:has(> #qmCardModeWrap[style*="inline-block"]) #qmAccTrigger{
+  padding-inline-end:82px;
+}
+#qmCardModeWrap .inline-inst-toggle{
+  height:28px;min-height:28px;padding:0 12px;
+  background:color-mix(in srgb,var(--mint) 14%,var(--panel));
+  color:var(--mint2);font-weight:800;
+}
+#qmCardModeWrap .inline-inst-toggle.active{
+  background:var(--mint);color:#ffffff;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mint) 70%,#000);
+}
+.inline-months-menu.open{display:grid}
+#qmCardModeWrap .inline-months-menu{top:calc(100% + 12px)}
+.qm-form-scroll .qm-desc-textarea{
+  overflow:visible;min-height:36px;
+}
+#quickModal .mm-cat-split{gap:10px}
+.qm-form-scroll{flex:0 0 auto}
+.mh-installment-preview[hidden]{display:none!important}
+.mh-installment-preview{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:var(--fs-caption);color:var(--text);margin:4px 0}
+.mh-installment-preview>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin-top:5px}
+.mh-installment-preview span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.mh-installment-preview span b{font-variant-numeric:tabular-nums}
+#qmBottomActionsBar{flex-wrap:wrap}
+#qmBottomActionsBar #qmBtnSavePrimary{height:46px;min-height:46px}
+#qmDateTrigger,#qmDateTrigger b,#qmDateTrigger span{
+  font-size:calc(var(--fs-body) + 1px);
+}
+#quickModal .qg-item{padding-block:10px}
+#qmDateRow{grid-template-columns:minmax(52px,19%) minmax(0,1fr)}
+#qmDateTrigger{gap:4px;padding-inline:8px}
+#qmDateRow{grid-template-columns:minmax(62px,23%) minmax(0,1fr)}
+#qmDateTrigger,#qmDateTrigger b,#qmDateTrigger span{font-size:var(--fs-body)}
+#qmDateTrigger{gap:3px;padding-inline:9px 5px;font-variant-numeric:tabular-nums}
+#qmDateWd{color:var(--text);font-weight:700}
+.qm-dt-sep{margin:0}
+#qmDateTrigger .qm-recur-btn{width:27px;height:27px;min-height:27px;min-width:27px}
+.qm-scroll-area{overflow:hidden}
+.qm-form-scroll{
+  flex:0 1 auto;min-height:0;max-height:100%;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.qm-form-scroll::-webkit-scrollbar{display:none}
+.qm-mid-actions{margin-top:10px;position:relative;z-index:2}
+#quickModal .qg-item{
+  font-weight:700;
+}
+#qmCatSelectedText{font-weight:800}
+#quickModal .mm-cat-item.active{font-weight:800}
+.qm-form-scroll{gap:9px;padding:12px 10px 14px}
+.qm-form-scroll .qm-lower-desc-section{
+  height:50px;min-height:50px;max-height:50px;flex:0 0 50px;padding:5px 8px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:50px;max-height:none;flex:0 0 auto;padding-block:6px;
+}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:40px;min-height:40px;max-height:40px;
+}
+.qm-mid-actions{margin-top:18px}
+.qm-divider-line{height:16px;flex:0 0 16px}
+.qm-bottom-dock{
+  height:min(348px,43dvh);min-height:min(348px,43dvh);max-height:min(348px,43dvh);
+}
+.quick-grid-head,.shaded-dock-head{min-height:40px;padding:5px var(--pad)}
+.qm-acc-grid-grouped{padding:10px var(--pad) 12px}
+.qm-form-scroll{gap:7px;padding:10px 10px 12px}
+.qm-form-scroll .qm-lower-desc-section{
+  height:47px;min-height:47px;max-height:47px;flex:0 0 47px;
+}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:38px;min-height:38px;max-height:38px;
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none}
+.qm-bottom-dock{
+  height:min(320px,38dvh);min-height:min(320px,38dvh);max-height:min(320px,38dvh);
+}
+.qm-form-scroll{
+  flex:0 0 auto;max-height:none;overflow:visible;
+  gap:0;padding:6px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:46px;min-height:46px;max-height:46px;flex:0 0 46px;
+  padding:5px 10px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:46px;max-height:none;flex:0 0 auto;
+  overflow:visible;padding-block:5px;
+}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:36px;min-height:36px;max-height:36px;
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none;min-height:36px;overflow:visible}
+.qm-mid-actions{margin-top:10px;flex:0 0 auto}
+.qm-divider-line{height:8px;flex:0 0 8px}
+.qm-bottom-dock{
+  flex:1 1 auto;min-height:0;height:auto;max-height:none;
+}
+#quickModal.hide-bottom-dock .qm-scroll-area{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+}
+#quickModal.hide-bottom-dock .qm-scroll-area::-webkit-scrollbar{display:none}
+#qmDockCat .quick-grid-head{min-height:40px;padding-block:4px}
+#qmDockCat .quick-grid-head>span{
+  font-size:calc(var(--fs-caption) + 1px);font-weight:800;
+}
+#qmMainCatList,#qmSubCatList{height:100%}
+.qg-item{font-weight:700}
+.qg-item{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:10px 6px;text-align:center;
+}
+.qg-item .qm-acc-btn-name{
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#qmAccListItems .qm-acc-btn-name{flex:1;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;text-align:start}
+#quickModal .qg-item{
+  max-height:none;overflow:visible;
+  flex-direction:column;justify-content:center;
+}
+#quickModal .qm-scroll-area{
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-y;scrollbar-width:none;
+}
+#quickModal .qm-scroll-area::-webkit-scrollbar{display:none}
+#quickModal #qmUpperScroll{flex:0 0 auto}
+#quickModal #qmUpperScroll > *{flex-shrink:0}
+#quickModal .qm-scroll-area{min-height:0;overflow:visible}
+.qm-form-scroll{gap:0;padding:6px}
+.qm-form-scroll .qm-lower-desc-section{
+  height:clamp(38px,5.4dvh,46px);min-height:clamp(38px,5.4dvh,46px);
+  max-height:clamp(38px,5.4dvh,46px);flex:0 0 clamp(38px,5.4dvh,46px);
+  padding:4px 10px;
+}
+.qm-form-scroll .qm-lower-desc-section{
+  height:auto;max-height:none;flex:0 0 auto;overflow:visible;
+}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:clamp(30px,4.4dvh,36px);min-height:clamp(30px,4.4dvh,36px);
+  max-height:clamp(30px,4.4dvh,36px);
+}
+.qm-form-scroll .qm-desc-textarea{max-height:none;overflow:visible}
+.qm-mid-actions{margin-top:8px}
+.qm-divider-line{height:6px;flex:0 0 6px}
+.qm-bottom-dock{flex:1 1 auto;min-height:0;height:auto;max-height:none}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{
+  min-height:34px;padding:3px var(--pad);
+}
+#quickModal .quick-grid{gap:6px}
+#quickModal .qg-item{
+  min-height:0;height:auto;gap:3px;border-radius:14px;
+  font-size:var(--fs-caption);
+}
+#quickModal .qg-item .mh-kind-badge{font-size:10px;line-height:1.6}
+#quickModal .qg-item{
+  display:grid;grid-template-areas:"logo logo" "name badge";
+  justify-items:center;align-items:center;column-gap:5px;row-gap:3px;
+  padding:5px 4px;
+}
+#quickModal .qg-item .mh-logo-sm{grid-area:logo;width:clamp(22px,3.4dvh,28px);height:clamp(22px,3.4dvh,28px)}
+#quickModal .qg-item .qm-acc-btn-name{grid-area:name;}
+#quickModal .qg-item .mh-kind-badge{grid-area:badge}
+#quickModal .qg-item:not(:has(.mh-kind-badge)){grid-template-areas:"logo" "name"}
+.qm-form-scroll .qm-lower-desc-section{
+  height:clamp(34px,5dvh,46px);min-height:clamp(34px,5dvh,46px);
+  max-height:clamp(34px,5dvh,46px);flex:0 0 clamp(34px,5dvh,46px);
+}
+.qm-form-scroll .qm-lower-desc-section{height:auto;max-height:none;flex:0 0 auto}
+.qm-form-scroll input,.qm-form-scroll textarea{
+  height:clamp(28px,4.2dvh,36px);min-height:clamp(28px,4.2dvh,36px);
+  max-height:clamp(28px,4.2dvh,36px);
+}
+@media (max-height:680px){
+#quickModal .qm-acc-grid-grouped{
+    display:grid !important;grid-template-columns:1fr 1fr;column-gap:10px;
+    align-content:start;
+  }
+#quickModal .qm-acc-grid-grouped>.quick-grid:nth-child(2){grid-column:1;grid-row:2}
+#quickModal .qm-acc-grid-grouped>.quick-grid:nth-child(4){grid-column:2;grid-row:2}
+#quickModal .qm-acc-grid-grouped .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{min-height:30px}
+}
+#quickModal .qm-scroll-area{flex:0 0 auto}
+.qm-bottom-dock{flex:1 1 0;min-height:0}
+@media (max-height:720px){
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{min-height:32px}
+#quickModal .qm-acc-grid-grouped{padding:4px var(--pad) 6px}
+#quickModal .qg-item{padding:4px}
+#quickModal .qg-item .mh-logo-sm{width:clamp(20px,3.2dvh,26px);height:clamp(20px,3.2dvh,26px)}
+}
+@media (max-height:680px){
+#quickModal .qm-acc-grid-grouped .qg-item .mh-kind-badge{display:none}
+#quickModal .qm-acc-grid-grouped .qg-item{grid-template-areas:"logo" "name"}
+}
+#quickModal .qg-item{grid-template-columns:minmax(0,1fr) auto}
+#quickModal .qg-item .qm-acc-btn-name{font-size:calc(var(--fs-caption) - .5px)}
+#quickModal .qg-item .mh-kind-badge{padding:0 5px}
+#quickModal #qmAccGrid .qg-item,#quickModal #qmToAccGrid .qg-item{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#quickModal #qmAccGrid .qg-item.selected,#quickModal #qmToAccGrid .qg-item.selected{background:color-mix(in srgb,var(--mint) 14%,var(--panel))!important;border:1.5px solid var(--mint)!important}
+.mh-picker-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mh-picker-b-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+#quickModal .mh-picker-b-row.selected{background:color-mix(in srgb,var(--mint) 14%,var(--panel));border-color:var(--mint)}
+.mh-picker-check{color:var(--mint);font-weight:900}
+#quickModal .mh-cycle-picker{width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  display:grid;place-items:center;background:var(--mint,#0a6b4f);color:#fff;border:0}
+.quick-grid-head{display:flex;align-items:center;gap:8px}
+.quick-grid-head>span:first-child{flex:1;min-width:0}
+.mh-picker-b{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start;position:relative}
+.mh-picker-b::after{content:"";position:absolute;top:6px;bottom:6px;
+  inset-inline-start:50%;width:1px;background:var(--line)}
+.mh-picker-b-col{display:flex;flex-direction:column;gap:0;min-width:0;
+  border-radius:16px;padding:8px 8px 6px}
+.mh-picker-b-col.is-acc{background:color-mix(in srgb,#0f9d6e 9%,var(--panel));
+  margin-inline-end:7px}
+.mh-picker-b-col.is-card{background:color-mix(in srgb,#d9a514 13%,var(--panel));
+  margin-inline-start:7px}
+html[data-mode="dark"] .mh-picker-b-col.is-acc{background:color-mix(in srgb,#34d399 14%,var(--panel))}
+html[data-mode="dark"] .mh-picker-b-col.is-card{background:color-mix(in srgb,#e9c46a 14%,var(--panel))}
+.mh-picker-b-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 6px}
+#quickModal .mh-picker-b-row{display:flex;align-items:center;gap:7px;width:100%;
+  min-height:44px;padding:6px 7px;border-radius:12px;background:transparent;
+  border:1.5px solid transparent;color:var(--text);text-align:start}
+#quickModal .mh-picker-b-row + .mh-picker-b-row{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:0}
+#quickModal .mh-picker-b-col.is-acc .mh-picker-b-row.selected{
+  background:color-mix(in srgb,#0f9d6e 24%,var(--panel));border-radius:12px}
+#quickModal .mh-picker-b-col.is-card .mh-picker-b-row.selected{
+  background:color-mix(in srgb,#d9a514 30%,var(--panel));border-radius:12px}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{
+  font-weight:700;font-size:12.5px}
+#quickModal .mh-picker-b-row .mh-logo-sm{width:28px;height:28px;flex:0 0 28px}
+#quickModal .mh-picker-b-row .mh-brand-img,#quickModal .mh-picker-b-row .mh-brand-svg{border-radius:8px}
+.mh-picker-check{flex:0 0 20px;width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;background:#0a6b4f;color:#fff;font-size:12px;font-weight:900}
+.mh-picker-b-col.is-card .mh-picker-check{background:#96690a}
+.mh-visa-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+#quickModal .mh-visa-pick{display:flex;flex-direction:column;
+  width:100%;
+  }
+#quickModal .mh-visa-pick::after{position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);
+  pointer-events:none}
+.mh-visa-pick-top{display:flex;align-items:flex-start;gap:4px;min-height:20px;position:relative;z-index:1}
+.mh-visa-pick-check{flex:0 0 17px;width:17px;height:17px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(0,0,0,.38);color:#fff;
+  font-size:11px;font-weight:900;border:1.5px solid rgba(255,255,255,.85)}
+.mh-visa-pick-logo-slot{margin-inline-start:auto;display:flex;align-items:center;
+  justify-content:flex-end;min-width:0;height:21px}
+.mh-visa-pick-logo{max-width:60px;max-height:22px;width:auto;height:auto;object-fit:contain}
+.mh-visa-pick-name{font-size:12px;line-height:1.2;font-weight:800;color:#fff;position:relative;z-index:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mh-picker-b{gap:10px}
+.mh-picker-b::after{display:none}
+.mh-picker-b-col{border-radius:18px;padding:9px 9px 7px}
+.mh-picker-b-col.is-acc{margin-inline-end:0;
+  background:color-mix(in srgb,#0f9d6e 6%,var(--panel));
+  border:1px solid color-mix(in srgb,#0f9d6e 18%,transparent);
+  box-shadow:0 8px 20px color-mix(in srgb,#0f9d6e 20%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.5)}
+.mh-picker-b-col.is-card{margin-inline-start:0;
+  background:color-mix(in srgb,#d9a514 8%,var(--panel));
+  border:1px solid color-mix(in srgb,#d9a514 24%,transparent);
+  box-shadow:0 8px 20px color-mix(in srgb,#d9a514 24%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-mode="dark"] .mh-picker-b-col.is-acc{
+  background:color-mix(in srgb,#34d399 8%,var(--panel));
+  box-shadow:0 8px 20px color-mix(in srgb,#34d399 16%,transparent)}
+html[data-mode="dark"] .mh-picker-b-col.is-card{
+  background:color-mix(in srgb,#e9c46a 9%,var(--panel));
+  box-shadow:0 8px 20px color-mix(in srgb,#e9c46a 16%,transparent)}
+.mh-picker-b-head{padding:1px 3px 7px}
+#quickModal .mh-picker-b-col.is-acc .mh-picker-b-row.selected{
+  box-shadow:0 5px 14px color-mix(in srgb,#0f9d6e 28%,transparent)}
+#quickModal .mh-picker-b-col.is-card .mh-picker-b-row.selected{
+  box-shadow:0 5px 14px color-mix(in srgb,#d9a514 32%,transparent)}
+.mh-visa-pick-top{min-height:24px}
+.mh-visa-pick-logo-slot{height:24px}
+.mh-visa-pick-logo{max-width:64px;max-height:24px}
+.mh-visa-pick-name{font-size:calc(var(--fs-base)*1.02);line-height:1.25;padding-bottom:1px}
+/* 2.0.66 (Mohamed): picker cards a little farther apart, size unchanged */
+.mh-visa-pick-grid{gap:9px}
+.mh-visa-pick-top{min-height:20px;flex:0 0 auto}
+.mh-visa-pick-logo-slot{height:20px}
+.mh-visa-pick-logo{max-width:58px;max-height:20px}
+.mh-visa-pick-name{flex:0 0 auto;min-height:14px;line-height:1.2}
+.mh-visa-pick-top{min-height:18px}
+.mh-visa-pick-logo-slot{height:18px;justify-content:flex-end}
+.mh-visa-pick-logo{max-width:52px;max-height:18px;object-position:right center}
+.mh-visa-pick-bot{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:6px;position:relative;z-index:1}
+.mh-visa-pick-name{font-weight:400;text-align:end;min-height:0;line-height:1.15}
+#quickModal .mh-picker-b-row .mh-brand-img[data-brand="vodafone"],#quickModal .qg-item .mh-brand-img[data-brand="vodafone"]{
+  padding:11%;background:#e60000;object-fit:contain}
+.mh-visa-pick-grid{gap:11px}
+html[data-mh-picker="current"] #quickModal .qm-acc-grid-grouped .quick-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+  display:flex;flex-direction:row;align-items:center;gap:6px;
+  min-height:54px;padding:7px 7px;border-radius:16px;text-align:start;
+  background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 13%,var(--panel)) !important;
+  border:1.5px solid color-mix(in srgb,var(--pick-tint,#0f7a5f) 30%,var(--panel)) !important;
+  box-shadow:none !important;color:var(--text)}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected{
+  background:color-mix(in srgb,var(--pick-tint,#0f7a5f) 16%,var(--panel)) !important;
+  padding:6.5px 6.5px;
+  box-shadow:none !important;color:var(--text)}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+  flex:0 0 32px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-img,html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm .mh-brand-svg{
+  border-radius:29%}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;
+  text-align:start;font-weight:700;
+  }
+.mh-picker-frame-check{flex:0 0 auto;color:#0a7a52;font-weight:900;
+  font-size:var(--fs-caption);line-height:1}
+html[data-mode="dark"] .mh-picker-frame-check{color:#34d399}
+@media (max-height:680px){
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+    width:26px;height:26px;flex-basis:26px}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+    min-height:44px;padding:5px 6px;gap:5px}
+}
+#quickModal .mm-type-tabs .mm-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#quickModal .mm-type-tabs .mm-tab.inc{--type-c:var(--xw-blue)}
+#quickModal .mm-type-tabs .mm-tab.exp{--type-c:var(--xw-red)}
+#quickModal .mm-type-tabs .mm-tab.trn{--type-c:var(--trn)}
+#quickModal .mm-type-tabs .mm-tab.active::before{
+  flex:0 0 7px;width:7px;height:7px;border-radius:50%;
+  background:var(--type-c)}
+#quickModal .mm-type-tabs .mm-tab{direction:rtl}
+html[dir="ltr"] #quickModal .mm-type-tabs .mm-tab{direction:ltr}
+#quickModal header.top{background:transparent !important;
+  box-shadow:none;border:0}
+#quickModal header.top .utb-tab-btn{color:var(--text) !important;
+  background:transparent !important;border:0;box-shadow:none}
+.mh-picker-b{gap:16px}
+#quickModal .qm-back-btn{
+  background:var(--panel);border:1px solid var(--line);
+  box-shadow:var(--shadow);color:var(--text)}
+#quickModal .qm-back-btn span{display:inline-block;line-height:1}
+html[dir="rtl"] #quickModal .qm-back-btn span{transform:scaleX(-1)}
+#quickModal .mh-visa-pick .mh-visa-pick-name{color:var(--visa-fg,#fff)}
+#quickModal .qm-form-scroll{
+  border-radius:24px;padding-block:7px}
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  gap:7px}
+#quickModal .mh-add-row-ico{
+  place-items:center;width:34px;height:34px;
+  border-radius:11px;color:var(--mint2,#0b7a52);
+  background:color-mix(in srgb,var(--gold,#e9c46a) 18%,var(--panel))}
+html[data-theme="dark"] #quickModal .mh-add-row-ico{color:#6ee7b7}
+#quickModal .qm-form-scroll .c-row>label,
+#quickModal .qm-form-scroll .qm-desc-label{
+  font-size:var(--fs-body);font-weight:700;color:var(--text)}
+#quickModal .qm-form-scroll .picker-trigger,
+#quickModal .qm-form-scroll input:not([type="checkbox"]),
+#quickModal .qm-form-scroll textarea{
+  background:var(--panel2) !important;
+  border:1px solid var(--line) !important;border-radius:14px}
+#quickModal .qm-form-scroll .focused-row .picker-trigger,
+#quickModal .qm-form-scroll .focused-row input,
+#quickModal .qm-form-scroll .focused-row textarea{
+  border-color:var(--mint) !important;
+  background:color-mix(in srgb,var(--mint) 9%,var(--panel)) !important}
+#qmAccTrigger{position:relative}
+#qmAccTrigger::before{
+  content:"";width:9px;height:9px;border-radius:50%;
+  background:var(--mint);flex:0 0 9px}
+#qmAccTrigger:has(.qm-placeholder)::before{background:var(--line2)}
+#qmCatTrigger::after,#qmAccTrigger::after{
+  content:"‹";color:var(--muted);font-size:16px;line-height:1;
+  margin-inline-start:auto}
+html[dir="ltr"] #qmCatTrigger::after,html[dir="ltr"] #qmAccTrigger::after{
+  content:"›"}
+#qmAmount{font-weight:800;font-size:var(--fs-amount)}
+#qmDateTrigger{font-size:var(--fs-caption)}
+#quickModal .qm-mid-actions .primary{
+  border-radius:16px;font-weight:800}
+#quickModal .mh-visa-pick{
+  isolation:isolate;
+  gap:0;border:0;
+  text-align:start;color:var(--visa-fg,#fff);
+  }
+#quickModal .mh-visa-pick-top{
+  position:relative;z-index:1;display:flex;
+  justify-content:space-between;gap:6px;min-height:21px;}
+#quickModal .mh-visa-pick-name{
+  font-weight:800;
+  color:var(--visa-fg,#fff);
+  text-align:start}
+#quickModal .mh-visa-pick-logo-slot{
+  display:flex;}
+#quickModal .qm-form-scroll .c-row .mh-add-row-ico{
+  grid-area:ico;align-self:center;border-radius:11px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel))}
+#qmNoteRow{display:none !important}
+#quickModal .qm-amt-inline-wrap{
+  border-radius:14px;
+  }
+#quickModal .qm-lower-desc-section{
+  display:grid;grid-template-areas:"ico label" "box box";
+  grid-template-columns:36px minmax(0,1fr);column-gap:10px;row-gap:6px;
+  height:auto;min-height:0;max-height:none;flex:0 0 auto;
+  padding:8px 2px 2px;border-top:0}
+#quickModal .qm-lower-desc-section .mh-add-row-ico{
+  grid-area:ico;width:34px;height:34px;border-radius:11px;
+  background:color-mix(in srgb,var(--mint) 13%,var(--panel))}
+#quickModal #qmDesc{
+  grid-area:box;width:100%;min-height:58px;max-height:110px;height:58px;
+  border:1px solid var(--line) !important;border-radius:16px;
+  background:var(--panel2) !important;padding:10px 12px;line-height:1.45;resize:none}
+#quickModal .mh-visa-pick .mh-visa-logo-vodafone{max-width:15px;max-height:15px}
+#qmTimeRow{display:none !important}
+#quickModal .qm-form-scroll .c-row .mh-add-row-ico{width:32px;height:32px}
+#quickModal .qm-acc-grid-grouped{padding:6px 12px}
+html[dir="rtl"] #qmCatTrigger::after,html[dir="rtl"] #qmAccTrigger::after{
+  display:inline-block;transform:scaleX(-1)}
+#quickModal .qm-form-scroll{
+  background:transparent;border:0;box-shadow:none;
+  padding:2px 8px 8px}
+#quickModal .mh-add-row-ico{display:none !important}
+#quickModal .qm-form-scroll .c-row{
+  display:grid;grid-template-areas:"label value";
+  grid-template-columns:66px minmax(0,1fr);column-gap:12px;row-gap:0;
+  padding:4px 4px;border-top:0;border-bottom:1px solid var(--line);
+  align-items:center}
+#quickModal .qm-form-scroll .c-row>label{
+  grid-area:label;align-self:center;font-size:var(--fs-caption);
+  line-height:1.25}
+#quickModal .qm-form-scroll .c-row>*:nth-child(3){
+  grid-area:value;align-self:center;min-width:0}
+#quickModal .qm-form-scroll .picker-trigger{
+  height:auto;min-height:30px;max-height:none;padding:0;
+  border:0 !important;background:transparent !important;
+  border-radius:0;box-shadow:none !important;
+  justify-content:flex-start;gap:8px}
+#quickModal .qm-form-scroll .c-row.focused-row{
+  border-radius:12px}
+#quickModal .qm-amt-inline-wrap{
+  display:flex;align-items:center;gap:8px;height:auto;
+  padding:0}
+html[dir="ltr"] #quickModal .qm-amt-inline-wrap{padding:0}
+#quickModal #qmAmount{
+  flex:1;min-width:0;height:30px;min-height:30px;max-height:30px;
+  border:0 !important;background:transparent !important;
+  box-shadow:none !important;padding:0;
+  font-size:var(--fs-amount);text-align:start}
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  height:auto;min-height:0;max-height:none;flex:0 0 auto;
+  border-top:0}
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  font-size:var(--fs-caption);
+  }
+#quickModal .qm-form-scroll #qmDesc{
+  width:100%;
+  line-height:1.45;resize:none}
+#qmAccTrigger::before{background:#0f9d6e}
+#qmAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#qmToAccTrigger{position:relative}
+#qmToAccTrigger::before{
+  content:"";width:9px;height:9px;border-radius:50%;
+  background:#0f9d6e;flex:0 0 9px}
+#qmToAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#quickModal #qmAccTrigger,#quickModal #qmCatTrigger,
+#quickModal #qmToAccTrigger{min-width:0}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText{
+  flex:1 1 auto;min-width:0;opacity:1;
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere;line-height:1.25}
+#quickModal #qmAccTrigger::before{background:#0f9d6e}
+#quickModal #qmAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#quickModal #qmToAccTrigger::before{background:#0f9d6e}
+#quickModal #qmToAccTrigger.mh-acc-is-card::before{background:#e7b93c}
+#quickModal .qm-form-scroll .qm-lower-desc-section{
+  display:grid;grid-template-areas:"label box";
+  grid-template-columns:66px minmax(0,1fr);column-gap:12px;row-gap:0;
+  align-items:center;}
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  grid-area:label;align-self:center;padding-top:0}
+#quickModal .qm-form-scroll #qmDesc{
+  grid-area:box;}
+/* 2.0.66 (Mohamed): picker cards a little farther apart (7 -> 10), size unchanged */
+#quickModal .mh-visa-pick-grid{gap:10px}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText{
+  display:block;}
+#quickModal #qmAccTrigger::before,#quickModal #qmToAccTrigger::before{
+  width:10px;height:10px;flex:0 0 10px;opacity:1}
+#quickModal #qmAccTrigger:has(#qmAccSelectedText:not(:empty))::before,
+#quickModal #qmToAccTrigger:has(#qmToAccSelectedText:not(:empty))::before{
+  background:#0f9d6e}
+#quickModal #qmAccTrigger.mh-acc-is-card:has(#qmAccSelectedText:not(:empty))::before,
+#quickModal #qmToAccTrigger.mh-acc-is-card:has(#qmToAccSelectedText:not(:empty))::before{
+  background:#e7b93c}
+#quickModal .qm-form-scroll .c-row>label,
+#quickModal .qm-lower-desc-section .qm-desc-label{
+  color:var(--muted);font-weight:500}
+#quickModal #qmAccSelectedText,#quickModal #qmCatSelectedText,
+#quickModal #qmToAccSelectedText,
+#quickModal #qmDateDisplay,#quickModal #qmDateWd,
+#quickModal #qmTimeDisplayM,#quickModal #qmAmount,
+#quickModal #qmDesc{
+  color:var(--muted) !important;font-weight:500 !important}
+#quickModal .qm-form-scroll .picker-trigger{font-weight:500}
+@media (max-height:680px){
+#quickModal .qm-acc-grid-grouped:has(.mh-visa-pick-grid){
+    display:block !important}
+#quickModal .mh-visa-pick-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+#quickModal .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.88);
+  }
+@media (max-height:680px){
+#quickModal .mh-visa-pick .mh-mv-logo{max-width:28px;max-height:12px}
+#quickModal .qm-mid-actions{margin-top:4px}
+#quickModal .qm-mid-actions .primary{min-height:40px;padding:8px}
+#quickModal .mh-visa-pick-grid{gap:5px}
+}
+#quickModal .mh-visa-pick-top{width:100%;min-width:0}
+#quickModal .mh-visa-pick-name{flex:1 1 auto;min-width:0;
+  white-space:normal;overflow:visible;text-overflow:clip;
+  }
+#quickModal .mh-visa-pick-logo-slot{margin-inline-start:auto}
+#quickModal .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b-row .qm-acc-btn-name,
+#qmAccListItems .qm-acc-btn-name{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.25;min-width:0}
+.mh-visa-pick-grid{align-items:stretch}
+#quickModal .mh-visa-pick{aspect-ratio:auto;height:auto;
+  }
+#quickModal .mh-visa-pick-name{overflow-wrap:anywhere;word-break:break-word;
+  padding-bottom:2px}
+@media (max-height:760px){
+#quickModal .mh-visa-pick{height:auto;}
+}
+@media (max-height:680px){
+#quickModal .mh-visa-pick{height:auto;}
+}
+#quickModal .mh-name-ar-long{
+  overflow-wrap:normal !important;word-break:normal !important;
+  hyphens:none;letter-spacing:0}
+#quickModal .mh-visa-pick-name.mh-name-ar-long{
+  text-align:start;
+  }
+#quickModal .mh-visa-pick-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.78)}
+#quickModal .mh-visa-pick-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.68)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-long{
+  font-size:calc(var(--fs-base)*.9);line-height:1.25}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xlong,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.82)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xxlong,
+#qmAccListItems .qm-acc-btn-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name{
+  font-size:calc(var(--fs-base)*.8);line-height:1.08}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-mv-logo{
+  max-width:24px;max-height:11px}
+#quickModal .quick-grid.mh-picker-dense .qg-item{
+  padding-block:4px}
+#quickModal .quick-grid.mh-picker-denser .qg-item{
+  padding-block:3px}
+#quickModal #qmAccListItems .mm-cat-item{
+  height:auto;min-height:46px;max-height:none;
+  align-items:center;padding-block:7px}
+#quickModal #qmAccListItems .qm-acc-btn-name{
+  min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.3;text-align:start}
+#quickModal #qmAccListItems .mh-logo-wrap,
+#quickModal #qmAccListItems .mh-kind-badge,
+#quickModal #qmAccListItems .mh-picker-check{flex:0 0 auto}
+#quickModal .quick-grid:not(.mh-picker-dense):not(.mh-picker-denser) .qg-item,
+#quickModal .mh-picker-b:not(.mh-picker-dense):not(.mh-picker-denser) .mh-picker-b-row{
+  height:auto;max-height:none;align-items:center}
+#quickModal .quick-grid:not(.mh-picker-dense):not(.mh-picker-denser) .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b:not(.mh-picker-dense):not(.mh-picker-denser) .mh-picker-b-row .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.3}
+@media (max-width:380px){
+#quickModal #qmDateRow{grid-template-columns:minmax(44px,16%) minmax(0,1fr);column-gap:6px}
+#quickModal #qmDateTrigger{display:flex;align-items:center;gap:4px;
+    min-width:0;white-space:nowrap;overflow:visible}
+#quickModal #qmDateWd,#quickModal #qmDateDisplay,#quickModal #qmTimeDisplayM{
+    font-size:calc(var(--fs-base)*.92);white-space:nowrap;flex:0 1 auto;min-width:0}
+#quickModal .qm-dt-sep{flex:0 0 auto}
+#quickModal #qmRecurWrap{flex:0 0 auto;margin-inline-start:auto}
+}
+#quickModal #qmAccListItems .mm-cat-item,
+#quickModal .mh-picker-b-row,
+#quickModal .qg-item{flex:0 0 auto}
+#quickModal #qmAccListItems .mm-cat-item{flex-wrap:wrap;row-gap:3px}
+#quickModal .mh-picker-b-row{row-gap:3px}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  font-size:calc(var(--fs-base)*.8)}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xlong,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong{
+  font-size:calc(var(--fs-base)*.72)}
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-xxlong,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong{
+  font-size:calc(var(--fs-base)*.64)}
+#quickModal .qm-acc-btn-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:break-word;word-break:normal}
+#quickModal .quick-grid .qg-item:has(.mh-name-ar-long){grid-column:span 2}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong{font-size:calc(var(--fs-base)*.76)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong{font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-visa-pick-name:not(.mh-name-ar-long):not(.mh-name-ar-multi){
+  overflow-wrap:break-word;word-break:normal}
+#quickModal .mh-visa-pick{min-width:0}
+#quickModal .mh-visa-pick-grid .mh-visa-pick-ar-long{grid-column:span 2}
+#quickModal #qmAccListItems .qm-acc-btn-name{flex:1 1 auto}
+#quickModal .mh-logo-wrap{flex:0 0 auto;aspect-ratio:1;align-self:center}
+#quickModal .mh-logo-wrap .mh-brand-img,
+#quickModal .mh-logo-wrap .mh-brand-svg{
+  width:100%;height:100%;object-fit:contain;aspect-ratio:1}
+#quickModal .mh-visa-pick-logo-slot{flex:0 0 auto;}
+#quickModal .qm-form-scroll .qm-lower-desc-section{padding:6px 4px 2px}
+#quickModal .qm-form-scroll #qmDesc{
+  height:40px;min-height:40px;max-height:110px;padding:8px 12px}
+@media (max-height:760px){
+#quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{
+    height:46px;max-height:46px;flex-basis:46px}
+#quickModal .qm-form-scroll #qmDesc{height:38px;min-height:38px}
+}
+@media (max-height:680px){
+#quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{
+    height:42px;max-height:42px;flex-basis:42px}
+#quickModal .qm-form-scroll #qmDesc{height:36px;min-height:36px}
+}
+#quickModal .mm-type-tabs .mm-tab{position:relative}
+#quickModal .mm-type-tabs .mm-tab.active{
+  border-color:transparent;
+  }
+#quickModal .mm-type-tabs .mm-tab.active::after{
+  position:absolute;inset-inline:16%;bottom:3px;height:3px;
+  border-radius:3px;background:var(--type-c)}
+#quickModal .mh-picker-repeat-head{
+  margin:20px -12px 10px;padding-inline:12px;min-height:34px;
+  display:flex;align-items:center}
+#quickModal .mh-picker-cards-grid{margin-top:2px}
+#quickModal .quick-grid .qg-item,
+#quickModal .mh-picker-b .mh-picker-b-row{
+  height:auto;max-height:none;align-items:center}
+#quickModal .quick-grid .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b .mh-picker-b-row .qm-acc-btn-name{
+  flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:break-word;word-break:normal;
+  line-height:1.25}
+#quickModal .qg-item .mh-picker-frame-check{
+  flex:0 0 18px;margin-inline-start:auto;text-align:center}
+#quickModal .qg-item .mh-logo-wrap,
+#quickModal .mh-picker-b-row .mh-logo-wrap{flex:0 0 auto}
+#quickModal .qm-acc-btn-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-en-long{
+  overflow-wrap:normal !important;word-break:normal !important;
+  hyphens:none;letter-spacing:0}
+#quickModal .qm-acc-btn-name.mh-name-en-long{font-size:calc(var(--fs-base)*.86)}
+#quickModal .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.76)}
+#quickModal .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .quick-grid .qg-item:has(.mh-name-en-xxlong){grid-column:span 2}
+#quickModal .mh-visa-pick-grid .mh-visa-pick-en-xxlong{grid-column:span 2}
+#quickModal .mh-pick-blocked{opacity:.38;filter:grayscale(.6)}
+html[dir="ltr"] #quickModal .picker-trigger{direction:ltr}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;word-break:normal;line-height:1.25}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  overflow-wrap:normal;word-break:normal}
+#quickModal .quick-grid .qg-item:has(.mh-name-en-xxlong){
+  flex-direction:column;align-items:flex-start;height:auto}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{
+  width:100%;}
+#quickModal .mh-visa-pick-en-xxlong .mh-visa-pick-top{
+  flex-direction:column-reverse;align-items:stretch;gap:2px}
+#quickModal .mh-visa-pick-en-xxlong .mh-visa-pick-logo-slot{align-self:flex-end}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{
+  width:100%;}
+#quickModal .qm-acc-btn-name{overflow-wrap:normal;word-break:normal}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal .qg-item{gap:5px;padding:6px}
+#quickModal .qg-item .mh-picker-frame-check{flex-basis:14px;width:14px}
+}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-xxlong),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-xxlong){
+  flex-direction:column;align-items:flex-start;height:auto}
+html[data-mh-picker="current"] #quickModal .qg-item{gap:5px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+  width:28px;height:28px;flex-basis:28px}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  font-size:calc(var(--fs-base)*.86)}
+#quickModal .qg-item .mh-picker-frame-check{flex-basis:14px;width:14px}
+#quickModal .mh-picker-b-row{flex-wrap:nowrap}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 auto;}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-en-xlong{
+  font-size:calc(var(--fs-base)*.66)}
+#quickModal .mh-picker-b-row:has(.mh-name-en-xxlong){flex-wrap:wrap}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-en-xxlong{
+  flex:1 1 100%;font-size:calc(var(--fs-base)*.56)}
+#quickModal .quick-grid,#quickModal .mh-visa-pick-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch;grid-auto-rows:1fr}
+#quickModal .quick-grid .qg-item,
+#quickModal .mh-visa-pick-grid .mh-visa-pick{
+  grid-column:auto !important;height:100%;min-width:0}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  overflow-wrap:normal !important;word-break:normal !important;hyphens:none}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.7)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.58)}
+#quickModal .mh-visa-pick-en-long .mh-visa-pick-top,
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-top{
+  gap:2px}
+#quickModal .mh-visa-pick-en-long .mh-visa-pick-logo-slot,
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-logo-slot{align-self:flex-end}
+#quickModal .mh-visa-pick-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-ar-long{
+  overflow-wrap:normal !important;word-break:normal !important;hyphens:none}
+#quickModal .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.7)}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.58)}
+@media (max-width:380px){
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+#quickModal .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+}
+#quickModal .mm-cat-item span,#quickModal .mm-type-tabs .mm-tab{
+  white-space:nowrap;overflow:visible;text-overflow:clip;
+  overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:380px){
+#quickModal .mm-cat-item span{font-size:calc(var(--fs-base)*.9)}
+}
+#quickModal .mh-visa-pick-grid.mh-picker-denser{gap:5px}
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-dense),
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-denser){
+  margin:10px -12px 6px;min-height:26px}
+#quickModal #qmFee{outline:none}
+#quickModal #qmFee.focused-field,
+#quickModal .c-row.focused-row #qmFee.focused-field{
+  border-radius:12px}
+#quickModal #qmFee::placeholder{opacity:.75}
+#quickModal .mh-visa-pick::before{
+  z-index:0;
+  }
+#quickModal .qm-bottom-dock,#quickModal .qm-acc-grid-grouped,
+#quickModal #qmAccListSplit,#quickModal .mm-cat-split{
+  background:var(--panel);background-image:none}
+#quickModal .mm-type-tabs .mm-tab.active{
+  background:color-mix(in srgb,var(--type-c) 7%,var(--panel));
+  border:1.5px solid var(--type-c);color:var(--type-c);
+  font-weight:800;box-shadow:none}
+#quickModal .mm-type-tabs .mm-tab.active::after{content:none;display:none}
+#quickModal .mm-type-tabs .mm-tab.active::before{content:none;display:none}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxxlong,
+#quickModal .mh-visa-pick-name.mh-name-en-xxxlong{font-size:calc(var(--fs-base)*.36);letter-spacing:-.3px}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxxlong,
+#quickModal .mh-visa-pick-name.mh-name-ar-xxxlong{font-size:calc(var(--fs-base)*.4)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-long,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-long{font-size:calc(var(--fs-base)*.74)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xlong{font-size:calc(var(--fs-base)*.64)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xxlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xxlong{font-size:calc(var(--fs-base)*.54)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-xxxlong,
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick-name.mh-name-en-xxxlong{font-size:calc(var(--fs-base)*.36);letter-spacing:-.3px}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxxlong{
+  font-size:calc(var(--fs-base)*.36) !important;letter-spacing:-.3px}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxxlong{
+  font-size:calc(var(--fs-base)*.4) !important}
+#quickModal #qmDateRow.focused-row,#quickModal #qmAccRow.focused-row,
+#quickModal #qmToAccRow.focused-row,#quickModal #qmAmountRow.focused-row,
+#quickModal #qmDescRow.focused-row{background:transparent !important;box-shadow:none !important}
+#quickModal #qmAmountRow.focused-row #qmFee:not(.focused-field){
+  box-shadow:none !important;border-color:transparent !important;
+  background:var(--surface) !important}
+#quickModal .mh-visa-pick-grid.mh-picker-dense{gap:5px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name{
+  line-height:1.15}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo,
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-logo{
+  max-height:13px;max-width:40px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-top{min-height:0}
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-dense){
+  margin:6px -12px 5px;min-height:22px}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .mh-visa-pick-name.mh-name-ar-long{
+  font-size:min(calc(var(--fs-base)*.8),12px);line-height:1.2}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-en-long{
+  font-size:min(calc(var(--fs-base)*.8),12px)}
+#quickModal .qg-item:has(.mh-name-ar-long),
+#quickModal .qg-item:has(.mh-name-en-long){
+  flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+#quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+#quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{width:100%}
+#quickModal #qmDateRow.focused-row::after,
+#quickModal #qmAccRow.focused-row::after,
+#quickModal #qmToAccRow.focused-row::after,
+#quickModal #qmAmountRow.focused-row::after,
+#quickModal #qmDescRow.focused-row::after{
+  margin-inline:auto;width:100%}
+#quickModal .qm-form-scroll .c-row,
+#quickModal .qm-form-scroll #qmAmountRow{
+  height:auto;min-height:50px;max-height:none;flex:0 0 auto}
+@media (max-height:760px){
+#quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{min-height:46px}
+}
+@media (max-height:680px){
+#quickModal .qm-form-scroll .c-row,
+  #quickModal .qm-form-scroll #qmAmountRow{min-height:42px}
+}
+#quickModal .picker-trigger b,#quickModal .picker-trigger span{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;word-break:normal;line-height:1.25}
+html[data-mh-picker] #quickModal .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker] #quickModal .qg-item:has(.mh-name-en-long){
+  flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{
+  width:100%;font-size:min(calc(var(--fs-base)*.8),11px) !important;line-height:1.2}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-logo-slot{height:14px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip{padding:1px 4px;min-height:0}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-long,
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-en-long{
+  font-size:min(calc(var(--fs-base)*.76),10px);line-height:1.12}
+html[data-mh-picker] #quickModal .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker] #quickModal .qg-item:has(.mh-name-en-long){
+  grid-template-areas:"logo logo" "name name";justify-items:stretch}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{
+  grid-column:1/-1;text-align:center}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item:has(.mh-name-en-long),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en-long){
+  flex-direction:column;align-items:stretch;height:auto;gap:3px}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item .qm-acc-btn-name.mh-name-en-long{
+  width:100%;text-align:center}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item{gap:4px;padding:6px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-logo-sm{
+    width:27px;height:27px;flex-basis:27px}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+    font-size:min(calc(var(--fs-base)*.86),11px);
+    overflow-wrap:normal;word-break:normal}
+}
+#quickModal #qmDateRow,#quickModal #qmAccRow,#quickModal #qmToAccRow,
+#quickModal #qmCatRow,#quickModal #qmAmountRow,#quickModal #qmDescRow{position:relative}
+#quickModal #qmDateRow.focused-row::after,
+#quickModal #qmAccRow.focused-row::after,
+#quickModal #qmToAccRow.focused-row::after,
+#quickModal #qmCatRow.focused-row::after,
+#quickModal #qmAmountRow.focused-row::after,
+#quickModal #qmDescRow.focused-row::after{
+  content:"";position:absolute;inset-inline:0;left:0;right:0;
+  bottom:0;height:3px;border-radius:3px;z-index:2}
+#quickModal .qm-form-scroll .c-row.focused-row,
+#quickModal .qm-form-scroll .qm-lower-desc-section.focused-row{
+  background:transparent !important;box-shadow:none !important}
+#quickModal .qm-form-scroll .focused-row .picker-trigger,#quickModal .qm-form-scroll .picker-trigger.focused-field,#quickModal .qm-form-scroll .focused-row input:not(#qmFee),#quickModal .qm-form-scroll .focused-row textarea,#quickModal .qm-form-scroll input:focus,#quickModal .qm-form-scroll textarea:focus{
+  background:transparent !important;box-shadow:none !important;
+  border-color:transparent !important;outline:none !important}
+#quickModal .qm-form-scroll #qmDesc{
+  border:0 !important;background:transparent !important;
+  box-shadow:none !important;border-radius:0;padding-inline:0}
+#quickModal .qm-amt-inline-wrap{background:transparent !important;
+  box-shadow:none !important;border:0 !important}
+#quickModal.hide-bottom-dock .qm-form-scroll .c-row,
+#quickModal.hide-bottom-dock .qm-form-scroll #qmAmountRow,
+#quickModal.qm-kb-open .qm-form-scroll .c-row,
+#quickModal.qm-kb-open .qm-form-scroll #qmAmountRow{
+  height:auto;min-height:50px;max-height:none;flex:0 0 auto}
+#quickModal.hide-bottom-dock .qm-form-scroll #qmDesc,
+#quickModal.qm-kb-open .qm-form-scroll #qmDesc{min-height:40px}
+#quickModal #qmAccRow.focused-row .picker-trigger,
+#quickModal #qmToAccRow.focused-row .picker-trigger,
+#quickModal #qmCatRow.focused-row .picker-trigger,
+#quickModal #qmDateRow.focused-row .picker-trigger,
+#quickModal #qmAmountRow.focused-row input:not(#qmFee),
+#quickModal #qmDescRow.focused-row #qmDesc,
+#quickModal #qmDescRow #qmDesc:focus{
+  background:transparent !important;box-shadow:none !important;
+  border-color:transparent !important}
+#quickModal .mh-visa-pick-name.mh-name-ar-med{
+  font-size:min(calc(var(--fs-base)*.82),11px);line-height:1.15;
+  white-space:nowrap}
+#quickModal .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-med,
+#quickModal #qmAccListItems .qm-acc-btn-name.mh-name-ar-med{
+  font-size:var(--fs-caption);line-height:1.25;white-space:nowrap}
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long{
+  font-size:min(calc(var(--fs-base)*.72),9.5px) !important;line-height:1.15}
+#quickModal .quick-grid.mh-picker-dense{gap:5px}
+#quickModal .quick-grid.mh-picker-dense .qg-item{
+  min-height:46px;}
+#quickModal .quick-grid.mh-picker-dense .mh-logo-sm{
+  width:24px;height:24px;flex-basis:24px}
+#quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.8),10.5px);line-height:1.15}
+#quickModal .quick-grid.mh-picker-denser{gap:4px}
+#quickModal .quick-grid.mh-picker-denser .qg-item{
+  min-height:42px;padding:4px 5px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row{
+  gap:6px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-med{
+  font-size:min(calc(var(--fs-base)*.9),11.5px)}
+#quickModal .mh-picker-b.mh-picker-denser .mh-picker-b-row{
+  min-height:27px;padding-block:1px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name{
+  font-size:min(calc(var(--fs-base)*.74),9.5px)}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-name.mh-name-ar-med{
+  font-size:min(calc(var(--fs-base)*.76),10px)}
+@media (max-height:760px){
+#quickModal .mh-visa-pick-grid.mh-picker-dense{gap:4px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{
+    padding:3px 6px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick-logo-slot{height:12px}
+#quickModal .mh-picker-repeat-head:has(+ .mh-picker-dense){
+    margin:4px -12px 4px;min-height:20px}
+}
+#quickModal .quick-grid.mh-picker-dense .qg-item{padding:4px 6px;gap:2px}
+#quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  padding:0;min-height:0}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
+  gap:1px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  padding:0;min-height:0}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .mh-logo-sm{
+  width:19px;height:19px;flex-basis:19px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
+  overflow:visible}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  line-height:1.12}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-denser .qg-item .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.84),10.5px)}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row{
+  min-height:27px;padding-block:1px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-logo-sm{
+  width:22px;height:22px;flex-basis:22px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-col{padding-block:6px 4px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-head{padding-bottom:3px}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name{
+  font-size:min(calc(var(--fs-base)*.86),11px);line-height:1.1}
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item.selected,
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item.selected,
+#quickModal .mh-picker-b-col.is-acc .mh-picker-b-row.selected,
+#quickModal .mh-picker-b-col.is-card .mh-picker-b-row.selected{
+  border:2px solid var(--mh-selected-frame) !important}
+.mh-picker-frame-check{color:var(--mh-selected-frame)}
+#quickModal .mh-picker-check,.mh-picker-b-col.is-card .mh-picker-check{
+  background:var(--mh-selected-frame)}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name{
+  font-size:max(11px,min(calc(var(--fs-base)*.92),11.5px))}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{
+  padding:2px 5px}
+#quickModal .mh-picker-repeat-head:has(+ .quick-grid.mh-picker-dense){
+  margin:2px -12px 2px;min-height:16px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long) .mh-logo-sm{
+  width:14px;height:14px;flex-basis:14px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long){gap:1px;padding-block:2px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long) .mh-logo-sm>*{
+  width:14px !important;height:14px !important}
+#quickModal .mh-picker-b.mh-picker-dense .mh-picker-b-row .qm-acc-btn-name.mh-name-ar-long{
+  font-size:max(10px,min(calc(var(--fs-base)*.8),10.5px))}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long){
+  justify-content:flex-start;padding-top:3px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*{
+  width:12px !important;height:12px !important;flex-basis:12px}
+#quickModal #qmFee.focused-field,
+#quickModal .c-row.focused-row #qmFee.focused-field{
+  background:color-mix(in srgb,#0a7a52 14%,var(--surface)) !important;
+  box-shadow:inset 0 0 0 1.5px #0a7a52 !important;
+  border-color:#0a7a52 !important;outline:none !important;
+  caret-color:#0a7a52}
+html[data-mode="dark"] #quickModal #qmFee.focused-field{
+  background:color-mix(in srgb,#34d399 16%,var(--surface)) !important;
+  box-shadow:inset 0 0 0 1.5px #34d399 !important;
+  border-color:#34d399 !important;caret-color:#34d399}
+html[data-mh-picker="current"] #quickModal .qg-item{position:relative}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+  height:auto;min-height:54px;max-height:none;overflow:visible}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-picker-frame-check{
+  position:absolute;inset-inline-end:6px;z-index:2;
+  flex:none;width:16px;height:16px;margin:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;line-height:1}
+html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-ar-long) .qm-acc-btn-name,
+html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-en-long) .qm-acc-btn-name{
+  box-sizing:border-box}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+  html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+    padding:6px}
+html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-ar-long) .qm-acc-btn-name,
+  html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-en-long) .qm-acc-btn-name{
+    padding-inline-end:22px}
+}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm{
+  width:20px;height:20px;flex-basis:20px}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm>*{
+  width:20px !important;height:20px !important}
+html[data-mh-picker="current"] #quickModal .quick-grid{
+  grid-auto-rows:minmax(54px,auto) !important}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+  justify-content:flex-start}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{
+  flex:0 0 auto;height:auto;max-height:none;overflow:visible}
+html[data-mh-picker="current"] #quickModal .quick-grid .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .quick-grid .qg-item:has(.mh-name-en-long){
+  height:auto !important;min-height:54px;align-self:stretch}
+html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-ar-long) .qm-acc-btn-name,
+html[data-mh-picker="current"] #quickModal .qg-item.selected:has(.mh-name-en-long) .qm-acc-btn-name{
+  padding-inline-end:0;margin-top:3px}
+html[data-mh-picker="current"] #quickModal .qg-item .mh-picker-frame-check{top:4px}
+html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long){
+  height:auto !important;padding-block:3px;gap:1px}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long{
+  font-size:max(10px,min(calc(var(--fs-base)*.86),11px)) !important;line-height:1.12}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-en-long{
+  line-height:1.08}
+#quickModal .mh-visa-pick{position:relative}
+#quickModal .mh-visa-pick-check{
+  z-index:3;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--mh-selected-frame,#0a7a52);color:#fff;
+  font-weight:900;line-height:1;
+  box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#quickModal .mh-picker-b-row .mh-picker-check{
+  flex:0 0 20px;width:20px;height:20px;margin-inline-start:auto;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--mh-selected-frame,#0a7a52) !important;color:#fff;
+  border-radius:50%;font-size:12px;font-weight:900;line-height:1}
+#quickModal #qmDateRow.focused-row::after,
+#quickModal #qmAccRow.focused-row::after,
+#quickModal #qmToAccRow.focused-row::after,
+#quickModal #qmCatRow.focused-row::after,
+#quickModal #qmAmountRow.focused-row::after,
+#quickModal #qmDescRow.focused-row::after{background:#0a7a52}
+html[data-mode="dark"] #quickModal #qmDateRow.focused-row::after,
+html[data-mode="dark"] #quickModal #qmAccRow.focused-row::after,
+html[data-mode="dark"] #quickModal #qmToAccRow.focused-row::after,
+html[data-mode="dark"] #quickModal #qmCatRow.focused-row::after,
+html[data-mode="dark"] #quickModal #qmAmountRow.focused-row::after,
+html[data-mode="dark"] #quickModal #qmDescRow.focused-row::after{background:#34d399}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+  html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+    height:auto !important}
+html[data-mh-picker="current"] #quickModal .quick-grid{
+    grid-auto-rows:minmax(54px,auto) !important}
+}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item .qm-acc-btn-name.mh-name-en-long{
+  font-size:max(9.5px,min(calc(var(--fs-base)*.82),10px)) !important}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+  html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+    min-height:72px !important}
+html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long),
+  html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long){
+    min-height:56px !important}
+}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense{gap:2px}
+html[data-mh-picker] #quickModal .quick-grid.mh-picker-dense .qg-item{height:35px;min-height:35px;max-height:35px}
+html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:has(.mh-name-en-long){height:auto;max-height:none;min-height:52px!important}
+#quickModal .qm-acc-grid-grouped{padding-bottom:0!important}
+.mh-picker-b-head{font-weight:800;font-size:calc(var(--fs-base)*1.05);padding:6px 10px 4px;text-align:start}
+#quickModal .mh-visa-pick-name{padding-top:1px;line-height:1.15}
+#quickModal .mh-visa-pick{justify-content:flex-start!important}
+#quickModal .mh-visa-pick-top{flex:0 0 auto!important;}
+#quickModal .mh-visa-pick-name{margin:0!important;align-self:flex-start!important}
+#quickModal .mh-visa-pick-en-long .mh-visa-pick-top,
+#quickModal .mh-visa-pick-ar-long .mh-visa-pick-top{flex-direction:row!important;align-items:flex-start!important}
+#quickModal .mh-visa-pick-name.mh-name-en-long,
+#quickModal .mh-visa-pick-name.mh-name-ar-long{width:auto!important;flex:1 1 auto;min-width:0}
+@media (max-width:380px){
+/* 2.0.49: picker B full-width rows on narrow screens, toast clear of title, wider transfer names */
+#quickModal .mh-picker-b{gap:10px}
+#quickModal .mh-picker-b-col{width:100%;min-width:0}
+#quickModal .mh-picker-b-row{flex-wrap:nowrap;min-height:44px;height:auto;max-height:none;gap:8px}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;font-size:max(11px,min(calc(var(--fs-base)*.95),12px));line-height:1.25}
+#quickModal .mh-picker-b-row .mh-picker-check{flex:0 0 20px;margin-inline-start:2px}
+#quickModal .mh-picker-b-row .mh-logo-wrap,#quickModal .mh-picker-b-row .mh-logo-sm{flex:0 0 auto}
+#quickModal .mh-picker-b .mh-picker-b-row{min-height:40px !important}
+#quickModal .mh-picker-b .mh-picker-b-row .qm-acc-btn-name{font-size:max(11px,min(calc(var(--fs-base)*.95),12px)) !important;line-height:1.25 !important}
+}
+@media (max-width:430px){
+#quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)),
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong){
+    grid-template-columns:minmax(0,1fr);gap:10px}
+#quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-col,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-col{
+    width:100%;min-width:0}
+#quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-row,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-row{
+    flex-wrap:nowrap;min-height:40px !important;height:auto;max-height:none;gap:8px}
+#quickModal .mh-picker-b:has(.mh-name-ar-long:not(.mh-name-ar-med)) .mh-picker-b-row .qm-acc-btn-name,
+  #quickModal .mh-picker-b:has(.mh-name-en-xlong) .mh-picker-b-row .qm-acc-btn-name{
+    flex:1 1 auto;min-width:0;white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:normal;word-break:normal;
+    font-size:max(11px,min(calc(var(--fs-base)*.95),12px)) !important;line-height:1.25 !important}
+}
+#quickModal .mm-type-tabs .mm-tab{
+  min-width:0;overflow:visible;white-space:nowrap}
+#quickModal .qm-acc-grid-grouped{
+  padding-bottom:12px;scroll-padding-bottom:12px}
+@media (max-width:380px){
+#quickModal .mm-type-tabs .mm-tab.active::before{margin-inline-end:3px}
+}
+/* picker B: columns can shrink at any width, headings never clip */
+#quickModal .mh-picker-b{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#quickModal .mh-picker-b-col{min-width:0;overflow:visible}
+#quickModal .mh-picker-b-head{
+  min-width:0;height:auto;overflow:visible;line-height:1.35;
+  white-space:normal;overflow-wrap:normal;word-break:normal}
+#quickModal .quick-grid-head,#quickModal .shaded-dock-head{
+  height:auto;overflow:visible;line-height:1.35}
+#quickModal .quick-grid-head>span:first-child{
+  flex:1 1 auto;min-width:0;overflow:visible;
+  white-space:normal;line-height:1.35}
+#quickModal .mh-picker-b-row{
+  box-sizing:border-box;min-width:0;overflow:visible}
+#quickModal .mh-picker-b-row .qm-acc-btn-name{
+  min-width:0;overflow:visible;text-overflow:clip}
+#quickModal #qmAccListGroups .mm-cat-item{
+  min-width:0;overflow:visible;white-space:normal;line-height:1.3}
+#quickModal #qmAccListGroups .mm-cat-item span{
+  min-width:0;overflow:visible;text-overflow:clip}
+@media (max-width:380px){
+#quickModal .mh-picker-b{grid-template-columns:minmax(0,1fr)}
+#quickModal .mm-type-tabs .mm-tab{
+    font-size:min(var(--fs-base),12px);padding-inline:4px;
+    overflow:visible;text-overflow:clip}
+}
+/* Visa picker: simple flat card like 2.0.46 — no shadow, no
+   chip/dots/contactless/shine/circle; name top-start on every
+   card, logo top-end at its true aspect ratio. */
+#quickModal .mh-visa-pick{
+  min-height:64px;padding:10px 11px;border-radius:15px;
+  background-image:none;
+  overflow:hidden}
+#quickModal .mh-visa-pick-name{
+  text-shadow:none;align-self:flex-start}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  min-width:0;
+  background:transparent !important;box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-mv-logo{
+  width:auto;height:auto;
+  object-fit:contain;aspect-ratio:auto;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  aspect-ratio:1;flex:0 0 auto}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{
+  aspect-ratio:1}
+#quickModal .mh-visa-pick-check{
+  position:absolute;bottom:7px;inset-inline-end:7px;
+  width:18px;height:18px;font-size:11px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{
+  min-height:40px;padding:6px 8px;border-radius:12px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-pick{
+  min-height:36px;padding:5px 7px}
+@media (max-height:760px){
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:38px}
+}
+@media (max-height:680px){
+#quickModal .mh-visa-pick{min-height:46px;padding:7px 9px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-pick{min-height:36px}
+}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{
+  background:rgba(255,255,255,.95) !important;
+  box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  box-shadow:none !important;}
+@media (max-height:760px){
+#quickModal .mh-visa-pick{min-height:50px;padding:8px 10px}
+#quickModal .mh-picker-repeat-head{min-height:30px;padding-block:3px}
+}
+@media (max-width:380px){
+#quickModal .mh-visa-pick{padding-inline:8px}
+#quickModal .mh-visa-pick .mh-mv-logo{max-width:27px;max-height:16px}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{padding:2px 4px}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{width:26px;height:26px}
+#quickModal .mh-visa-pick-name{font-size:max(10.5px,min(calc(var(--fs-base)*.92),11.5px))}
+#quickModal .mh-visa-pick-top{gap:4px}
+}
+/* 2.0.52 Visa picker: icons keep their correct size/place
+   (name top-start, logo top-end untouched); subtle gradient
+   background + soft circle, gold metal chip and contactless
+   mark below. No white dots, no shadow, nothing complex. */
+#quickModal .mh-visa-pick{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--visa-bg) 90%,#ffffff) 0%,
+    var(--visa-bg) 55%,
+    color-mix(in srgb,var(--visa-bg) 88%,#000000) 100%);
+  box-shadow:none}
+#quickModal .mh-visa-pick::before{
+  content:"";display:block;position:absolute;pointer-events:none;
+  width:92px;height:92px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  top:-48px;inset-inline-end:-32px}
+#quickModal .mh-visa-pick::after{content:none;display:none}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--mint,#0a6b4f)}
+.mh-visa-pick-bottom{
+  display:flex;align-items:center;gap:8px;
+  position:relative;z-index:1;margin-top:auto}
+.mh-visa-metal-chip{
+  position:relative;flex:0 0 auto;width:22px;height:16px;
+  border-radius:4px;border:1px solid rgba(120,85,0,.5);
+  background:linear-gradient(150deg,#f6e2a0 0%,#e3c268 45%,#c9971c 100%)}
+.mh-visa-metal-chip::before,.mh-visa-metal-chip::after{
+  content:"";position:absolute;background:rgba(120,85,0,.45)}
+.mh-visa-metal-chip::before{
+  left:0;right:0;top:50%;height:1px}
+.mh-visa-metal-chip::after{
+  top:0;bottom:0;left:50%;width:1px}
+.mh-visa-wave{
+  width:17px;height:17px;flex:0 0 auto;
+  color:var(--visa-fg,#fff);opacity:.85}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-metal-chip{
+  width:17px;height:12px;border-radius:3px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-wave{
+  width:13px;height:13px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-metal-chip{
+  width:15px;height:11px}
+#quickModal .mh-visa-pick-grid.mh-picker-denser .mh-visa-wave{
+  width:12px;height:12px}
+/* 2.0.53: Visa logo size/place exactly as 2.0.46; only the
+   metal chip, contactless mark and subtle background were
+   added (2.0.52). Picker logo max 34x14 with the original
+   per-brand caps and white capsule for dark marks. */
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  min-height:0;padding:2px 5px;border-radius:7px;
+  background:transparent;box-shadow:none;
+  margin-inline-start:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-dark{
+  background:rgba(255,255,255,.95);padding:2px 5px;
+  border-radius:7px;box-shadow:0 2px 7px rgba(0,0,0,.16)}
+#quickModal .mh-visa-pick .mh-mv-logo-fawry{
+  background:#ffc72c !important}
+#quickModal .mh-visa-pick .mh-mv-logo{
+  max-width:34px;max-height:14px}
+#quickModal .mh-visa-pick .mh-visa-logo-qnb{max-width:16px;max-height:15px}
+#quickModal .mh-visa-pick .mh-visa-logo-valu{max-width:26px;max-height:9px}
+#quickModal .mh-visa-pick .mh-visa-logo-contact{max-width:32px;max-height:12px}
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  width:21px;height:21px;padding:0;overflow:hidden;
+  background:rgba(255,255,255,.95);border-radius:7px;
+  box-shadow:0 2px 7px rgba(0,0,0,.16);align-self:auto;
+  margin-inline-start:0}
+#quickModal .mh-visa-pick .mh-mv-logo-generic .mh-brand-svg{
+  width:21px;height:21px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo{
+  max-width:40px;max-height:13px}
+/* 2.0.55: Visa logos exactly like the old (2.0.46) screenshot —
+   every logo on the same top line. The slot was centring the
+   chip vertically in a taller box, so Vodafone/Contact sat
+   lower than the rest; the slot is now a fixed-height top line
+   with the chip pinned to its top. Fawry is its full original
+   logo (white ball on yellow) as a square icon, no capsule. */
+#quickModal .mh-visa-pick-top{align-items:flex-start !important}
+#quickModal .mh-visa-pick-logo-slot{
+  height:21px;align-self:flex-start;align-items:flex-start}
+#quickModal .mh-visa-pick .mh-mv-logo-chip{
+  align-self:flex-start;margin-top:0}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry{
+  background:transparent !important;border-radius:7px;
+  overflow:hidden;box-shadow:none !important}
+#quickModal .mh-visa-pick .mh-visa-logo-fawry{
+  max-width:21px;max-height:21px;
+  display:block;border-radius:7px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-visa-logo-fawry{
+  width:14px;height:14px;max-width:14px;max-height:14px}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
+  width:21px;height:21px;max-width:21px;max-height:21px}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry .mh-visa-logo-fawry{
+  width:14px;height:14px;max-width:14px;max-height:14px}
+/* 2.0.56: old amount selected on the edit keypad */
+#qmCalcExprPreview.qm-calc-selected{
+  background:color-mix(in srgb,var(--mint) 28%,transparent);
+  border-radius:8px;padding:1px 8px}
+/* 2.0.56: wallet row amounts centered under the header boxes —
+   same three equal columns and inline padding as the green header */
+/* 2.0.56: Visa logos up and right a bit */
+#quickModal .mh-visa-pick .mh-mv-logo-chip{transform:translate(3px,-3px)}
+#quickModal .mh-visa-pick .mh-visa-logo-suez{max-width:20px;max-height:9px}
+#quickModal .mh-visa-pick .mh-visa-logo-fawry{width:21px;height:21px;flex:0 0 21px}
+/* 2.0.57: Vodafone logo up a bit on home and in the picker */
+#quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
+  transform:translate(3px,-6px)}
+#quickModal .mh-visa-pick .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:21px;height:21px;min-width:21px;min-height:21px;
+  aspect-ratio:1;flex:0 0 21px;padding:0}
+#quickModal .mh-visa-pick-grid.mh-picker-dense .mh-mv-logo-chip.mh-mv-logo-fawry{
+  width:14px;height:14px;min-width:14px;min-height:14px;flex:0 0 14px}
+/* 2.0.65/2.0.66 (Mohamed): Visa picker cards 100px wide (was 106),
+   height exactly 64px; 2.0.66 widens the gap 7 -> 10px and takes
+   the extra 6px off the grid inline padding (9 -> 6px a side) so
+   card width/height stay 100x64. Logos keep object-fit:contain. */
+#quickModal .mh-visa-pick-grid{padding-inline:6px;box-sizing:border-box}
+#quickModal .mh-visa-pick .mh-mv-logo{object-fit:contain}
