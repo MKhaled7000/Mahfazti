@@ -625,3 +625,8 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
 /* 2.0.65: wallet search with no match */
 .mh-wallet-no-results{padding:30px 16px;text-align:center;
   color:var(--muted);font-weight:700;font-size:var(--fs-body)}
+
+/* 2.0.68 (Mohamed): wallet names one line filling the gap; zeros gray */
+#wallet .listitem.mh-wone-row{grid-template-columns:minmax(0,1.7fr) minmax(0,.65fr) minmax(0,.65fr)}
+#wallet .mh-wone-name-line b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
+#wallet .mh-zero{color:var(--muted)}

@@ -2205,3 +2205,8 @@ html[data-hide-tx-icons="on"] #stmtTransactionsFeed .tx-row,html[data-hide-tx-ic
 .mh-snap-when{font-weight:700}
 .mh-snap-source{color:var(--text-sub,var(--muted));font-size:var(--fs-micro);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 2.0.68: touch targets at least 40px */
+.ym-stepper .step-arrow{min-width:40px;min-height:40px}
+.search-inner-filter-btn{min-width:40px;min-height:40px}
+.utb-ico-btn{min-width:40px;min-height:40px}

@@ -63,7 +63,7 @@
     </div>
     <div class="ym-stepper utb-stepper" id="transNavStepper" dir="ltr">
       <button type="button" class="step-arrow" onclick="shiftTransPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-      <button type="button" class="step-label" onclick="openTransPeriodPicker()" id="homePeriodLabel">نوفمبر 2026</button>
+      <button type="button" class="step-label" onclick="openTransPeriodPicker()" id="homePeriodLabel"></button>
       <button type="button" class="step-arrow" onclick="shiftTransPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
     </div>
   </div>
@@ -92,7 +92,7 @@
     </div>
     <div class="ym-stepper utb-stepper" id="repStepperBox" dir="ltr">
       <button type="button" class="step-arrow" onclick="shiftReportPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-      <button type="button" class="step-label" onclick="openReportPeriodPicker()" id="repPeriodLabel">نوفمبر 2026</button>
+      <button type="button" class="step-label" onclick="openReportPeriodPicker()" id="repPeriodLabel"></button>
       <button type="button" class="step-arrow" onclick="shiftReportPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
     </div>
   </div>
@@ -571,7 +571,7 @@
         </button>
         <div class="ym-stepper u-ml-auto" id="catDetailStepperBox" dir="ltr">
           <button type="button" class="step-arrow" onclick="shiftCatDrillPeriod(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-          <button type="button" class="step-label" onclick="openCatDrillPeriodPicker()" id="catDetailStepLabel">نوفمبر 2026</button>
+          <button type="button" class="step-label" onclick="openCatDrillPeriodPicker()" id="catDetailStepLabel"></button>
           <button type="button" class="step-arrow" onclick="shiftCatDrillPeriod(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
         </div>
       </div>
@@ -601,7 +601,7 @@
         </div>
         <div class="ym-stepper utb-stepper" dir="ltr">
           <button type="button" class="step-arrow" onclick="shiftStatementMonth(-1)" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
-          <button type="button" class="step-label" onclick="openStatementPeriodModeDialog()" id="stmtPeriodLabel">نوفمبر 2026</button>
+          <button type="button" class="step-label" onclick="openStatementPeriodModeDialog()" id="stmtPeriodLabel"></button>
           <button type="button" class="step-arrow" onclick="shiftStatementMonth(1)" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
         </div>
       </div>
@@ -1006,7 +1006,7 @@
 
 <!-- 2.4 About App Modal -->
 <div class="modal fullpage-modal more-subpage" id="aboutAppModal" onclick="if(event.target===this)this.classList.remove('show')">
-  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div><div class="utb-right"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V2.0.68</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
+  <div class="sheet fullpage-sheet"><header class="top unified-top-bar"><div class="utb-left"><button type="button" class="utb-ico-btn" title="رجوع" onclick="document.getElementById('aboutAppModal').classList.remove('show')" aria-label="رجوع">←</button><button type="button" class="utb-tab-btn" onclick="document.getElementById('aboutAppModal').classList.remove('show')">معلومات التطبيق</button></div></header><div class="dev-profile-card compact-dev-card more-page-identity u-cur-pointer" ><div class="dev-card-left"><div class="dev-card-logo"><img src="icon.svg" alt="محفظتي"></div><div class="dev-card-info"><b>محفظتي</b><span>مديرك المالي الذكي</span></div></div><span class="tag u-bdc-var-mint u-c-var-mint u-p-4px-10px u-fs-var-fs-caption" id="aboutVerBadge">V2.0.68</span></div><div class="u-bg-var-surface u-bd-1px-solid-var-line2 u-br-var-r u-p-10px u-fs-var-fs-caption u-lh-1-7 u-c-var-text-sub u-ta-right">
       <div>• التخزين: على جهازك وحده، مع قفل برمز PIN أو البصمة</div>
       <div>• النسخ الاحتياطي: ملف تصدير واستيراد تحتفظ به، ونسخ تلقائي محلي، ونسخة على جوجل درايف لحسابك</div>
       <div>• التطبيق يفتح ويشتغل بدون إنترنت؛ النسخ على جوجل درايف يحتاج اتصال</div>
@@ -1177,7 +1177,7 @@
     <div class="adp-head">
       <button type="button" class="adp-nav adp-year" onclick="shiftAppDatePickerYear(-1)" title="سنة لورا" aria-label="سنة لورا">‹‹</button>
       <button type="button" class="adp-nav" onclick="shiftAppDatePickerMonth(-1)" title="شهر لورا" aria-label="شهر لورا">‹</button>
-      <button type="button" class="adp-ym-label" id="adpMonthYearLbl" onclick="openAppDatePickerYM()" title="اختر الشهر والسنة">نوفمبر 2026</button>
+      <button type="button" class="adp-ym-label" id="adpMonthYearLbl" onclick="openAppDatePickerYM()" title="اختر الشهر والسنة"></button>
       <button type="button" class="adp-nav" onclick="shiftAppDatePickerMonth(1)" title="شهر لقدام" aria-label="شهر لقدام">›</button>
       <button type="button" class="adp-nav adp-year" onclick="shiftAppDatePickerYear(1)" title="سنة لقدام" aria-label="سنة لقدام">››</button>
     </div>

@@ -252,8 +252,8 @@ function renderAccountsAndCards(){
         <span class="mh-wone-who"><span class="mh-wone-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard,'',true)}</span>
         <span class="mh-wone-main"><span class="mh-wone-name-line"><b data-xw-raw>${esc(it.name)}</b></span>${mhWCur(it)}</span></span>
         <span class="mh-wone-nums">
-          <span class="mh-wone-col" aria-label="${xwTrHead('السحب')}"><b class="red" dir="ltr">${maskable(fmtNum(it.disp_spent))}</b></span>
-          <span class="mh-wone-col" aria-label="${it.availLabel}"><b class="${signCls(it.disp_avail) || 'blue'}" dir="ltr">${maskable(fmtNum(it.disp_avail))}</b></span>
+          <span class="mh-wone-col" aria-label="${xwTrHead('السحب')}"><b class="${amtCls(it.disp_spent,'red')||'mh-zero'}" dir="ltr">${maskable(fmtNum(it.disp_spent))}</b></span>
+          <span class="mh-wone-col" aria-label="${it.availLabel}"><b class="${signCls(it.disp_avail) || 'mh-zero'}" dir="ltr">${maskable(fmtNum(it.disp_avail))}</b></span>
         </span>
         ${mhWBtns(it)}
       </div>`;

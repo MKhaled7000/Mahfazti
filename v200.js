@@ -220,7 +220,7 @@ function mhHeroTopHtml(net){
   return `<div class="mh-hero-top">
     <span class="mh-brand mh-page-title"><img src="icon.svg" alt="" class="mh-brand-logo"> ${mhT('محفظتي','Mahfazti')}</span>
     <span class="mh-hero-net"><small>${mhT('صافي الرصيد الحالي','Current net balance')}</small>
-    <span class="mh-hero-bal"><b dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></span></span>
+    <span class="mh-hero-bal"><b class="${signCls(net)}" dir="ltr">${esc(mhMoney(net))}</b><span>ج.م</span></span></span>
   </div>`;
 }
 function mhHeroStripHtml(cur){

@@ -1576,3 +1576,8 @@ html[data-mh-picker="current"] #quickModal .quick-grid.mh-picker-dense .qg-item:
    card width/height stay 100x64. Logos keep object-fit:contain. */
 #quickModal .mh-visa-pick-grid{padding-inline:6px;box-sizing:border-box}
 #quickModal .mh-visa-pick .mh-mv-logo{object-fit:contain}
+
+/* 2.0.68: back arrow same direction everywhere; installment contrast */
+html[dir="rtl"] #quickModal .qm-back-btn span{transform:none}
+#qmCardModeWrap .inline-inst-toggle{color:#06402f;background:color-mix(in srgb,var(--mint) 22%,var(--panel))}
+html[data-mode="dark"] #qmCardModeWrap .inline-inst-toggle{color:#a7f3d0}
