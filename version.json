@@ -1,16 +1,10 @@
 {
- "version": "2.0.67",
+ "version": "2.0.68",
  "releaseDate": "2027-01-01",
  "notes": [
-  "فرق الجنيه في العرض اتصلح: مجموع الصفوف المعروضة يساوي الإجمالي المعروض في المحفظة والرئيسية وسنة السجل وجدول الأقسام الفرعية، من غير تغيير أي قيمة مخزنة.",
-  "بحث السجل بيقول نطاقه: البحث في الشهر المفتوح بس (أو السنة أو الفترة المحددة).",
-  "معاملة جديدة بتبدأ بآخر حساب وتصنيف استخدمتهم فعليًا، بدل أول حساب وأول تصنيف كل مرة.",
-  "ترجمة بقايا عربي في الوضع الإنجليزي: تحذير رمز المرور، رؤوس الخطة السنوية، وتصنيفات ليجند التقارير."
+  "تنضيف الخطوط: شلنا الخطوط المكررة الشكل والكلاسيكية، وفضلت قائمة قصيرة مميزة مع خط القاهرة، والخط المختار بس هو اللي بيتحمل."
  ],
  "notesEn": [
-  "The one-pound display difference is fixed: displayed rows now sum to the displayed total in the wallet, home cards, year view and subcategory table, with no stored value changed.",
-  "Log search now states its scope: the open month only (or the year, or the selected period).",
-  "A new transaction starts on the last account and category you actually used, instead of the first account and first category every time.",
-  "Arabic leftovers in English mode translated: the PIN warning, annual plan column headers, and report legend categories."
+  "Font cleanup: duplicate-looking and classical fonts removed, a short distinct list remains plus Cairo, and only the chosen font loads."
  ]
 }

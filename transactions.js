@@ -410,8 +410,8 @@ function renderForecastMonthlyView(){
     const mLabel = isEn ? monthNamesEn[mn-1] : monthNamesAr[mn-1];
     monthRows.push({ mn, ym, mLabel, inc: mt.inc, exp: mt.exp, net: mt.net });
   }
-  const yrNet = dispNet(yrInc, yrExp); /* 2.0.67 displayed net */
-  /* 2.0.67: month rows display-allocated per column; row net is
+  const yrNet = dispNet(yrInc, yrExp); /* 2.0.68 displayed net */
+  /* 2.0.68: month rows display-allocated per column; row net is
      displayed income minus displayed expenses, so every column
      sums to its displayed year total. */
   const _dInc = dispAlloc(monthRows.map(r=>r.inc), yrInc);
@@ -754,7 +754,7 @@ function renderTransactionsScreen(){
       const mLabel = isEn ? monthNamesEn[mn-1] : monthNamesAr[mn-1];
       monthRows.push({ mn, ym, mLabel, inc: mt.inc, exp: mt.exp, net: mt.net });
     }
-    const yrNet = dispNet(yrInc, yrExp); /* 2.0.67 displayed net */
+    const yrNet = dispNet(yrInc, yrExp); /* 2.0.68 displayed net */
     const _dInc = dispAlloc(monthRows.map(r=>r.inc), yrInc);
     const _dExp = dispAlloc(monthRows.map(r=>r.exp), yrExp);
     monthRows.forEach((r,i)=>{ r.dInc=_dInc[i]; r.dExp=_dExp[i]; r.dNet=round2(r.dInc-r.dExp); });
@@ -875,7 +875,7 @@ function renderTransactionsScreen(){
   if(q || accFilter || hasAdv){
     const fInc = round2(combined.filter(x=>x.type==='income').reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fExp = round2(combined.filter(x=>isActualExpenseTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
-    const fNet = dispNet(fInc, fExp); /* 2.0.67 */
+    const fNet = dispNet(fInc, fExp); /* 2.0.68 */
     const fIncEl = document.getElementById('incomeHero');
     fIncEl.textContent = maskable(fmtSum(fInc)); fIncEl.className = amtCls(fInc,'blue');
     const fExpEl = document.getElementById('expenseHero');
@@ -889,7 +889,7 @@ function renderTransactionsScreen(){
     const tExpEl = document.getElementById('expenseHero');
     tExpEl.textContent = maskable(fmtSum(t.exp)); tExpEl.className = amtCls(t.exp,'red');
     const remEl = document.getElementById('remaining');
-    const _dNet = dispNet(t.inc, t.exp); /* 2.0.67 */
+    const _dNet = dispNet(t.inc, t.exp); /* 2.0.68 */
     remEl.textContent = maskable(fmtSum(_dNet));
     remEl.className = signCls(_dNet);
   }

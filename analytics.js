@@ -179,7 +179,7 @@ function renderReportsScreen(){
   const expData = getReportFilteredTransactions(false);
   const totIncPeriod = round2(incData.list.reduce((s,t)=>s+analyticsBaseAmount(t), 0));
   const totExpPeriod = round2(expData.list.reduce((s,t)=>s+analyticsBaseAmount(t), 0));
-  const totNetPeriod = dispNet(totIncPeriod, totExpPeriod); /* 2.0.67 */
+  const totNetPeriod = dispNet(totIncPeriod, totExpPeriod); /* 2.0.68 */
   const boxInc = document.getElementById('repBoxTotalInc');
   const boxExp = document.getElementById('repBoxTotalExp');
   if(boxInc) boxInc.textContent = maskable(egpSmart(totIncPeriod));
@@ -397,7 +397,7 @@ function renderCategoryDrillDownContent(){
     bySub.set(sub, round2((bySub.get(sub)||0) + analyticsBaseAmount(t)));
   }
   const subEntries = [...bySub.entries()].sort((a,b)=>b[1]-a[1]);
-  /* 2.0.67: subcategory rows display-allocated to the shown total */
+  /* 2.0.68: subcategory rows display-allocated to the shown total */
   const _subDisp = dispAlloc(subEntries.map(([,amt])=>amt), totalCatAmt);
   const subRowsHtml = subEntries.map(([sub, amt], _si)=>{
     const dAmt = _subDisp[_si];

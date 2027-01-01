@@ -7,7 +7,7 @@
   position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;overflow:hidden;
   background:#f3ead9;color:#173b2e;
-  font-family:'Almarai','Tajawal',sans-serif;
+  font-family:'Almarai',sans-serif;
   animation:mhSplashOut .45s ease 1.15s forwards;
 }
 .mh-splash-icon{width:min(58vw,232px);height:auto;display:block}

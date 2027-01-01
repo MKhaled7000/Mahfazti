@@ -162,7 +162,7 @@ const fmtNum=n=>(state.prefs?.homeDecimals ? fmt(n) : fmtInt(n));
 const egp=n=>fmt(n)+' EGP';
 const egpSmart=n=>fmtNum(n)+' EGP';
 const fmtSum=n=>fmtNum(n); /* one number format for all summary strips — the old mizan-only 2-decimals rule made Analytics and Wallet show the same total in different formats */
-/* 2.0.67: displayed rows must sum to the displayed total. Rounding
+/* 2.0.68: displayed rows must sum to the displayed total. Rounding
    each row and the total on its own lost a pound on screen
    (33.335 x3 showed 33+33+33 beside a 100 total). Largest-remainder
    allocation: floor every row to the display unit (whole pound, or
@@ -185,7 +185,7 @@ const dispAlloc=(vals,total)=>{
   while(rem<0){base[order[order.length-1-(k%order.length)].i]--;rem++;k++;}
   return base.map(v=>{const x=round2(v*unit);return x===0?0:x;});
 };
-/* 2.0.67: a displayed net beside displayed income/expenses equals
+/* 2.0.68: a displayed net beside displayed income/expenses equals
    displayed income minus displayed expenses (same pound rule). */
 const dispNet=(inc,exp)=>state.prefs?.homeDecimals
   ? round2((Number(inc)||0)-(Number(exp)||0))

@@ -300,7 +300,7 @@ function renderHomeScreen(){
   </section>`;
 }
 
-/* 2.0.67: home cards display-allocated against their header totals
+/* 2.0.68: home cards display-allocated against their header totals
    (included rows only), so shown cards sum to the shown total. */
 function mhHomeCardsAlloc(accs, cards){
   const t = mhHomeCardTotals(accs, cards);

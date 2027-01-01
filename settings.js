@@ -283,31 +283,25 @@ let _pendingTheme = null;
 let _pendingFontFamily = null;
 const FONT_STACKS = {
   'system': "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Tahoma', sans-serif",
-  'Arial': "Arial, 'Noto Sans Arabic', sans-serif",
-  'Calibri': "Calibri, 'Segoe UI', 'Noto Sans Arabic', sans-serif",
-  'Tahoma': "Tahoma, 'Noto Sans Arabic', sans-serif",
-  'Segoe UI': "'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif",
-  'Verdana': "Verdana, Tahoma, 'Noto Sans Arabic', sans-serif",
-  'Times New Roman': "'Times New Roman', 'Amiri', serif",
-  'Georgia': "Georgia, 'Amiri', serif",
-  'Noto Sans Arabic': "'Noto Sans Arabic', system-ui, sans-serif",
-  'IBM Plex Sans Arabic': "'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif",
-  'Tajawal': "'Tajawal', 'Noto Sans Arabic', sans-serif",
-  'Almarai': "'Almarai', 'Noto Sans Arabic', sans-serif",
-  'Readex Pro': "'Readex Pro', 'Noto Sans Arabic', sans-serif",
-  'Alexandria': "'Alexandria', 'Noto Sans Arabic', sans-serif",
-  'Rubik': "'Rubik', 'Noto Sans Arabic', sans-serif",
-  'Vazirmatn': "'Vazirmatn', 'Noto Sans Arabic', sans-serif",
-  'Changa': "'Changa', 'Noto Sans Arabic', sans-serif",
-  'Mada': "'Mada', 'Noto Sans Arabic', sans-serif",
-  'El Messiri': "'El Messiri', 'Noto Sans Arabic', sans-serif",
-  'Amiri': "'Amiri', 'Noto Sans Arabic', serif",
-  'Roboto': "'Roboto', 'Noto Sans Arabic', sans-serif",
-  'Inter': "'Inter', 'Noto Sans Arabic', sans-serif",
-  'Poppins': "'Poppins', 'Noto Sans Arabic', sans-serif"
+  'Cairo': "'Cairo', system-ui, sans-serif",
+  'Almarai': "'Almarai', system-ui, sans-serif",
+  'Rubik': "'Rubik', system-ui, sans-serif",
+  'Changa': "'Changa', system-ui, sans-serif",
+  'IBM Plex Sans Arabic': "'IBM Plex Sans Arabic', system-ui, sans-serif"
 };
+/* 2.0.68: only the chosen font loads, when chosen. Almarai ships with the
+   splash link in index.html; the rest load on demand. */
+const _loadedFonts = new Set(['Almarai']);
+function mhLoadFont(key){
+  if(!key || key==='system' || _loadedFonts.has(key) || !FONT_STACKS[key]) return;
+  _loadedFonts.add(key);
+  const l=document.createElement('link'); l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(key).replace(/%20/g,'+')+':wght@400;600;700&display=swap';
+  document.head.appendChild(l);
+}
 function previewFontFamily(fontKey){
-  _pendingFontFamily = fontKey || 'system';
+  _pendingFontFamily = FONT_STACKS[fontKey] ? fontKey : 'system';
+  mhLoadFont(_pendingFontFamily);
   requestAnimationFrame(()=>{
     document.documentElement.style.setProperty('--app-font', FONT_STACKS[_pendingFontFamily] || FONT_STACKS.system);
   });
@@ -373,7 +367,8 @@ function applyPreferences(){
   }
   applyFontScale(p.fontScale); /* 12 default / 11 / 14 / 16 / 18, app-wide */
   applyMoneyScale(p.moneyScale);
-  const fKey = FONT_STACKS[p.fontFamily] ? p.fontFamily : 'system'; /* saved Cairo (removed) falls back to device font */
+  const fKey = FONT_STACKS[p.fontFamily] ? p.fontFamily : 'system'; /* a deleted font falls back to the device font, other prefs untouched */
+  mhLoadFont(fKey);
   document.documentElement.style.setProperty('--app-font', FONT_STACKS[fKey] || FONT_STACKS.system);
   setv('prefFontFamily', fKey);
   /* identity normalized to the 4 themes; mode is fixed per identity */

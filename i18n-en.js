@@ -827,19 +827,9 @@ const XW_EN_RUNS = {
 "افتراضي النظام": "System default",
 "خط الموبايل القياسي": "Standard mobile font",
 "العربي": "Arabic",
-"تجوال": "Tajawal",
 "المراعي": "Almarai",
-"ريدكس": "Readex",
-"الإسكندرية": "Alexandria",
 "روبيك": "Rubik",
-"وزير": "Wazir",
 "تشانجا": "Changa",
-"مدى": "Mada",
-"المسيري": "El Messiri",
-"أميري": "Amiri",
-"روبوتو": "Roboto",
-"إنتر": "Inter",
-"بوبينز": "Poppins",
 "إخفاء الأرقام": "Hide numbers",
 "الفواصل العرضية": "Horizontal dividers",
 "حسب التصميم الحالي": "By current design",
@@ -1466,7 +1456,7 @@ const XW_EN_RUNS = {
 "قبل إصلاح السجلات القديمة":"Before repairing old records",
 "تم تحديث استحقاق مشتريات البطاقات القديمة مع حفظ نسخة استعادة":"Old card purchase due dates updated, with a restore point saved",
 "وسجلاته والأثر المعروض على بقية المحفظة؟":"and its records and the effect shown on the rest of the wallet?",
-/* 2.0.67: PIN privacy warning + default subcategories that showed
+/* 2.0.68: PIN privacy warning + default subcategories that showed
    Arabic inside the English reports legend. */
 "يقفل واجهة التطبيق فقط ولا يشفّر قاعدة البيانات المحلية على الجهاز. للحماية الأقوى استخدم قفل الجهاز نفسه، والنسخة الاحتياطية المشفرة بكلمة مرور عند التصدير":"locks only the app interface and does not encrypt the local database on this device. For stronger protection use your device lock itself, and the password-encrypted backup when exporting",
 "سوبر ماركت":"Supermarket","قهوة":"Coffee","بنزين":"Fuel","تاكسي":"Taxi","مترو":"Metro",

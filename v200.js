@@ -349,7 +349,7 @@ function mh200TopSearch(kind, val){
     if(inp){ inp.value = val; if(typeof renderReportsScreen === 'function') renderReportsScreen(); }
   }
 }
-/* 2.0.67: log search only covers the open period — say so in the
+/* 2.0.68: log search only covers the open period — say so in the
    search box itself (month, year, or the picked date range). */
 function mhLogSearchPlaceholder(){
   const adv = (typeof transAdvFilter !== 'undefined') ? transAdvFilter : {};
@@ -401,7 +401,7 @@ function mh200SyncTopOne(kind){
   if(gInp) gInp.placeholder = kind === 'trans'
     ? mhLogSearchPlaceholder()
     : mhT('ابحث في البنود...','Search categories...');
-  /* 2.0.67: the hidden drawer input says the same scope */
+  /* 2.0.68: the hidden drawer input says the same scope */
   if(kind === 'trans'){
     const drawer = document.getElementById('actSearch');
     if(drawer) drawer.placeholder = mhLogSearchPlaceholder();

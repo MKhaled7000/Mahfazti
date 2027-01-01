@@ -72,10 +72,10 @@ function planRowTotals(row){
 }
 function planRowName(r){
   const n=r.ym?String(r.label||'').replace(/\s*\d{4}\s*$/,''):String(r.label||'');
-  /* 2.0.67: month row heads follow the app language */
+  /* 2.0.68: month row heads follow the app language */
   return (typeof xwTrIfEn==='function')?xwTrIfEn(n):n;
 }
-/* 2.0.67: plan column heads — the app's own default column names
+/* 2.0.68: plan column heads — the app's own default column names
    translate in English; a name the user typed stays as typed. */
 function planColLabel(name){
   const s=String(name||'');

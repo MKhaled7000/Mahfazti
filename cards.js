@@ -202,7 +202,7 @@ function renderAccountsAndCards(){
     currency:c.currency, spent:cardTotalOutstanding(c),
     avail:cardCurrentAvailable(c), availLabel:xwTrHead('المتاح')
   }));
-  /* 2.0.67: rows included in a section total are display-allocated
+  /* 2.0.68: rows included in a section total are display-allocated
      so their shown sum equals the shown total (dispAlloc). Rows
      excluded from totals keep their own rounding. */
   const mhWAlloc=(items,key,total)=>{

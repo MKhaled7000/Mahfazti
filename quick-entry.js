@@ -783,7 +783,7 @@ function setQuickTxType(t){
       qmState.subCategory = '';
     }
   }
-  if(isTrn && !qmState.editId) qmState.toAccountId = ''; /* 2.0.67: last transfer destination */
+  if(isTrn && !qmState.editId) qmState.toAccountId = ''; /* 2.0.68: last transfer destination */
   syncQmRecurringUI();
   // V15.3.127: وضع التعديل بيتميز عن وضع الإضافة (زرار Save أخضر في التعديل وأحمر في الإضافة)
   syncQmEditActionBar();
@@ -1007,7 +1007,7 @@ const QM_EMPTY = {
 };
 const QM_ICON_GRID = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
 const QM_ICON_LIST = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
-/* 2.0.67: a new transaction starts on the last account and category
+/* 2.0.68: a new transaction starts on the last account and category
    actually used for that type — not always the default/first account
    and first category (which read as fixed Cash/Food). Falls back to
    the saved default account, then the first account/category, so the
@@ -1144,7 +1144,7 @@ function renderQuickPickers(){
     document.getElementById('qmCatSelectedText').textContent = 'لا توجد أقسام';
   } else {
     /* 2.0.37: preselect a category so its name shows.
-       2.0.67: the last category actually used for this type first,
+       2.0.68: the last category actually used for this type first,
        else the first category. */
     if(!qmState.category || !tree[qmState.category]){
       const last = qmState.editId ? null : qmLastUsed(qmState.type);
