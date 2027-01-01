@@ -1,10 +1,12 @@
 {
- "version": "2.0.77",
+ "version": "2.0.78",
  "releaseDate": "2027-01-01",
  "notes": [
-  "إصلاح تعديل وصف شراء بطاقة مسدد جزئيًا: كان بيترفض غلط كأن المبلغ زاد بقيمة المسدد، وبقى يتعدل عادي، والزيادة الحقيقية فوق المتاح لسه بتتمنع."
+  "تعديل مبلغ التقسيط من السجل بيتحسب بنسب العملية الأصلية مش شروط البطاقة الحالية، والزيادة فوق المتاح بتتمنع.",
+  "تعديل الوصف بس ما بيغيرش تاريخ الاستحقاق؛ إعادة حسابه عند تغيير تاريخ الشراء بس."
  ],
  "notesEn": [
-  "Fixed editing the description of a partly paid card purchase: it was wrongly rejected as if the amount had increased by the paid part; it now saves normally, and a real increase above the available balance is still blocked."
+  "Editing an installment amount from the log now uses the operation's original rates, not the card's current terms, and increases above the available balance are blocked.",
+  "Editing only the description no longer changes the due date; it is recalculated only when the purchase date changes."
  ]
 }

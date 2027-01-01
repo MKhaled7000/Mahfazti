@@ -1401,8 +1401,9 @@ function qmSaveEditTx(ctx){
       if(monthsChanged&&cardOperationHasPayments(op))return toast('لا يمكن تغيير المدة بعد تسجيل سداد');
       if(op){
         const _card=state.cards.find(c=>c.id===op.cardId);
-        const _oldNeed=cardPurchaseNeed(_card, Number(op.amount)||0, op.type, Number(op.months)||12);
-        const _newNeed=cardPurchaseNeed(_card, amount, op.type, nextMonths);
+        const _origRates=typeof cardOpOriginalRates==='function'?cardOpOriginalRates(op):null;
+        const _oldNeed=cardPurchaseNeed(_card, Number(op.amount)||0, op.type, Number(op.months)||12, _origRates);
+        const _newNeed=cardPurchaseNeed(_card, amount, op.type, nextMonths, _origRates);
         if(cardPurchaseExceedsLimit(_card, round2(_newNeed-_oldNeed))){
           const avail=cardCurrentAvailable(_card);
           return toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(avail)+')','Amount exceeds the card available balance ('+fmt(avail)+')'),{immediate:true,cls:'mh-top-toast'});
@@ -1418,15 +1419,19 @@ function qmSaveEditTx(ctx){
       t.time = ctx.time;
       Object.assign(t,currencySnapshot);
       if(op){
+        const _dateChanged=String(op.date||'').slice(0,10)!==String(date||'').slice(0,10);
+        const _origRates=typeof cardOpOriginalRates==='function'?cardOpOriginalRates(op):null;
         op.title = title;
         op.amount = amount;
         op.date = date;
         Object.assign(op,currencySnapshot);
         const card = state.cards.find(c=>c.id===op.cardId);
-        if(card)op.dueDate=dueDateFor(card,date);
+        /* 2.0.78: dueDate follows the purchase date only; a
+           description-only edit must not recompute it. */
+        if(card&&_dateChanged)op.dueDate=dueDateFor(card,date);
         if(op.type === 'installment' && card && financialTermsChanged){
           if(monthsChanged)op.months=nextMonths;
-          if(typeof recalculateInstallmentOpWithTerms==='function'){ op.purchaseMonth=date.slice(0,7); recalculateInstallmentOpWithTerms(op,card,monthsChanged?undefined:op.monthlyRate,monthsChanged?undefined:op.adminRate); }
+          if(typeof recalculateInstallmentOpWithTerms==='function'){ op.purchaseMonth=date.slice(0,7); recalculateInstallmentOpWithTerms(op,card,_origRates?_origRates.monthlyRate:op.monthlyRate,_origRates?_origRates.adminRate:op.adminRate); }
           else qmApplyInstallmentPlan(op, card, Number(op.months)||12, date, {preserve:true});
         }
         if(split&&card){

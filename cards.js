@@ -612,12 +612,14 @@ function openEditCardOpModal(opId){
         return false;
       }
     }
+    const _dateChanged=String(op.date||'').slice(0,10)!==String(nextDate||'').slice(0,10);
     op.title = title;
     op.amount = amount;
     op.purchaseMonth = pYM;
     op.date = nextDate;
     Object.assign(op,operationCurrencySnapshot);
-    op.dueDate = card ? dueDateFor(card, op.date) : op.dueDate;
+    /* 2.0.78: dueDate recomputes only when the purchase date changes. */
+    if(card&&_dateChanged)op.dueDate = dueDateFor(card, op.date);
 
     if(isInst&&changed){
       const months = num('edOpMonths') || 12;

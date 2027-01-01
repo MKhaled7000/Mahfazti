@@ -294,8 +294,19 @@ function cardPurchaseExceedsLimit(card, extraNeed){
   if(!card || (Number(card.limit)||0)<=0) return false;
   return round2(extraNeed) > round2(cardCurrentAvailable(card));
 }
-function cardPurchaseNeed(card, amount, opType, months){
-  if(opType==='installment') return computeCardInstallmentNumbers(card, amount, months||12).total;
+/* 2.0.78: an existing installment op keeps its own original rates.
+   Editing its amount from the log must not silently reprice it with
+   the card's current terms. Rates stored on the op win; older ops
+   derive them from their stored interest/admin fee. */
+function cardOpOriginalRates(op){
+  if(!op||op.type!=='installment')return null;
+  const amount=Number(op.amount)||0, months=Number(op.months)||12;
+  const monthlyRate=Number.isFinite(op.monthlyRate)?Number(op.monthlyRate):(amount&&months?round2(((Number(op.interest)||0)/(amount*months))*100)/100:undefined);
+  const adminRate=Number.isFinite(op.adminRate)?Number(op.adminRate):(amount?round2(((Number(op.adminFee)||0)/amount)*100)/100:undefined);
+  return {monthlyRate,adminRate};
+}
+function cardPurchaseNeed(card, amount, opType, months, rates){
+  if(opType==='installment') return computeCardInstallmentNumbers(card, amount, months||12, rates?rates.monthlyRate:undefined, rates?rates.adminRate:undefined).total;
   return amount;
 }
 function isSuezCanalBankCard(card){

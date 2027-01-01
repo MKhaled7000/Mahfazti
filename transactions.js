@@ -959,7 +959,7 @@ function duplicateItemToday(id, kind){
   const orig = state.transactions.find(x=>String(x.id)===String(id));
   if(!orig) return;
   if(orig.linkedCardOpId||orig.linkedCommitmentPaymentId||orig.linkedCardPaymentRecordId||orig.source==='card-payment'||orig.source==='commitment-payment'){
-    toast(xwPick('لا تنسخ حركة سداد مرتبطة من سجل المعاملات؛ استخدم شاشة البطاقة أو الالتزام لتسجيل سداد جديد.','Do not copy a linked payment from the log; use the card screen to record a new payment.'));
+    toast(xwPick('لا تنسخ حركة سداد مرتبطة من سجل المعاملات؛ استخدم شاشة البطاقة أو الالتزام لتسجيل سداد جديد.','Do not copy a linked payment from the log; use the card or commitment screen to record a new payment.'));
     return;
   }
 
