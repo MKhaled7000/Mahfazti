@@ -286,11 +286,31 @@ function renderAccountsAndCards(){
   }
   const _ws=document.getElementById('walletSearchInp');
   if(_ws&&_ws.value)mhWalletSearchInput(_ws.value);
+  requestAnimationFrame(mhFitWalletNames);
 }
 
 /* 2.0.62: wallet header search filters account/card rows by name.
    DOM-only filtering keeps input focus; re-applied after each render. */
 let _walletSearchActive=false;
+
+/* 2.0.69: wallet name fits the gap in full — shrink font in steps
+   to keep one line; if still too long at the floor, wrap at spaces.
+   Never ellipsis, never break a word. */
+function mhFitWalletNames(){
+  document.querySelectorAll('#wallet .mh-wone-name-line b').forEach(b=>{
+    b.style.fontSize=''; b.style.whiteSpace='nowrap';
+    const avail=b.parentElement.clientWidth;
+    if(!avail){ b.style.whiteSpace=''; return; }
+    let size=parseFloat(getComputedStyle(b).fontSize)||14;
+    const floor=Math.max(11,size-3);
+    while(b.scrollWidth>avail && size>floor){
+      size=Math.max(floor,size-1);
+      b.style.fontSize=size+'px';
+    }
+    if(b.scrollWidth>avail){ b.style.whiteSpace='normal'; }
+  });
+}
+
 function mhWalletSearchFocus(){
   if(!_walletSearchActive){_walletSearchActive=true;
     try{history.pushState({xwGuard:2,xwSearch:1},'');}catch(_){}}

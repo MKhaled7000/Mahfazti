@@ -1,14 +1,10 @@
 {
- "version": "2.0.68",
+ "version": "2.0.69",
  "releaseDate": "2027-01-01",
  "notes": [
-  "تنضيف الخطوط: شلنا الخطوط المكررة الشكل والكلاسيكية، وفضلت قائمة قصيرة مميزة مع خط القاهرة، والخط المختار بس هو اللي بيتحمل.",
-  "أسماء المحفظة سطر واحد، الأصفار رمادي، صافي الرصيد السالب أحمر، زر الرجوع موحد، وأهداف اللمس أكبر.",
-  "شاشة البداية بتختفي عند جاهزية التطبيق، وتواريخ ثابتة اتشالت، وملفات فاضية اتحذفت من التحميل."
+  "أسماء الحسابات والبطاقات في المحفظة كاملة دايمًا: سطر واحد لو يكفي مع تصغير الخط خطوات، ولو طويلة تلف على سطرين من غير قص ولا نقط."
  ],
  "notesEn": [
-  "Font cleanup: duplicate-looking and classical fonts removed, a short distinct list remains plus Cairo, and only the chosen font loads.",
-  "Wallet names on one line, zeros gray, negative net red, unified back button, larger touch targets.",
-  "Splash hides when the app is ready, hard-coded dates removed, empty files dropped from loading."
+  "Wallet account and card names always shown in full: one line when it fits with stepped font shrinking, otherwise wrapping to two lines with no truncation."
  ]
 }
