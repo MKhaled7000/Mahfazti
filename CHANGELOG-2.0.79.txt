@@ -1,0 +1,2 @@
+Mahfazti 2.0.79
+- Wallet alignment fixed in both directions.

@@ -661,3 +661,19 @@ html[data-tab="wallet"] #mainUnifiedHeader{overflow:visible;position:relative;z-
   transform:translateX(min(calc(5.83vw - 7.95px),22.5px))}
 /* wallet keeps its RTL column order in LTR too (2.0.15), so the
    same shift applies in both directions. */
+
+/* 2.0.79 (Mohamed): wallet alignment broke when the app direction
+   is LTR — the 2.0.76 translateX shifts assumed RTL and pushed both
+   amount columns under the available box. Remove the shifts and
+   give header boxes and rows the SAME grid geometry (1fr 1fr 1fr,
+   gap 10, padding-inline 14), so column centres equal box centres
+   in both directions at any width. Long names wrap at spaces. */
+#wallet .mh-wone-nums .mh-wone-col:nth-child(1),
+#wallet .mh-wone-nums .mh-wone-col:nth-child(2){transform:none}
+#wallet .listitem.mh-wone-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+  gap:10px !important;padding-inline:14px !important}
+/* same proportions for header and rows, name column wider so
+   names stay on one line (wrap only for truly long names) */
+#wallet .mh-wsum-ol-row{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr)}
+#wallet .listitem.mh-wone-row{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr)}

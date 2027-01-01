@@ -1,12 +1,10 @@
 {
- "version": "2.0.78",
+ "version": "2.0.79",
  "releaseDate": "2027-01-01",
  "notes": [
-  "تعديل مبلغ التقسيط من السجل بيتحسب بنسب العملية الأصلية مش شروط البطاقة الحالية، والزيادة فوق المتاح بتتمنع.",
-  "تعديل الوصف بس ما بيغيرش تاريخ الاستحقاق؛ إعادة حسابه عند تغيير تاريخ الشراء بس."
+  "محاذاة المحفظة اتصلحت: عمود السحب تحت مربع السحب وعمود المتاح تحت مربع المتاح في الاتجاهين."
  ],
  "notesEn": [
-  "Editing an installment amount from the log now uses the operation's original rates, not the card's current terms, and increases above the available balance are blocked.",
-  "Editing only the description no longer changes the due date; it is recalculated only when the purchase date changes."
+  "Wallet alignment fixed: the withdraw column sits under the withdraw box and the available column under the available box, in both directions."
  ]
 }
