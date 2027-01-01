@@ -1,0 +1,2 @@
+Mahfazti 2.0.81
+- Copying an installment purchase prices the limit guard with the original operation rates (stored on the op, or derived from its stored interest/admin fee for older ops), not the card current terms; a copy whose original-rate total exceeds the available balance is blocked.
