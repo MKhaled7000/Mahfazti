@@ -440,7 +440,7 @@ function applyPreferences(){
   setv('prefAutoDriveFreq', p.autoDriveFreq || 'off');
   if(typeof updateLocalAutoFreqBtnText === 'function') updateLocalAutoFreqBtnText();
   setv('secPinInput', (p.secPinHash || p.secPin) ? '••••' : '');
-  setv('secAppLockOnStart', p.appLockOnStart === false ? '0' : '1');
+  setv('secAppLockOnStart', p.appLockOnStart === true ? '1' : '0');
   setv('secBioOnPrivacy', p.bioOnPrivacy === false ? '0' : '1');
 
   const bioBadge = document.getElementById('bioStatusBadge');
@@ -489,7 +489,7 @@ function applyPreferences(){
   const hiSw = document.getElementById('prefHideTxIcons');
   if(hiSw) hiSw.checked = !!p.hideTxIcons;
   const secAppChk = document.getElementById('secAppLockOnStartChk');
-  if(secAppChk) secAppChk.checked = (p.appLockOnStart !== false);
+  if(secAppChk) secAppChk.checked = (p.appLockOnStart === true);
   const secBioChk = document.getElementById('secBioOnPrivacyChk');
   if(secBioChk) secBioChk.checked = (p.bioOnPrivacy !== false);
   const tNames = {mint:'أخضر',blue:'أزرق',gold:'ذهبي',purple:'بنفسجي',rose:'وردي',cyan:'سماوي',orange:'برتقالي',lime:'ليموني',indigo:'نيلي',emerald:'زمردي',teal:'تركواز',sky:'سماوي فاتح',amber:'كهرماني',coral:'مرجاني',crimson:'قرمزي',fuchsia:'فوشيا',violet:'أرجواني',slate:'رمادي أزرق',olive:'زيتوني',bronze:'برونزي'};
@@ -603,7 +603,7 @@ async function saveSecuritySettings(){
     delete state.prefs.secPin;
     const cApp = document.getElementById('secAppLockOnStartChk');
     const cBio = document.getElementById('secBioOnPrivacyChk');
-    state.prefs.appLockOnStart = cApp ? !!cApp.checked : true;
+    state.prefs.appLockOnStart = cApp ? !!cApp.checked : false;
     state.prefs.bioOnPrivacy = cBio ? !!cBio.checked : true;
     applyPreferences();
     persist();
@@ -667,7 +667,7 @@ document.addEventListener('visibilitychange',function(){
 function checkAppLockOnBoot(){
   const p = state.prefs || {};
   const hasPin = !!(p.secPinHash || p.secPin);
-  const shouldLock = p.appLockOnStart !== false && (p.bioEnabled || hasPin);
+  const shouldLock = p.appLockOnStart !== false && (p.bioEnabled || hasPin); /* new users store explicit false; legacy prefs without the key keep locking */
   const lockScreen = document.getElementById('appLockScreen');
   if(!shouldLock || _appUnlockedThisSession || !lockScreen) return;
 

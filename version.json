@@ -9,7 +9,9 @@
   "سطر رأس اليوم في السجل فيه شكلين جداد B وD مع زرار تبديل، والاختيار بيتحفظ؛ الحالي هو الافتراضي.",
   "تنضيف وتقسيم ملفات الستايل من غير أي تغيير بصري.",
   "الصافي المتوقع بيتحسب بالقروش وبيتقرب عند العرض بس.",
-  "التحديث الناقص الملفات ما بيتنشطش، والإصدار السابق بيفضل شغال لحد اكتمال التحميل."
+  "التحديث الناقص الملفات ما بيتنشطش، والإصدار السابق بيفضل شغال لحد اكتمال التحميل.",
+  "فشل الحفظ على الجهاز بيظهر رسالة أوضح مع إعادة محاولة وتصدير فوري.",
+  "المستخدم الجديد بيبدأ والقفل معطل لحد ما يعد رمز أو بصمة؛ اختيار القدام ثابت."
  ],
  "notesEn": [
   "The splash is now a continuation of the system splash: same cream background and the same wallet icon in place with no jump, and the name fades in below it. The tilted card is removed.",
@@ -19,6 +21,8 @@
   "The log day header gains styles B and D with a switch button; the choice is saved and current stays the default.",
   "Style files split and cleaned with no visual change.",
   "Projected net is computed in piastres and rounded only for display.",
-  "An incomplete update never activates; the previous version keeps serving until the download completes."
+  "An incomplete update never activates; the previous version keeps serving until the download completes.",
+  "A local save failure shows a clearer message with retry and immediate export.",
+  "New users start with the app lock off until they set a PIN or biometric; existing choices are unchanged."
  ]
 }

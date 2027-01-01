@@ -44,7 +44,7 @@ function normalizePersistedState(input){
   next.prefs=next.prefs&&typeof next.prefs==='object'&&!Array.isArray(next.prefs)?next.prefs:{
     lang:'ar',fontFamily:'system',fontSize:'1',theme:'green',bgMode:'mm' /* 2.0.65: a new user starts green, not red; a saved theme choice is never touched */,userName:'',defaultAccount:'',
     privacy:false,homeDecimals:false,secPin:'',bioEnabled:false,bioCredentialId:'',
-    appLockOnStart:true,bioOnPrivacy:true,autoDriveFreq:'off',lastDriveBackup:'',
+    appLockOnStart:false /* 2.0.66: a new user is not locked before setting a PIN/biometric; saved choices untouched */,bioOnPrivacy:true,autoDriveFreq:'off',lastDriveBackup:'',
     driveClientId:''
   };
   for(const key of ['driveWebhookUrl','driveSharedSecret','driveAccessToken','driveEmail'])delete next.prefs[key];
@@ -505,6 +505,16 @@ async function persistStorageOnly(bumpRevision=true){
   return saveToIndexedDB(state);
 }
 let _pendingWalletSave=null;
+async function mhRetryPersist(){
+  const ok=await persist();
+  if(ok){ if(typeof closeAppDialog==='function')closeAppDialog(); toast('اتحفظت البيانات على الجهاز ✓',{immediate:true}); }
+}
+async function mhExportBackupNow(){
+  try{
+    const {bytes,fileName}=await mmbakBackupBytes();
+    await triggerEasyDriveSave(bytes,fileName);
+  }catch(err){ toast('تعذر تجهيز ملف النسخة الاحتياطية',{immediate:true}); }
+}
 function persist(onlyActiveScreen){
   if(state&&state.autoSnapshots)delete state.autoSnapshots;
   const previousRevision=Number(state?.storageRevision)||0;
@@ -513,7 +523,19 @@ function persist(onlyActiveScreen){
     _storageWarningShown=false;return true;
   }).catch(err=>{
     console.error('Mahfazti local persistence failed:',err);
-    _storageWarningShown=true;toast('تعذر حفظ البيانات محلياً. احتفظ بالتطبيق مفتوحاً وتحقق من مساحة التخزين.',{immediate:true});return false;
+    _storageWarningShown=true;
+    /* 2.0.66 (Mohamed): clearer storage failure with retry and an
+       immediate export, instead of a toast that only says check space. */
+    if(typeof showAppCustomForm==='function'&&!document.querySelector('#appDialogModal.show')){
+      const reason=String(err?.message||'');
+      showAppCustomForm('تعذر حفظ البيانات على الجهاز',
+        '<p class="hint">بياناتك لسه موجودة في التطبيق دلوقتي، بس الحفظ على الجهاز فشل'+(reason?' ('+esc(reason)+')':'')+'. ما تقفلش التطبيق قبل ما تحاول تاني أو تصدّر نسخة. السبب غالبًا مساحة التخزين أو وضع التصفح الخاص.</p>'+
+        '<div class="actions"><button type="button" class="primary" onclick="mhRetryPersist()">إعادة المحاولة</button>'+
+        '<button type="button" class="secondary" onclick="mhExportBackupNow()">تصدير نسخة دلوقتي</button></div>',null,true);
+    }else{
+      toast('تعذر حفظ البيانات محلياً. احتفظ بالتطبيق مفتوحاً وتحقق من مساحة التخزين.',{immediate:true});
+    }
+    return false;
   });
   _pendingWalletSave=pending;
   pending.then(()=>{if(_pendingWalletSave===pending)_pendingWalletSave=null;});
