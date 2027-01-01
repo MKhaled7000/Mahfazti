@@ -1,18 +1,10 @@
 {
- "version": "2.0.65",
+ "version": "2.0.66",
  "releaseDate": "2027-01-01",
  "notes": [
-  "شاشة بداية جديدة بتصميم البطاقة الخضراء المائلة على خلفية كريمي.",
-  "بطاقات منتقي الحساب أضيق حاجة بسيطة والارتفاع زي ما هو، وكل الـ11 باينين من غير سكرول.",
-  "قائمة الثلاث نقط في هيدر المحفظة بقت تفتح كاملة جوه الشاشة بشكل التطبيق ونص واضح في كل الثيمات.",
-  "بحث المحفظة بيعرض «مفيش نتايج» لو مفيش نتيجة وبيتمسح لما تسيب التاب.",
-  "القفل بيرجع بعد دقيقة في الخلفية لو مفعّل، وتذكير قسط البطاقة على يوم السداد، والمستخدم الجديد بيبدأ أخضر."
+  "شاشة البداية بقت استمرار لشاشة النظام: نفس الخلفية الكريمي ونفس أيقونة المحفظة في مكانها من غير قفزة، والكتابة بتظهر تحتها بهدوء. اتشالت البطاقة المائلة."
  ],
  "notesEn": [
-  "New splash screen: tilted green Visa card on a cream background.",
-  "Account-picker Visa cards are slightly narrower with the exact same height; all 11 stay visible without scrolling.",
-  "The wallet header 3-dots menu now opens fully on screen, styled like the app with readable text in every theme.",
-  "Wallet search shows a no-results message and clears when you leave the tab.",
-  "The app relocks after a minute in the background when lock is enabled, card installment reminders fall on the payment day, and new users start green."
+  "The splash is now a continuation of the system splash: same cream background and the same wallet icon in place with no jump, and the name fades in below it. The tilted card is removed."
  ]
 }
