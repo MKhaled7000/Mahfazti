@@ -282,10 +282,25 @@ function mhWalletSearchFocus(){
 }
 function mhWalletSearchInput(q){
   q=String(q||'').trim().toLowerCase();
+  let visible=0;
   document.querySelectorAll('#wallet .mh-wone-row').forEach(r=>{
     const name=(r.querySelector('.mh-wone-name-line b')?.textContent||'').toLowerCase();
-    r.classList.toggle('mh-wone-hidden',!!q&&!name.includes(q));
+    const hide=!!q&&!name.includes(q);
+    r.classList.toggle('mh-wone-hidden',hide);
+    if(!hide)visible++;
   });
+  /* 2.0.65: a wallet search with no match says so instead of
+     leaving two empty section cards. */
+  const noRes=document.getElementById('mhWalletNoResults');
+  const empty=!!q&&visible===0;
+  if(noRes){
+    noRes.textContent=(typeof mhT==='function')?mhT('مفيش نتايج','No results'):'مفيش نتايج';
+    noRes.style.display=empty?'block':'none';
+  }
+  const accView=document.getElementById('walletViewAcc');
+  const cardsBlock=document.getElementById('walletCardsBlock');
+  if(accView)accView.style.display=empty?'none':'';
+  if(cardsBlock)cardsBlock.style.display=empty?'none':'';
 }
 function mhClearWalletSearch(){
   const inp=document.getElementById('walletSearchInp');

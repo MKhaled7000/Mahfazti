@@ -494,9 +494,9 @@ function applyPreferences(){
   if(secBioChk) secBioChk.checked = (p.bioOnPrivacy !== false);
   const tNames = {mint:'أخضر',blue:'أزرق',gold:'ذهبي',purple:'بنفسجي',rose:'وردي',cyan:'سماوي',orange:'برتقالي',lime:'ليموني',indigo:'نيلي',emerald:'زمردي',teal:'تركواز',sky:'سماوي فاتح',amber:'كهرماني',coral:'مرجاني',crimson:'قرمزي',fuchsia:'فوشيا',violet:'أرجواني',slate:'رمادي أزرق',olive:'زيتوني',bronze:'برونزي'};
   const tLbl = document.getElementById('themePreviewName');
-  if(tLbl) tLbl.textContent = tNames[p.theme || 'coral'] || 'اختيار اللون';
+  if(tLbl) tLbl.textContent = tNames[p.theme || 'green'] || 'اختيار اللون';
   document.querySelectorAll('#themeSelector .theme-dot-card').forEach(b=>{
-    b.classList.toggle('active', b.dataset.theme === (p.theme || 'coral'));
+    b.classList.toggle('active', b.dataset.theme === (p.theme || 'green'));
   });
   const abTog = document.getElementById('prefAutoBackupToggle');
   const abSel = document.getElementById('prefAutoDriveFreq');
@@ -649,6 +649,21 @@ async function registerBiometricLock(){
   }
 }
 
+/* 2.0.65: if the app lock is enabled and the app stayed in the
+   background for a minute or more, lock again on return. Short
+   switches (under a minute) do not relock. */
+let _mhHiddenAt=null;
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'){_mhHiddenAt=Date.now();return;}
+  if(document.visibilityState==='visible'&&_mhHiddenAt){
+    const awayMs=Date.now()-_mhHiddenAt;
+    _mhHiddenAt=null;
+    if(awayMs>=60000){
+      _appUnlockedThisSession=false;
+      checkAppLockOnBoot();
+    }
+  }
+});
 function checkAppLockOnBoot(){
   const p = state.prefs || {};
   const hasPin = !!(p.secPinHash || p.secPin);

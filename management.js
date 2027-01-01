@@ -166,9 +166,15 @@ function xwDueReminderItems(){
         items.push({ key:'card:'+op.id+':'+dueDate, title:op.title || 'مستحق بطاقة', dueDate });
     }
     if(op.type === 'installment'){
+      /* 2.0.65: the installment reminder falls on the card's
+         payment day (payDay), not the first of the month.
+         dateForMonthDay clamps to the month's last day. */
+      const card=(state.cards||[]).find(c=>String(c.id)===String(op.cardId));
+      const payDay=Math.min(31,Math.max(1,Math.trunc(Number(card?.payDay)||3)));
       for(const sc of (op.schedules||[])){
-        const dueDate = String(sc.month || '') + '-01';
-        if(sc.month && dueDate <= horizon && round2((Number(sc.amount)||0) - (Number(sc.paid)||0)) > 0)
+        if(!/^\d{4}-\d{2}$/.test(String(sc.month||'')))continue;
+        const dueDate = dateForMonthDay(sc.month, payDay);
+        if(dueDate <= horizon && round2((Number(sc.amount)||0) - (Number(sc.paid)||0)) > 0)
           items.push({ key:'inst:'+op.id+':'+sc.month, title:op.title || 'قسط بطاقة', dueDate });
       }
     }

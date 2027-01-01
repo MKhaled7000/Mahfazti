@@ -42,7 +42,7 @@ function normalizePersistedState(input){
     next.incomeCategories = _seedEn ? ['Salary','Freelance','Other'] : ['مرتب','أعمال حرة','أخرى'];
   }
   next.prefs=next.prefs&&typeof next.prefs==='object'&&!Array.isArray(next.prefs)?next.prefs:{
-    lang:'ar',fontFamily:'system',fontSize:'1',theme:'coral',bgMode:'mm',userName:'',defaultAccount:'',
+    lang:'ar',fontFamily:'system',fontSize:'1',theme:'green',bgMode:'mm' /* 2.0.65: a new user starts green, not red; a saved theme choice is never touched */,userName:'',defaultAccount:'',
     privacy:false,homeDecimals:false,secPin:'',bioEnabled:false,bioCredentialId:'',
     appLockOnStart:true,bioOnPrivacy:true,autoDriveFreq:'off',lastDriveBackup:'',
     driveClientId:''

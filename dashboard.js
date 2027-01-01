@@ -380,6 +380,9 @@ function toggleAnaChartFromHeader(){
   }
 }
 function go(id, btn){
+  /* 2.0.65: leaving the wallet tab clears its search, so coming
+     back shows the full list, not a stale filter. */
+  if(id!=='wallet'&&typeof mhClearWalletSearch==='function')mhClearWalletSearch();
   if(typeof _txReturnScroll !== 'undefined'){ _txReturnScroll = null; _txReturnKeep = false; _txReturnExpectDialog = false; }
   closeAllOpenModalsForce(true);
   if(id === 'trans'){

@@ -2042,15 +2042,42 @@ header.top{gap:5px}
 
 html.xwallet-boot-loading body{opacity:1}
 html.xwallet-boot-loading .app,html.xwallet-boot-loading nav.bottom{opacity:0}
+/* 2.0.65 splash design E (Mohamed's approved mockup): cream ground,
+   pale green circle top-right, large tilted green Visa card with
+   gold arc/chip/coin, calm dark name and grey tagline below. */
 .mh-splash{
   position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:10px;text-align:center;
-  background:linear-gradient(160deg,#0e8a64,#0a5c46 55%,#06402f);color:#fff;
+  align-items:center;justify-content:flex-start;text-align:center;overflow:hidden;
+  padding-top:min(27.5vh,232px);
+  background:linear-gradient(180deg,#f7efdc,#f3ead6);color:#173b2e;
+  font-family:'Alexandria','Readex Pro',sans-serif;
   animation:mhSplashOut .45s ease 1.05s forwards;
 }
-.mh-splash-logo{width:104px;height:104px;border-radius:28px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.mh-splash-name{font-size:34px;font-weight:800;line-height:1.2}
-.mh-splash-sub{font-size:14px;color:#cdeee0;font-weight:600}
+.mh-splash-circle{position:absolute;top:-178px;right:-150px;width:356px;height:356px;
+  border-radius:50%;background:#e2e5d2}
+.mh-splash-card{position:relative;flex:0 0 auto;width:min(85vw,334px);height:196px;
+  border-radius:26px;transform:rotate(-6deg);overflow:hidden;
+  background:linear-gradient(140deg,#0a7256,#065f47 60%,#05543f);
+  box-shadow:0 26px 42px rgba(92,72,32,.34)}
+.mh-splash-arc{position:absolute;top:0;right:0;width:158px;height:60px}
+.mh-splash-card-name{position:absolute;top:25px;right:31px;color:#fff;
+  font-size:25px;font-weight:700;line-height:1.25}
+.mh-splash-chip{position:absolute;left:29px;top:80px;width:44px;height:33px;
+  border-radius:7px;background:linear-gradient(150deg,#f6c453,#eda92e);
+  box-shadow:inset 0 0 0 1px rgba(140,95,0,.35)}
+.mh-splash-chip::before,.mh-splash-chip::after{content:"";position:absolute;
+  background:rgba(140,95,0,.55)}
+.mh-splash-chip::before{left:0;right:0;top:50%;height:1.6px}
+.mh-splash-chip::after{top:0;bottom:0;left:50%;width:1.6px}
+.mh-splash-wave{position:absolute;right:-16px;top:56px;width:62px;height:62px}
+.mh-splash-wallet{position:absolute;right:21px;bottom:17px;width:93px;height:70px}
+.mh-splash-dots{position:absolute;left:31px;bottom:31px;display:flex;align-items:center;gap:6px}
+.mh-splash-dots i{width:6.5px;height:6.5px;border-radius:50%;background:rgba(255,255,255,.94)}
+.mh-splash-dots em{width:9px}
+.mh-splash-text{display:flex;flex-direction:column;align-items:center;gap:7px;
+  margin-top:clamp(66px,12.5vh,106px)}
+.mh-splash-name{font-size:33px;font-weight:700;line-height:1.3;color:#173b2e}
+.mh-splash-sub{font-size:19px;color:#7d7769;font-weight:500}
 @keyframes mhSplashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){.mh-splash{animation-duration:.01s;animation-delay:.2s}}
 
@@ -7166,3 +7193,12 @@ html[data-hide-tx-icons="on"] #catDetailBody .tx-row{
 .mh-snap-when{font-weight:700}
 .mh-snap-source{color:var(--text-sub,var(--muted));font-size:var(--fs-micro);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 2.0.65 (Mohamed): Visa picker cards a little narrower, height
+   exactly unchanged. Grid inline padding 9px each side takes
+   18px off the row, i.e. 6px off each of the 3 cards
+   (106px -> 100px at 390/font 11); min-height/padding-block of
+   the cards are untouched, so height stays 64px. Logos keep
+   object-fit:contain and their true aspect. */
+#quickModal .mh-visa-pick-grid{padding-inline:9px;box-sizing:border-box}
+#quickModal .mh-visa-pick .mh-mv-logo{object-fit:contain}
