@@ -595,6 +595,16 @@ function openEditCardOpModal(opId){
       operationCurrencySnapshot=transactionCurrencySnapshot(amount,currency,nextDate);
     }catch(error){toast(error?.message||'تعذر تثبيت سعر صرف عملية البطاقة');return false;}
 
+    /* 2.0.75: editing from the card screen obeys the same limit guard;
+       only the increase over the current outstanding needs availability. */
+    if(card){
+      const oldNeed=opOutstanding(op);
+      const newNeed=isInst?computeCardInstallmentNumbers(card,amount,num('edOpMonths')||12,percentToRate(num('edOpIrPct')),percentToRate(num('edOpFeePct'))).total:amount;
+      if(cardPurchaseExceedsLimit(card,round2(newNeed-oldNeed))){
+        toast(xwPick('المبلغ أكبر من المتاح في البطاقة ('+fmt(cardCurrentAvailable(card))+')','Amount exceeds the card available balance ('+fmt(cardCurrentAvailable(card))+')'),{immediate:true,cls:'mh-top-toast'});
+        return false;
+      }
+    }
     const changed=cardOperationFinancialTermsChanged(op,amount,nextDate)||(isInst&&(Number(op.months)!==Number(nextTerms.months)||Math.abs(nextTerms.monthlyRate-nextTerms.currentMonthlyRate)>1e-9||Math.abs(nextTerms.adminRate-nextTerms.currentAdminRate)>1e-9));
     op.title = title;
     op.amount = amount;

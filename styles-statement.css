@@ -206,10 +206,10 @@ html[data-theme="dark"] .mh-stmt-edit-btn{color:#6ee7b7}
 html[data-mode] #statementFullModal .mh-stmt-stats .mm-stat-box b.blue{color:#9CE2FF!important}
 html[data-mode] #statementFullModal .mh-stmt-stats .mm-stat-box b.red{color:#FFC4C4!important}
 
-/* 2.0.74 (Mohamed): no small frames around statement header icons */
+/* 2.0.75 (Mohamed): no small frames around statement header icons */
 #statementFullModal header.top .xw-ico-frame{background:transparent;border:0;box-shadow:none;padding:0}
 #statementFullModal header.top .utb-ico-btn{background:transparent;border:0;box-shadow:none}
-/* 2.0.74 (Mohamed): statement like approved mock v7 */
+/* 2.0.75 (Mohamed): statement like approved mock v7 */
 #statementFullModal .mh-stmt-merged{position:relative;overflow:hidden;padding:16px 14px 14px;border-radius:26px}
 #statementFullModal .mh-stmt-merged::before{content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
 #statementFullModal .mh-stmt-top{position:relative;align-items:flex-start}

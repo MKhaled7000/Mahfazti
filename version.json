@@ -1,16 +1,16 @@
 {
- "version": "2.0.74",
+ "version": "2.0.75",
  "releaseDate": "2027-01-01",
  "notes": [
-  "أيقونات البحث والفلترة ما تظهرش لوحدها بعد شاشة البدء.",
-  "كروت الحسابات والبطاقات في المحفظة أفتح وأقصر.",
-  "كشف الحساب بقى زي التخيل المعتمد، وفريمات أيقوناته اتشالت.",
-  "نسخ أو تعديل شراء فوق متاح البطاقة يتمنع، وكشف الحساب مع فلتر يبقى صافي الفترة."
+  "تعديل شراء من شاشة البطاقة فوق الحد يتمنع، والفحص على مقدار الزيادة بس.",
+  "الدخل المحذوف المطابق للبحث أو الفلتر ما بيتحسبش في الملخص.",
+  "تعديل التقسيط عند تغيير شهر الشراء بيحدث سعر الصرف في صفوف الأقساط.",
+  "نسخ عملية بطاقة أصلها مفقود بيقف برسالة بدل ما يروح لأول بطاقة."
  ],
  "notesEn": [
-  "Search and filter icons no longer appear alone after the splash.",
-  "Wallet account and card headers are lighter and shorter.",
-  "The statement matches the approved mockup, without icon frames.",
-  "Copying or editing a purchase above the card available balance is blocked, and a filtered statement shows Period net."
+  "Editing a purchase from the card screen above the limit is blocked, checking only the increase.",
+  "Deleted income matching search or filters is no longer counted in the summary.",
+  "Editing an installment's purchase month updates the exchange rate in its rows.",
+  "Copying a card operation whose original is missing stops with a message instead of using the first card."
  ]
 }

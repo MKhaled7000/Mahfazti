@@ -7,7 +7,7 @@ function isCardPurchaseTx(t){
 }
 function monthTx(m){return state.transactions.filter(t=>!t.deletedAt&&monthKey(t.date)===m)}
 function isCardRefundTx(t){return !!t&&!t.deletedAt&&t.source==='card-refund';}
-/* 2.0.74: net label follows the displayed period */
+/* 2.0.75: net label follows the displayed period */
 function setNetPeriodLabel(id, mode){
   const el=document.getElementById(id); if(!el) return;
   const en=(typeof state!=='undefined' && state.prefs?.lang==='en');
@@ -111,6 +111,10 @@ function syncInstallmentTransactionRows(op,card,template,wallet=state){
       type:'card_purchase',title:fee?'رسوم تقسيط - '+(op.title||''):'شراء بالبطاقة - '+(op.title||''),
       date,amount:round2(amount),currency:cur,accountId:null,accountLabel:card?.name||base.accountLabel||'',
       installmentTotal:op.schedules.length,createdAt:existing?.createdAt??(ts+index)};
+    /* 2.0.75: rows follow the operation's current FX snapshot (updated
+       when the purchase month changes), never the prior row's old rate. */
+    const snapRate=Number(template?.exchangeRateAtCreation??op.exchangeRateAtCreation??op.currencyRate);
+    if(Number.isFinite(snapRate)&&snapRate>0){row.exchangeRateAtCreation=snapRate;row.currencyRate=snapRate;}
     const rate=Number(row.exchangeRateAtCreation)||1;
     row.baseAmount=round2(row.amount*(cur==='EGP'?1:rate));
     if(fee){row.installmentFee=true;delete row.installmentIndex;}else{row.installmentIndex=index;delete row.installmentFee;}
@@ -284,7 +288,7 @@ function cardCurrentAvailable(card){
 }
 
 
-/* 2.0.74: one limit guard for new, copied and edited card purchases.
+/* 2.0.75: one limit guard for new, copied and edited card purchases.
    extraNeed = amount that would be ADDED to outstanding. */
 function cardPurchaseExceedsLimit(card, extraNeed){
   if(!card || (Number(card.limit)||0)<=0) return false;

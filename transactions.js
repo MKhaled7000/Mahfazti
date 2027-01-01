@@ -876,8 +876,8 @@ function renderTransactionsScreen(){
   // Update summary boxes dynamically when search/filter is active
   setNetPeriodLabel('remainingLbl', (q||accFilter||hasAdv) ? 'period' : (isHomeYearly ? 'yearly' : 'monthly'));
   if(q || accFilter || hasAdv){
-    const fInc = round2(combined.filter(x=>x.type==='income'&&!isCardRefundTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
-    const fExp = round2(combined.reduce((s,x)=>s+(isCardRefundTx(x)?-1:(isActualExpenseTx(x)?1:0))*(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
+    const fInc = round2(combined.filter(x=>!x.deletedAt&&x.type==='income'&&!isCardRefundTx(x)).reduce((s,x)=>s+(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
+    const fExp = round2(combined.filter(x=>!x.deletedAt).reduce((s,x)=>s+(isCardRefundTx(x)?-1:(isActualExpenseTx(x)?1:0))*(typeof transactionBaseAmount==='function'?transactionBaseAmount(x):(Number(x.amount)||0)),0));
     const fNet = dispNet(fInc, fExp); /* 2.0.68 */
     const fIncEl = document.getElementById('incomeHero');
     fIncEl.textContent = maskable(fmtSum(fInc)); fIncEl.className = amtCls(fInc,'blue');
@@ -968,12 +968,14 @@ function duplicateItemToday(id, kind){
     const origOp = state.cardOps.find(o=>o.id===oldOpId);
     const newOpId = uid('op');
     const dToday = today();
-    if(isSplitInstallmentRow(orig)&&!origOp)return toast('العملية الأصلية غير موجودة؛ لم يتم النسخ');
+    if(!origOp)return toast('العملية الأصلية غير موجودة؛ لم يتم النسخ');
+    const origCard=state.cards.find(c=>c.id===origOp.cardId);
+    if(!origCard)return toast('بطاقة العملية الأصلية غير موجودة؛ لم يتم النسخ');
     const split=origOp?.type==='installment'&&cardPurchaseRows(origOp.id).some(isSplitInstallmentRow);
     const copiedCurrency=String(orig.currency||state.cards.find(c=>c.id===origOp?.cardId)?.currency||'EGP').toUpperCase();
     const copiedFx=typeof transactionCurrencySnapshot==='function'?transactionCurrencySnapshot(Number(split?origOp.amount:orig.amount)||0,copiedCurrency,dToday):{};
     {
-      const _card = origOp ? state.cards.find(c=>c.id===origOp.cardId) : (state.cards[0]||null);
+      const _card = origCard;
       const _need = cardPurchaseNeed(_card, Number(split?origOp.amount:orig.amount)||0, origOp?.type, Number(origOp?.months)||12);
       if(cardPurchaseExceedsLimit(_card, _need)){
         const avail=cardCurrentAvailable(_card);
@@ -998,19 +1000,6 @@ function duplicateItemToday(id, kind){
         newOp.schedules = built.schedules;
       }
       state.cardOps.push(newOp);
-    } else if(state.cards.length){
-      const fallbackCard = state.cards[0];
-      state.cardOps.push({
-        id: newOpId,
-        cardId: fallbackCard.id,
-        type: 'swipe',
-        title: String(orig.title||'').replace(/^شراء بالبطاقة\s*-\s*/,'') || orig.category || 'شراء بالبطاقة',
-        amount: Number(orig.amount)||0,
-        ...copiedFx,
-        date: dToday,
-        paid: 0,
-        dueDate: dueDateFor(fallbackCard, dToday)
-      });
     }
     if(split){const newOp=state.cardOps.find(o=>o.id===newOpId);const card=state.cards.find(c=>c.id===newOp.cardId);syncInstallmentTransactionRows(newOp,card,{...orig,...copiedFx,createdAt:nowTs});persist();refreshSecondaryFeeds();toast('تم نسخ عملية التقسيط بتاريخ اليوم ✓');return;}
     state.transactions.push({
