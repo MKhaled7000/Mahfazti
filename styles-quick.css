@@ -1698,7 +1698,7 @@ html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en
 #quickModal .mh-picker-b-head{margin-top:3px;margin-bottom:13px}
 #quickModal .mh-picker-b-col{box-shadow:none !important}
 
-/* 2.0.89 (Mohamed): Visa account/card sections exactly the same
+/* 2.0.90 (Mohamed): Visa account/card sections exactly the same
    height (fixed 64px card rows), cards strip a little lower;
    green switch button smaller so it clears the head edges;
    picker B panels a little wider. */
@@ -1718,3 +1718,53 @@ html[data-mh-picker="visa"] #quickModal .qm-acc-grid-grouped{padding-bottom:0 !i
 html[data-mh-picker="visa"] #quickModal .mh-visa-pick-grid{gap:6px}
 html[data-mh-picker="visa"] #quickModal .mh-picker-repeat-head{margin-top:8px}
 html[data-mh-picker="visa"] #quickModal .qm-acc-grid-grouped{padding-top:4px}
+
+/* 2.0.90: every picker name sits beside its logo, long names included */
+html[data-mh-picker="current"] #quickModal #qmAccGrid .qg-item,
+html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item{
+  flex-direction:row !important;align-items:center;justify-content:flex-start}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name{
+  flex:1 1 auto;width:auto;min-width:0;text-align:start !important}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm{
+  width:28px;height:28px;flex-basis:28px}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm>*{
+  width:28px !important;height:28px !important}
+@media (max-width:380px){
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long),
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long){
+  min-height:54px !important}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm{
+  width:27px;height:27px;flex-basis:27px}
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-ar-long) .mh-logo-sm>*,
+html[data-mh-picker="current"] #quickModal .qg-item:has(.mh-name-en-long) .mh-logo-sm>*{
+  width:27px !important;height:27px !important}
+}
+/* 2.0.90: one uniform name size across the whole picker */
+#quickModal .qg-item .qm-acc-btn-name,
+#quickModal .mh-picker-b-row .qm-acc-btn-name,
+#quickModal #qmAccListItems .qm-acc-btn-name,
+#quickModal .mh-visa-pick .mh-visa-pick-name{
+  font-size:var(--fs-base) !important;line-height:1.2}
+
+/* 2.0.90: uniform, non-bold picker option names (stronger than long-name rules) */
+html[data-mh-picker] #quickModal .qg-item .qm-acc-btn-name,
+html[data-mh-picker] #quickModal .mh-picker-b-row .qm-acc-btn-name,
+html[data-mh-picker] #quickModal #qmAccListItems .qm-acc-btn-name,
+html[data-mh-picker] #quickModal .mh-visa-pick .mh-visa-pick-name,
+html[data-mh-picker] #quickModal .mm-cat-item span{
+  font-size:var(--fs-base) !important;font-weight:400 !important}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xlong,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xlong,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxlong,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxlong,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-xxxlong,
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-xxxlong{
+  font-size:var(--fs-base) !important;font-weight:400 !important}
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-en-long:not(.mh-name-en-xlong),
+html[data-mh-picker="current"] #quickModal .qg-item .qm-acc-btn-name.mh-name-ar-long:not(.mh-name-ar-xlong){
+  font-size:var(--fs-base) !important;font-weight:400 !important}

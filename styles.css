@@ -2216,7 +2216,7 @@ html[data-hide-tx-icons="on"] #stmtTransactionsFeed .tx-row,html[data-hide-tx-ic
 .mh-mini-visa .mh-mv-logo-chip:has(.mh-visa-logo-contact){
   transform:translate(5px,-3px)}
 
-/* 2.0.89 (Mohamed): update progress bar leaves clear space
+/* 2.0.90 (Mohamed): update progress bar leaves clear space
    before the row below it. */
 .global-update-bar{padding-bottom:16px}
 .gub-track{margin-bottom:2px}

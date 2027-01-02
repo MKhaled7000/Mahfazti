@@ -750,8 +750,8 @@ function syncQmEditActionBar(){
   }
 }
 function setQuickTxType(t){
-  /* 2.0.71: switching type in a new form re-applies that type's last
-     used account/category; same-tab tap and edits keep selection */
+  /* 2.0.90: switching type in a new form clears account/category;
+     same-tab tap and edits keep selection */
   if(!qmState.editId && t!==qmState.type){qmState.accountId='';qmState.category='';qmState.subCategory='';qmState.cardMode='swipe';}
   qmState.type = t;
   document.getElementById('qmTabInc').classList.toggle('active', t==='income');
@@ -786,7 +786,7 @@ function setQuickTxType(t){
       qmState.subCategory = '';
     }
   }
-  if(isTrn && !qmState.editId) qmState.toAccountId = ''; /* 2.0.68: last transfer destination */
+  if(isTrn && !qmState.editId) qmState.toAccountId = '';
   syncQmRecurringUI();
   // V15.3.127: وضع التعديل بيتميز عن وضع الإضافة (زرار Save أخضر في التعديل وأحمر في الإضافة)
   syncQmEditActionBar();
@@ -1010,64 +1010,14 @@ const QM_EMPTY = {
 };
 const QM_ICON_GRID = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
 const QM_ICON_LIST = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
-/* 2.0.68: a new transaction starts on the last account and category
-   actually used for that type — not always the default/first account
-   and first category (which read as fixed Cash/Food). Falls back to
-   the saved default account, then the first account/category, so the
-   form is never left without a selection. */
-function qmLastUsed(type){
-  const rows=(state.transactions||[]).map((t,i)=>({t,i})).filter(({t})=>t&&!t.deletedAt&&(
-    type==='income' ? (t.type==='income'&&t.source!=='card-refund')
-      : ((typeof isActualExpenseTx==='function' ? isActualExpenseTx(t) : t.type==='expense')&&t.source!=='transfer-fee')));
-  const key=({t,i})=>{
-    const c=Number(t.createdAt)||0; if(c>0)return c;
-    const d=Date.parse(String(t.date||'')+'T'+(t.time||'00:00'));
-    return Number.isFinite(d)?d:i;
-  };
-  rows.sort((a,b)=>(key(b)-key(a))||(b.i-a.i));
-  let accountId='',category='',subCategory='';
-  for(const {t} of rows){
-    if(!category&&t.category){category=String(t.category);subCategory=String(t.subCategory||'');}
-    if(!accountId){
-      if(t.accountId)accountId=String(t.accountId);
-      else if(String(t.source||'').startsWith('card-purchase:')){
-        const op=(state.cardOps||[]).find(o=>String(o.id)===String(t.source).slice('card-purchase:'.length));
-        if(op)accountId=String(op.cardId);
-        else{
-          const card=(state.cards||[]).find(c=>String(c.name)===String(t.accountLabel||''));
-          if(card)accountId=String(card.id);
-        }
-      }
-    }
-    if(accountId&&category)break;
-  }
-  return {accountId,category,subCategory};
-}
-function qmLastTransfer(){
-  const rows=(state.ledger||[]).map((l,i)=>({l,i}))
-    .filter(({l})=>l&&!l.deletedAt&&l.type==='transfer'&&l.from&&l.to);
-  const key=({l,i})=>{
-    const c=Number(l.createdAt)||0; if(c>0)return c;
-    const d=Date.parse(String(l.date||'')+'T'+(l.time||'00:00'));
-    return Number.isFinite(d)?d:i;
-  };
-  rows.sort((a,b)=>(key(b)-key(a))||(b.i-a.i));
-  const top=rows[0]&&rows[0].l;
-  return top?{from:String(top.from),to:String(top.to)}:{from:'',to:''};
-}
+/* 2.0.90: account and category stay empty until Mohamed chooses; no last-used prefill. */
 function renderQuickPickers(){
   const accItems = qmPickerItems(qmState.type === 'expense' || qmState.type === 'income' || qmState.type === 'transfer');
   /* V15.3.145: عند تعديل معاملة على حساب مخفي، يظهر الحساب نفسه فقط كمحدد حالي (لا يختفي فجأة)، دون إظهار باقي المخفي */
   qmEnsureSelected(accItems, qmState.accountId);
-  /* 2.0.37: preselect the default (or first) account so the
-     row shows its name, never a bare dot. */
-  const _lastAccId = qmState.editId ? ''
-    : (qmState.type==='transfer' ? qmLastTransfer().from : qmLastUsed(qmState.type).accountId);
   const selAcc = qmState.accountId
-    ? accItems.find(x=>x.id===qmState.accountId)
-    : (accItems.find(x=>String(x.id)===String(_lastAccId||''))
-       || accItems.find(x=>String(x.id)===String(state.prefs?.defaultAccount||''))
-       || accItems.find(x=>!x.isCard) || accItems[0] || null);
+    ? accItems.find(x=>String(x.id)===String(qmState.accountId)) || null
+    : null;
   const accTextEl = document.getElementById('qmAccSelectedText');
   if(selAcc){
     qmState.accountId = selAcc.id;
@@ -1122,11 +1072,9 @@ function renderQuickPickers(){
   if(qmState.type === 'transfer' && qmState.toAccountId &&
      String(qmState.toAccountId) === String(qmState.accountId)) qmState.toAccountId = '';
   const toTextEl = document.getElementById('qmToAccSelectedText');
-  const _lastToId = qmState.editId ? '' : qmLastTransfer().to;
   const toAcc = qmState.toAccountId
-    ? toItems.find(a=>String(a.id)===String(qmState.toAccountId))
-    : (toItems.find(a=>String(a.id)===String(_lastToId||'')&&String(a.id)!==String(qmState.accountId))
-       || toItems.find(a=>String(a.id)!==String(qmState.accountId)) || toItems[0] || null);
+    ? toItems.find(a=>String(a.id)===String(qmState.toAccountId)) || null
+    : null;
   if(toAcc){
     qmState.toAccountId = toAcc.id;
     toTextEl.textContent = toAcc.name;
@@ -1146,19 +1094,9 @@ function renderQuickPickers(){
     qmState.subCategory = '';
     document.getElementById('qmCatSelectedText').textContent = 'لا توجد أقسام';
   } else {
-    /* 2.0.37: preselect a category so its name shows.
-       2.0.68: the last category actually used for this type first,
-       else the first category. */
-    if(!qmState.category || !tree[qmState.category]){
-      const last = qmState.editId ? null : qmLastUsed(qmState.type);
-      if(last && tree[last.category]){
-        qmState.category = last.category;
-        qmState.subCategory = (tree[last.category]||[]).includes(last.subCategory)
-          ? last.subCategory : '';
-      } else {
-        qmState.category = mainCats[0];
-        qmState.subCategory = '';
-      }
+    if(qmState.category && !tree[qmState.category]){
+      qmState.category = qmState.editId ? (mainCats[0] || '') : '';
+      qmState.subCategory = '';
     }
     updateQmCatLabel();
   }

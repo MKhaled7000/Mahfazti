@@ -713,7 +713,7 @@ html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
 #wallet .mh-wsum-oneline .mh-wsum-inner{
   width:100%;min-width:0;max-width:none;box-sizing:border-box}
 
-/* 2.0.89 (Mohamed): current wallet only, a little more compact
+/* 2.0.90 (Mohamed): current wallet only, a little more compact
    (boxes/rows 46 -> 42px) with a light polish: softer frame,
    calmer shadow and slightly tighter section spacing. Same idea,
    same grid, so amounts stay centred under their boxes. */

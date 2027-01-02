@@ -1,0 +1,5 @@
+Mahfazti 2.0.90
+- Every account and card name in the account picker sits beside its logo, including long names.
+- Name size is uniform across the whole picker.
+- Account and category stay empty until chosen; no last-used prefill.
+- Picker options are not bold.
