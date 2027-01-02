@@ -1,0 +1,5 @@
+Mahfazti 2.0.89
+- Wallet keeps only the current design; alternative wallet styles and their setting were removed.
+- Current wallet is more compact with a light visual polish.
+- Visa picker account/card sections have equal height, cards strip sits a little lower, switch button is smaller; picker B panels are wider.
+- Update progress bar leaves space before the row below it.

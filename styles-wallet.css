@@ -713,164 +713,27 @@ html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
 #wallet .mh-wsum-oneline .mh-wsum-inner{
   width:100%;min-width:0;max-width:none;box-sizing:border-box}
 
-/* 2.0.88 (Mohamed): current wallet compact + three radical
-   styles to choose between in Appearance. Same data/actions. */
-html[data-mh-wallet="current"] #wallet .mh-wsum-title-frame,
-html[data-mh-wallet="current"] #wallet .mh-wsum-oneline .mh-wsum-inner,
-html[data-mh-wallet="current"] #wallet.mh-wallet-many .mh-wsum-title-frame,
-html[data-mh-wallet="current"] #wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
-  min-height:46px;height:46px;border-radius:16px}
-html[data-mh-wallet="current"] #wallet .listitem.mh-wone-row,
-html[data-mh-wallet="current"] #wallet.mh-wallet-many .listitem.mh-wone-row{
-  min-height:46px !important;padding-block:5px !important}
-html[data-mh-wallet="current"] #walletStyleTop .mh-wsum-oneline{padding:4px 12px 10px}
-html[data-mh-wallet="current"] #walletCardsBlock .mh-wsum-oneline{padding:10px 12px;margin-top:8px}
-html[data-mh-wallet="current"] #walletViewAcc .wallet-section-card,
-html[data-mh-wallet="current"] #walletCardsBlock .wallet-section-card{margin-top:8px;border-radius:20px}
-
-/* shared alt shell */
-html:not([data-mh-wallet="current"]) #walletViewAcc .wallet-section-card{
-  background:transparent;border:0;box-shadow:none;margin:0;padding:0;border-radius:0}
-html:not([data-mh-wallet="current"]) #walletCardsBlock{margin-top:10px}
-.mh-walt-top{box-sizing:border-box}
-.mh-walt-top-hero{
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.82fr) minmax(0,.82fr);
-  gap:8px;align-items:stretch;color:#fff;border-radius:0 0 26px 26px;
-  padding:6px 12px 12px;background:linear-gradient(180deg,#0a6b4f,#063d2e);
-  box-shadow:0 12px 26px rgba(6,64,47,.25)}
-.mh-walt-top-grid{background:linear-gradient(135deg,#1456c8,#1d9bf0);box-shadow:0 12px 26px rgba(20,86,200,.25)}
-.mh-walt-hero-main,.mh-walt-hero-mini{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.mh-walt-hero-mini{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
-  border-radius:16px;padding:7px 8px;text-align:center}
-.mh-walt-top small{font-size:var(--fs-micro);opacity:.88;line-height:1.15}
-.mh-walt-hero-main b{font-size:calc(var(--fs-title) + 8px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-walt-hero-mini b{font-size:var(--fs-amount);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-walt-top-timeline{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
-  border-radius:0 0 26px 26px;padding:6px 12px 12px;
-  background:linear-gradient(180deg,#0a6b4f,#06402f);box-shadow:0 12px 26px rgba(6,64,47,.25)}
-.mh-walt-top-timeline>div{background:var(--panel);color:var(--text);border:1px solid var(--line);
-  border-radius:16px;padding:7px 6px;text-align:center;min-width:0}
-.mh-walt-top-timeline small{display:block;color:var(--muted);white-space:nowrap}
-.mh-walt-top-timeline b{font-size:var(--fs-amount);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mh-walt-section{margin-top:10px}
-.mh-walt-head{display:flex;align-items:center;gap:6px;padding:0 2px 7px;min-height:34px}
-.mh-walt-head>b{font-size:var(--fs-section);font-weight:800;margin-inline-end:auto}
-.mh-walt-pill{display:inline-flex;align-items:center;gap:4px;background:var(--panel);
-  border:1px solid var(--line);border-radius:999px;padding:4px 8px;
-  font-size:var(--fs-micro);color:var(--muted);white-space:nowrap}
-.mh-walt-pill b{font-variant-numeric:tabular-nums}
-.mh-walt-pill-spent b{color:var(--xw-red)}
-.mh-walt-pill-avail b{color:var(--xw-blue)}
-.mh-walt-item{position:relative;box-sizing:border-box;cursor:pointer}
-.mh-walt-item.mh-wone-hidden{display:none !important}
-.mh-walt-name{font-weight:800;line-height:1.2;overflow-wrap:anywhere}
-#wallet .mh-walt-item .wallet-order-handle,
-#wallet .mh-walt-item .wallet-row-mode-btn{
-  position:absolute;inset-inline-end:5px;top:5px;transform:none;z-index:3;
-  width:34px;height:34px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
-#wallet.wallet-mode-reorder .mh-walt-item .wallet-order-handle,
-#wallet.wallet-mode-hide .mh-walt-item .wallet-row-hide-btn,
-#wallet.wallet-mode-delete .mh-walt-item .wallet-row-del-btn{display:grid;place-items:center}
-#wallet:not(.wallet-mode-reorder) .mh-walt-item .wallet-order-handle,
-#wallet:not(.wallet-mode-hide) .mh-walt-item .wallet-row-hide-btn,
-#wallet:not(.wallet-mode-delete) .mh-walt-item .wallet-row-del-btn{display:none}
-#wallet.wallet-mode-edit .mh-walt-item{outline:1px dashed var(--line2);outline-offset:-1px}
-.mh-walt-item.is-hidden-item{opacity:.55}
-
-/* swipe cards */
-.mh-walt-items-swipe{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;
-  scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:none}
-.mh-walt-items-swipe::-webkit-scrollbar{display:none}
-.mh-walt-swipe-card{flex:0 0 min(76%,292px);min-height:132px;scroll-snap-align:start;
-  border-radius:24px;padding:13px 14px;display:flex;flex-direction:column;
-  box-shadow:0 12px 24px rgba(20,40,30,.18);overflow:hidden}
-.mh-walt-swipe-card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;
-  background:rgba(255,255,255,.14);inset-inline-end:-62px;bottom:-82px;pointer-events:none}
-.mh-walt-swipe-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
-.mh-walt-swipe-top .mh-walt-name{font-size:var(--fs-section);padding-top:3px}
-.mh-walt-chip{width:34px;height:24px;border-radius:6px;margin-top:12px;
-  background:linear-gradient(135deg,#f6d365,#d9a51f);position:relative;z-index:1}
-.mh-walt-swipe-avail{margin-top:auto;display:flex;flex-direction:column;position:relative;z-index:1}
-.mh-walt-swipe-avail small{font-size:var(--fs-micro);opacity:.88}
-.mh-walt-swipe-avail b{font-size:calc(var(--fs-title) + 7px);line-height:1.12;font-variant-numeric:tabular-nums}
-.mh-walt-swipe-spent{align-self:flex-end;background:rgba(0,0,0,.18);border-radius:999px;
-  padding:3px 9px;font-size:var(--fs-micro);position:relative;z-index:1}
-.mh-walt-swipe-spent b{font-variant-numeric:tabular-nums}
-.mh-walt-ratio{background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  padding:11px 13px;margin-top:10px;box-shadow:var(--shadow)}
-.mh-walt-ratio>div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:800}
-.mh-walt-ratio-track{display:block;height:9px;border-radius:999px;background:var(--surface);
-  overflow:hidden;margin:9px 0 7px}
-.mh-walt-ratio-track i{display:block;height:100%;border-radius:inherit;background:#0b7a52}
-.mh-walt-ratio-nums{display:flex;justify-content:space-between;gap:8px;color:var(--muted);
-  font-size:var(--fs-micro);white-space:nowrap}
-.mh-walt-ratio-nums b{color:var(--text);font-variant-numeric:tabular-nums}
-
-/* square grid */
-.mh-walt-items-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mh-walt-grid-tile,.mh-walt-add-tile{min-height:112px;border-radius:20px;padding:9px 6px 8px;
-  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
-.mh-walt-grid-logo{width:38px;height:38px;flex:0 0 38px}
-.mh-walt-grid-logo .mh-logo-wrap,.mh-walt-grid-logo .mh-brand-img,.mh-walt-grid-logo .mh-brand-svg{
-  width:38px;height:38px;border-radius:12px}
-.mh-walt-grid-tile .mh-walt-name{font-size:var(--fs-caption);max-width:100%}
-.mh-walt-grid-avail{color:var(--xw-blue);font-size:var(--fs-amount);line-height:1.15;font-variant-numeric:tabular-nums}
-.mh-walt-grid-avail.red{color:var(--xw-red)}
-.mh-walt-grid-spent{background:color-mix(in srgb,var(--xw-red) 9%,var(--panel));
-  color:var(--xw-red);border-radius:999px;padding:2px 7px;font-size:var(--fs-micro);white-space:nowrap}
-.mh-walt-grid-spent.mh-zero{background:var(--surface);color:var(--muted)}
-.mh-walt-grid-spent b{font-variant-numeric:tabular-nums}
-.mh-walt-add-tile{border:1.5px dashed var(--line2);background:transparent;color:var(--xw-blue);
-  font:inherit;cursor:pointer}
-.mh-walt-add-tile span{font-size:28px;line-height:1}
-.mh-walt-add-tile b{font-size:var(--fs-caption)}
-
-/* timeline progress rings */
-.mh-walt-items-timeline{position:relative;display:flex;flex-direction:column;gap:7px}
-.mh-walt-items-timeline::before{content:"";position:absolute;top:24px;bottom:24px;
-  inset-inline-start:23px;width:2px;background:var(--line2);opacity:.55}
-.mh-walt-time-row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(58px,.62fr) minmax(52px,.55fr);
-  align-items:center;gap:8px;min-height:58px;padding:6px 10px 6px 6px}
-.mh-walt-time-row::before{content:"";position:absolute;inset-inline-start:48px;inset-inline-end:0;top:5px;bottom:5px;
-  background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.mh-walt-time-row>*{position:relative;z-index:1}
-.mh-walt-ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  background:conic-gradient(var(--mh-ring) var(--mh-pct),var(--surface) 0)}
-.mh-walt-ring-logo{width:36px;height:36px;border-radius:50%;background:var(--panel);
-  display:grid;place-items:center;overflow:hidden}
-.mh-walt-ring-logo .mh-logo-wrap,.mh-walt-ring-logo .mh-brand-img,.mh-walt-ring-logo .mh-brand-svg{
-  width:30px;height:30px;border-radius:50%}
-.mh-walt-time-main{display:flex;flex-direction:column;min-width:0}
-.mh-walt-time-main small{color:var(--muted);font-size:var(--fs-micro);line-height:1.15}
-.mh-walt-time-num{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.mh-walt-time-num b{color:var(--xw-blue);font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
-.mh-walt-time-num:last-of-type b{color:var(--xw-red)}
-.mh-walt-time-num b.mh-zero{color:var(--muted)}
-.mh-walt-time-num small{color:var(--muted);font-size:var(--fs-micro);line-height:1.1}
-@media (max-width:360px){
-  .mh-walt-hero-main b{font-size:calc(var(--fs-title) + 4px)}
-  .mh-walt-pill{padding-inline:6px}
-  .mh-walt-grid-tile,.mh-walt-add-tile{min-height:104px}
-  .mh-walt-time-row{grid-template-columns:44px minmax(0,1fr) minmax(54px,.6fr) minmax(48px,.52fr);gap:6px}
-  .mh-walt-ring{width:42px;height:42px}
-  .mh-walt-items-timeline::before{inset-inline-start:21px}
-  .mh-walt-time-row::before{inset-inline-start:44px}
-}
-/* ID reorder containers are flex-column in styles.css; alt layouts win. */
-#wallet #accountsNativeReorder.mh-walt-items-swipe,
-#wallet #cardsNativeReorder.mh-walt-items-swipe{
-  display:flex;flex-direction:row;gap:10px;overflow-x:auto;overflow-y:hidden}
-#wallet #accountsNativeReorder.mh-walt-items-grid,
-#wallet #cardsNativeReorder.mh-walt-items-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#wallet #accountsNativeReorder.mh-walt-items-timeline,
-#wallet #cardsNativeReorder.mh-walt-items-timeline{
-  display:flex;flex-direction:column;gap:7px}
-/* current compact: frame without layout-shifting border, so row
-   amount centres stay exactly under header box centres. */
-html[data-mh-wallet="current"] #walletViewAcc .wallet-section-card,
-html[data-mh-wallet="current"] #walletCardsBlock .wallet-section-card{
-  border:0;outline:1px solid var(--line);outline-offset:-1px}
-html[data-mh-wallet="current"] #wallet .listitem.mh-wone-row{gap:11.5px !important}
+/* 2.0.89 (Mohamed): current wallet only, a little more compact
+   (boxes/rows 46 -> 42px) with a light polish: softer frame,
+   calmer shadow and slightly tighter section spacing. Same idea,
+   same grid, so amounts stay centred under their boxes. */
+#wallet .mh-wsum-title-frame,
+#wallet .mh-wsum-oneline .mh-wsum-inner,
+#wallet.mh-wallet-many .mh-wsum-title-frame,
+#wallet.mh-wallet-many .mh-wsum-oneline .mh-wsum-inner{
+  min-height:42px;height:42px;border-radius:15px}
+#wallet .listitem.mh-wone-row,
+#wallet.mh-wallet-many .listitem.mh-wone-row{
+  min-height:42px !important;padding-block:4px !important;gap:11.5px !important}
+#walletStyleTop .mh-wsum-oneline{padding:3px 12px 8px}
+#walletCardsBlock .mh-wsum-oneline{padding:8px 12px;margin-top:6px}
+#walletViewAcc .wallet-section-card,
+#walletCardsBlock .wallet-section-card{
+  margin-top:6px;border-radius:19px;border:0;
+  outline:1px solid color-mix(in srgb,var(--line) 72%,transparent);
+  outline-offset:-1px;box-shadow:0 5px 16px rgba(20,60,45,.055)}
+html[data-theme="dark"] #walletViewAcc .wallet-section-card,
+html[data-theme="dark"] #walletCardsBlock .wallet-section-card{
+  box-shadow:0 5px 16px rgba(0,0,0,.18)}
+#wallet .mh-wone-logo{filter:saturate(1.03)}
+#wallet .mh-wone-name-line b{letter-spacing:-.1px}

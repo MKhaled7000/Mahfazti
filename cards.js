@@ -230,26 +230,8 @@ function renderAccountsAndCards(){
           <div class="mh-wsum-ol-box mh-wsum-inner"><small>${mhT('المتاح','Available')}</small><b class="mh-wsum-blue" dir="ltr">${maskable(fmtNum(availVal))}</b></div>
         </div>
       </section>`;
-  const mhWStyle = (typeof mh200Pref === 'function') ? mh200Pref('wallet') : 'current';
   const mhWTop = document.getElementById('walletStyleTop');
-  if(mhWTop){
-    if(mhWStyle === 'current'){
-      mhWTop.innerHTML = mhWGreen(mhT('الحسابات','Accounts'),
-        accLeftSum, accSpentSum);
-    } else if(mhWStyle === 'timeline'){
-      mhWTop.innerHTML = `<section class="mh-walt-top mh-walt-top-timeline">
-        <div><small>${mhT('متاح الحسابات','Accounts available')}</small><b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></div>
-        <div><small>${mhT('متاح البطاقات','Cards available')}</small><b dir="ltr">${maskable(fmtNum(cardLeftSum))}</b></div>
-        <div><small>${mhT('إجمالي السحب','Total withdrawn')}</small><b dir="ltr">${maskable(fmtNum(round2(accSpentSum+cardSpentSum)))}</b></div>
-      </section>`;
-    } else {
-      mhWTop.innerHTML = `<section class="mh-walt-top mh-walt-top-hero mh-walt-top-${mhWStyle}">
-        <div class="mh-walt-hero-main"><small>${mhT('إجمالي المتاح','Total available')}</small><b dir="ltr">${maskable(fmtNum(round2(accLeftSum+cardLeftSum)))}</b></div>
-        <div class="mh-walt-hero-mini"><small>${mhT('سحب حسابات','Accounts withdrawn')}</small><b dir="ltr">${maskable(fmtNum(accSpentSum))}</b></div>
-        <div class="mh-walt-hero-mini"><small>${mhT('سحب بطاقات','Cards withdrawn')}</small><b dir="ltr">${maskable(fmtNum(cardSpentSum))}</b></div>
-      </section>`;
-    }
-  }
+  if(mhWTop) mhWTop.innerHTML = mhWGreen(mhT('الحسابات','Accounts'), accLeftSum, accSpentSum);
   const mhWOpen = it => walletToolbarMode === 'edit'
     ? (it.isCard ? `openEditCardModal('${escJs(it.id)}')` : `openEditAccountModal('${escJs(it.id)}')`)
     : (it.isCard ? `openCardStatement('${escJs(it.id)}')` : `openAccountStatement('${escJs(it.id)}')`);
@@ -259,62 +241,6 @@ function renderAccountsAndCards(){
         <button type="button" class="wallet-row-mode-btn wallet-row-del-btn" onclick="event.stopPropagation();${it.isCard?'deleteCard':'deleteAccount'}('${escJs(it.id)}')" title="حذف" aria-label="حذف">🗑</button>`;
   const mhWCur = it => esc(it.currency || 'EGP') === 'EGP' ? ''
     : `<small class="mh-wcur">${esc(it.currency)}</small>`;
-
-  /* 2.0.88: three radical wallet styles Mohamed asked to try
-     beside the current one. Same items/totals/actions/search;
-     only the presentation changes. */
-  const mhWAltHead = (title, availVal, spentVal) => `
-    <div class="mh-walt-head">
-      <b>${title}</b>
-      <span class="mh-walt-pill mh-walt-pill-spent">${xwTrHead('السحب')} <b dir="ltr">${maskable(fmtNum(spentVal))}</b></span>
-      <span class="mh-walt-pill mh-walt-pill-avail">${mhT('المتاح','Available')} <b dir="ltr">${maskable(fmtNum(availVal))}</b></span>
-    </div>`;
-  const mhWAltPct = it => {
-    const total = Math.max(0, Number(it.avail)||0) + Math.max(0, Number(it.spent)||0);
-    if(total <= 0) return (Number(it.avail)||0) >= 0 ? 100 : 0;
-    return Math.max(0, Math.min(100, Math.round(Math.max(0,Number(it.avail)||0) / total * 100)));
-  };
-  const mhWAltItem = it => {
-    const bg = (typeof mhMiniVisaBg === 'function') ? mhMiniVisaBg(it.name, it.isCard) : '#0a7a55';
-    const fg = (typeof mhMiniVisaFg === 'function') ? mhMiniVisaFg(bg) : '#fff';
-    const common = `data-cat-name="${esc(it.id)}" data-wallet-name="${esc(it.name)}" onclick="${mhWOpen(it)}"`;
-    const hidden = it.hidden ? ' is-hidden-item' : '';
-    if(mhWStyle === 'swipe'){
-      return `<div class="mh-walt-item mh-walt-swipe-card wallet-order-row${hidden}" ${common}
-          style="background:linear-gradient(135deg,${bg},${mhMixWhite(bg,.28)});color:${fg}">
-        <span class="mh-walt-swipe-top"><span class="mh-walt-name" data-xw-raw>${esc(it.name)}</span>${mhMiniVisaLogo(it.name,it.kind,it.isCard)}</span>
-        <span class="mh-walt-chip" aria-hidden="true"></span>
-        <span class="mh-walt-swipe-avail"><small>${it.availLabel}</small><b dir="ltr">${maskable(fmtNum(it.disp_avail))}</b>${mhWCur(it)}</span>
-        <span class="mh-walt-swipe-spent">${xwTrHead('السحب')} <b dir="ltr">${maskable(fmtNum(it.disp_spent))}</b></span>
-        ${mhWBtns(it)}
-      </div>`;
-    }
-    if(mhWStyle === 'grid'){
-      return `<div class="mh-walt-item mh-walt-grid-tile wallet-order-row${hidden}" ${common}>
-        <span class="mh-walt-grid-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard,'',true)}</span>
-        <span class="mh-walt-name" data-xw-raw>${esc(it.name)}</span>${mhWCur(it)}
-        <b class="mh-walt-grid-avail ${signCls(it.disp_avail)||'mh-zero'}" dir="ltr">${maskable(fmtNum(it.disp_avail))}</b>
-        <span class="mh-walt-grid-spent ${amtCls(it.disp_spent,'red')||'mh-zero'}">${xwTrHead('السحب')} <b dir="ltr">${maskable(fmtNum(it.disp_spent))}</b></span>
-        ${mhWBtns(it)}
-      </div>`;
-    }
-    const pct = mhWAltPct(it);
-    return `<div class="mh-walt-item mh-walt-time-row wallet-order-row${hidden}" ${common}>
-      <span class="mh-walt-ring" style="--mh-ring:${bg};--mh-pct:${pct}%" aria-label="${pct}%"><span class="mh-walt-ring-logo mh-brand-ico" aria-hidden="true">${mhLogoWrap(it.name,it.kind,it.isCard,'',true)}</span></span>
-      <span class="mh-walt-time-main"><span class="mh-walt-name" data-xw-raw>${esc(it.name)}</span><small>${mhT('متاح','Available')} ${pct}%</small>${mhWCur(it)}</span>
-      <span class="mh-walt-time-num"><b class="${signCls(it.disp_avail)||'mh-zero'}" dir="ltr">${maskable(fmtNum(it.disp_avail))}</b><small>${it.availLabel}</small></span>
-      <span class="mh-walt-time-num"><b class="${amtCls(it.disp_spent,'red')||'mh-zero'}" dir="ltr">${maskable(fmtNum(it.disp_spent))}</b><small>${xwTrHead('السحب')}</small></span>
-      ${mhWBtns(it)}
-    </div>`;
-  };
-  const mhWAltSection = (items, title, availVal, spentVal, isCard) => {
-    const addTile = mhWStyle === 'grid'
-      ? `<button type="button" class="mh-walt-add-tile" onclick="${isCard?'openAddCardFullModal()':'openAddAccountFullModal()'}"><span aria-hidden="true">+</span><b>${isCard?mhT('بطاقة جديدة','New card'):mhT('حساب جديد','New account')}</b></button>` : '';
-    const body = items.length || addTile
-      ? `<div id="${isCard?'cardsNativeReorder':'accountsNativeReorder'}" class="mh-walt-items mh-walt-items-${mhWStyle}">${items.map(mhWAltItem).join('')}${addTile}</div>`
-      : `<div class="empty xw-empty-state"><p>${isCard?mhT('لا توجد بطاقات مسجلة بعد.','No cards yet.'):mhT('لا توجد حسابات مسجلة بعد.','No accounts yet.')}</p><button type="button" class="primary xw-empty-add-btn" onclick="${isCard?'openAddCardFullModal()':'openAddAccountFullModal()'}">+ ${isCard?mhT('إضافة بطاقة','Add card'):mhT('إضافة حساب','Add account')}</button></div>`;
-    return `<section class="mh-walt-section">${mhWAltHead(title,availVal,spentVal)}${body}</section>`;
-  };
 
   const mhWRenderItem = it => {
     const base = `listitem wallet-order-row ${it.isCard?'wallet-card-two-col ':''}${it.hidden?'is-hidden-item':''}`;
@@ -331,12 +257,7 @@ function renderAccountsAndCards(){
   };
 
   const accList = document.getElementById('accountsList');
-  if(accList && mhWStyle !== 'current'){
-    accList.innerHTML = mhWAltSection(mhWAccItems, mhT('الحسابات','Accounts'), accLeftSum, accSpentSum, false);
-    if(typeof initDragReorderContainer === 'function' && mhWAccItems.length){
-      initDragReorderContainer(document.getElementById('accountsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('account', ids));
-    }
-  } else if(accList){
+  if(accList){
     accList.innerHTML = mhWAccItems.length
       ? `<div id="accountsNativeReorder">${mhWAccItems.map(mhWRenderItem).join('')}</div>`
       : (allAccounts.length
@@ -347,25 +268,9 @@ function renderAccountsAndCards(){
     }
   }
   const cardsBlock = document.getElementById('walletCardsBlock');
-  if(cardsBlock && mhWStyle !== 'current'){
-    const totalAvail = round2(accLeftSum + cardLeftSum);
-    const totalSpent = round2(accSpentSum + cardSpentSum);
-    const ratio = (Math.max(0,totalAvail)+Math.max(0,totalSpent)) > 0
-      ? Math.max(0,Math.min(100,Math.round(Math.max(0,totalAvail)/(Math.max(0,totalAvail)+Math.max(0,totalSpent))*100))) : 100;
+  if(cardsBlock){
     cardsBlock.innerHTML =
-      mhWAltSection(mhWCardItems, mhT('البطاقات','Cards'), cardLeftSum, cardSpentSum, true) +
-      (mhWStyle === 'swipe' ? `<section class="mh-walt-ratio">
-        <div><span>${mhT('نسبة المتاح من الكل','Available share')}</span><b dir="ltr">${ratio}%</b></div>
-        <span class="mh-walt-ratio-track"><i style="width:${ratio}%"></i></span>
-        <div class="mh-walt-ratio-nums"><span>${mhT('حسابات','Accounts')} <b dir="ltr">${maskable(fmtNum(accLeftSum))}</b></span><span>${mhT('بطاقات','Cards')} <b dir="ltr">${maskable(fmtNum(cardLeftSum))}</b></span><span>${xwTrHead('السحب')} <b dir="ltr">${maskable(fmtNum(totalSpent))}</b></span></div>
-      </section>` : '');
-    if(typeof initDragReorderContainer === 'function' && mhWCardItems.length){
-      initDragReorderContainer(document.getElementById('cardsNativeReorder'), '.wallet-order-row', '.wallet-order-handle', ids => reorderWalletItems('card', ids));
-    }
-  } else if(cardsBlock){
-    cardsBlock.innerHTML =
-      mhWGreen(mhT('البطاقات','Cards'),
-        cardLeftSum, cardSpentSum) +
+      mhWGreen(mhT('البطاقات','Cards'), cardLeftSum, cardSpentSum) +
       `<div class="wallet-section-card mh-wcards-card"><div class="wallet-section-body">` +
       (mhWCardItems.length
         ? `<div id="cardsNativeReorder">${mhWCardItems.map(mhWRenderItem).join('')}</div>`
@@ -409,8 +314,8 @@ function mhWalletSearchFocus(){
 function mhWalletSearchInput(q){
   q=String(q||'').trim().toLowerCase();
   let visible=0;
-  document.querySelectorAll('#wallet .mh-wone-row,#wallet .mh-walt-item').forEach(r=>{
-    const name=(r.dataset.walletName||r.querySelector('.mh-wone-name-line b,.mh-walt-name')?.textContent||'').toLowerCase();
+  document.querySelectorAll('#wallet .mh-wone-row').forEach(r=>{
+    const name=(r.dataset.walletName||r.querySelector('.mh-wone-name-line b')?.textContent||'').toLowerCase();
     const hide=!!q&&!name.includes(q);
     r.classList.toggle('mh-wone-hidden',hide);
     if(!hide)visible++;

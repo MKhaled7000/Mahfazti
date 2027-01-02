@@ -1697,3 +1697,24 @@ html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en
 #quickModal .mh-picker-repeat-head{margin-top:6px;margin-bottom:6px}
 #quickModal .mh-picker-b-head{margin-top:3px;margin-bottom:13px}
 #quickModal .mh-picker-b-col{box-shadow:none !important}
+
+/* 2.0.89 (Mohamed): Visa account/card sections exactly the same
+   height (fixed 64px card rows), cards strip a little lower;
+   green switch button smaller so it clears the head edges;
+   picker B panels a little wider. */
+html[data-mh-picker="visa"] #quickModal .mh-visa-pick-grid{
+  grid-auto-rows:64px;align-items:stretch}
+html[data-mh-picker="visa"] #quickModal .mh-visa-pick{
+  height:64px;min-height:64px;max-height:64px;box-sizing:border-box}
+html[data-mh-picker="visa"] #quickModal .mh-picker-repeat-head{
+  margin-top:10px;margin-bottom:6px}
+#quickModal .mh-cycle-picker{
+  width:30px;height:30px;min-width:30px;min-height:30px;flex:0 0 30px}
+#quickModal .mh-cycle-picker svg{width:14px;height:14px}
+html[data-mh-picker="b"] #quickModal .qm-acc-grid-grouped{padding-inline:6px}
+html[data-mh-picker="b"] #quickModal .mh-picker-b{gap:6px}
+html[data-mh-picker="b"] #quickModal .mh-picker-b-col{padding-inline:7px}
+html[data-mh-picker="visa"] #quickModal .qm-acc-grid-grouped{padding-bottom:0 !important}
+html[data-mh-picker="visa"] #quickModal .mh-visa-pick-grid{gap:6px}
+html[data-mh-picker="visa"] #quickModal .mh-picker-repeat-head{margin-top:8px}
+html[data-mh-picker="visa"] #quickModal .qm-acc-grid-grouped{padding-top:4px}
