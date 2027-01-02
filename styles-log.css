@@ -762,7 +762,7 @@ html #trans .mm-stats-card,html #analytics .mm-stats-card{
 .day-head-b{gap:8px}
 }
 
-/* 2.0.87 (Mohamed): transfer names FULL, never one letter — wider
+/* 2.0.88 (Mohamed): transfer names FULL, never one letter — wider
    account column for transfer rows, chips/names never shrink. */
 .tx-row:has(.mh-trn-arrow){grid-template-columns:26px 66px minmax(0,1fr) 78px !important;gap:6px !important}
 .tx-acc-col:has(.mh-trn-arrow),.mh-tx-sub:has(.mh-trn-arrow){overflow:visible !important}
@@ -775,7 +775,7 @@ html #trans .mm-stats-card,html #analytics .mm-stats-card{
 @media (max-width:380px){
 .tx-row:has(.mh-trn-arrow){grid-template-columns:26px 54px minmax(0,1fr) 70px !important;gap:4px !important}
 }
-/* 2.0.87: with icons hidden the row has THREE columns; the transfer
+/* 2.0.88: with icons hidden the row has THREE columns; the transfer
    override must use the same three (category, account, amount) or
    every column shifts and the amount column sits empty. */
 html[data-hide-tx-icons="on"] .tx-row:has(.mh-trn-arrow){

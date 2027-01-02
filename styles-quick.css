@@ -1680,3 +1680,20 @@ html[data-mh-picker="current"] #quickModal #qmToAccGrid .qg-item:has(.mh-name-en
    (was translate(8px,-6px)). */
 #quickModal .mh-visa-pick .mh-mv-logo-chip:has(.mh-visa-logo-vodafone){
   transform:translate(11px,-2px)}
+
+/* 2.0.88 (Mohamed): no shadow behind account-picker cards in
+   any picker design; selected state is an outline, not shadow. */
+#quickModal .mh-visa-pick,
+#quickModal .qg-item,
+#quickModal .mh-picker-b-row,
+#quickModal .mh-visa-pick .mh-mv-logo-chip,
+#quickModal .mh-visa-pick .mh-mv-logo-generic{
+  box-shadow:none !important}
+#quickModal .mh-visa-pick.selected{
+  box-shadow:none !important;outline:3px solid var(--mint,#0a6b4f);outline-offset:2px}
+/* 2.0.88 (Mohamed): cards strip pushed a little down, with the
+   same space above and below it, in Visa and Current pickers;
+   same equal spacing for the B panel heads. */
+#quickModal .mh-picker-repeat-head{margin-top:6px;margin-bottom:6px}
+#quickModal .mh-picker-b-head{margin-top:3px;margin-bottom:13px}
+#quickModal .mh-picker-b-col{box-shadow:none !important}

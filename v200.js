@@ -1,21 +1,23 @@
 /* محفظتي 2.0.0 — خيارات التصميم الجديدة (شارة/نقطة، هيرو الرئيسية،
    أعلى السجل والتقارير، نموذج الإضافة) + بحث الرئيسية السريع.
    الخيارات محفوظة في state.prefs.mh200 (نفس تخزين الإعدادات). */
-const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list' };
+const MH200_DEFAULTS = { kind:'badge', picker:'current', more:'list', wallet:'current' };
 const MH200_ALLOWED = {
   kind:['badge','dot'],
-  picker:['current','b','visa'], more:['list']
+  picker:['current','b','visa'], more:['list'], wallet:['current','swipe','grid','timeline']
 };
 const MH200_LABELS = {
   kind:{badge:'شارة',dot:'نقطة'},
   picker:{current:'اختيار الحساب: الحالي',b:'اختيار الحساب: ب',visa:'اختيار الحساب: فيزا'},
-  more:{list:'المزيد: قائمة مجمعة هادية'}
+  more:{list:'المزيد: قائمة مجمعة هادية'},
+  wallet:{current:'المحفظة: الحالي',swipe:'المحفظة: بطاقات بتتسحب',grid:'المحفظة: شبكة مربعات',timeline:'المحفظة: دوائر تقدم'}
 };
 /* 2.0.38: switch-style labels in English too (title/toast) */
 const MH200_LABELS_EN = {
   kind:{badge:'Badge',dot:'Dot'},
   picker:{current:'Account picker: Current',b:'Account picker: B',visa:'Account picker: Visa'},
-  more:{list:'More: Calm grouped list'}
+  more:{list:'More: Calm grouped list'},
+  wallet:{current:'Wallet: Current',swipe:'Wallet: Swipe cards',grid:'Wallet: Square grid',timeline:'Wallet: Progress rings'}
 };
 function mh200Label(key, value){
   const en = (typeof mhIsEn === 'function' && mhIsEn());
@@ -83,11 +85,12 @@ function mh200ApplyDatasets(){
   h.setAttribute('data-mh-kind', mh200Pref('kind'));
   h.setAttribute('data-mh-picker', mh200Pref('picker'));
   h.setAttribute('data-mh-more', mh200Pref('more'));
+  h.setAttribute('data-mh-wallet', mh200Pref('wallet'));
   try{ mhInjectCycleBtns(); }catch(_){}
   mh200SyncOptionSelects();
 }
 function mh200SyncOptionSelects(){
-  const map = { mhOptKind:'kind', mhOptPicker:'picker', mhOptMore:'more' };
+  const map = { mhOptKind:'kind', mhOptPicker:'picker', mhOptMore:'more', mhOptWallet:'wallet' };
   for(const id in map){
     const el = document.getElementById(id);
     if(el && el.value !== mh200Pref(map[id])) el.value = mh200Pref(map[id]);

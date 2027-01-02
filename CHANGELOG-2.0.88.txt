@@ -1,0 +1,3 @@
+Mahfazti 2.0.88
+- Wallet style selectable in Appearance: compact current, swipe cards, square grid, progress rings.
+- Account picker cards strip spacing equal; no shadow behind picker cards.
